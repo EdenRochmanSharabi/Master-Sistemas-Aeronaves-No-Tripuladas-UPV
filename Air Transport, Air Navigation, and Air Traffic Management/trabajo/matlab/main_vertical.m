@@ -32,18 +32,24 @@ P.elev  = 1998;                                         % ft, LEMD (AD 2 LEMD)
 P.v2    = round(1.2*ac.aero.takeoff.Vstall*sqrt(P.m_tow/ac.mass.m_ref)); % kt, BADA Vstall(TO) x 1.2, mass-corrected
 P.h_thrred = 1500; P.h_acc = 3000;                      % ft AAL, LEMD AD 2.21 noise abatement
 P.tr_to = 1.0; P.tr_clb = NaN;                          % take-off Tr; climb Tr is computed (BADA 3.8 Cpow,red, Cred = 0.15)
-P.cas_clb = 300; P.M_clb = 0.78;                        % BADA APF B738 climb (HI mass): 300 kt / M0.78
-P.cas_des = 290; P.M_des = 0.78;                        % BADA APF B738 descent: M0.78 / 290 kt
+apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');   % EUROCONTROL APD (6)
+apdv = @(fase, col) apd.(col)(apd.fase == fase);
+P.cas_clb = apdv("climb_fl240", 'ias_kt'); P.M_clb = apdv("mach_climb", 'mach');
+P.cas_des = apdv("descent", 'ias_kt');     P.M_des = apdv("initial_descent", 'mach');
+assert(apdv("climb_fl150", 'ias_kt') == P.cas_clb, 'main_vertical: one climb IAS assumed');
+fprintf(2, '%s [devlog] main_vertical.apd rows=%d cas_clb=%g M_clb=%g M_des=%g cas_des=%g\n', ...
+    datestr(now,'HH:MM:SS'), height(apd), P.cas_clb, P.M_clb, P.M_des, P.cas_des);
 P.h_cruise = maxCruiseAlt(d_total, ac.envelope.hmax);   % ft, BADA cruise ceiling hmax (6.3.2)
 P.hcross_clb = CrossOverAltitude(P.cas_clb, P.M_clb, P.h_cruise);   % ft (6.3.3)
 P.hcross_des = CrossOverAltitude(P.cas_des, P.M_des, P.h_cruise);
 hcross_mo    = CrossOverAltitude(ac.envelope.Vmo, ac.envelope.Mmo, P.h_cruise);
 P.sid = sid; P.dt = 1;
 % Descent schedule: lower envelope of the STAR / ILS limits (main_star_app),
-% 250 kt below FL100, approach speeds for category C (PANS-OPS: final approach 115-160 kt)
-% Vat (threshold, sets the category) and Vapp = Vat + 5 are set in the landing-mass loop below
+% 250 kt below FL100, approach speeds for category D (PANS-OPS: final approach 130-185 kt)
+% Vat (threshold) and Vapp = Vat + 5 are set in the landing-mass loop below
+FINAL_APP_CAT_D = [130 185];                            % kt, PANS-OPS Table I-4-1-2 (figure 21)
 D = {'ZUKKO', 13000, P.cas_des, 'descent',  'D4',   'fin del descenso en ralentí (ZUKKO máx. 13000 ft)'; ...
-     'KONFO', 11000, 250,       'descent',  'D3',   'PTH decelerando 290 → 250 kt hasta KONFO (11000 ft, ventana 10000-11000 ft)'; ...
+     'KONFO', 11000, 250,       'descent',  'D3',   sprintf('PTH decelerando %g → 250 kt hasta KONFO (11000 ft, ventana 10000-11000 ft)', P.cas_des); ...
      'ERREZ',  9000, 250,       'descent',  'D2.1', 'PTH KONFO → ERREZ (@9000 ft)'; ...
      'LEGOH',  9000, 250,       'descent',  'D2.2', 'tramo plano a 9000 ft ERREZ-IVONA-RAPIV-ALIQA-LEGOH'; ...
      'ANOZA',  5000, 250,       'descent',  'D2.3', 'PTH LEGOH → ANOZA (mín. 5000 ft)'; ...
@@ -86,8 +92,9 @@ fprintf('TOC a %.1f NM | TOD a %.1f NM (%.1f NM antes de ZUKKO, %.1f NM del umbr
     R.r_toc, R.r_tod, dof('ZUKKO') - R.r_tod, d_total - R.r_tod, d_total);
 fprintf('Combustible: ascenso %.0f + crucero %.0f + descenso %.0f = %.0f kg | tiempo %.2f h | masa aterrizaje %.0f kg\n', ...
     R.fuel_climb, R.fuel_cruise, R.fuel_descent, R.fuel_total, R.t_total/3600, R.m_ldg);
-fprintf('Vstall(LD) %.1f kt  m_ref %.0f kg  Vat %d kt (cat. C 121-140)  Vapp %d kt (final 115-160)\n', ...
-    ac.aero.landing.Vstall, ac.mass.m_ref, v_at, v_app);
+in_final_D = v_app >= FINAL_APP_CAT_D(1) && v_app <= FINAL_APP_CAT_D(2);
+fprintf('Vstall(LD) %.1f kt  m_ref %.0f kg  Vat %d kt (masa real)  Vapp %d kt (final cat. D %d-%d: %d)\n', ...
+    ac.aero.landing.Vstall, ac.mass.m_ref, v_at, v_app, FINAL_APP_CAT_D, in_final_D);
 fprintf('\n%-5s %-4s %-12s %7s %7s %5s %5s %6s %6s %6s %6s %6s %6s %s\n', 'Tramo','Tipo','Subtipo','h_ini','h_fin','IASi','IASf','TASf','VSmed','Tr%','FPA','dist','fuel','nota');
 for i = 1:numel(legs), s = legs(i);
     fprintf('%-5s %-4s %-12s %7.0f %7.0f %5.0f %5.0f %6.0f %6.0f %6.1f %6.2f %6.1f %6.0f %s\n', s.tramo, s.tipo, s.subtipo, ...

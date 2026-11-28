@@ -6,10 +6,11 @@ function plot_enroute_map(w0, w1, detailTo, pngfile)
 MAP_PAD_DEG = 2; DETAIL_PAD_DEG = 0.15;
 iDet = 1:find(strcmp({w0.name}, detailTo), 1);
 lat = [w0.lat]; lon = [w0.lon];
-f = figure('Visible', 'off', 'Theme', 'light', 'Position', [0 0 1150 480]);
+f = figure('Visible', 'off', 'Theme', 'light', 'Position', [0 0 1150 360]);
 t = tiledlayout(f, 1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = nexttile(t, [1 2]); h = draw(ax, w0, w1, setdiff(1:numel(w0), iDet), 0.18);
 xlim(ax, [min(lon), max(lon)] + [-1 1]*MAP_PAD_DEG); ylim(ax, [min(lat), max(lat)] + [-1 1]*MAP_PAD_DEG);
+daspect(ax, [1, cosd(mean(lat)), 1]);   % 1° of longitude is cos(lat) times shorter than 1° of latitude
 det = [min(lon(iDet)), min(lat(iDet)), max(lon(iDet)), max(lat(iDet))] + [-1 -1 1 1]*DETAIL_PAD_DEG;
 rectangle(ax, 'Position', [det(1:2), det(3:4) - det(1:2)], 'EdgeColor', [0.4 0.4 0.4]);
 text(ax, det(1), det(4), 'detalle', 'FontSize', 9, 'VerticalAlignment', 'bottom');

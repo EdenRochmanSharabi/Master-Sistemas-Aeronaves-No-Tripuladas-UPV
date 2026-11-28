@@ -1,0 +1,25 @@
+% TEST_PLOT_FIX_LIMITS  Fix labels of a crowded, made-up profile must not
+% overlap each other nor be crossed by the profile line; FL660 maxima are
+% hidden and do not stretch the y axis.
+% Run: matlab -batch "cd matlab; test_plot_fix_limits"
+addpath(fullfile(fileparts(mfilename('fullpath')), 'lib'));
+d = [90 128 147 160 164 179 225 270];
+amin = [15500 15500 15500 14500 14500 14500 24500 24500]; amax = 66000*ones(size(d));
+names = {'NANDO','FENXE','MABUX','RETBA','MOPIR','LASPO','ORVUS','GODOX'};
+f = figure('Visible', 'off', 'Position', [0 0 950 300]); hold on;
+prof = plot([50 147 1950], [22000 35000 35000], 'b-');
+xline(147, 'k:', 'TOC', 'LabelHorizontalAlignment', 'right'); xlim([50 1950]);
+h = plot_fix_limits(d, amin, amax, names);
+assert(all(isnan(h(2).YData)), 'FL660 maxima must not be drawn');
+assert(max(ylim) < 66000, 'FL660 maxima must not stretch the y axis');
+T = findall(gca, 'Type', 'text'); T = T(ismember(strtrim({T.String}), [names, {'TOC'}]));
+E = reshape([T.Extent], 4, [])'; B = [E(:,1), E(:,1) + E(:,3), E(:,2), E(:,2) + E(:,4)];
+for i = 1:size(B, 1)
+    for j = i+1:size(B, 1)
+        assert(~(B(i,1) < B(j,2) && B(i,2) > B(j,1) && B(i,3) < B(j,4) && B(i,4) > B(j,3)), ...
+               'labels %s and %s overlap', T(i).String, T(j).String);
+    end
+    xs = linspace(B(i,1), B(i,2), 50); ys = interp1(prof.XData, prof.YData, xs);
+    assert(~any(ys >= B(i,3) & ys <= B(i,4)), 'profile crosses label %s', T(i).String);
+end
+close(f); fprintf('test_plot_fix_limits: OK (%d labels)\n', size(B, 1));

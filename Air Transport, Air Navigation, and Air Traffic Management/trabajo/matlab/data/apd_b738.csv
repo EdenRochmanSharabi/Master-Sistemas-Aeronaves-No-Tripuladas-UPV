@@ -1,0 +1,11 @@
+fase,altitud_limite_ft,ias_kt,mach,tas_kt,vs_fpm,fuente
+takeoff,,145,,,,EUROCONTROL Aircraft Performance Database B738 (learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B738) consultada 28-nov-2026: Take-off V2 IAS
+initial_climb,5000,165,,,3000,APD B738 28-nov-2026: Initial climb (to 5000 ft) IAS / ROC
+climb_fl150,15000,290,,,2000,APD B738 28-nov-2026: Climb (to FL150) IAS / ROC
+climb_fl240,24000,290,,,2000,APD B738 28-nov-2026: Climb (to FL240) IAS / ROC
+mach_climb,,,0.78,,1500,APD B738 28-nov-2026: Mach climb MACH / ROC
+cruise,41000,,0.79,460,,APD B738 28-nov-2026: Cruise TAS / MACH / ceiling FL410
+initial_descent,24000,,0.78,,800,APD B738 28-nov-2026: Initial descent (to FL240) MACH / ROD
+descent,10000,280,,,3500,APD B738 28-nov-2026: Descent (to FL100) IAS / ROD
+approach,,250,,,1500,APD B738 28-nov-2026: Approach IAS / ROD (MCS 210 kt)
+landing,,147,,,,APD B738 28-nov-2026: Landing Vat IAS; APC D

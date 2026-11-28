@@ -11,14 +11,16 @@ function wp = apply_restrictions(wp, elev_ft, grad, lastGradFix, altMaxDefault, 
 % Output: wp with alt_min, alt_max, ias_min, ias_max, slope
 m2ft = 1/0.3048;
 iLast = find(strcmp({wp.name}, lastGradFix), 1);
+raw = NaN;
 for i = 1:numel(wp)
     if i <= iLast
         gradAlt = elev_ft + grad * wp(i).Total_dist * m2ft;
     else
-        gradAlt = wp(i-1).alt_min;
+        gradAlt = raw;                    % previous fix's minimum, held
     end
     c = wp(i).alt_chart; if isnan(c), c = 0; end
-    wp(i).alt_min = round(max([gradAlt, c]));
+    rawPrev = raw; raw = max([gradAlt, c]);   % unrounded: slope of short legs free of 1 ft rounding
+    wp(i).alt_min = round(raw);
     wp(i).alt_max = altMaxDefault;
     if ~isnan(wp(i).alt_max_chart), wp(i).alt_max = wp(i).alt_max_chart; end
     wp(i).ias_min = 0;
@@ -30,7 +32,7 @@ for i = 1:numel(wp)
         wp(i).ias_max = iasMaxDefault;
     end
     if i > 1 && wp(i).dist > 0
-        wp(i).slope = (wp(i).alt_min - wp(i-1).alt_min) / (wp(i).dist*m2ft) * 100;
+        wp(i).slope = (raw - rawPrev) / (wp(i).dist*m2ft) * 100;
     end
 end
 end

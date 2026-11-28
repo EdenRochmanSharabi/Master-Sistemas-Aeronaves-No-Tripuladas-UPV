@@ -13,16 +13,15 @@ r = tr.r*M2NM; h = tr.h*M2FT; d = [F.d];
 lim = [0, dPhase, max(d)]; ttl = {'Salida (SID NANDO3R)', 'En-ruta (NANDO - ZUKKO)', 'Llegada ERREZ1A + ILS 21'};
 f = figure('Visible', 'off', 'Theme', 'light', 'Position', [0 0 950 900]);
 t = tiledlayout(f, 3, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+xlabel(t, XLBL); ylabel(t, 'Altitud (ft)');
 for k = 1:3
-    ax = nexttile(t); hold on; grid on; ax.YAxis.Exponent = 0;
+    ax = nexttile(t); hold on; grid on; ax.YAxis.Exponent = 0; title(ttl{k});
     x = [lim(k), lim(k+1)] + [-1 1]*X_PAD_FRAC*(lim(k+1) - lim(k));
     s = r >= x(1) & r <= x(2); j = d >= lim(k) - 1e-6 & d <= lim(k+1) + 1e-6;
     hp = plot(r(s), h(s), 'b-', 'LineWidth', 1.6);
+    mark_toc_tod(R); xlim(x);
     hl = plot_fix_limits(d(j), [F(j).alt_min], [F(j).alt_max], {F(j).name});
-    mark_toc_tod(R);
-    xlim(x); ylim([0, Y_HEADROOM*max([max(h(s)), hl(1).YData, hl(2).YData])]); title(ttl{k});
 end
-xlabel(t, XLBL); ylabel(t, 'Altitud (ft)');
 lg = legend(ax, [hp, hl], 'Perfil BADA', 'Altitud mínima', 'Altitud máxima', 'Orientation', 'horizontal');
 title(lg, 'Sin marca = sin límite en la carta', 'FontWeight', 'normal'); lg.Layout.Tile = 'south';
 exportgraphics(f, file1, 'Resolution', 150, 'BackgroundColor', 'white'); close(f);

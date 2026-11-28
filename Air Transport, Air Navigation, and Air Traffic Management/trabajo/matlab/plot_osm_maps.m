@@ -1,21 +1,21 @@
 % PLOT_OSM_MAPS  Capturas sobre mapa base OpenStreetMap a partir de los KML de out/.
-% Teselas con cache en matlab/osm_cache (un GET por tesela, una sola vez).
+% Teselas con cache en matlab/osm_cache/osmfr (un GET por tesela, una sola vez).
 clear; clc;
 here = fileparts(mfilename('fullpath'));
 OUT_DIR   = fullfile(here, 'out');
 FIG_DIR   = fullfile(here, '..', 'memoria', 'fig');
-CACHE_DIR = fullfile(here, 'osm_cache');
-TILE_URL  = 'https://tile.openstreetmap.org/%d/%d/%d.png';
+CACHE_DIR = fullfile(here, 'osm_cache', 'osmfr');
+TILE_URL  = 'https://a.tile.openstreetmap.fr/osmfr/%d/%d/%d.png';   % OSM France style: Latin-script labels
 USER_AGENT = 'tnyca-osm-maps/1.0 (academic report, cached tiles)';
 TILE_PX = 256; MAX_TILES = 20; MAX_ZOOM = 17; ASPECT = 1.5; PAD = 0.12;
 FIG_W_IN = 6.3; DPI = 300; FONT_PT = 7;
-ATTRIBUTION = '© OpenStreetMap contributors';
+ATTRIBUTION = '© OpenStreetMap contributors, teselas OSM France';
 GAP_S = 0.2;
 
 % nombre, titulo, {[kml linea, color, estilo]}, kml de fijos, regex fijos sin etiqueta, fijos de encuadre
 C1 = [0 0.35 0.75]; C2 = [0.85 0.33 0.1];
 V = { ...
- 'osm-ruta-completa', 'Ruta completa LEMD-LLBG', {{'enroute-sinviento', C1, '-', 'Sin viento'}, {'enroute-conviento', C2, '--', 'Con viento'}}, 'enroute-sinviento', '^$', {}; ...
+ 'osm-ruta-completa', 'En-ruta NANDO–ZUKKO',{{'enroute-sinviento', C1, '-', 'Sin viento'}, {'enroute-conviento', C2, '--', 'Con viento'}}, 'enroute-sinviento', '^$', {}; ...
  'osm-sid-nando3r', 'SID NANDO3R', {{'SID-NANDO3R', C1, '-', 'SID NANDO3R'}}, 'SID-NANDO3R', '^$', {}; ...
  'osm-llegada-ils21', 'Llegada ERREZ1A e ILS 21', {{'LEMD-LLBG-llegada', C1, '-', 'ERREZ1A'}, {'LEMD-LLBG-apr-ILS21', C2, '-', 'ILS 21'}}, {'LEMD-LLBG-llegada','LEMD-LLBG-apr-ILS21'}, '^$', {}; ...
  'osm-rnpy21-arco-rf', 'RNP Y 21, arco RF', {{'LEMD-LLBG-apr-RNPY21', C1, '-', 'RNP Y 21'}}, 'LEMD-LLBG-apr-RNPY21', '^$', {'BG217','BG216'}; ...
@@ -62,7 +62,7 @@ if ~isempty(focus)
 end
 [z, box] = pick_zoom(allLat, allLon, S);
 img = fetch_mosaic(box, z, S);
-fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 S.figW S.figW/S.aspect], 'Color', 'w');
+fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 S.figW S.figW/S.aspect], 'Color', 'w', 'Theme', 'light');
 ax = axes(fig, 'Position', [0 0 1 1]); hold(ax, 'on');
 image(ax, [box.tx0*S.tile, (box.tx1+1)*S.tile], [box.ty0*S.tile, (box.ty1+1)*S.tile], img);
 set(ax, 'XLim', box.x, 'YLim', box.y, 'XTick', [], 'YTick', [], 'YDir', 'reverse', 'DataAspectRatio', [1 1 1]);
@@ -122,28 +122,62 @@ img = vertcat(rows{:});
 end
 
 function place_labels(ax, keep, fx, fy, box, S)
-span = diff(box.x);
-cand = [1 0; -1 0; 0 1; 0 -1; 1 1; -1 1; 1 -1; -1 -1; 2 0; -2 0; 0 2; 0 -2; 2 2; -2 2; 2 -2; -2 -2; 4 0; -4 0; 0 4; 0 -4];
-off = 0.012 * span;
-al = {'left','right','center','center'}; va = {'middle','middle','top','bottom'};
-half = 0.006 * span;
+% Clusters of CLUSTER_MIN+ consecutive close fixes get two rows of labels
+% (place_cluster); every other fix takes the nearest free spot around it,
+% in route order (8 directions, growing distance).
+OFF_FRAC = 0.012; MARKER_FRAC = 0.008; PAD_FRAC = 0.002; RINGS = [1 1.5 2 2.5 3 4]; LEADER_RING = 2;
+CLUSTER_OFF = 1.2; CLUSTER_MIN = 3;
+span = diff(box.x); off = OFF_FRAC * span; half = MARKER_FRAC * span; pad = PAD_FRAC * span;
+dirs = [1 0; -1 0; 0 -1; 0 1; 1 -1; -1 -1; 1 1; -1 1];
+cand = kron(RINGS', dirs); ring = kron(RINGS', ones(size(dirs,1), 1));
+ha = {'right','center','left'}; va = {'bottom','middle','top'};
 placed = [fx(:)-half, fy(:)-half, 2*half*ones(numel(fx),2)];
-for i = 1:numel(keep)
+grp = cumsum([1; hypot(diff(fx(:)), diff(fy(:))) > CLUSTER_OFF*off]);
+inCluster = false(numel(keep), 1);
+for g = unique(grp)'
+  m = find(grp == g);
+  if numel(m) < CLUSTER_MIN, continue; end
+  placed = place_cluster(ax, keep, fx, fy, m, placed, off, pad, box, S);
+  inCluster(m) = true;
+end
+for i = find(~inCluster)'
   ok = false;
   for c = 1:size(cand,1)
     dx = cand(c,1); dy = cand(c,2);
-    if dx == 0, side = 3 + (dy < 0); else, side = 1 + (dx < 0); end
-    t = text(ax, fx(i) + dx*off, fy(i) + dy*off, keep(i).name, 'FontSize', S.font, 'HorizontalAlignment', al{side}, ...
-      'VerticalAlignment', va{side}, 'BackgroundColor', [1 1 1 0.75], 'Margin', 0.5, 'Clipping', 'on');
-    e = t.Extent;
+    t = text(ax, fx(i) + dx*off, fy(i) + dy*off, keep(i).name, 'FontSize', S.font, 'HorizontalAlignment', ha{2 + sign(dx)}, ...
+      'VerticalAlignment', va{2 + sign(dy)}, 'BackgroundColor', [1 1 1 0.75], 'Margin', 0.5, 'Clipping', 'on');
+    e = t.Extent; e(2) = e(2) - e(4);   % YDir reverse: Extent(2) is the lower edge (max y)
+    e = e + [-pad -pad 2*pad 2*pad];
     clash = any(e(1) < placed(:,1)+placed(:,3) & placed(:,1) < e(1)+e(3) & e(2) < placed(:,2)+placed(:,4) & placed(:,2) < e(2)+e(4));
     if ~clash && e(1) > box.x(1) && e(1)+e(3) < box.x(2) && e(2) > box.y(1) && e(2)+e(4) < box.y(2)
       placed(end+1,:) = e; ok = true; %#ok<AGROW>
-      if c > 8, plot(ax, [fx(i) fx(i)+dx*off], [fy(i) fy(i)+dy*off], '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.5, 'HandleVisibility', 'off'); end
+      if ring(c) >= LEADER_RING, plot(ax, [fx(i) fx(i)+dx*off], [fy(i) fy(i)+dy*off], '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.5, 'HandleVisibility', 'off'); end
       break
     end
     delete(t);
   end
-  if ~ok, fprintf(2, '%s [devlog] plot_osm_maps.label skipped=%s\n', datestr(now,'HH:MM:SS'), keep(i).name); end
+  fprintf(2, '%s [devlog] plot_osm_maps.label name=%s placed=%d cand=%d\n', datestr(now,'HH:MM:SS'), keep(i).name, ok, c);
+end
+end
+
+function placed = place_cluster(ax, keep, fx, fy, m, placed, off, pad, box, S)
+% Labels alternate above / below the cluster in route order, evenly spread on
+% one row per side, with leaders that never cross (as plot_fix_limits).
+ROW_OFF = 3; PITCH_PAD = 1.1;
+rowY = [min(fy(m)) - ROW_OFF*off, max(fy(m)) + ROW_OFF*off]; va = {'bottom', 'top'};
+for s = 1:2
+  r = m(s:2:end); n = numel(r);
+  T = arrayfun(@(i) text(ax, fx(i), rowY(s), keep(i).name, 'FontSize', S.font, 'HorizontalAlignment', 'center', ...
+    'VerticalAlignment', va{s}, 'BackgroundColor', [1 1 1 0.75], 'Margin', 0.5, 'Clipping', 'on'), r);
+  E = reshape([T.Extent], 4, [])'; p = PITCH_PAD * max(E(:,3));
+  x = mean(fx(r)) + ((1:n) - (n + 1)/2) * p;
+  x = x + max(0, box.x(1) + p/2 - x(1)) - max(0, x(end) + p/2 - box.x(2));
+  for k = 1:n
+    T(k).Position(1) = x(k);
+    plot(ax, [fx(r(k)) x(k)], [fy(r(k)) rowY(s)], '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.5, 'HandleVisibility', 'off');
+    e = T(k).Extent; e(2) = e(2) - e(4);
+    placed(end+1,:) = e + [-pad -pad 2*pad 2*pad]; %#ok<AGROW>
+  end
+  fprintf(2, '%s [devlog] plot_osm_maps.cluster side=%d names=%s\n', datestr(now,'HH:MM:SS'), s, strjoin({keep(r).name}, ','));
 end
 end

@@ -33,11 +33,13 @@ wp_apr     = wp(iT:end);                  % approach phase (from TOPPU)
 cum = wpCum; for i=1:numel(cum), cum(i).alt_min = wp(i).alt_min; cum(i).alt_max = wp(i).alt_max; end
 
 % --- Missed approach (chart): course 204M to 1000 ft at 4.5 %, then LEFT turn
-% (max 190 KIAS) to GEMDA @5000 and hold. 204M (VAR 5E) = final approach track.
-MA_GRAD = 0.045; MA_TURN_ALT = 1000; MA_IAS = 190; MA_BANK = 25; MA_STEP = 10;
+% (max 190 KIAS) to GEMDA 5000 and hold. 204M (VAR 5E) = final approach track.
+% The 4.5 % climb goes on through the turn up to GEMDA; 5000 ft is the hold
+% altitude (a ceiling, may be reached in the hold), not a crossing minimum.
+MA_GRAD = 0.045; MA_TURN_ALT = 1000; MA_HOLD_ALT = 5000; MA_IAS = 190; MA_BANK = 25; MA_STEP = 10;
 G = 9.80665; KTS2MPS = 1852/3600; FT2M = 0.3048;
 thr = P(strcmp(P(:,1),'THR21'),:);
-gem = {'GEMDA','320326N','0345948E',5000,MA_IAS,'DF, missed approach, @5000, hold',5000};
+gem = {'GEMDA','320326N','0345948E',NaN,MA_IAS,'DF, missed approach, hold at 5000',MA_HOLD_ALT};
 crs = wpCum(end).track;
 dCA = (MA_TURN_ALT - thr{4}) / MA_GRAD * FT2M;
 [aLat, aLon] = orto_reckon(wpCum(end).lat, wpCum(end).lon, dCA, crs);
@@ -46,13 +48,14 @@ rTurn = (MA_IAS*KTS2MPS)^2 / (G*tand(MA_BANK));
 [dG, bG] = orto_distazi(cLat, cLon, dms2deg(gem{2}), dms2deg(gem{3}));
 bExit = mod(bG + acosd(rTurn/dG), 360);   % centre bearing where the tangent hits GEMDA
 [tLat, tLon] = orto_reckon(cLat, cLon, rTurn, bExit);
-TURN = add_arc_points(cLat, cLon, rTurn/1852, mod(crs+90, 360), bExit, false, MA_STEP, 'MAT', MA_TURN_ALT, MA_IAS);
+TURN = add_arc_points(cLat, cLon, rTurn/1852, mod(crs+90, 360), bExit, false, MA_STEP, 'MAT', NaN, MA_IAS);
 TURN(:,6) = strrep(TURN(:,6), 'RF arc aux', 'Left turn aux');
 M = [ thr(1:5), {'MAPt', NaN}; ...
       {'CA1000', aLat, aLon, MA_TURN_ALT, NaN, 'CA 204M to 1000 ft (4.5 %), turn LEFT', NaN}; ...
       [TURN, repmat({NaN}, size(TURN,1), 1)]; ...
-      {'MATEND', tLat, tLon, MA_TURN_ALT, MA_IAS, 'End of left turn, DF GEMDA', NaN}; gem ];
-wp_missed = route_distances(apply_chart_limits(build_procedure(M),40000,350));
+      {'MATEND', tLat, tLon, NaN, MA_IAS, 'End of left turn, DF GEMDA', NaN}; gem ];
+wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr{4}, MA_GRAD, 'GEMDA', 40000, 350);
+for i = 1:numel(wp_missed), wp_missed(i).alt_min = min(wp_missed(i).alt_min, MA_HOLD_ALT); end
 
 % --- Outputs ------------------------------------------------------------------
 attr = create_attr();
@@ -62,6 +65,21 @@ attr.label = 'LLBG ILS 21 frustrada';       kmlwrite_polyline(wp_missed,  fullfi
 export_proc_table(fullfile(out,'LLEGADA-ERREZ1A'), wp_llegada, 'Distancia restante a THR21 (NM)');
 export_proc_table(fullfile(out,'APR-ILS21'),       wp_apr,     'Distancia restante a THR21 (NM)');
 export_proc_table(fullfile(out,'FRUSTRADA-ILS21'), wp_missed,  'Distancia total desde THR21 (NM)');
+% --- Whole route LEMD-LLBG: SID + en-route (no wind) + ERREZ1A + ILS 21 ------
+R = [];
+for f = {'SID-NANDO3R', 'enroute-sinviento', 'LLEGADA-ERREZ1A', 'APR-ILS21'}
+    T = readtable(fullfile(out, [f{1} '.xlsx']), 'VariableNamingRule', 'preserve', 'TextType', 'char');
+    if ~ismember('Descripción', T.Properties.VariableNames), T.('Descripción') = repmat({''}, height(T), 1); end
+    R = [R; T(:, {'Nombre', 'Latitud (°)', 'Longitud (°)', 'Descripción'})]; %#ok<AGROW>
+end
+isLink = [false; strcmp(R.Nombre(2:end), R.Nombre(1:end-1))];   % link fix ends one phase and starts the next
+R = R(~isLink, :);
+fprintf(2, '%s [devlog] main_star_app.complete_kml fixes=%d links_removed=%d\n', ...
+        char(datetime('now', 'Format', 'HH:mm:ss')), height(R), nnz(isLink));
+wpAll = struct('name', R.Nombre, 'lat', num2cell(R{:,2}), 'lon', num2cell(R{:,3}), 'alt', 0, 'desc', R{:,4});
+attr = create_attr(); attr.label = 'LEMD-LLBG ruta completa (SID NANDO3R, en-ruta, ERREZ1A, ILS 21)';
+kmlwrite_polyline(wpAll, fullfile(out, 'LEMD-LLBG-completa.kml'), attr);
+
 plot_vertical_limits(cum(1:iT),  'Llegada ERREZ1A - perfil vertical mín./máx.', fullfile(out,'LLEGADA-vertical.png'));
 plot_vertical_limits(cum(iT:end),'ILS 21 - perfil vertical mín./máx.',          fullfile(out,'APR-ILS21-vertical.png'));
 

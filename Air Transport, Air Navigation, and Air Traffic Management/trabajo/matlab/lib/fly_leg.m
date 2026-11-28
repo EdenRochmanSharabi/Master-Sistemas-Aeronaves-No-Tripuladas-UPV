@@ -38,7 +38,7 @@ while ~done
     dt = L.dt; tol = 1e-3;
     if isfield(L.stop, 'h')
         dh = L.stop.h*FT2M - x.h;
-        if abs(dh) < 0.5 || dh*hdot < 0 && n > 1, done = true; end
+        if abs(dh) < 0.01 || dh*hdot < 0 && n > 1, done = true; end
         if hdot ~= 0 && dh*hdot > 0, dt = min(dt, dh/hdot); end
     end
     if isfield(L.stop, 'r')
