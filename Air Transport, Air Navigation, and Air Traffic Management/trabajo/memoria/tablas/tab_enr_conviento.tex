@@ -1,6 +1,6 @@
 \begingroup\scriptsize\setlength{\tabcolsep}{2.8pt}
 \begin{longtable}{rlrrrrrrrr}
-\caption{Fase en-ruta con viento (\texttt{enroute-conviento.xlsx}; rumbo, desviación y $t_{d/\mathrm{GS}}$ obtenidos con las mismas funciones). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\mathrm{TAS}}$ es el criterio literal del enunciado (tiempo volado a rumbo constante); $t_{d/\mathrm{GS}}$ el criterio alternativo.}\label{tab:enr1}\\
+\caption{Fase en-ruta con viento (\texttt{enroute-conviento.xlsx}; el rumbo, la desviación y $t_{d/\mathrm{GS}}$ los calcula \texttt{route\_time\_wind} aunque no figuran en el Excel). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\mathrm{TAS}}$ es el criterio literal del enunciado (tiempo volado a rumbo constante); $t_{d/\mathrm{GS}}$ el criterio alternativo.}\label{tab:enr1}\\
 \toprule
 N.º & Fijo & Rumbo (°) & Derrota real (°) & GS (kt) & $d$ (NM) & $D$ (NM) & Desv. (NM) & $t_{d/\mathrm{TAS}}$ (s) & $t_{d/\mathrm{GS}}$ (s)\\
 \midrule
@@ -15,7 +15,7 @@ N.º & Fijo & Rumbo (°) & Derrota real (°) & GS (kt) & $d$ (NM) & $D$ (NM) & D
 \endfoot
 \bottomrule
 \endlastfoot
-1 & NANDO & 0,0 & 0,0 & 450,0 & 0,00 & 0,00 & 0,00 & 0 & 0\\
+1 & NANDO & -- & -- & -- & 0,00 & 0,00 & 0,00 & 0 & 0\\
 2 & FENXE & 118,8 & 117,4 & 488,2 & 32,98 & 32,98 & 2,93 & 264 & 243\\
 3 & MABUX & 122,1 & 119,9 & 489,0 & 18,41 & 51,39 & 1,76 & 411 & 379\\
 4 & RETBA & 123,1 & 121,0 & 491,4 & 11,24 & 62,63 & 1,12 & 501 & 461\\

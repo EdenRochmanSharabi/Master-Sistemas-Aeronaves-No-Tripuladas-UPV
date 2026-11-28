@@ -1,12 +1,13 @@
 \begin{table}[htbp]
 \centering
 \footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Comparación de los tiempos de la fase en-ruta (valores finales de las tablas \ref{tab:enr0} y \ref{tab:enr1}).}\label{tab:enrcomp}
+\caption{Comparación de los tiempos de la fase en-ruta (valores finales de las tablas \ref{tab:enr0} y \ref{tab:enr1}). $\sum d$ suma las distancias desde la posición real al fijo planificado; $\sum \mathrm{GS}\cdot t$ es lo que el avión recorre sobre el suelo en el tiempo de cada criterio (con $t=d/\mathrm{GS}$ coincide con $\sum d$).}\label{tab:enrcomp}
 \begin{tabular}{lrrr}
 \toprule
  & Sin viento & Con viento, $t=d/\mathrm{TAS}$ & Con viento, $t=d/\mathrm{GS}$\\
 \midrule
-Distancia recorrida (NM) & 1\,852,1 & 1\,744,3 & 1\,744,3\\
+Suma de distancias hasta el fijo, $\sum d$ (NM) & 1\,852,1 & 1\,744,3 & 1\,744,3\\
+Distancia sobre el suelo, $\sum \mathrm{GS}\cdot t$ (NM) & 1\,852,1 & 1\,856,2 & 1\,744,3\\
 Velocidad usada en el tiempo & TAS = 450 kt & TAS = 450 kt & GS (458--496 kt)\\
 Tiempo NANDO--ZUKKO & 4:06:57 & 3:52:35 & 3:38:39\\
 Tiempo (h) & 4,12 & 3,88 & 3,64\\

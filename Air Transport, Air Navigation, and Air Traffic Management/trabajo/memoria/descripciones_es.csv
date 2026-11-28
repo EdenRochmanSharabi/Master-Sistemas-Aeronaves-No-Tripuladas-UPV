@@ -27,3 +27,9 @@ missed approach,aproximación frustrada
 ^landing$,aterrizaje
 \(límite de la carta en el segmento intermedio\),"(máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)"
 (\d)\.(\d),"\1,\2"
+frenos aerodinámicos,aerofrenos
+"(\d) ?%","\1\,%"
+\b(\d+) grados\b,\1°
+"(?<![\d,])(\d{1,2})(\d{3})(?!\d)","\1\,\2"
+(\d)-(\d),\1--\2
+(?<=\b[A-Z0-9]{5})-(?=[A-Z0-9]{5}\b),--
