@@ -250,7 +250,7 @@
 </Placemark>
 <Placemark>
 	<name>GEMDA</name>
-	<description>DF, missed approach, @5000, hold</description>
+	<description>DF, missed approach, hold at 5000</description>
 	<styleUrl>inline1</styleUrl>
 	<Point>
 		<altitudeMode>absolute</altitudeMode>
