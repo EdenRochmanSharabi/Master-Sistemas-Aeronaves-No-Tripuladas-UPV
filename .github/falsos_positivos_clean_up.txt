@@ -2,3 +2,23 @@
 # Solo se acepta esa pareja; cualquier otro hallazgo, aunque sea en el mismo archivo, sigue bloqueando.
 # "IA" es una etiqueta de espacio aéreo del texto de la carta oficial LLBG STAR 21-26 (eAIP Israel).
 Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas_marcadas/LLBG_STAR_ZUKKO-KONFO_marcada.pdf	E 2019  ZUKKO  ZUKKO  !  FIR  IA  ICO S  IR  VF  34°25'  D  12
+# «IA» = código FRA (punto intermedio/llegada) en el ENR 4.4 de Francia y en la memoria que lo cita.
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/FRANCIA_ENR_4.4_puntos.pdf	ASW, LFLX FRA(I): LFFRASW FRA(IA): LFFRASE, LFMS, LFNH, LFHO, 
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf	LASPO (I), ORVUS (ID), GODOX (IA), EDULI (IAD) y SOTAX (EX); P
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex	LASPO (I), ORVUS (ID), GODOX (IA), EDULI (IAD) y SOTAX (EX); P
+# «(IA)» = código FRA (punto intermedio con conexión a/desde aeródromo) en los extractos ENR 4.1/4.4 oficiales de ENAIRE y Francia.
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.1_PTC.pdf	38.8N (360)  0030652.5E  FRA (IA)  (A): LEIB DVOR/DME: ENAIRE.
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	RA  ABOSI  394645N 0011705W  (IA)  M871  (A): LEVC TMA VALENCI
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	CA  ADUXO  403044N 0020351W  (IA)  N869, N975  (A): LEMD, LETO
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	RA  DORMI  405216N 0002306E  (IA)  N608, Z596  (A): LEDA TMA B
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	VX  GODOX  392221N 0012439E  (IA)  M871, N856  (A): LEPA TMA P
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	CE  LUNIK  402623N 0032333E  (IA)  L129, Q255  (A): LEPA TMA P
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	LE  MAMIS  375717N 0025342W  (IA)  M985, T245  (A): LEZL TMA S
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	ONA / FIR ARGEL TMA SEVILLA  (IA)  M871, T257  (A): LEAL, LEVC
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	57  MORAL  390000N 0033232W  (IA)  N865  MOROD  282717N 017123
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	4W  ORTIS  312425N 0163325W  (IA)  N728  (A): GCLP, GCLA, GCTS
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/ENAIRE_ENR_4.4_puntos.pdf	SEILLE / UIR FRANCE IF LEBL  (IA)  Z165, Z230  (A): LEMD, LETO
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/FRANCIA_ENR_4.4_puntos.pdf	FRA(I): LFFRAN, FL305-660 FRA(IA): LFFRASE, LFHP, LFLC, LFHA, 
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/FRANCIA_ENR_4.4_puntos.pdf	E, LFCU, LFDS, LFLW, LFSL FRA(IA): LFFRASE, LFLB, LFLP, FL195-
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/FRANCIA_ENR_4.4_puntos.pdf	RA(I): LFFRANE, FL265-660 FRA(IA): LFFRASE, LFMC, LFMT, LFNG, 
+Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/ENR/FRANCIA_ENR_4.4_puntos.pdf	RA(E): LFFRAN, FL305-660  FRA(IA): LFFRASE, LFMD, LFTZ, LFTH, 
