@@ -13,6 +13,7 @@ MM    = 25.4/72;                       % bp -> mm
 rd  = @(f) readtable(fullfile(out, f), 'VariableNamingRule', 'preserve');
 sid = rd('SID-NANDO3R.xlsx');  lle = rd('LLEGADA-ERREZ1A.xlsx');
 ils = rd('APR-ILS21.xlsx');    rnp = rd('APR-RNPY21.xlsx');
+fru = rd('FRUSTRADA-ILS21.xlsx');
 ruta = @(T, nombres, estilo) struct('estilo', estilo, 'nombres', {nombres}, 'll', coords(T, nombres));
 
 C = {};
@@ -51,9 +52,11 @@ C{end+1} = c;
 % ---------- ILS 21 (IAC 21-4, p.1; A4 vertical) ----------
 c = struct('id', 'LLBG_IAC_ILS21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf', 'W', 595.22, 'H', 842);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-c.tramos = {ruta(ils, {'TOPPU'; 'GALGA'}, 'dashed'), ruta(ils, {'GALGA'; 'BG074'; 'THR21'}, 'solid')};
-c.circ   = ils.Nombre;
-c.etiq   = {{'TOPPU-GALGA', 'enlace asumido (fallo com., carta TRANS)', 'east', -4, 0}};
+c.tramos = {ruta(ils, {'TOPPU'; 'GALGA'}, 'dashed'), ruta(ils, {'GALGA'; 'BG074'; 'THR21'}, 'solid'), ...
+            ruta(fru, fru.Nombre, 'solid')};
+c.circ   = [ils.Nombre; {'CA1000'; 'GEMDA'}];
+c.etiq   = {{'TOPPU-GALGA', 'enlace asumido (fallo com., carta TRANS)', 'east', -4, 0}, ...
+            {'CA1000', 'CA 1000 ft', 'west', 10, 14}};
 c.leyenda = {95, 814, 'west'};
 C{end+1} = c;
 
@@ -273,7 +276,7 @@ end
 function ll = coords(T, nombres)
 [tf, i] = ismember(nombres, T.Nombre);
 assert(all(tf), 'fijo no encontrado: %s', strjoin(nombres(~tf), ','));
-ll = [T.Latitud(i), T.Longitud(i)];
+ll = [T.('Latitud (°)')(i), T.('Longitud (°)')(i)];
 end
 
 function ll = arco_rf(T, nIni, nFin, latC, lonC, rNM)
