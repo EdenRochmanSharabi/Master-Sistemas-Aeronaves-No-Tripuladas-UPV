@@ -10,9 +10,15 @@ TAS = 450;   % kt, cruise speed required by the assignment
 
 % --- Horizontal profile from the SimBrief LIDO plan -----------------------
 wp = read_enroute_wp(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO');
-for i = 1:numel(wp)           % extra fields used by the Excel table
-    wp(i).alt_min = NaN;      % TODO: ATS route limits, pending AIP check
-    wp(i).alt_max = NaN;
+% Limits of the leg that ends at each fix (same row as its track and distance)
+L = readtable(fullfile(here,'data','enroute_limits.csv'), 'TextType', 'string');
+[found, k] = ismember(string({wp.name}), L.fijo);
+assert(all(found), 'enroute_limits.csv lacks fixes: %s', strjoin({wp(~found).name}, ' '));
+fprintf(2, '%s [devlog] main_enroute.limits rows=%d fixes=%d with_min=%d\n', ...
+        char(datetime('now','Format','HH:mm:ss')), height(L), numel(wp), sum(~isnan(L.alt_min_ft(k))));
+for i = 1:numel(wp)
+    wp(i).alt_min = L.alt_min_ft(k(i));
+    wp(i).alt_max = L.alt_max_ft(k(i));
     wp(i).time = 0; wp(i).GS = 0; wp(i).Total_dist = 0;
 end
 wp = route_distances(wp);
