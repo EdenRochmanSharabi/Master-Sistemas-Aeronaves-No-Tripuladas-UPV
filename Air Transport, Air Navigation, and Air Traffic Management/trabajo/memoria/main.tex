@@ -107,10 +107,10 @@ DST & LLBG & 21 & Tel Aviv -- Ben Gurión, pista 21\\ \bottomrule
 
 \subsection{Cartas de navegación utilizadas}
 
-Todas las cartas proceden de los AIP oficiales y se entregan en PDF, con la ruta marcada, en la carpeta \m{cartas/}. La tabla~\ref{tab:cartas} indica la fuente, la fecha o ciclo AIRAC impreso en cada carta y si los datos usados en el cálculo se han comprobado contra ella. Dos precisiones:
+Todas las cartas proceden de los AIP oficiales y se entregan en PDF, con la ruta marcada, en la carpeta \m{cartas/}; las páginas del AIP usadas para el en-ruta (ENR 2.1, 2.2, 3.2, 4.1 y 4.4 de España y Francia) se entregan como extractos en \m{cartas/ENR/}. La tabla~\ref{tab:cartas} indica la fuente, la fecha o ciclo AIRAC impreso en cada carta y si los datos usados en el cálculo se han comprobado contra ella. Dos precisiones:
 \begin{itemize}
 \item El plan de vuelo SimBrief (\m{simbrief/LEMDLLBG\_XML\_1793965869.xml}) se generó con la base de datos de navegación \textbf{AIRAC \sbAirac{} (marzo de 2025), obsoleta} respecto de las cartas. Su SID (NANDO6W) y su STAR (AMOS1B) no coinciden con los procedimientos vigentes (NANDO3R, ERREZ1A), por lo que del plan solo se han tomado los fijos del tramo en-ruta NANDO--ZUKKO y la previsión de viento. Todos los fijos de SID, transición y aproximaciones se han tomado de las cartas.
-\item Las cartas de LEMD corresponden al AIP ENAIRE en vigor en el momento de la consulta (AD~2~LEMD con AIRAC AMDT 10/26, WEF 29-OCT-26) y las de LLBG al eAIP de Israel con AIRAC AMDT 001/2026 (06 AUG 2026), vigentes al redactar esta memoria.
+\item Las cartas de LEMD corresponden al AIP ENAIRE en vigor en el momento de la consulta (AD~2~LEMD con AIRAC AMDT 10/26, WEF 29-OCT-26) y las de LLBG al eAIP de Israel con AIRAC AMDT 001/2026 (06 AUG 2026). Con el ciclo AIRAC del 26-nov-2026 (ENAIRE AMDT 11/26; eAIP Israel 2026-11-26) se han vuelto a descargar las cinco cartas de procedimiento (SID 7, TRANS 21-26, STAR 21-26, ILS 21 y RNP Y 21): son idénticas a las usadas, por lo que siguen vigentes.
 \end{itemize}
 
 \begin{table}[!htbp]\centering\footnotesize
@@ -118,9 +118,10 @@ Todas las cartas proceden de los AIP oficiales y se entregan en PDF, con la ruta
 Fase & Carta & Fuente oficial & Fecha / AIRAC en la carta & Comprobado\\ \midrule
 Salida & AD 2-LEMD SID 7 (RWY 36R: NANDO3R) & AIP ENAIRE, AD 2 LEMD & 30-OCT-25 (AMDT 399/25); pág. 7.3 WEF 20-MAR-25 AIRAC AMDT 02/25; pág. 7.5 WEF 12-JUN-25 AIRAC AMDT 05/25 & \ok\\
 Salida & AD 2-LEMD, texto AD 2.21 y datos de pista & AIP ENAIRE & AIRAC AMDT 10/26, WEF 29-OCT-26 & \ok\\
-En-ruta & ENR 3.2 (T257) y ENR 4.4 (fijos) & AIP ENAIRE & consulta nov-2026 & \ok{} NANDO--SOTAX\\
-En-ruta & ENR 4.4 y FRA LFFRASE & AIP France (eAIP A-2026-10, 01 OCT 2026) & AIRAC 10/26 & \ok{} SOTAX, RISEP, ETOIL, XATOS\\
-En-ruta & ENR 3 / ruta libre (Italia, Grecia, Chipre) & -- & -- & dato del plan SimBrief (sección~\ref{sec:enr-pendiente})\\
+En-ruta & ENR 3.2-109/110 (T257), ENR 4.4-14 a 4.4-48 (fijos), ENR 4.1-10 (NDB PTC), ENR 2.1-1 y 2.1-3 (UIR/FIR Barcelona) & AIP ENAIRE & WEF 26-NOV-26, AIRAC AMDT 11/26 & \ok{} NANDO--SOTAX, límites de T257\\
+En-ruta & ENR 2.2-32 (ruta libre ESPORTFRA) & AIP ENAIRE & WEF 14-MAY-26, AIRAC AMDT 04/26 & \ok{} límites LASPO--SOTAX\\
+En-ruta & ENR 2.2-50 (ruta libre LFFRASE) y ENR 4.4-11, -29, -31, -36 (fijos) & AIP France & ENR 2.2: 27 NOV 2025 (AIRAC AMDT 12/25); ENR 4.4: eAIP A-2026-04 a A-2026-10 & \ok{} SOTAX--XATOS y límites\\
+En-ruta & ENR 3 / ruta libre (Italia, Grecia, Chipre) y L609 & -- & -- & dato del plan SimBrief (sección~\ref{sec:enr-pendiente})\\
 Llegada & AD 2 LLBG TRANS 21-26 (ERREZ1A) & eAIP Israel & 18 MAY 23 & \ok\\
 Llegada & AD 2 LLBG STAR 21-26 (esperas en ZUKKO) & eAIP Israel & 31 OCT 24 & \ok{} (consultada, no volada)\\
 Aproximación & AD 2 LLBG IAC-21ILS-4 (ILS RWY 21) & eAIP Israel & 31 OCT 24, AIRAC AMDT 001/2024, CAA AMDT 3/24 & \ok\\
@@ -141,7 +142,7 @@ Fase & Procedimiento / ruta & Fijos\\ \midrule
 SID & NANDO3R (RWY 36R) & DER36R, CA2500 (fin del tramo CA a 2\,500 ft, calculado), MD047, MD048, MD049, MD824, MD922, NANDO\\
 En-ruta & DCT & NANDO, FENXE\\
  & T257 & FENXE, MABUX, RETBA, MOPIR, LASPO\\
- & DCT (ruta libre España / Francia, FRA LFFRASE) & LASPO, ORVUS, GODOX, EDULI, PTC, SOTAX, RISEP, ETOIL, XATOS, IBREP\\
+ & DCT (ruta libre ESPORTFRA hasta SOTAX, LFFRASE desde SOTAX) & LASPO, ORVUS, GODOX, EDULI, PTC, SOTAX, RISEP, ETOIL, XATOS, IBREP\\
  & DCT (ruta libre Italia) & IBREP, ADEXI, OLLEK, NEVIK\\
  & UL144 & NEVIK, PLH\\
  & UM978 & PLH, TIPUS, OTREX, AMAXI, SIT\\
@@ -180,9 +181,15 @@ La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total
 
 \subsection{Fuentes de los fijos y límites de altitud de las rutas ATS}\label{sec:enr-pendiente}
 
-\textbf{Fuentes.} Los fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC y SOTAX y la aerovía T257 se han cotejado con el AIP ENAIRE (ENR~3.2 y ENR~4.4); SOTAX, RISEP, ETOIL y XATOS, con el AIP France (ENR~4.4, espacio de ruta libre LFFRASE FL195--FL660); ZUKKO y KONFO, con las cartas de LLBG. El resto del tramo se toma como dato del plan SimBrief (AIRAC \sbAirac): los fijos IBREP, ADEXI, OLLEK, NEVIK, PLH, TIPUS, OTREX, AMAXI, SIT, VANZA y PIKOG; las aerovías UL144 (NEVIK--PLH), UM978 (PLH--SIT) y L609 desde PIKOG hasta ZUKKO (en el AIP de Israel L609 figura desde KONFO); y los segmentos DCT de ruta libre IBREP--ADEXI--OLLEK--NEVIK y SIT--VANZA--PIKOG sobre Italia, Grecia y Chipre. Se ha adoptado así porque el plan SimBrief es una ruta generada sobre la red ATS de su ciclo AIRAC y, en la parte del en-ruta cotejada con los AIP de España y Francia, sus fijos y aerovías son los publicados.
+\textbf{Fuentes.} Los fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC y SOTAX y la aerovía T257 se han cotejado con el AIP ENAIRE: ENR~3.2-109/110 (T257) y ENR~4.4-14 a 4.4-48 (fijos; las coordenadas coinciden con las del plan con diferencias de 0,4\," o menos). PTC es el NDB PORTO COLOM (401~kHz, ENR~4.1-10). SOTAX (393506N 0044000E) está sobre el límite entre el FIR/UIR Barcelona y el FIR Marseille/UIR France, que entre 42°00'N y 39°00'N es el meridiano 004°40'E (ENR~2.1-1 y 2.1-3; ENR~4.4-48 lo indica como «BDRY FIR/UIR BARCELONA / FIR MARSEILLE / UIR FRANCE»): en SOTAX el vuelo pasa de España a Francia. SOTAX, RISEP, ETOIL y XATOS se han cotejado con el AIP France (ENR~4.4-11, -29, -31 y -36: SOTAX y XATOS son puntos de entrada/salida, FRA(EX), y RISEP y ETOIL intermedios, FRA(I), del espacio LFFRASE); ZUKKO y KONFO, con las cartas de LLBG. Los extractos están en \m{cartas/ENR/}. El resto del tramo se toma como dato del plan SimBrief (AIRAC \sbAirac): los fijos IBREP, ADEXI, OLLEK, NEVIK, PLH, TIPUS, OTREX, AMAXI, SIT, VANZA y PIKOG; las aerovías UL144 (NEVIK--PLH), UM978 (PLH--SIT) y L609 desde PIKOG hasta ZUKKO (en el AIP de Israel L609 figura desde KONFO); y los segmentos DCT de ruta libre IBREP--ADEXI--OLLEK--NEVIK y SIT--VANZA--PIKOG sobre Italia, Grecia y Chipre. Se ha adoptado así porque el plan SimBrief es una ruta generada sobre la red ATS de su ciclo AIRAC y, en la parte del en-ruta cotejada con los AIP de España y Francia, sus fijos y aerovías son los publicados.
 
-\textbf{Límites de altitud.} El enunciado pide identificar cada ruta ATS volada y anotar sus límites de altitud en la tabla Excel. Las columnas «Altitud mínima/máxima» de \m{enroute-sinviento.xlsx} y \m{enroute-conviento.xlsx} no se rellenan en esta versión del cálculo (\m{NaN}), de modo que la comprobación del perfil vertical no incluye límites de aerovía; el código los admite como campos \m{alt\_min}/\m{alt\_max} de cada fijo (\m{main\_enroute.m}) y basta rellenarlos para que aparezcan en las tablas y en \m{check\_profile}. El crucero se vuela a \vHcru~ft, dentro del espacio de ruta libre francés (FL195--FL660).
+\textbf{Límites de altitud.} El enunciado pide identificar cada ruta ATS volada y anotar sus límites de altitud en la tabla Excel. Los límites están en el fichero de datos \m{matlab/data/enroute\_limits.csv} (fijo, altitud mínima y máxima en ft, fuente), que \m{main\_enroute.m} lee por nombre de fijo y escribe en las columnas «Altitud mínima/máxima» de \m{enroute-sinviento.xlsx} y \m{enroute-conviento.xlsx}. Cada fijo lleva los límites del tramo que \emph{termina} en él, el mismo tramo cuya derrota y distancia figuran en su fila; NANDO, primer fijo, conserva los límites de la SID. Los límites publicados son:
+\begin{itemize}
+\item \textbf{T257} (RNAV~5, ENR~3.2-109): FL155--FL660 en NANDO--FENXE y FENXE--MABUX (Madrid ACC) y FL145--FL660 en MABUX--RETBA, RETBA--MOPIR y MOPIR--LASPO (Barcelona ACC). El tramo NANDO--MABUX es CDR1 H24, afectado por la zona LED132 activa entre FL155 y FL460 (nota~(1), ENR~3.2-110). El plan presenta NANDO--FENXE como DCT, pero coincide con el tramo de T257 y se le asignan sus límites.
+\item \textbf{Ruta libre española ESPORTFRA} (ENR~2.2-32, clase C, FL245--FL660): su límite este es el meridiano 004°40'E entre 42°00'N y 39°00'N, el mismo del FIR/UIR Barcelona, y por tanto cubre los DCT LASPO--ORVUS--GODOX--EDULI--PTC--SOTAX; los cinco fijos son puntos FRA en el ENR~4.4.
+\item \textbf{Ruta libre francesa LFFRASE} (ENR~2.2-50, Marseille UAC, clase C, FL195--FL660): DCT SOTAX--RISEP--ETOIL--XATOS.
+\end{itemize}
+Desde IBREP hasta ZUKKO (Italia, Grecia, Chipre y L609) los límites no se han cotejado y quedan vacíos (\m{NaN}); los segmentos se mantienen como dato del plan SimBrief. Con este criterio \m{check\_profile} compara el perfil con el límite de cada tramo en su fijo final: el B738 cruza FENXE a \chkFENXE~ft y MABUX a \chkMABUX~ft (mínimo \chkFENXEmin~ft en ambos), alcanza el TOC a \vTOC~NM, justo antes de MABUX, y vuela el resto a \vHcru~ft, por encima de los mínimos de ESPORTFRA (\chkORVUSmin~ft) y LFFRASE y por debajo de FL660. Como el ascenso es monótono, la altitud en el fijo inicial de cada tramo (NANDO, \chkNANDO~ft) también supera el mínimo de T257, de modo que el límite se cumple a lo largo de todo el tramo.
 
 \subsection{Tiempo de vuelo en condiciones de viento}\label{sec:viento}
 
@@ -302,7 +309,7 @@ Carta AD~2 LLBG IAC-21ILS-4 (31 OCT 24). Fijos y codificación relevantes para n
 
 \input{tablas/tab_ils.tex}
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=0.8\linewidth]{APR-ILS21-vertical.png}
 \caption{Aproximación ILS 21 desde TOPPU: altitudes mínima y máxima frente a la distancia volada (\m{APR-ILS21-vertical.png}).}
 \end{figure}
@@ -476,11 +483,11 @@ Las tablas~\ref{tab:vdef} y~\ref{tab:vnum} reproducen \m{VERTICAL-tramos.xlsx}: 
 
 \subsection{Representación gráfica y comprobación de restricciones}
 
-La figura~\ref{fig:fases} muestra el perfil calculado junto con las altitudes mínima y máxima del estudio horizontal para cada fase, y la figura~\ref{fig:completo} la altitud, las velocidades y el empuje relativo y velocidad vertical a lo largo de toda la ruta. \m{check\_profile} interpola el perfil en los \chkN{} fijos de la ruta y compara altitud e IAS con los límites de las tablas Excel (tabla~\ref{tab:chk}): \textbf{se cumplen los \chkOK{} de \chkN}. En particular, MD824 se cruza a \chkMDVIIIIIIV~ft (mínimo \chkMDVIIIIIIVmin~ft por la pendiente del 5,5\,\%), con IAS 240~kt; NANDO a \chkNANDO~ft; ZUKKO a \chkZukkoH~ft y \chkZukkoIAS~kt; KONFO, ERREZ--LEGOH, ANOZA, TOPPU, GALGA y BG074 exactamente a sus altitudes objetivo. Los límites de altitud de las aerovías no forman parte de la comprobación (sección~\ref{sec:enr-pendiente}).
+La figura~\ref{fig:fases} muestra el perfil calculado junto con las altitudes mínima y máxima del estudio horizontal para cada fase, y la figura~\ref{fig:completo} la altitud, las velocidades y el empuje relativo y velocidad vertical a lo largo de toda la ruta. \m{check\_profile} interpola el perfil en los \chkN{} fijos de la ruta y compara altitud e IAS con los límites de las tablas Excel (tabla~\ref{tab:chk}): \textbf{se cumplen los \chkOK{} de \chkN}. En particular, MD824 se cruza a \chkMDVIIIIIIV~ft (mínimo \chkMDVIIIIIIVmin~ft por la pendiente del 5,5\,\%), con IAS 240~kt; NANDO a \chkNANDO~ft; ZUKKO a \chkZukkoH~ft y \chkZukkoIAS~kt; KONFO, ERREZ--LEGOH, ANOZA, TOPPU, GALGA y BG074 exactamente a sus altitudes objetivo. En el en-ruta se comprueban los límites de T257 y de los espacios de ruta libre de España y Francia (FENXE a \chkFENXE~ft frente a \chkFENXEmin~ft, sección~\ref{sec:enr-pendiente}); desde IBREP no hay límite verificado.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{VERTICAL-perfil-fases.png}
-\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada + ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan; por eso ZUKKO solo lleva su máxima. Fichero \m{VERTICAL-perfil-fases.png}.}
+\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada + ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan, ni tampoco el máximo FL660 del en-ruta; por eso ZUKKO solo lleva su máxima. En el en-ruta, los mínimos son los de T257, ESPORTFRA y LFFRASE (NANDO--XATOS). Fichero \m{VERTICAL-perfil-fases.png}.}
 \label{fig:fases}
 \end{figure}
 
@@ -525,7 +532,7 @@ solo por debajo de $0{,}8\,h_{\max}$ (27\,986~ft). \m{bada\_leg} (modo \m{known 
 
 \paragraph{Alcance y simplificaciones.} Las decisiones de alcance adoptadas, con su justificación, son:
 \begin{itemize}
-\item \emph{Fuentes del en-ruta.} Los fijos y aerovías de España y Francia se han cotejado con sus AIP; fuera de ellos (Italia, Grecia, Chipre y L609 hasta ZUKKO) los fijos, aerovías y segmentos de ruta libre se toman como dato del plan SimBrief, que es una ruta generada sobre la red ATS, y los límites de altitud de las aerovías no se incluyen en las tablas (sección~\ref{sec:enr-pendiente}). Las cartas usadas son las vigentes al redactar la memoria (AIRAC AMDT 10/26 en LEMD y AIRAC AMDT 001/2026 en LLBG).
+\item \emph{Fuentes del en-ruta.} Los fijos y aerovías de España y Francia se han cotejado con sus AIP; fuera de ellos (Italia, Grecia, Chipre y L609 hasta ZUKKO) los fijos, aerovías y segmentos de ruta libre se toman como dato del plan SimBrief, que es una ruta generada sobre la red ATS, y sus límites de altitud quedan sin rellenar; los de T257, ESPORTFRA y LFFRASE sí figuran en las tablas y en la comprobación (sección~\ref{sec:enr-pendiente}). Las cartas usadas son las vigentes al redactar la memoria (AIRAC AMDT 10/26 en LEMD y AIRAC AMDT 001/2026 en LLBG).
 \item \emph{Tiempo con viento.} Se adopta $t=d/\mathrm{TAS}$, la definición literal del enunciado, y se da $t=d/\mathrm{GS}$ como comparación (sección~\ref{sec:viento}); el viento de cada tramo es el del fijo inicial, solo se aplica al en-ruta y cada tramo se avanza por la ortodrómica con el acimut inicial de la derrota real (suposición~8).
 \item \emph{Perfil vertical.} Se modela la ruta por la ILS~21; no se integran las esperas, la frustrada ni la RNP~Y, que se estudian en planta con sus restricciones. Las velocidades de ascenso/descenso son las del APF de BADA, porque la base de prestaciones de Eurocontrol no es accesible, y V$_2$ y $V_{at}$ se obtienen de las $V_{stall}$ de BADA corregidas por masa.
 \item \emph{KML.} Representan el perfil horizontal con altitud 0; el campo \m{alt} de cada fijo permite volcar en ellos el perfil vertical.
@@ -541,7 +548,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 \subsection*{A.1 Programas principales}
 
 \begin{description}[style=nextline]
-\item[\m{main\_enroute.m}] Importa NANDO--ZUKKO del plan LIDO (\m{read\_enroute\_wp}), añade los campos \m{alt\_min}/\m{alt\_max} (límites de aerovía, sin rellenar en esta versión), calcula distancias (\m{route\_distances}), tiempos sin y con viento (\m{route\_time\_nowind}, \m{route\_time\_wind}) y escribe \m{enroute-sinviento.kml/.xlsx}, \m{enroute-conviento.kml/.xlsx} (este último con las posiciones reales); \m{plot\_enroute\_map} dibuja el mapa de la figura~\ref{fig:mapa}.
+\item[\m{main\_enroute.m}] Importa NANDO--ZUKKO del plan LIDO (\m{read\_enroute\_wp}), lee de \m{data/enroute\_limits.csv}, por nombre de fijo, los campos \m{alt\_min}/\m{alt\_max} (límites del tramo que termina en cada fijo), calcula distancias (\m{route\_distances}), tiempos sin y con viento (\m{route\_time\_nowind}, \m{route\_time\_wind}) y escribe \m{enroute-sinviento.kml/.xlsx}, \m{enroute-conviento.kml/.xlsx} (este último con las posiciones reales); \m{plot\_enroute\_map} dibuja el mapa de la figura~\ref{fig:mapa}.
 \item[\m{main\_sid.m}] Contiene la tabla \m{P} de la SID NANDO3R (nombre, coordenadas de la carta, altitud mínima, IAS máxima, descripción), la elevación y la pendiente mínima; calcula el punto CA2500, las distancias y las restricciones (\m{apply\_restrictions}) y escribe \m{SID-NANDO3R.kml/.xlsx} y la gráfica de límites.
 \item[\m{main\_star\_app.m}] Contiene las tablas \m{P} (ERREZ1A + ILS 21), \m{M} (frustrada: punto CA1000 a partir del gradiente y la altitud de viraje, viraje a la izquierda de radio $V^2/(g\tan\phi)$ con \m{add\_arc\_points} y tramo directo a GEMDA) y \m{PR} (RNP Y 21, con los puntos del arco RF de \m{add\_arc\_points}); calcula distancias restantes (\m{to\_remaining\_dist}) y límites (\m{apply\_chart\_limits}) y escribe los cuatro KML, las cuatro tablas y las tres gráficas.
 \item[\m{main\_vertical.m}] Carga el B738 de BADA, lee las tablas de las fases (\m{load\_phase\_table}), define los parámetros \m{P} (TOW de SimBrief, V$_2$, alturas de reducción de empuje y aceleración, velocidades APF, altitud de crucero y de cruce) y el programa de descenso \m{D}; calcula la MRC (\m{cruise\_speeds}) en dos pasadas, construye el perfil (\m{build\_profile}), lo comprueba (\m{check\_profile}), escribe \m{VERTICAL-tramos.xlsx}, \m{VERTICAL-comprobacion.xlsx}, \m{VERTICAL-consumo.xlsx} y las figuras, y repite el perfil para 2 altitudes $\times$ 2 velocidades.
@@ -672,7 +679,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 El software separa datos y cálculo: las funciones de \m{matlab/lib/} no contienen ningún dato de esta ruta, de modo que para otra ruta solo hay que cambiar los programas principales (y los ficheros de entrada). Pasos:
 
 \begin{enumerate}
-\item \textbf{Plan de vuelo.} Generar el plan LIDO en SimBrief para la nueva ruta y colocar el XML en \m{simbrief/}; en \m{main\_enroute.m} cambiar el nombre del fichero y los identificadores del primer y último fijo del en-ruta (\m{read\_enroute\_wp(..., 'NANDO', 'ZUKKO')}). Si la TAS de crucero fuera otra, cambiar \m{TAS}. Rellenar \m{wp(i).alt\_min}/\m{alt\_max} con los límites de las aerovías del AIP. \m{computeWT}, \m{route\_time\_wind} y el resto no cambian.
+\item \textbf{Plan de vuelo.} Generar el plan LIDO en SimBrief para la nueva ruta y colocar el XML en \m{simbrief/}; en \m{main\_enroute.m} cambiar el nombre del fichero y los identificadores del primer y último fijo del en-ruta (\m{read\_enroute\_wp(..., 'NANDO', 'ZUKKO')}). Si la TAS de crucero fuera otra, cambiar \m{TAS}. Rellenar \m{matlab/data/enroute\_limits.csv} con los fijos de la nueva ruta y los límites de sus aerovías y espacios de ruta libre según el AIP (vacío si no se han verificado). \m{computeWT}, \m{route\_time\_wind} y el resto no cambian.
 \item \textbf{SID.} En \m{main\_sid.m} sustituir la tabla \m{P} por los fijos de la nueva carta (nombre, coordenadas en formato AIP, altitud mínima, IAS máxima, descripción; añadir una séptima columna con la altitud máxima si la carta la da), la elevación del aeródromo, la pendiente mínima y el nombre del último fijo al que se aplica (o 0,033 si la carta no da pendiente, según el enunciado). Si la SID tiene arcos (DME o RF), insertar en \m{P} las filas que devuelve \m{add\_arc\_points}; si tiene tramos que no terminan en fijo (CA, VA, VI), calcular su final con \m{orto\_reckon} como se hace con CA2500. Las funciones \m{build\_procedure}, \m{route\_distances}, \m{apply\_restrictions} y \m{export\_proc\_table} no cambian.
 \item \textbf{Llegada y aproximaciones.} En \m{main\_star\_app.m} sustituir las tablas \m{P} (STAR/transición + aproximación de precisión), \m{M} (frustrada) y \m{PR} (aproximación de no precisión), el nombre del fijo que separa llegada de aproximación (\m{'TOPPU'}) y, si hay arcos, el centro, radio y extremos del arco en \m{add\_arc\_points}. Las esperas o trombones se representan añadiendo filas con sus puntos. La frustrada se construye a partir de sus parámetros (\m{MA\_GRAD}, \m{MA\_TURN\_ALT}, \m{MA\_IAS}, \m{MA\_BANK} y el fijo final): para otra carta con un tramo hasta una altitud seguido de un viraje directo a un fijo basta cambiarlos; otras formas (viraje en un fijo, tramo a radial) exigen sustituir esas filas.
 \item \textbf{Avión y perfil vertical.} En \m{main\_vertical.m} cambiar el fichero OPF de BADA (y el APF para las velocidades de ascenso/descenso \m{cas\_clb}, \m{M\_clb}, \m{cas\_des}, \m{M\_des}), la elevación de salida \m{P.elev}, las alturas del procedimiento antirruido del nuevo aeródromo (\m{P.h\_thrred}, \m{P.h\_acc}; un procedimiento NADP genérico si el AIP no da otro), la masa de despegue (se lee del XML) y, sobre todo, el programa de descenso \m{D}: una fila por fijo de la STAR/aproximación con la altitud e IAS objetivo tomadas de las nuevas cartas, la configuración y la etiqueta del tramo. Los nombres de los ficheros de las tablas de fases (\m{load\_phase\_table}) deben coincidir con los generados en los pasos anteriores. La altitud de crucero, la MRC y las altitudes de cruce se recalculan solas; para una ruta corta \m{maxCruiseAlt} limita la altitud.
@@ -714,12 +721,14 @@ Casos no cubiertos que exigirían tocar la biblioteca: un en-ruta con viento var
 Dato & Fuente & Estado\\ \midrule
 SID NANDO3R: codificación, coordenadas de MD047/MD048/MD049/MD824/MD922/NANDO, pendiente 5,5\,\% hasta MD824, IAS máximas & AIP ENAIRE AD 2-LEMD SID 7 & \ok\\
 DER 36R (403157.44N 0033333.77W), elevación 1\,998 ft, pista 36R 3\,500 $\times$ 60 m, procedimiento antirruido AD 2.21 & AIP ENAIRE AD 2 LEMD (AIRAC AMDT 10/26) & \ok\\
-T257 y fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC, SOTAX & AIP ENAIRE ENR 3.2 / ENR 4.4 & \ok\\
-SOTAX, RISEP, ETOIL, XATOS; FRA LFFRASE FL195--FL660 & AIP France ENR 4.4 (eAIP A-2026-10) & \ok\\
+T257 (FL155--FL660 NANDO--MABUX, FL145--FL660 MABUX--LASPO) y fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC (NDB Porto Colom), SOTAX & AIP ENAIRE ENR 3.2-109/110, ENR 4.4-14 a 4.4-48, ENR 4.1-10 (AIRAC AMDT 11/26) & \ok\\
+Ruta libre ESPORTFRA FL245--FL660 (DCT LASPO--SOTAX) & AIP ENAIRE ENR 2.2-32 (AIRAC AMDT 04/26) & \ok\\
+Límite FIR/UIR Barcelona -- FIR Marseille/UIR France en 004°40'E (cruce en SOTAX) & AIP ENAIRE ENR 2.1-1, 2.1-3 y 4.4-48 & \ok\\
+SOTAX, RISEP, ETOIL, XATOS; ruta libre LFFRASE FL195--FL660 & AIP France ENR 4.4-11, -29, -31, -36 y ENR 2.2-50 & \ok\\
 IBREP, ADEXI, OLLEK, NEVIK (ruta libre Italia) & plan SimBrief (AIRAC \sbAirac) & dato del plan\\
 UL144 NEVIK--PLH; UM978 PLH--TIPUS--OTREX--AMAXI--SIT; PLH, TIPUS, OTREX, AMAXI, SIT & plan SimBrief (AIRAC \sbAirac) & dato del plan\\
 VANZA, PIKOG; ruta libre Grecia/Chipre; L609 PIKOG--ZUKKO & plan SimBrief (AIRAC \sbAirac) & dato del plan\\
-Límites de altitud (mín./máx.) de T257, UL144, UM978, L609 y de los espacios de ruta libre & -- & no incluidos (sección~\ref{sec:enr-pendiente})\\
+Límites de altitud de UL144, UM978, L609 y de la ruta libre de Italia, Grecia y Chipre & -- & no incluidos (sección~\ref{sec:enr-pendiente})\\
 ZUKKO, KONFO y la transición ERREZ1A completa (coordenadas, distancias, altitudes, esperas, fallo de comunicaciones) & eAIP Israel AD 2 LLBG TRANS 21-26 (18 MAY 23) & \ok\\
 ILS 21: GALGA, BG074, THR21, GP 3°, RDH 50 ft, altitud de cruce 183 ft, frustrada, OCA & eAIP Israel AD 2 LLBG IAC-21ILS-4 (31 OCT 24) & \ok\\
 RNP Y 21: GINTU, RABIN, OFFIK, VATAT, NAMIM, BG217, BG216, centro BG999 y radio 2,55 NM, límites de IAS & eAIP Israel AD 2 LLBG IAC 21RNPY-3 (AIRAC AMDT 001/2026) & \ok\\
@@ -736,9 +745,9 @@ Resultados numéricos de esta memoria & ficheros de \m{matlab/out/} & reproducid
 
 \section*{Referencias}
 \begin{itemize}
-\item AIP ENAIRE (AIP-España), AD 2 LEMD (texto AD 2.21 y datos de pista, AIRAC AMDT 10/26), carta AD 2-LEMD SID 7, ENR 3.2 y ENR 4.4. \url{https://aip.enaire.es}
+\item AIP ENAIRE (AIP-España), AD 2 LEMD (texto AD 2.21 y datos de pista, AIRAC AMDT 10/26), carta AD 2-LEMD SID 7; ENR 2.1-1 y 2.1-3 (UIR/FIR Barcelona), ENR 3.2-109/110 (T257), ENR 4.1-10 (NDB PTC) y ENR 4.4 (AIRAC AMDT 11/26, WEF 26-NOV-26); ENR 2.2-32 (ESPORTFRA, AIRAC AMDT 04/26). Extractos en \m{cartas/ENR/}. \url{https://aip.enaire.es}
 \item AIP Israel, eAIP (Civil Aviation Authority of Israel), AD 2 LLBG: texto, TRANS 21-26, STAR 21-26, IAC-21ILS-4, IAC 21RNPY-3 (AIRAC AMDT 001/2026).
-\item AIP France, eAIP A-2026-10 (01 OCT 2026), ENR 4.4 y ENR 3 (FRA LFFRASE). \url{https://www.sia.aviation-civile.gouv.fr}
+\item AIP France, ENR 2.2-50 (FRA LFFRASE, AIRAC AMDT 12/25) y ENR 4.4-11, -29, -31, -36 (eAIP A-2026-04 a A-2026-10). Extractos en \m{cartas/ENR/}. \url{https://www.sia.aviation-civile.gouv.fr}
 \item EUROCONTROL, \emph{User Manual for the Base of Aircraft Data (BADA)}, revisión 3.14, y ficheros \m{B738\_\_.OPF}, \m{B738\_\_.APF}, \m{B738\_\_.PTF}.
 \item Enunciado de la tarea «Cálculo de una ruta aérea», Transporte, Navegación y Circulación Aérea, UPV, curso 2026--27 (\m{TNyCA-TA-2026-2.pdf}), con sus apéndices A--F y las bibliotecas \m{kgbx-lib} y \m{matlab\_utilities}.
 \item SimBrief, plan de vuelo LIDO LEMD--LLBG, B738, generado el 5-nov-2026 con AIRAC 2503 (\m{simbrief/LEMDLLBG\_PDF\_1793965869.pdf} y \m{.xml}).

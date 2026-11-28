@@ -66,14 +66,16 @@ N = {}
 
 # ---------------------------------------------------------------- en-ruta
 e0 = rd('enroute-sinviento'); e1 = rd('enroute-conviento'); ex = rd('enroute-viento-extra')
-rows = [[r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4), f(r['Derrota (°)'], 1),
+rows = [[r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4),
+         i0(r['Altitud mínima (ft)']), i0(r['Altitud máxima (ft)']), f(r['Derrota (°)'], 1),
          f(r['Distancia (NM)'], 2), f(r['Distancia total (NM)'], 2),
          i0(r['Dirección del viento (°)']) + '/' + i0(r['Velocidad del viento (kt)']), i0(r['GS (kt)']),
          i0(r['Tiempo total (s)']), hms(num(r['Tiempo total (s)']))] for r in e0]
 write('tab_enr_sinviento', longtable(
-    ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', 'Derrota (°)', '$d$ (NM)', '$D$ (NM)', 'Viento (°/kt)', 'GS (kt)', '$t$ (s)', '$t$ (h:m:s)'],
-    'rlrrrrrrrrr', rows,
-    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt. Los límites de altitud de las aerovías no figuran: véase \\S\\ref{sec:enr-pendiente}.',
+    ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Alt máx\\(ft)}', 'Derrota (°)', '$d$ (NM)', '$D$ (NM)',
+     'Viento (°/kt)', 'GS (kt)', '$t$ (s)', '$t$ (h:m:s)'],
+    'rlrrrrrrrrrrr', rows,
+    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín/máx: límites del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}; -- = no verificado, \\S\\ref{sec:enr-pendiente}); $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt.',
     'tab:enr0', font=r'\scriptsize'))
 
 rows = []
@@ -263,13 +265,14 @@ rows = [[r['name'], f(r['d_NM'], 1), i0(r['h_ft']), i0(r['cas_kt']), i0(r['alt_m
          'sí' if r['ok'] == '1' else r'\textbf{NO}'] for r in ck]
 write('tab_comprobacion', longtable(['Fijo', '$D$ (NM)', '$h$ perfil (ft)', 'IAS perfil (kt)', 'Alt mín (ft)', 'Alt máx (ft)', 'IAS máx (kt)', 'Cumple'],
     'lrrrrrrc', rows,
-    'Comprobación del perfil vertical en los fijos de la ruta (\\texttt{VERTICAL-comprobacion.xlsx}): altitud e IAS interpoladas del perfil frente a los límites del estudio horizontal (-- = sin límite; los límites de altitud de las aerovías no se incluyen, sección~\\ref{sec:enr-pendiente}).',
+    'Comprobación del perfil vertical en los fijos de la ruta (\\texttt{VERTICAL-comprobacion.xlsx}): altitud e IAS interpoladas del perfil frente a los límites del estudio horizontal (-- = sin límite o, en el en-ruta desde IBREP, límite no verificado; sección~\\ref{sec:enr-pendiente}).',
     'tab:chk', font=r'\scriptsize'))
 def fix(n): return next(r for r in ck if r['name'] == n)
 N.update(chkN=len(ck), chkOK=sum(1 for r in ck if r['ok'] == '1'),
          chkZukkoH=i0(fix('ZUKKO')['h_ft']), chkZukkoIAS=i0(fix('ZUKKO')['cas_kt']),
          chkMDVIIIIIIV=i0(fix('MD824')['h_ft']), chkMDVIIIIIIVmin=i0(fix('MD824')['alt_min']),
-         chkNANDO=i0(fix('NANDO')['h_ft']), chkPIKOG=i0(fix('PIKOG')['h_ft']),
+         chkNANDO=i0(fix('NANDO')['h_ft']), chkFENXE=i0(fix('FENXE')['h_ft']), chkMABUX=i0(fix('MABUX')['h_ft']),
+         chkFENXEmin=i0(fix('FENXE')['alt_min']), chkORVUSmin=i0(fix('ORVUS')['alt_min']),chkPIKOG=i0(fix('PIKOG')['h_ft']),
          vTODzukko=f(num(fix('ZUKKO')['d_NM']) - tod, 1))
 
 sb = rd('simbrief')[0]

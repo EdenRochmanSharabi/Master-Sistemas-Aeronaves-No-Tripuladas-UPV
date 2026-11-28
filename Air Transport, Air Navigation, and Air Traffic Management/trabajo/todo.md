@@ -15,7 +15,8 @@ Es lo único que me bloquea el cierre. ENAV pide login, Grecia da 403 y Chipre n
 
 ## Cartas
 - [ ] Añadir a `cartas/` los extractos de ENR: ENR 3.2 de ENAIRE (T257) y ENR 4.4 de AIP Francia (ETOIL, XATOS, RISEP, SOTAX); el resto depende de la verificación de arriba.
-- [ ] **AIRAC 002 (26-nov-2026) ya está en vigor.** Mirar si cambian SID 7 (NANDO3R), STAR/TRANS, ILS 21 y RNP Y 21 (Israel AMDT 002/2026). Si cambian: bajar las nuevas, ejecutar `cartas_marcadas/build.sh` y los `main_*`, y regenerar la memoria. El siguiente ciclo empieza el 24-dic.
+- [x] AIRAC del 26-nov-2026: SID 7, TRANS, STAR, ILS 21 y RNP Y 21 son idénticas a las usadas (comprobado el 28-nov).
+- [ ] El siguiente ciclo empieza el 24-dic, después de la entrega: no hace falta volver a mirar.
 - [ ] Mirar la carta RNP Y 21 marcada: tiene un error real de unos 0,5 mm, no los 0,16 mm que salen del ajuste. Revisar que el arco RF cae bien.
 
 ## Memoria (PDF)
