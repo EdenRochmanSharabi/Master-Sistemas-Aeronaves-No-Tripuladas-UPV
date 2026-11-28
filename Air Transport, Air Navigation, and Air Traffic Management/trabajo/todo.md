@@ -11,10 +11,11 @@ Es lo único que me bloquea el cierre. ENAV pide login, Grecia da 403 y Chipre n
 - [ ] Apuntar los límites de altitud (mínima y máxima) de cada aerovía.
 - [ ] Con eso: rellenar `alt_min` / `alt_max` en `matlab/main_enroute.m`, volver a ejecutar los cuatro `main_*`, regenerar tablas y memoria.
 - [ ] Si algo no existe o cambia de nombre (SimBrief iba con AIRAC 2503, que está obsoleto), rehacer ese tramo.
-- [ ] Punto exacto donde la ruta cruza de la FIR de España a la de Francia (entre PTC y SOTAX): sacarlo del AIP Francia y marcarlo.
+- [ ] Rellenar en `matlab/data/enroute_limits.csv` los límites de Italia, Grecia, Chipre y L609 (España y Francia ya están: T257, ESPORTFRA y LFFRASE).
 
 ## Cartas
-- [ ] Añadir a `cartas/` los extractos de ENR: ENR 3.2 de ENAIRE (T257) y ENR 4.4 de AIP Francia (ETOIL, XATOS, RISEP, SOTAX); el resto depende de la verificación de arriba.
+- [x] Extractos ENR de España y Francia en `cartas/ENR/`; el cruce de FIR España-Francia es SOTAX (meridiano 004°40'E).
+- [ ] Añadir los extractos ENR de Italia, Grecia, Chipre e Israel (L609) cuando estén verificados.
 - [x] AIRAC del 26-nov-2026: SID 7, TRANS, STAR, ILS 21 y RNP Y 21 son idénticas a las usadas (comprobado el 28-nov).
 - [ ] El siguiente ciclo empieza el 24-dic, después de la entrega: no hace falta volver a mirar.
 - [ ] Mirar la carta RNP Y 21 marcada: tiene un error real de unos 0,5 mm, no los 0,16 mm que salen del ajuste. Revisar que el arco RF cae bien.
