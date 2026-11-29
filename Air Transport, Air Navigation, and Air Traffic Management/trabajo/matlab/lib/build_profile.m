@@ -6,7 +6,7 @@ function [legs, tr, R] = build_profile(ac, P)
 %    maximum altitude is reached before its fix a level leg is inserted.
 %  - cruise: level, constant Mach (MRC), T = D. The TOD is found iterating on
 %    the mass at TOD (the idle descent length depends on it).
-%  - descent: D4 idle SPD (Mach, then IAS) down to the first STAR fix, then PTH
+%  - descent: D4 idle SPD (Mach, then IAS) down to the first fix of P.des, then PTH
 %    legs (fixed FPA and dV/dr, Tr unknown) through the STAR/approach schedule.
 % Input:  ac = BADA aircraft; P = parameters (see main_vertical): m_tow (kg),
 %         elev (ft), v2 (kt), h_thrred, h_acc (ft AAL), tr_to, tr_clb, cas_clb,
@@ -83,10 +83,10 @@ if abs(P.M_cruise - x.V/a) > 0.002
 end
 % K2: cruise at constant altitude and Mach until the TOD. The length of the
 % top of the descent (K3 + D4, idle) depends on the mass at TOD: iterate.
-xk = x; legs_k = legs; tr_k = tr; d_zukko = P.des{1,2}; W_tod = x.W;
+xk = x; legs_k = legs; tr_k = tr; d_idle_end = P.des{1,2}; W_tod = x.W;
 for it = 1:5
     [Ld, ~] = run_top_descent(W_tod);
-    r_tod = d_zukko - Ld;
+    r_tod = d_idle_end - Ld;
     if r_tod < R.r_toc, error('build_profile: route too short for %g ft (TOD before TOC)', P.h_cruise); end
     x = xk; legs = legs_k; tr = tr_k;
     L = base; L.type = 'PTH'; L.known = 'dVdr'; L.value = 0; L.phase = 'cruise'; L.dt = 10;
