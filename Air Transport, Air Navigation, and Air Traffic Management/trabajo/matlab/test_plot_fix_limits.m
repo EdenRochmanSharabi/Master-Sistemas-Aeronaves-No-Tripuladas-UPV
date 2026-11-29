@@ -1,6 +1,7 @@
 % TEST_PLOT_FIX_LIMITS  Fix labels of a crowded, made-up profile must not
-% overlap each other nor be crossed by the profile line; FL660 maxima are
-% hidden and do not stretch the y axis.
+% overlap each other nor be crossed by the profile line; a run of more than
+% three close fixes gets one "FIRST–LAST" label, uncrossed by the TOC; FL660 maxima are hidden and
+% do not stretch the y axis.
 % Run: matlab -batch "cd matlab; test_plot_fix_limits"
 addpath(fullfile(fileparts(mfilename('fullpath')), 'lib'));
 d = [90 128 147 160 164 179 225 270];
@@ -12,7 +13,10 @@ xline(147, 'k:', 'TOC', 'LabelHorizontalAlignment', 'right'); xlim([50 1950]);
 h = plot_fix_limits(d, amin, amax, names);
 assert(all(isnan(h(2).YData)), 'FL660 maxima must not be drawn');
 assert(max(ylim) < 66000, 'FL660 maxima must not stretch the y axis');
-T = findall(gca, 'Type', 'text'); T = T(ismember(strtrim({T.String}), [names, {'TOC'}]));
+T = findall(gca, 'Type', 'text'); T = T(~cellfun(@isempty, {T.String}));
+merged = cellfun(@(s) any(contains(s, '–')), {T.String});
+assert(any(merged), 'the crowded run of fixes must get one "FIRST–LAST" label');
+assert(numel(T) < numel(names) + 1, 'merged fixes must not keep their own labels');
 E = reshape([T.Extent], 4, [])'; B = [E(:,1), E(:,1) + E(:,3), E(:,2), E(:,2) + E(:,4)];
 for i = 1:size(B, 1)
     for j = i+1:size(B, 1)
@@ -21,5 +25,6 @@ for i = 1:size(B, 1)
     end
     xs = linspace(B(i,1), B(i,2), 50); ys = interp1(prof.XData, prof.YData, xs);
     assert(~any(ys >= B(i,3) & ys <= B(i,4)), 'profile crosses label %s', T(i).String);
+    assert(ismember(strtrim(T(i).String), {'TOC'}) || ~(B(i,1) < 147 && B(i,2) > 147), 'TOC crosses label %s', T(i).String);
 end
 close(f); fprintf('test_plot_fix_limits: OK (%d labels)\n', size(B, 1));

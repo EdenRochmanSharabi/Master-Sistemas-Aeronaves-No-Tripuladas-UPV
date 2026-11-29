@@ -2,37 +2,42 @@
 % Teselas con cache en matlab/osm_cache/osmfr (un GET por tesela, una sola vez).
 clear; clc;
 here = fileparts(mfilename('fullpath'));
+addpath(fullfile(here, 'lib'));
 OUT_DIR   = fullfile(here, 'out');
 FIG_DIR   = fullfile(here, '..', 'memoria', 'fig');
 CACHE_DIR = fullfile(here, 'osm_cache', 'osmfr');
 TILE_URL  = 'https://a.tile.openstreetmap.fr/osmfr/%d/%d/%d.png';   % OSM France style: Latin-script labels
 USER_AGENT = 'tnyca-osm-maps/1.0 (academic report, cached tiles)';
-TILE_PX = 256; MAX_TILES = 20; MAX_ZOOM = 17; ASPECT = 1.5; PAD = 0.12;
-FIG_W_IN = 6.3; DPI = 300; FONT_PT = 7;
+TILE_PX = 256; MAX_TILES = 40; MAX_ZOOM = 17; PAD = 0.12;
+TEXT_W_IN = 6.69;                 % A4 text width of the report (21 cm - 2 x 2 cm)
+DPI = 300; FONT_PT = 7.5;
 ATTRIBUTION = '© OpenStreetMap contributors, teselas OSM France';
 GAP_S = 0.2;
 
-% nombre, titulo, {[kml linea, color, estilo]}, kml de fijos, regex fijos sin etiqueta, fijos de encuadre
+% nombre, titulo, {[kml linea, color, estilo]}, kml de fijos, regex fijos sin etiqueta, fijos de encuadre,
+% ancho impreso (fraccion del texto), aspecto, {detalles: fijos, posicion normalizada, etiqueta}
 C1 = [0 0.35 0.75]; C2 = [0.85 0.33 0.1];
+ENR_DETAILS = {{{'NANDO','FENXE','MABUX','RETBA','MOPIR','LASPO'}, [0.01 0.02 0.34 0.40], 'A'}, ...
+               {{'PLH','TIPUS','OTREX','AMAXI','SIT'}, [0.36 0.02 0.30 0.32], 'B'}};
 V = { ...
- 'osm-ruta-completa', 'En-ruta NANDO–ZUKKO',{{'enroute-sinviento', C1, '-', 'Sin viento'}, {'enroute-conviento', C2, '--', 'Con viento'}}, 'enroute-sinviento', '^$', {}; ...
- 'osm-sid-nando3r', 'SID NANDO3R', {{'SID-NANDO3R', C1, '-', 'SID NANDO3R'}}, 'SID-NANDO3R', '^$', {}; ...
- 'osm-llegada-ils21', 'Llegada ERREZ1A e ILS 21', {{'LEMD-LLBG-llegada', C1, '-', 'ERREZ1A'}, {'LEMD-LLBG-apr-ILS21', C2, '-', 'ILS 21'}}, {'LEMD-LLBG-llegada','LEMD-LLBG-apr-ILS21'}, '^$', {}; ...
- 'osm-rnpy21-arco-rf', 'RNP Y 21, arco RF', {{'LEMD-LLBG-apr-RNPY21', C1, '-', 'RNP Y 21'}}, 'LEMD-LLBG-apr-RNPY21', '^$', {'BG217','BG216'}; ...
- 'osm-frustrada-ils21', 'Frustrada ILS 21', {{'LEMD-LLBG-frustrada-ILS21', C1, '-', 'Frustrada ILS 21'}}, 'LEMD-LLBG-frustrada-ILS21', '^MAT\d+$', {}};
+ 'osm-ruta-completa', 'En-ruta NANDO–ZUKKO',{{'enroute-sinviento', C1, '-', 'Sin viento'}, {'enroute-conviento', C2, '--', 'Con viento'}}, 'enroute-sinviento', '^$', {}, 1, 2.1, ENR_DETAILS; ...
+ 'osm-sid-nando3r', 'SID NANDO3R', {{'SID-NANDO3R', C1, '-', 'SID NANDO3R'}}, 'SID-NANDO3R', '^$', {}, 0.8, 1.5, {}; ...
+ 'osm-llegada-ils21', 'Llegada ERREZ1A e ILS 21', {{'LEMD-LLBG-llegada', C1, '-', 'ERREZ1A'}, {'LEMD-LLBG-apr-ILS21', C2, '-', 'ILS 21'}}, {'LEMD-LLBG-llegada','LEMD-LLBG-apr-ILS21'}, '^$', {}, 0.85, 1.5, {}; ...
+ 'osm-rnpy21-arco-rf', 'RNP Y 21, arco RF', {{'LEMD-LLBG-apr-RNPY21', C1, '-', 'RNP Y 21'}}, 'LEMD-LLBG-apr-RNPY21', '^$', {'BG217','BG216'}, 0.75, 1.5, {}; ...
+ 'osm-frustrada-ils21', 'Frustrada ILS 21', {{'LEMD-LLBG-frustrada-ILS21', C1, '-', 'Frustrada ILS 21'}}, 'LEMD-LLBG-frustrada-ILS21', '^MAT\d+$', {}, 0.8, 1.5, {}};
 
 if ~isfolder(CACHE_DIR), mkdir(CACHE_DIR); end
 opts = weboptions('UserAgent', USER_AGENT, 'Timeout', 30);
 for k = 1:size(V,1)
-  [name, ttl, lines, fixfiles, skip, focus] = V{k,:};
+  [name, ttl, lines, fixfiles, skip, focus, wFrac, aspect, details] = V{k,:};
   fixes = struct('name', {}, 'lat', {}, 'lon', {});
   for f = cellstr(fixfiles), fixes = [fixes, read_kml(OUT_DIR, f{1}).fixes]; end %#ok<AGROW>
   [~, ia] = unique({fixes.name}, 'stable'); fixes = fixes(ia);
   for j = 1:numel(lines), lines{j}{5} = read_kml(OUT_DIR, lines{j}{1}).line; end
-  fprintf(2, '%s [devlog] plot_osm_maps.view name=%s lines=%d fixes=%d\n', datestr(now,'HH:MM:SS'), name, numel(lines), numel(fixes));
-  draw_view(OUT_DIR, FIG_DIR, name, ttl, lines, fixes, skip, focus, struct('url', TILE_URL, 'opts', opts, ...
-    'cache', CACHE_DIR, 'tile', TILE_PX, 'maxTiles', MAX_TILES, 'maxZoom', MAX_ZOOM, 'aspect', ASPECT, 'pad', PAD, ...
-    'figW', FIG_W_IN, 'dpi', DPI, 'font', FONT_PT, 'attr', ATTRIBUTION, 'gap', GAP_S));
+  fprintf(2, '%s [devlog] plot_osm_maps.view name=%s lines=%d fixes=%d details=%d\n', datestr(now,'HH:MM:SS'), name, numel(lines), numel(fixes), numel(details));
+  draw_view(OUT_DIR, FIG_DIR, name, ttl, lines, fixes, skip, focus, details, struct('url', TILE_URL, 'opts', opts, ...
+    'cache', CACHE_DIR, 'tile', TILE_PX, 'maxTiles', MAX_TILES, 'maxZoom', MAX_ZOOM, 'aspect', aspect, 'pad', PAD, ...
+    'figW', wFrac*TEXT_W_IN, 'dpi', DPI, 'font', FONT_PT, 'attr', ATTRIBUTION, 'gap', GAP_S));
 end
 
 function k = read_kml(dir_, base)
@@ -54,16 +59,62 @@ for i = 1:numel(chunks)
 end
 end
 
-function draw_view(outDir, figDir, name, ttl, lines, fixes, skip, focus, S)
+function draw_view(outDir, figDir, name, ttl, lines, fixes, skip, focus, details, S)
+% Main map plus one detail inset per entry of details; the fixes of a detail
+% are labelled only in its inset, and a lettered frame marks it on the map.
+FRAME_PAD = 0.25;                                  % frame margin, share of the detail extent
 pts = cellfun(@(l) l{5}, lines, 'UniformOutput', false); pts = vertcat(pts{:});
 allLat = pts(:,2); allLon = pts(:,1);
 if ~isempty(focus)
   m = fixes(ismember({fixes.name}, focus)); allLat = [m.lat]'; allLon = [m.lon]';
 end
-[z, box] = pick_zoom(allLat, allLon, S);
-img = fetch_mosaic(box, z, S);
+keep = fixes(cellfun(@isempty, regexp({fixes.name}, skip, 'once')));
 fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 S.figW S.figW/S.aspect], 'Color', 'w', 'Theme', 'light');
-ax = axes(fig, 'Position', [0 0 1 1]); hold(ax, 'on');
+ax = axes(fig, 'Position', [0 0 1 1]);
+[z, box, h, hf] = draw_map(ax, lines, keep, allLat, allLon, S);
+inDetail = false(1, numel(keep)); frames = zeros(0, 4);
+for i = 1:numel(details)
+  [dn, pos, tag] = details{i}{:};
+  sel = ismember({keep.name}, dn); inDetail = inDetail | sel;
+  [x, y] = merc([keep(sel).lat], [keep(sel).lon], z, S.tile);
+  fr = [min(x) min(y) max(x)-min(x) max(y)-min(y)]; fr = fr + FRAME_PAD*max(fr(3:4))*[-1 -1 2 2];
+  frames(end+1, :) = fr; %#ok<AGROW>
+  rectangle(ax, 'Position', fr, 'EdgeColor', 'k', 'LineWidth', 0.8);
+  text(ax, fr(1), fr(2), tag, 'FontSize', S.font, 'FontWeight', 'bold', 'VerticalAlignment', 'bottom', ...
+    'BackgroundColor', 'w', 'Margin', 0.5);
+  draw_detail(fig, pos, lines, keep(sel), sprintf('%s: %s–%s', tag, dn{1}, dn{end}), S);
+end
+[fx, fy] = merc([keep(~inDetail).lat], [keep(~inDetail).lon], z, S.tile);
+plot_place_labels(ax, {keep(~inDetail).name}, fx, fy, box.x, box.y, S.font, frames, route_xy(lines, z, S));
+lg = legend(ax, [h hf], 'Location', 'northeast', 'FontSize', S.font, 'Box', 'on'); title(lg, ttl);
+if isempty(details), lg.Location = 'best'; end
+text(ax, box.x(2), box.y(2), [' ' S.attr ' '], 'Units', 'data', 'HorizontalAlignment', 'right', ...
+  'VerticalAlignment', 'bottom', 'FontSize', S.font - 1, 'BackgroundColor', [1 1 1 0.8], 'Margin', 1);
+exportgraphics(fig, fullfile(outDir, [name '.png']), 'Resolution', S.dpi);
+copyfile(fullfile(outDir, [name '.png']), fullfile(figDir, [name '.png']));
+close(fig);
+end
+
+function draw_detail(fig, pos, lines, fixes, ttl, S)
+% Inset axes at pos (normalized) framing the given fixes, all of them
+% labelled; the title sits in the lower left corner.
+DETAIL_PAD = 0.3;                                  % wider margin than the main map: shows the coast around
+Si = S; Si.aspect = (pos(3)*S.figW) / (pos(4)*S.figW/S.aspect); Si.pad = DETAIL_PAD;
+ax = axes(fig, 'Position', pos, 'Box', 'on', 'LineWidth', 1);
+[z, box] = draw_map(ax, lines, fixes, [fixes.lat]', [fixes.lon]', Si);
+[fx, fy] = merc([fixes.lat], [fixes.lon], z, S.tile);
+t = text(ax, box.x(1), box.y(2), [' ' ttl ' '], 'FontSize', S.font, 'FontWeight', 'bold', ...
+  'VerticalAlignment', 'bottom', 'BackgroundColor', 'w', 'Margin', 0.5);
+e = t.Extent; e(2) = e(2) - e(4);
+plot_place_labels(ax, {fixes.name}, fx, fy, box.x, box.y, S.font, e, route_xy(lines, z, S));
+fprintf(2, '%s [devlog] plot_osm_maps.detail title=%s zoom=%d fixes=%d\n', datestr(now,'HH:MM:SS'), ttl, z, numel(fixes));
+end
+
+function [z, box, h, hf] = draw_map(ax, lines, fixes, lat, lon, S)
+% Tile mosaic framing lat/lon, the route lines and the fix markers.
+[z, box] = pick_zoom(lat, lon, S);
+img = fetch_mosaic(box, z, S);
+hold(ax, 'on');
 image(ax, [box.tx0*S.tile, (box.tx1+1)*S.tile], [box.ty0*S.tile, (box.ty1+1)*S.tile], img);
 set(ax, 'XLim', box.x, 'YLim', box.y, 'XTick', [], 'YTick', [], 'YDir', 'reverse', 'DataAspectRatio', [1 1 1]);
 h = gobjects(1, numel(lines));
@@ -71,16 +122,13 @@ for j = 1:numel(lines)
   [x, y] = merc(lines{j}{5}(:,2), lines{j}{5}(:,1), z, S.tile);
   h(j) = plot(ax, x, y, lines{j}{3}, 'Color', lines{j}{2}, 'LineWidth', 1.6, 'DisplayName', lines{j}{4});
 end
-keep = fixes(cellfun(@isempty, regexp({fixes.name}, skip, 'once')));
-[fx, fy] = merc([keep.lat], [keep.lon], z, S.tile);
+[fx, fy] = merc([fixes.lat], [fixes.lon], z, S.tile);
 hf = plot(ax, fx, fy, 'ko', 'MarkerFaceColor', 'w', 'MarkerSize', 4, 'DisplayName', 'Fijo');
-place_labels(ax, keep, fx, fy, box, S);
-lg = legend(ax, [h hf], 'Location', 'northwest', 'FontSize', S.font, 'Box', 'on'); title(lg, ttl);
-text(ax, box.x(2), box.y(2), [' ' S.attr ' '], 'Units', 'data', 'HorizontalAlignment', 'right', ...
-  'VerticalAlignment', 'bottom', 'FontSize', S.font - 1, 'BackgroundColor', [1 1 1 0.8], 'Margin', 1);
-exportgraphics(fig, fullfile(outDir, [name '.png']), 'Resolution', S.dpi);
-copyfile(fullfile(outDir, [name '.png']), fullfile(figDir, [name '.png']));
-close(fig);
+end
+
+function xy = route_xy(lines, z, S)
+% First line of the view (the planned route) in map coordinates.
+[x, y] = merc(lines{1}{5}(:,2), lines{1}{5}(:,1), z, S.tile); xy = [x, y];
 end
 
 function [x, y] = merc(lat, lon, z, tile)
@@ -119,65 +167,4 @@ for ty = box.ty0:box.ty1
   rows{ty-box.ty0+1} = horzcat(row{:});
 end
 img = vertcat(rows{:});
-end
-
-function place_labels(ax, keep, fx, fy, box, S)
-% Clusters of CLUSTER_MIN+ consecutive close fixes get two rows of labels
-% (place_cluster); every other fix takes the nearest free spot around it,
-% in route order (8 directions, growing distance).
-OFF_FRAC = 0.012; MARKER_FRAC = 0.008; PAD_FRAC = 0.002; RINGS = [1 1.5 2 2.5 3 4]; LEADER_RING = 2;
-CLUSTER_OFF = 1.2; CLUSTER_MIN = 3;
-span = diff(box.x); off = OFF_FRAC * span; half = MARKER_FRAC * span; pad = PAD_FRAC * span;
-dirs = [1 0; -1 0; 0 -1; 0 1; 1 -1; -1 -1; 1 1; -1 1];
-cand = kron(RINGS', dirs); ring = kron(RINGS', ones(size(dirs,1), 1));
-ha = {'right','center','left'}; va = {'bottom','middle','top'};
-placed = [fx(:)-half, fy(:)-half, 2*half*ones(numel(fx),2)];
-grp = cumsum([1; hypot(diff(fx(:)), diff(fy(:))) > CLUSTER_OFF*off]);
-inCluster = false(numel(keep), 1);
-for g = unique(grp)'
-  m = find(grp == g);
-  if numel(m) < CLUSTER_MIN, continue; end
-  placed = place_cluster(ax, keep, fx, fy, m, placed, off, pad, box, S);
-  inCluster(m) = true;
-end
-for i = find(~inCluster)'
-  ok = false;
-  for c = 1:size(cand,1)
-    dx = cand(c,1); dy = cand(c,2);
-    t = text(ax, fx(i) + dx*off, fy(i) + dy*off, keep(i).name, 'FontSize', S.font, 'HorizontalAlignment', ha{2 + sign(dx)}, ...
-      'VerticalAlignment', va{2 + sign(dy)}, 'BackgroundColor', [1 1 1 0.75], 'Margin', 0.5, 'Clipping', 'on');
-    e = t.Extent; e(2) = e(2) - e(4);   % YDir reverse: Extent(2) is the lower edge (max y)
-    e = e + [-pad -pad 2*pad 2*pad];
-    clash = any(e(1) < placed(:,1)+placed(:,3) & placed(:,1) < e(1)+e(3) & e(2) < placed(:,2)+placed(:,4) & placed(:,2) < e(2)+e(4));
-    if ~clash && e(1) > box.x(1) && e(1)+e(3) < box.x(2) && e(2) > box.y(1) && e(2)+e(4) < box.y(2)
-      placed(end+1,:) = e; ok = true; %#ok<AGROW>
-      if ring(c) >= LEADER_RING, plot(ax, [fx(i) fx(i)+dx*off], [fy(i) fy(i)+dy*off], '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.5, 'HandleVisibility', 'off'); end
-      break
-    end
-    delete(t);
-  end
-  fprintf(2, '%s [devlog] plot_osm_maps.label name=%s placed=%d cand=%d\n', datestr(now,'HH:MM:SS'), keep(i).name, ok, c);
-end
-end
-
-function placed = place_cluster(ax, keep, fx, fy, m, placed, off, pad, box, S)
-% Labels alternate above / below the cluster in route order, evenly spread on
-% one row per side, with leaders that never cross (as plot_fix_limits).
-ROW_OFF = 3; PITCH_PAD = 1.1;
-rowY = [min(fy(m)) - ROW_OFF*off, max(fy(m)) + ROW_OFF*off]; va = {'bottom', 'top'};
-for s = 1:2
-  r = m(s:2:end); n = numel(r);
-  T = arrayfun(@(i) text(ax, fx(i), rowY(s), keep(i).name, 'FontSize', S.font, 'HorizontalAlignment', 'center', ...
-    'VerticalAlignment', va{s}, 'BackgroundColor', [1 1 1 0.75], 'Margin', 0.5, 'Clipping', 'on'), r);
-  E = reshape([T.Extent], 4, [])'; p = PITCH_PAD * max(E(:,3));
-  x = mean(fx(r)) + ((1:n) - (n + 1)/2) * p;
-  x = x + max(0, box.x(1) + p/2 - x(1)) - max(0, x(end) + p/2 - box.x(2));
-  for k = 1:n
-    T(k).Position(1) = x(k);
-    plot(ax, [fx(r(k)) x(k)], [fy(r(k)) rowY(s)], '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.5, 'HandleVisibility', 'off');
-    e = T(k).Extent; e(2) = e(2) - e(4);
-    placed(end+1,:) = e + [-pad -pad 2*pad 2*pad]; %#ok<AGROW>
-  end
-  fprintf(2, '%s [devlog] plot_osm_maps.cluster side=%d names=%s\n', datestr(now,'HH:MM:SS'), s, strjoin({keep(r).name}, ','));
-end
 end

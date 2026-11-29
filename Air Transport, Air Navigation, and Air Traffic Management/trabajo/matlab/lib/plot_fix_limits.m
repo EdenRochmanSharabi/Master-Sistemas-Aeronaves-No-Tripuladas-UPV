@@ -2,16 +2,18 @@ function h = plot_fix_limits(d, amin, amax, names)
 % Draws the minimum / maximum altitude of each fix on the current axes, sets
 % the y range and labels the fixes with vertical text clear of every line and
 % text already drawn. Fixes closer than a label width form a group whose
-% labels alternate above / below, in order, with leader lines. Call it after the profile, the TOC/TOD
+% labels alternate above / below, in order, with leader lines; a group of more
+% than MAX_NAMED fixes gets one label "FIRST–LAST" instead, laid flat when
+% no vertical spot is free. Call it after the profile, the TOC/TOD
 % xlines and xlim. Chart "no limit" values (minimum 0 ft; maximum 40000 ft or
 % more, e.g. en-route FL660) are not drawn and do not stretch the axis.
 % Input:  d (NM), amin, amax (ft), names (cell array of fix names)
 % Output: h = [minimum line, maximum line] for the legend
 NO_MIN_FT = 0; NO_MAX_FT = 40000;
-Y_HEADROOM = 1.15; LABEL_FONT = 9;
+Y_HEADROOM = 1.15; MAX_NAMED = 3;
 BOX_PAD = 1.25;                        % label length margin, also absorbs the legend shrinking the axes
 PITCH_PAD = 1.05;                      % spacing of side-by-side labels, in text heights
-GAP_FRAC = 0.03;                       % gap between a fix and its label, share of the y range
+GAP_FRAC = 0.05;                      % gap between a fix and its label, share of the y range
 amin(amin <= NO_MIN_FT) = NaN; amax(amax >= NO_MAX_FT) = NaN;
 h = [plot(d, amin, '-o',  'Color', [0 0.6 0],   'LineWidth', 1.5), ...
      plot(d, amax, '--s', 'Color', [0.85 0 0], 'LineWidth', 1.5)];
@@ -22,21 +24,39 @@ xline_labels_to_text(ax);
 y = amax; y(isnan(y)) = amin(isnan(y)); k = find(~isnan(y));
 T = gobjects(size(k)); len = zeros(size(k)); pitch = 0;
 for j = 1:numel(k)
-    T(j) = text(ax, d(k(j)), y(k(j)), names{k(j)}, 'FontSize', LABEL_FONT, 'Rotation', 90, ...
+    T(j) = text(ax, d(k(j)), y(k(j)), names{k(j)}, 'FontSize', ax.FontSize, 'Rotation', 90, ...
                 'Units', 'data', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle');
     e = T(j).Extent; pitch = max(pitch, PITCH_PAD*e(3)); len(j) = BOX_PAD*e(4);
 end
 gap = GAP_FRAC*diff(ylim(ax));
 [c, grp] = spread(d(k), pitch/2);
-nLead = 0; nMiss = 0; done = false(size(k));
+nLead = 0; nMiss = 0; nMerged = 0; done = false(size(k));
 for g = unique(grp)
-    m = grp == g;
-    [box, ok] = place_group(ax, T(~done), d(k(m)), y(k(m)), c(m), pitch, len(m), gap);
-    nMiss = nMiss + ~ok; done(m) = true;
-    nLead = nLead + draw_group(ax, T(m), d(k(m)), y(k(m)), box, pitch);
+    inGrp = grp == g; m = inGrp; xs = d(k(m)); p = pitch;
+    if nnz(m) > MAX_NAMED
+        [m, c, len, p] = merge_group(T, m, c, len, BOX_PAD, PITCH_PAD);
+        nMerged = nMerged + 1; xs = c(m);
+    end
+    [box, ok] = place_group(ax, T(~done), d(k(inGrp)), y(k(inGrp)), c(m), p, len(m), gap);
+    if ~ok && nnz(m) == 1 && nnz(inGrp) > 1
+        T(m).Rotation = 0; e = T(m).Extent; len(m) = BOX_PAD*e(4); p = PITCH_PAD*e(3);
+        [box, ok] = place_group(ax, T(~done), d(k(inGrp)), y(k(inGrp)), c(m), p, len(m), gap);
+        fprintf(2, '%s [devlog] plot_fix_limits.flat name=%s ok=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), T(m).String, ok);
+    end
+    nMiss = nMiss + ~ok; done(inGrp) = true;
+    nLead = nLead + draw_group(ax, T(m), xs, y(k(m)), box, p);
 end
-fprintf(2, '%s [devlog] plot_fix_limits.labels n=%d groups=%d leaders=%d no_free_spot=%d\n', ...
-        char(datetime('now', 'Format', 'HH:mm:ss')), numel(k), numel(unique(grp)), nLead, nMiss);
+fprintf(2, '%s [devlog] plot_fix_limits.labels n=%d groups=%d merged=%d leaders=%d no_free_spot=%d\n', ...
+        char(datetime('now', 'Format', 'HH:mm:ss')), numel(k), numel(unique(grp)), nMerged, nLead, nMiss);
+end
+
+function [m, c, len, p] = merge_group(T, m, c, len, boxPad, pitchPad)
+% Keeps the first label of the group, renamed "FIRST–LAST" on one line and
+% centred on the group; deletes the rest.
+i = find(m); first = i(1);
+T(first).String = [T(first).String, '–', T(i(end)).String];
+c(first) = mean(c(i)); e = T(first).Extent; len(first) = boxPad*e(4); p = pitchPad*e(3);
+delete(T(i(2:end))); m(i(2:end)) = false;
 end
 
 function [c, grp] = spread(x, p)

@@ -81,10 +81,12 @@ writetable(struct2table(legs), fullfile(out,'VERTICAL-tramos.xlsx'));
 writetable(struct2table(chk),  fullfile(out,'VERTICAL-comprobacion.xlsx'));
 plot_vertical_profile(tr, fix, R, [sid(end).d, enr(end).d], ...
     fullfile(out,'VERTICAL-perfil-fases.png'), fullfile(out,'VERTICAL-perfil-completo.png'));
-f = figure('Visible','off', 'Theme','light'); plot(C.M, C.mileage*1000, 'b-', 'LineWidth', 1.5); hold on; grid on;
+MRC_FIG_IN = [4.8 3.0]; MRC_FONT_PT = 8;   % printed at 0.72 of the A4 text width
+f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 MRC_FIG_IN], 'DefaultAxesFontSize', MRC_FONT_PT);
+plot(C.M, C.mileage*1000, 'b-', 'LineWidth', 1.5); hold on; grid on;
 plot(C.M_mrc, max(C.mileage)*1000, 'rx', C.M_lrc, 0.99*max(C.mileage)*1000, 'bx', 'MarkerSize', 10, 'LineWidth', 2);
 xlabel('Mach'); ylabel('Alcance específico (NM / 1000 kg)'); legend('BADA B738', 'MRC', 'LRC', 'Location', 'southeast');
-title(sprintf('Crucero a %.0f ft, masa %.0f kg', P.h_cruise, m_cru)); exportgraphics(f, fullfile(out,'VERTICAL-MRC.png'), 'BackgroundColor', 'white'); close(f);
+title(sprintf('Crucero a %.0f ft, masa %.0f kg', P.h_cruise, m_cru)); exportgraphics(f, fullfile(out,'VERTICAL-MRC.png'), 'Resolution', 300, 'BackgroundColor', 'white'); close(f);
 
 fprintf('B738  TOW %.0f kg (SimBrief)  V2 %d kt  hmax %.0f ft  Vmo/Mmo %g/%g\n', P.m_tow, P.v2, ac.envelope.hmax, ac.envelope.Vmo, ac.envelope.Mmo);
 fprintf('Crossover: ascenso %.0f/M%.2f -> %.0f ft | descenso %.0f/M%.2f -> %.0f ft | Vmo/Mmo -> %.0f ft\n', ...
