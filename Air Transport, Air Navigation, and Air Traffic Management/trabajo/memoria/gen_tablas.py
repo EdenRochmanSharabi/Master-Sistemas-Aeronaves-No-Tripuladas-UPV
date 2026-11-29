@@ -43,9 +43,9 @@ def tex(s):
 def write(name, body):
     with open(os.path.join(OUT, name + '.tex'), 'w', encoding='utf-8') as fh: fh.write(body)
 
-def longtable(cols, align, rows, caption, label, font=r'\footnotesize'):
+def longtable(cols, align, rows, caption, label, font=r'\footnotesize', sep='2.8pt'):
     n = len(cols); head = ' & '.join(cols) + r'\\'
-    s = [r'\begingroup' + font + r'\setlength{\tabcolsep}{2.8pt}', r'\begin{longtable}{' + align + '}',
+    s = [r'\begingroup' + font + r'\setlength{\tabcolsep}{' + sep + '}', r'\begin{longtable}{' + align + '}',
          r'\caption{' + caption + r'}\label{' + label + r'}\\', r'\toprule', head, r'\midrule', r'\endfirsthead',
          r'\multicolumn{%d}{l}{\small\itshape (continuación)}\\' % n, r'\toprule', head, r'\midrule', r'\endhead',
          r'\midrule', r'\multicolumn{%d}{r}{\small\itshape continúa}\\' % n, r'\endfoot',
@@ -66,17 +66,17 @@ N = {}
 
 # ---------------------------------------------------------------- en-ruta
 e0 = rd('enroute-sinviento'); e1 = rd('enroute-conviento'); ex = rd('enroute-viento-extra')
-rows = [[r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4),
-         i0(r['Altitud mínima (ft)']), i0(r['Altitud máxima (ft)']), f(r['Derrota (°)'], 1),
-         f(r['Distancia (NM)'], 2), f(r['Distancia total (NM)'], 2),
+amax = {r['Altitud máxima (ft)'] for r in e0[1:]}; assert len(amax) == 1, 'Alt máx en-ruta no es única'
+rows = [[r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4), i0(r['Altitud mínima (ft)']),
+         f(r['Derrota (°)'], 1), f(r['Distancia (NM)'], 2), f(r['Distancia total (NM)'], 2),
          i0(r['Dirección del viento (°)']) + '/' + i0(r['Velocidad del viento (kt)']), i0(r['GS (kt)']),
-         i0(r['Tiempo total (s)']), hms(num(r['Tiempo total (s)']))] for r in e0]
+         i0(r['Tiempo total (s)'])] for r in e0]
 write('tab_enr_sinviento', longtable(
-    ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Alt máx\\(ft)}', 'Derrota (°)', '$d$ (NM)', '$D$ (NM)',
-     'Viento (°/kt)', 'GS (kt)', '$t$ (s)', '$t$ (h:m:s)'],
-    'rlrrrrrrrrrrr', rows,
-    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín/máx: límites del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); fuentes AIP de cada límite en la sección~\\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt.',
-    'tab:enr0', font=r'\scriptsize'))
+    ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Derrota\\(°)}', r'\makecell{$d$\\(NM)}', r'\makecell{$D$\\(NM)}',
+     r'\makecell{Viento\\(°/kt)}', r'\makecell{GS\\(kt)}', r'\makecell{$t$\\(s)}'],
+    'rlrrrrrrrrr', rows,
+    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín: límite inferior del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); el máximo es %s~ft (FL660) en todos los tramos; -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); fuentes AIP de cada límite en la sección~\\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo~\\cite{simbrief} (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt (%s en ZUKKO).' % (i0(amax.pop()), hms(num(e0[-1]['Tiempo total (s)']))),
+    'tab:enr0'))
 
 rows = []
 for k, (r, x) in enumerate(zip(e1, ex)):
@@ -88,8 +88,8 @@ for k, (r, x) in enumerate(zip(e1, ex)):
 write('tab_enr_conviento', longtable(
     ['N.º', 'Fijo', 'Rumbo (°)', 'Derrota real (°)', 'GS (kt)', '$d$ (NM)', '$D$ (NM)', 'Desv. (NM)', '$t_{d/\\mathrm{TAS}}$ (s)', '$t_{d/\\mathrm{GS}}$ (s)'],
     'rlrrrrrrrr', rows,
-    'Fase en-ruta con viento (\\texttt{enroute-conviento.xlsx}; el rumbo, la desviación y $t_{d/\\mathrm{GS}}$ los calcula \\texttt{route\\_time\\_wind} aunque no figuran en el Excel). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\\mathrm{TAS}}$ es el criterio literal del enunciado (tiempo volado a rumbo constante); $t_{d/\\mathrm{GS}}$ el criterio alternativo.',
-    'tab:enr1', font=r'\scriptsize'))
+    'Fase en-ruta con viento (\\texttt{enroute-conviento.xlsx}; el rumbo, la desviación y $t_{d/\\mathrm{GS}}$ los calcula \\texttt{route\\_time\\_wind} aunque no figuran en el Excel). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\\mathrm{TAS}}$ es el criterio literal del enunciado~\\cite[§3.2]{enunciado} (tiempo volado a rumbo constante); $t_{d/\\mathrm{GS}}$ el criterio alternativo.',
+    'tab:enr1'))
 
 D0 = num(e0[-1]['Distancia total (NM)']); T0 = num(e0[-1]['Tiempo total (s)'])
 D1 = num(e1[-1]['Distancia total (NM)']); T1 = num(e1[-1]['Tiempo total (s)']); T1g = num(ex[-1]['t_dGS_s'])
@@ -167,28 +167,28 @@ def proc_table(name, label, caption, distcol, pend=True):
         row = [r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4), lim(r['Altitud mínima (ft)'], 'alt_min'),
                lim(r['Altitud máxima (ft)'], 'alt_max'), lim(r['IAS máxima (kt)'], 'ias_max'), track(r), f(r['Distancia (NM)'], 2), f(r[distcol], 2)]
         if pend: row.append(f(slope, 2) if slope else '--')
-        row.append(r'\scriptsize ' + tex(es(r['Descripción'])))
+        row.append(tex(es(r['Descripción'])))
         rows.append(row)
     cols = ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Alt máx\\(ft)}', r'\makecell{IAS máx\\(kt)}',
             r'\makecell{Derrota\\(°)}', r'\makecell{$d$\\(NM)}', r'\makecell{$D$\\(NM)}' if pend else r'\makecell{$D_{\mathrm{rest}}$\\(NM)}']
     al = 'rlrrrrrrrr'
     if pend: cols.append(r'\makecell{Pend.\\(\%)}'); al += 'r'
-    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{3.4cm}'
-    return longtable(cols, al, rows, caption, label, font=r'\scriptsize')
+    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{3.5cm}'
+    return longtable(cols, al, rows, caption, label, sep='2.2pt')
 
 write('tab_sid', proc_table('SID-NANDO3R', 'tab:sid',
-    'SID NANDO3R desde el DER 36R (\\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta, altitud de la pendiente mínima del 5,5\\,\\% desde 1\\,998 ft hasta MD824); IAS máx = límite de la carta o 250 kt por debajo de 10\\,000 ft; ' + NO_LIMIT_TXT + '. Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (' + f(next(r for r in rd('SID-NANDO3R') if r['Nombre'] == 'MD047')['Derrota (°)'], 1) + '°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas.',
+    'SID NANDO3R desde el DER 36R (\\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta~\\cite[AD~2-LEMD SID~7]{aip_es}, altitud de la pendiente mínima del 5,5\\,\\% desde 1\\,998 ft hasta MD824); IAS máx = límite de la carta o 250 kt por debajo de 10\\,000 ft; ' + NO_LIMIT_TXT + '. Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (' + f(next(r for r in rd('SID-NANDO3R') if r['Nombre'] == 'MD047')['Derrota (°)'], 1) + '°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas.',
     'Distancia total (NM)'))
 write('tab_llegada', proc_table('LLEGADA-ERREZ1A', 'tab:llegada',
-    'Transición ERREZ1A de ZUKKO a TOPPU (\\texttt{LLEGADA-ERREZ1A.xlsx}). $D_{\\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\\,000» en la carta se codifica como mínimo = máximo = 9\\,000 ft; ' + NO_LIMIT_TXT + '.',
+    'Transición ERREZ1A de ZUKKO a TOPPU (\\texttt{LLEGADA-ERREZ1A.xlsx}; carta~\\cite[\\cTRANS]{aip_il}). $D_{\\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\\,000» en la carta se codifica como mínimo = máximo = 9\\,000 ft; ' + NO_LIMIT_TXT + '.',
     'Distancia restante a THR21 (NM)', pend=False))
 write('tab_ils', proc_table('APR-ILS21', 'tab:ils',
-    'Aproximación de precisión ILS RWY 21 desde TOPPU (\\texttt{APR-ILS21.xlsx}). ' + NO_LIMIT_TXT + '.', 'Distancia restante a THR21 (NM)', pend=False))
+    'Aproximación de precisión ILS RWY 21 desde TOPPU (\\texttt{APR-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}). ' + NO_LIMIT_TXT + '.', 'Distancia restante a THR21 (NM)', pend=False))
 write('tab_rnp', proc_table('APR-RNPY21', 'tab:rnp',
-    'Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\\texttt{APR-RNPY21.xlsx}). ARC1 y ARC2 son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55 NM, paso 10°). ' + NO_LIMIT_TXT + '.',
+    'Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\\texttt{APR-RNPY21.xlsx}; carta~\\cite[\\cRNP]{aip_il}). ARC1 y ARC2 son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55 NM, paso 10°). ' + NO_LIMIT_TXT + '.',
     'Distancia restante a THR21 (NM)', pend=False))
 write('tab_frustrada', proc_table('FRUSTRADA-ILS21', 'tab:frustrada',
-    'Aproximación frustrada ILS RWY 21 (\\texttt{FRUSTRADA-ILS21.xlsx}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\\,000 ft con el gradiente del 4,5\\,\\%; MAT1--MAT17 y MATEND: puntos auxiliares del viraje a la izquierda a 190 kt, cada 10°; MATEND $\\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). ' + NO_LIMIT_TXT + '.',
+    'Aproximación frustrada ILS RWY 21 (\\texttt{FRUSTRADA-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\\,000 ft con el gradiente del 4,5\\,\\%; MAT1--MAT17 y MATEND: puntos auxiliares del viraje a la izquierda a 190 kt, cada 10°; MATEND $\\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). ' + NO_LIMIT_TXT + '.',
     'Distancia total desde THR21 (NM)'))
 
 sid = rd('SID-NANDO3R'); arr = rd('LLEGADA-ERREZ1A'); ils = rd('APR-ILS21'); rnp = rd('APR-RNPY21')
@@ -212,25 +212,24 @@ N.update(sidDist=f(sid[-1]['Distancia total (NM)'], 1), sidN=len(sid), sidCA=f(s
 # ---------------------------------------------------------------- vertical
 tr = rd('VERTICAL-tramos')
 rows = [[tex(r['tramo']), r['tipo'], tex(es(r['subtipo'])), tex(es(r['conocidas'])), tex(es(r['incognitas'])), tex(es(r['config'])),
-         r'\scriptsize ' + tex(es(r['descripcion']))] for r in tr]
+         tex(es(r['descripcion']))] for r in tr]
 write('tab_vert_def', longtable(['Tramo', 'Tipo', 'Subtipo', 'Conocidas', 'Incógnitas', 'Config.', 'Descripción'],
-    r'lll>{\raggedright\arraybackslash}p{2.5cm}ll>{\raggedright\arraybackslash}p{4.3cm}', rows,
-    'Definición de los tramos del perfil vertical (\\texttt{VERTICAL-tramos.xlsx}): tipo (SPD/PTH), segundo grado de libertad (subtipo), variables conocidas e incógnitas y configuración aerodinámica BADA.',
-    'tab:vdef', font=r'\scriptsize'))
+    'll' + ''.join(r'>{\raggedright\arraybackslash}p{%s}' % w for w in ('1.9cm', '2.9cm', '2.2cm', '1.9cm', '5.0cm')), rows,
+    'Definición de los tramos del perfil vertical (\\texttt{VERTICAL-tramos.xlsx}): tipo (SPD/PTH), segundo grado de libertad (subtipo), variables conocidas e incógnitas y configuración aerodinámica BADA~\\cite{bada_manual}.',
+    'tab:vdef'))
 
 rows = []; notes = {}
 for r in tr:
     nota = r['nota'].strip(); mark = ''
     if nota:
         notes.setdefault(nota, len(notes) + 1); mark = r'$^{%s}$' % ('abc'[notes[nota]-1])
-    rows.append([tex(r['tramo']) + mark, i0(r['h_ini_ft']), i0(r['h_fin_ft']), i0(r['cas_ini_kt']), i0(r['cas_fin_kt']),
-                 i0(r['tas_ini_kt']), i0(r['tas_fin_kt']), f(r['M_fin'], 3), i0(r['vs_med_fpm']), f(r['FPA_deg'], 2),
-                 f(r['Tr_med_pct'], 1), f(r['dist_NM'], 1), f(r['t_min'], 1), i0(r['fuel_kg']), i0(r['masa_fin_kg'])])
+    rows.append([tex(r['tramo']) + mark, i0(r['h_fin_ft']), i0(r['cas_fin_kt']), i0(r['tas_fin_kt']), f(r['M_fin'], 3),
+                 i0(r['vs_med_fpm']), f(r['FPA_deg'], 2), f(r['Tr_med_pct'], 1), f(r['dist_NM'], 1), f(r['t_min'], 1), i0(r['fuel_kg']), i0(r['masa_fin_kg'])])
 foot = ' '.join(r'$^{%s}$\,%s.' % ('abc'[v-1], tex(es(k))) for k, v in notes.items())
-write('tab_vert_num', longtable(['Tramo', '$h_i$ (ft)', '$h_f$ (ft)', 'IAS$_i$', 'IAS$_f$', 'TAS$_i$', 'TAS$_f$', '$M_f$', 'VS (fpm)', 'FPA (°)', '$T_r$ (\\%)', '$d$ (NM)', '$t$ (min)', 'Comb. (kg)', '$m_f$ (kg)'],
-    'lrrrrrrrrrrrrrr', rows,
-    'Parámetros de cada tramo (\\texttt{VERTICAL-tramos.xlsx}): altitud, IAS y TAS (kt) inicial y final, Mach final, velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\\max}$, distancia, duración, combustible y masa final. ' + foot,
-    'tab:vnum', font=r'\scriptsize'))
+write('tab_vert_num', longtable(['Tramo', '$h_f$ (ft)', r'\makecell{IAS$_f$\\(kt)}', r'\makecell{TAS$_f$\\(kt)}', '$M_f$', 'VS (fpm)', 'FPA (°)', '$T_r$ (\\%)', '$d$ (NM)', '$t$ (min)', 'Comb. (kg)', '$m_f$ (kg)'],
+    'lrrrrrrrrrrr', rows,
+    'Parámetros de cada tramo (\\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de %s~ft, %s~kt IAS y %s~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\\max}$, distancia, duración, combustible y masa final. ' % (i0(tr[0]['h_ini_ft']), i0(tr[0]['cas_ini_kt']), i0(tr[0]['tas_ini_kt'])) + foot,
+    'tab:vnum'))
 
 def leg(n): return next(r for r in tr if r['tramo'] == n)
 clb = [r for r in tr if r['tramo'].startswith('C')]; cru = [r for r in tr if r['tramo'].startswith('K')]
@@ -258,12 +257,11 @@ N.update(vTOC=f(toc, 1), vTOD=f(tod, 1), vNlegs=len(tr), vNclb=len(clb), vNcru=l
 
 co = rd('VERTICAL-consumo')
 rows = [[i0(r['h_crucero_ft']), r['velocidad'], f(r['Mach'], 3), f(r['TOC_NM'], 1), f(r['TOD_NM'], 1), f(r['crucero_NM'], 1),
-         f(r['fuel_ascenso_kg'], 1), f(r['fuel_crucero_kg'], 1), f(r['fuel_descenso_kg'], 1), f(r['fuel_total_kg'], 1), f(r['tiempo_h'], 2), hms(num(r['tiempo_h'])*3600)] for r in co]
-rows = [r[:-1] for r in rows]
+         f(r['fuel_ascenso_kg'], 1), f(r['fuel_crucero_kg'], 1), f(r['fuel_descenso_kg'], 1), f(r['fuel_total_kg'], 1), f(r['tiempo_h'], 2)] for r in co]
 write('tab_consumo', tabular(['$h$ (ft)', 'Vel.', 'Mach', 'TOC (NM)', 'TOD (NM)', 'Crucero (NM)', 'Asc. (kg)', 'Cru. (kg)', 'Des. (kg)', 'Total (kg)', '$t$ (h)'],
     'rlrrrrrrrrr', rows,
     'Consumo y tiempo de vuelo (DER 36R a THR 21) para dos altitudes y dos velocidades de crucero (\\texttt{VERTICAL-consumo.xlsx}), misma masa de referencia de crucero.',
-    'tab:consumo', font=r'\scriptsize', pos='H'))
+    'tab:consumo', pos='H'))
 c = {(i0(r['h_crucero_ft']), r['velocidad']): r for r in co}
 h1 = i0(co[0]['h_crucero_ft']); h2 = i0(co[2]['h_crucero_ft'])
 N.update(cHI=h1, cHII=h2, cMRCI=i0(c[(h1,'MRC')]['fuel_total_kg']), cLRCI=i0(c[(h1,'LRC')]['fuel_total_kg']),
@@ -282,7 +280,7 @@ rows = [[r['name'], f(r['d_NM'], 1), i0(r['h_ft']), i0(r['cas_kt']), lim(r['alt_
 write('tab_comprobacion', longtable(['Fijo', '$D$ (NM)', '$h$ perfil (ft)', 'IAS perfil (kt)', 'Alt mín (ft)', 'Alt máx (ft)', 'IAS máx (kt)', 'Cumple'],
     'lrrrrrrc', rows,
     'Comprobación del perfil vertical en los fijos de la ruta (\\texttt{VERTICAL-comprobacion.xlsx}): altitud e IAS interpoladas del perfil frente a los límites del estudio horizontal. ' + NO_LIMIT_TXT + '; en el en-ruta, -- en IAS máx = sin límite de IAS. Límites del en-ruta: sección~\\ref{sec:enr-pendiente}.',
-    'tab:chk', font=r'\scriptsize'))
+    'tab:chk'))
 def fix(n): return next(r for r in ck if r['name'] == n)
 nolim, fails = [r['name'] for r in ck if not has_limit(r)], [r['name'] for r in ck if r['ok'] != '1']
 N.update(chkN=len(ck), chkOK=sum(1 for r in ck if r['ok'] == '1'), chkNfail=len(fails), chkFail=', '.join(fails),
