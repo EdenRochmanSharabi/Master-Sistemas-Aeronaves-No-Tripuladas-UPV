@@ -531,7 +531,7 @@ La figura~\ref{fig:fases} muestra el perfil calculado junto con las altitudes m�
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{VERTICAL-perfil-fases.png}
-\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada + ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan, ni tampoco el máximo FL660 del en-ruta; por eso ZUKKO solo lleva su máxima. En el en-ruta, los mínimos son los de T257, las rutas UL144, UM978 y L609 y los espacios de ruta libre de cada tramo (sección~\ref{sec:enr-pendiente}); en PIKOG el perfil pasa por el mínimo de NICFRA (FL205). Cuando más de tres fijos quedan demasiado juntos para rotularlos por separado se nombran como grupo (NANDO--LASPO en el en-ruta).}
+\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada + ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan, ni tampoco el máximo FL660 del en-ruta; por eso ZUKKO solo lleva su máxima. En el en-ruta, los mínimos son los de T257, las rutas UL144, UM978 y L609 y los espacios de ruta libre de cada tramo (sección~\ref{sec:enr-pendiente}); en PIKOG el perfil pasa por el mínimo de NICFRA (FL205). Los recuadros A (NANDO--LASPO, con el ascenso hasta el TOC), B (PLH--SIT) y C (PIKOG--ZUKKO, con el TOD) del en-ruta y D (DER36R--MD047) de la salida se amplían en la fila de paneles pequeños; los fijos de esos tramos se rotulan solo en su ampliación.}
 \label{fig:fases}
 \end{figure}
 
@@ -670,10 +670,10 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Fichero PNG con la gráfica distancia/altitud mínima y máxima, con el nombre de cada fijo}
 {Dibuja las dos curvas con \m{plot\_fix\_limits} y exporta la figura con \m{exportgraphics} (figura invisible con tema claro, apta para ejecución por lotes).}
 
-\funcion{plot\_fix\_limits(d, amin, amax, names)}
-{\m{d} = distancias (NM); \m{amin}, \m{amax} = altitudes mínima y máxima (ft); \m{names} = cell array con los nombres de los fijos}
+\funcion{plot\_fix\_limits(d, amin, amax, names, onLines)}
+{\m{d} = distancias (NM); \m{amin}, \m{amax} = altitudes mínima y máxima (ft); \m{names} = cell array con los nombres de los fijos (vacío = marcador sin rótulo); \m{onLines} (opcional) = función que recibe \m{h} antes de rotular, p.~ej. para añadir la leyenda}
 {\m{h} = manejadores de las dos curvas, para la leyenda}
-{Dibuja sobre los ejes actuales la altitud mínima (verde) y máxima (roja) de cada fijo sin representar los valores «sin límite» que usan \m{apply\_chart\_limits} y los programas principales (mínimo 0~ft, máximo 40\,000~ft), y rotula cada fijo junto a su límite en un hueco libre que no cruce el perfil, las líneas de límites ni las de TOC/TOD, con una línea guía corta si se aleja del fijo; si más de tres fijos quedan demasiado juntos, los rotula como grupo («NANDO--LASPO»). La usan \m{plot\_vertical\_limits} y \m{plot\_vertical\_profile}.}
+{Dibuja sobre los ejes actuales la altitud mínima (verde) y máxima (roja) de cada fijo sin representar los valores «sin límite» que usan \m{apply\_chart\_limits} y los programas principales (mínimo 0~ft, máximo 40\,000~ft), y rotula cada fijo junto a su límite en un hueco libre que no cruce el perfil, las líneas de límites ni las de TOC/TOD, con una línea guía corta si se aleja del fijo; si más de tres fijos quedan demasiado juntos, los rotula como grupo («BG217--BG216» en la RNP Y 21). Las etiquetas de TOC/TOD que se saldrían de los ejes pasan al otro lado de su línea. La usan \m{plot\_vertical\_limits} y \m{plot\_vertical\_profile}.}
 
 \subsection*{A.3 Funciones del perfil vertical}
 
@@ -710,7 +710,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 \funcion{plot\_vertical\_profile(tr, F, R, dPhase, file1, file2)}
 {\m{tr} = traza (SI); \m{F} = fijos (d, alt\_min, alt\_max); \m{R} = resultados (\m{r\_toc}, \m{r\_tod}); \m{dPhase} = [distancia final de la SID, distancia final del en-ruta] (NM); \m{file1}, \m{file2} = ficheros PNG}
 {\m{file1}: perfil por fases con altitudes mínima/máxima; \m{file2}: altitud, velocidades, $T_r$ y VS de toda la ruta}
-{Dibuja tres paneles, uno por fase, con los límites de \m{plot\_fix\_limits}, el TOC y el TOD y una leyenda común debajo; y otra figura de cuatro paneles con el mismo eje de distancias: altitud, IAS/TAS/Mach, empuje relativo y velocidad vertical.}
+{Dibuja tres paneles, uno por fase, con los límites de \m{plot\_fix\_limits}, el TOC y el TOD y una leyenda común debajo, más una fila de ampliaciones (A: NANDO--LASPO, B: PLH--SIT, C: PIKOG--ZUKKO, D: DER36R--MD047) de los tramos con fijos muy próximos, enmarcados en los paneles principales; y otra figura de cuatro paneles con el mismo eje de distancias: altitud, IAS/TAS/Mach, empuje relativo y velocidad vertical.}
 
 \Needspace{14\baselineskip}
 \subsection*{A.4 Ficheros KML, mapas y cartas marcadas}
