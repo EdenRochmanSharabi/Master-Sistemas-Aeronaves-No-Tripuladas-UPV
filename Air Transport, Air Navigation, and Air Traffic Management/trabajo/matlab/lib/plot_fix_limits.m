@@ -1,7 +1,9 @@
-function h = plot_fix_limits(d, amin, amax, names)
+function h = plot_fix_limits(d, amin, amax, names, onLines)
 % Draws the minimum / maximum altitude of each fix on the current axes, sets
 % the y range and labels the fixes with vertical text clear of every line and
-% text already drawn. Fixes closer than a label width form a group whose
+% text already drawn; a fix with an empty name keeps its markers unlabelled.
+% onLines(h), if given, runs before the labels (e.g. to add the legend, which
+% shrinks the axes). Fixes closer than a label width form a group whose
 % labels alternate above / below, in order, with leader lines; a group of more
 % than MAX_NAMED fixes gets one label "FIRST–LAST" instead, laid flat when
 % no vertical spot is free. Call it after the profile, the TOC/TOD
@@ -11,17 +13,18 @@ function h = plot_fix_limits(d, amin, amax, names)
 % Output: h = [minimum line, maximum line] for the legend
 NO_MIN_FT = 0; NO_MAX_FT = 40000;
 Y_HEADROOM = 1.15; MAX_NAMED = 3;
-BOX_PAD = 1.25;                        % label length margin, also absorbs the legend shrinking the axes
+BOX_PAD = 1.25;                        % label length margin
 PITCH_PAD = 1.05;                      % spacing of side-by-side labels, in text heights
 GAP_FRAC = 0.05;                      % gap between a fix and its label, share of the y range
 amin(amin <= NO_MIN_FT) = NaN; amax(amax >= NO_MAX_FT) = NaN;
 h = [plot(d, amin, '-o',  'Color', [0 0.6 0],   'LineWidth', 1.5), ...
      plot(d, amax, '--s', 'Color', [0.85 0 0], 'LineWidth', 1.5)];
+if nargin > 4, onLines(h); end
 ax = gca; xlim(ax, xlim(ax));
 L = findobj(ax, 'Type', 'line');
 ylim(ax, [0, Y_HEADROOM*max([L.YData])]);
 xline_labels_to_text(ax);
-y = amax; y(isnan(y)) = amin(isnan(y)); k = find(~isnan(y));
+y = amax; y(isnan(y)) = amin(isnan(y)); k = find(~isnan(y(:)') & ~cellfun(@isempty, names(:)'));
 T = gobjects(size(k)); len = zeros(size(k)); pitch = 0;
 for j = 1:numel(k)
     T(j) = text(ax, d(k(j)), y(k(j)), names{k(j)}, 'FontSize', ax.FontSize, 'Rotation', 90, ...
@@ -162,13 +165,17 @@ end
 
 function xline_labels_to_text(ax)
 % Moves xline labels (TOC/TOD) to horizontal text at the top of the axes so
-% that the fix labels can avoid them.
+% that the fix labels can avoid them; a label that would leave the axes goes
+% to the other side of its line.
 for o = findall(ax, 'Type', 'constantline')'
     if isempty(o.Label), continue; end
     right = strcmp(o.LabelHorizontalAlignment, 'right');
     al = {'left', 'right'}; txt = {[o.Label ' '], [' ' o.Label]};
-    text(ax, o.Value, ax.YLim(2), txt{1 + right}, 'Units', 'data', 'FontWeight', 'bold', ...
-         'HorizontalAlignment', al{2 - right}, 'VerticalAlignment', 'top');
+    t = text(ax, o.Value, ax.YLim(2), txt{1 + right}, 'Units', 'data', 'FontWeight', 'bold', ...
+             'HorizontalAlignment', al{2 - right}, 'VerticalAlignment', 'top');
+    e = t.Extent; flip = e(1) < ax.XLim(1) || e(1) + e(3) > ax.XLim(2);
+    if flip, t.String = txt{2 - right}; t.HorizontalAlignment = al{1 + right}; end
+    fprintf(2, '%s [devlog] plot_fix_limits.xline label=%s flipped=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), o.Label, flip);
     o.Label = '';
 end
 end

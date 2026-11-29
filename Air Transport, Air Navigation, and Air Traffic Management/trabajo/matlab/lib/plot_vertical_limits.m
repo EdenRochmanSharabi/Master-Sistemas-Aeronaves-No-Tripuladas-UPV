@@ -6,8 +6,11 @@ f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 
            'DefaultAxesFontSize', FONT_PT, 'DefaultTextFontSize', FONT_PT);
 hold on; grid on;
 xlabel('Distancia (NM)'); ylabel('Altitud (ft)'); title(ttl);
-h = plot_fix_limits([wp.Total_dist] / 1852, [wp.alt_min], [wp.alt_max], {wp.name});
+plot_fix_limits([wp.Total_dist] / 1852, [wp.alt_min], [wp.alt_max], {wp.name}, @add_legend);
+exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
+end
+
+function add_legend(h)
 lg = legend(h, 'Altitud mínima', 'Altitud máxima', 'Location', 'southoutside', 'Orientation', 'horizontal');
 title(lg, 'Sin marca = sin límite en la carta', 'FontWeight', 'normal');
-exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 end
