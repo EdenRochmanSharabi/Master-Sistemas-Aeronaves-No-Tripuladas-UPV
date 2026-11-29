@@ -6,7 +6,10 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-11-29 · [tab_enr_sinviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_sinviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-11-29 · [todo.md](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/todo.md>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo
+- 2026-11-29 · [tab_vert_num.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_num.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-11-29 · [tab_vert_def.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_def.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-11-29 · [tab_consumo.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_consumo.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
 - 2026-11-29 · [tab_comprobacion.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_comprobacion.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
 - 2026-11-29 · [nums.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/nums.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
 - 2026-11-29 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
@@ -14,13 +17,10 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-11-29 · [gen_tablas.py](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/gen_tablas.py>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
 - 2026-11-29 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
 - 2026-11-29 · [VERTICAL-perfil-completo.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-completo.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [enroute-sinviento.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/enroute-sinviento.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
-- 2026-11-29 · [enroute-conviento.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/enroute-conviento.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
+- 2026-11-29 · [VERTICAL-MRC.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-MRC.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-29 · [VERTICAL-tramos.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/VERTICAL-tramos.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
+- 2026-11-29 · [VERTICAL-consumo.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/VERTICAL-consumo.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
 - 2026-11-29 · [VERTICAL-comprobacion.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/VERTICAL-comprobacion.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
-- 2026-11-29 · [enroute-sinviento.xlsx](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/enroute-sinviento.xlsx>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [enroute-mapa.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/enroute-mapa.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [enroute-conviento.xlsx](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/enroute-conviento.xlsx>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [VERTICAL-tramos.xlsx](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/VERTICAL-tramos.xlsx>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
 
 ## Asignaturas
 
