@@ -75,7 +75,7 @@ write('tab_enr_sinviento', longtable(
     ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Alt máx\\(ft)}', 'Derrota (°)', '$d$ (NM)', '$D$ (NM)',
      'Viento (°/kt)', 'GS (kt)', '$t$ (s)', '$t$ (h:m:s)'],
     'rlrrrrrrrrrrr', rows,
-    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín/máx: límites del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); -- desde IBREP: límite no verificado (sección~\\ref{sec:enr-pendiente}); $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt.',
+    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín/máx: límites del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); fuentes AIP de cada límite en la sección~\\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt.',
     'tab:enr0', font=r'\scriptsize'))
 
 rows = []
@@ -281,13 +281,13 @@ rows = [[r['name'], f(r['d_NM'], 1), i0(r['h_ft']), i0(r['cas_kt']), lim(r['alt_
          lim(r['ias_max'], 'ias_max'), ('sí' if r['ok'] == '1' else r'\textbf{NO}') if has_limit(r) else '--'] for r in ck]
 write('tab_comprobacion', longtable(['Fijo', '$D$ (NM)', '$h$ perfil (ft)', 'IAS perfil (kt)', 'Alt mín (ft)', 'Alt máx (ft)', 'IAS máx (kt)', 'Cumple'],
     'lrrrrrrc', rows,
-    'Comprobación del perfil vertical en los fijos de la ruta (\\texttt{VERTICAL-comprobacion.xlsx}): altitud e IAS interpoladas del perfil frente a los límites del estudio horizontal. ' + NO_LIMIT_TXT + '; en el en-ruta, -- en IAS máx = sin límite de IAS, y en IBREP--PIKOG, sin límite verificado (sección~\\ref{sec:enr-pendiente}), por lo que no hay nada que comprobar.',
+    'Comprobación del perfil vertical en los fijos de la ruta (\\texttt{VERTICAL-comprobacion.xlsx}): altitud e IAS interpoladas del perfil frente a los límites del estudio horizontal. ' + NO_LIMIT_TXT + '; en el en-ruta, -- en IAS máx = sin límite de IAS. Límites del en-ruta: sección~\\ref{sec:enr-pendiente}.',
     'tab:chk', font=r'\scriptsize'))
 def fix(n): return next(r for r in ck if r['name'] == n)
-nolim = [r['name'] for r in ck if not has_limit(r)]
-N.update(chkN=len(ck), chkOK=sum(1 for r in ck if r['ok'] == '1'),
-         chkNlim=len(ck) - len(nolim), chkOKlim=sum(1 for r in ck if r['ok'] == '1' and has_limit(r)),
-         chkNnolim=len(nolim), chkNolimFirst=nolim[0], chkNolimLast=nolim[-1],
+nolim, fails = [r['name'] for r in ck if not has_limit(r)], [r['name'] for r in ck if r['ok'] != '1']
+N.update(chkN=len(ck), chkOK=sum(1 for r in ck if r['ok'] == '1'), chkNfail=len(fails), chkFail=', '.join(fails),
+         chkNlim=len(ck) - len(nolim), chkOKlim=sum(1 for r in ck if r['ok'] == '1' and has_limit(r)), chkNnolim=len(nolim),
+         chkPIKOGmin=i0(fix('PIKOG')['alt_min']), chkPIKOGdef=i0(num(fix('PIKOG')['alt_min']) - num(fix('PIKOG')['h_ft'])),
          chkZukkoH=i0(fix('ZUKKO')['h_ft']), chkZukkoIAS=i0(fix('ZUKKO')['cas_kt']),
          chkMDVIIIIIIV=i0(fix('MD824')['h_ft']), chkMDVIIIIIIVmin=i0(fix('MD824')['alt_min']),
          chkNANDO=i0(fix('NANDO')['h_ft']), chkFENXE=i0(fix('FENXE')['h_ft']), chkMABUX=i0(fix('MABUX')['h_ft']),
