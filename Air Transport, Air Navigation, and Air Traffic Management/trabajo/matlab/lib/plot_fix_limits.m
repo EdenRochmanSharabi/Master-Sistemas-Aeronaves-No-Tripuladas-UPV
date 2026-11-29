@@ -5,8 +5,9 @@ function h = plot_fix_limits(d, amin, amax, names, onLines)
 % onLines(h), if given, runs before the labels (e.g. to add the legend, which
 % shrinks the axes). Fixes closer than a label width form a group whose
 % labels alternate above / below, in order, with leader lines; a group of more
-% than MAX_NAMED fixes gets one label "FIRST–LAST" instead, laid flat when
-% no vertical spot is free. Call it after the profile, the TOC/TOD
+% than MAX_NAMED fixes gets one label "FIRST–LAST" instead. A single label is
+% laid flat when no vertical spot is free. No leader crosses a line, so each
+% label stays on its fix's side of the profile. Call it after the profile, the TOC/TOD
 % xlines and xlim. Chart "no limit" values (minimum 0 ft; maximum 40000 ft or
 % more, e.g. en-route FL660) are not drawn and do not stretch the axis.
 % Input:  d (NM), amin, amax (ft), names (cell array of fix names)
@@ -35,19 +36,19 @@ gap = GAP_FRAC*diff(ylim(ax));
 [c, grp] = spread(d(k), pitch/2);
 nLead = 0; nMiss = 0; nMerged = 0; done = false(size(k));
 for g = unique(grp)
-    inGrp = grp == g; m = inGrp; xs = d(k(m)); p = pitch;
+    inGrp = grp == g; m = inGrp; xs = d(k(m)); ys = y(k(m)); p = pitch;
     if nnz(m) > MAX_NAMED
         [m, c, len, p] = merge_group(T, m, c, len, BOX_PAD, PITCH_PAD);
-        nMerged = nMerged + 1; xs = c(m);
+        nMerged = nMerged + 1; xs = c(m); ys = interp1(d(k(inGrp)), y(k(inGrp)), xs);
     end
-    [box, ok] = place_group(ax, T(~done), d(k(inGrp)), y(k(inGrp)), c(m), p, len(m), gap);
-    if ~ok && nnz(m) == 1 && nnz(inGrp) > 1
+    [box, ok] = place_group(ax, T(~done), xs, ys, y(k(inGrp)), c(m), p, len(m), gap);
+    if ~ok && nnz(m) == 1
         T(m).Rotation = 0; e = T(m).Extent; len(m) = BOX_PAD*e(4); p = PITCH_PAD*e(3);
-        [box, ok] = place_group(ax, T(~done), d(k(inGrp)), y(k(inGrp)), c(m), p, len(m), gap);
+        [box, ok] = place_group(ax, T(~done), xs, ys, y(k(inGrp)), c(m), p, len(m), gap);
         fprintf(2, '%s [devlog] plot_fix_limits.flat name=%s ok=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), T(m).String, ok);
     end
     nMiss = nMiss + ~ok; done(inGrp) = true;
-    nLead = nLead + draw_group(ax, T(m), xs, y(k(m)), box, p);
+    nLead = nLead + draw_group(ax, T(m), xs, ys, box, p);
 end
 fprintf(2, '%s [devlog] plot_fix_limits.labels n=%d groups=%d merged=%d leaders=%d no_free_spot=%d\n', ...
         char(datetime('now', 'Format', 'HH:mm:ss')), numel(k), numel(unique(grp)), nMerged, nLead, nMiss);
@@ -77,10 +78,10 @@ while moved
 end
 end
 
-function [box, ok] = place_group(ax, self, x, y, c, p, len, gap)
+function [box, ok] = place_group(ax, self, x, y, yGrp, c, p, len, gap)
 % Boxes [x1 x2 y1 y2] (one row per label) for the first free spot of the
-% group: labels alternate above / below its fixes, shifted sideways and then
-% away from them.
+% group: labels alternate above / below its fixes (altitudes yGrp), shifted
+% sideways and then away from them; the leader of label i starts at x(i), y(i).
 MAX_SHIFT = 4;                         % largest sideways shift tried, in label widths (half steps)
 MAX_LEVELS = 10;                       % steps of one gap away from the fixes
 xl = ax.XLim; yl = ax.YLim;
@@ -88,23 +89,25 @@ xl = ax.XLim; yl = ax.YLim;
 shifts = [0, reshape([-1; 1]*(0.5:0.5:MAX_SHIFT), 1, [])]*p;
 n = numel(c); alt = mod(0:n - 1, 2)' == 1; one = true(n, 1);
 sides = {alt, ~alt, ~one, one};        % below flags: alternating, then all on one side
-cx = {c(:), c(:), mean(c) + ((1:n)' - (n + 1)/2)*p, mean(c) + ((1:n)' - (n + 1)/2)*p};
+cx = {c(:), c(:), mean(c) + ((1:n)' - (n + 1)/2)*p, mean(c) + ((1:n)' - (n + 1)/2)*p}; nCross = 0;
 for lev = 0:MAX_LEVELS
     for s = shifts
         for v = 1:numel(sides)
             below = sides{v};
-            top = min(y) - gap*(1 + lev); bot = max(y) + gap*(1 + lev);
+            top = min(yGrp) - gap*(1 + lev); bot = max(yGrp) + gap*(1 + lev);
             y12 = [bot + 0*len(:), bot + len(:)];
             y12(below,:) = [top - len(below)', top + 0*len(below)'];
             box = [cx{v} + s - p/2, cx{v} + s + p/2, y12];
             if any(box(:,1) < xl(1) | box(:,2) > xl(2) | box(:,3) < yl(1) | box(:,4) > yl(2)), continue; end
             if any(arrayfun(@(i) boxes_overlap(B, box(i,:)) || segments_hit_box(X, Y, box(i,:)), 1:numel(c))), continue; end
             if any(arrayfun(@(i) leader_hits_text(leader(x(i), y(i), box(i,:)), B), 1:numel(c))), continue; end
+            if any(arrayfun(@(i) leader_crosses(leader(x(i), y(i), box(i,:)), X, Y), 1:numel(c))), nCross = nCross + 1; continue; end
             ok = true; return;
         end
     end
 end
-ok = false; top = min(y) - gap; box = [c(:) - p/2, c(:) + p/2, top - len(:), repmat(top, numel(len), 1)];
+fprintf(2, '%s [devlog] plot_fix_limits.place_group.miss x=%.1f crossed=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), x(1), nCross);
+ok = false; top = min(yGrp) - gap; box = [c(:) - p/2, c(:) + p/2, top - len(:), repmat(top, numel(len), 1)];
 end
 
 function n = draw_group(ax, T, x, y, box, p)
@@ -149,6 +152,17 @@ end
 
 function hit = leader_hits_text(s, B)
 hit = any(arrayfun(@(k) segments_hit_box(s(:,1)', s(:,2)', B(k,:)), 1:size(B, 1)));
+end
+
+function hit = leader_crosses(s, X, Y)
+% True when the leader s crosses the polyline X, Y away from its fix, which
+% lies on its own limit lines; keeps each label on the fix's side of them.
+FIX_T = 1e-6;
+xa = X(1:end-1); dx = X(2:end) - xa; ya = Y(1:end-1); dy = Y(2:end) - ya;
+r = diff(s); qx = xa - s(1,1); qy = ya - s(1,2);
+den = r(1)*dy - r(2)*dx;
+t = (qx.*dy - qy.*dx)./den; u = (qx*r(2) - qy*r(1))./den;
+hit = any(den ~= 0 & t > FIX_T & t <= 1 & u >= 0 & u <= 1);
 end
 
 function hit = segments_hit_box(X, Y, r)

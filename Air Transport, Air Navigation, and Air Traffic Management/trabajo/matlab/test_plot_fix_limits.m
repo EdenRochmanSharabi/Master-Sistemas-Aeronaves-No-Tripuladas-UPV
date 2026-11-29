@@ -3,7 +3,8 @@
 % three close fixes gets one "FIRST–LAST" label, uncrossed by the TOC; FL660 maxima are hidden and
 % do not stretch the y axis. A fix with an empty name keeps its marker
 % unlabelled; the legend added by onLines is in place before the labels; an
-% xline label that would leave the axes goes to the other side.
+% xline label that would leave the axes goes to the other side. In a SID-like
+% climb, no leader line crosses the profile.
 % Run: matlab -batch "cd matlab; test_plot_fix_limits"
 addpath(fullfile(fileparts(mfilename('fullpath')), 'lib'));
 d = [90 128 147 160 164 179 225 270 600];
@@ -33,5 +34,24 @@ for i = 1:size(B, 1)
     xs = linspace(B(i,1), B(i,2), 50); ys = interp1(prof.XData, prof.YData, xs);
     assert(~any(ys >= B(i,3) & ys <= B(i,4)), 'profile crosses label %s', T(i).String);
     assert(ismember(strtrim(T(i).String), {'TOC'}) || ~(B(i,1) < 147 && B(i,2) > 147), 'TOC crosses label %s', T(i).String);
+end
+close(f);
+
+f = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 6.7 1.8], 'DefaultAxesFontSize', 8); hold on;
+prof = plot([0 5 7 17 18 41 50 93], [2000 5000 5400 11000 11300 20700 21800 29500], 'b-', 'LineWidth', 1.6);
+xlim([-2 95]);
+plot_fix_limits([0 1.5 3.9 16.5 21.6 41 62.6 93], [2000 2500 3300 7500 9200 15500 15500 15500], ...
+                66000*ones(1, 8), {'','','','MD048','MD049','MD824','MD922','NANDO'});
+T = findall(gca, 'Type', 'text'); E = reshape([T.Extent], 4, [])';
+assert(all(E(:,2) >= 0 & E(:,2) + E(:,4) <= max(ylim)), 'every label must stay inside the y range');
+P = [prof.XData; prof.YData];
+for o = findall(gca, 'Type', 'line', 'LineWidth', 0.5)'
+    s = [o.XData; o.YData];
+    for i = 1:size(P, 2) - 1
+        A = [s(:,2) - s(:,1), P(:,i) - P(:,i+1)];
+        if abs(det(A)) < eps, continue; end
+        tu = A \ (P(:,i) - s(:,1));
+        assert(~all(tu > 1e-6 & tu <= 1), 'a leader crosses the profile at x = %.1f', s(1,1));
+    end
 end
 close(f); fprintf('test_plot_fix_limits: OK (%d labels)\n', size(B, 1));
