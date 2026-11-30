@@ -4,8 +4,8 @@
 <name>LLBG ILS 21 aproximacion</name>
 <Style id="inline0">
 	<LineStyle>
-		<color>88333333</color>
-		<width>1</width>
+		<color>ff00ff00</color>
+		<width>3</width>
 	</LineStyle>
 	<IconStyle>
 		<scale>1</scale>
@@ -18,8 +18,8 @@
 </Style>
 <Style id="inline1">
 	<LineStyle>
-		<color>88333333</color>
-		<width>1</width>
+		<color>ff00ff00</color>
+		<width>3</width>
 	</LineStyle>
 	<IconStyle>
 		<scale>0.5</scale>
@@ -35,13 +35,13 @@
 	<styleUrl>#inline0</styleUrl>
 	<MultiGeometry>
 		<Point>
-			<altitudeMode>absolute</altitudeMode>
+			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>34.990100,32.157044,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
 			<tessellate>1</tessellate>
-			<altitudeMode>absolute</altitudeMode>
+			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
 			35.051806,32.252167,0.000000 
 			34.990000,32.156944,0.000000 
@@ -54,36 +54,36 @@
 <Placemark>
 	<name>TOPPU</name>
 	<description>TF 209.0T (min 4000); then ATC / comm failure: direct GALGA</description>
-	<styleUrl>inline1</styleUrl>
+	<styleUrl>#inline1</styleUrl>
 	<Point>
-		<altitudeMode>absolute</altitudeMode>
+		<altitudeMode>clampToGround</altitudeMode>
 		<coordinates>35.051806,32.252167,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>GALGA</name>
 	<description>IF ILS 21 (min 2600)</description>
-	<styleUrl>inline1</styleUrl>
+	<styleUrl>#inline1</styleUrl>
 	<Point>
-		<altitudeMode>absolute</altitudeMode>
+		<altitudeMode>clampToGround</altitudeMode>
 		<coordinates>34.990000,32.156944,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>BG074</name>
 	<description>FAP ILS 21 (7.4 DME BN)</description>
-	<styleUrl>inline1</styleUrl>
+	<styleUrl>#inline1</styleUrl>
 	<Point>
-		<altitudeMode>absolute</altitudeMode>
+		<altitudeMode>clampToGround</altitudeMode>
 		<coordinates>34.970542,32.126892,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>THR21</name>
 	<description>RWY 21 threshold</description>
-	<styleUrl>inline1</styleUrl>
+	<styleUrl>#inline1</styleUrl>
 	<Point>
-		<altitudeMode>absolute</altitudeMode>
+		<altitudeMode>clampToGround</altitudeMode>
 		<coordinates>34.900225,32.018125,0.000000 </coordinates>
 	</Point>
 </Placemark>
