@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-11-29 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-11-29 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [test_plot_fix_limits.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/test_plot_fix_limits.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab
-- 2026-11-29 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [plot_fix_limits.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/lib/plot_fix_limits.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/lib
-- 2026-11-29 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-11-29 · [SID-NANDO3R-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/SID-NANDO3R-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [LLEGADA-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/LLEGADA-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [APR-RNPY21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-RNPY21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [APR-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-11-29 · [SID-NANDO3R-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/SID-NANDO3R-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [LLEGADA-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/LLEGADA-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [APR-RNPY21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/APR-RNPY21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [APR-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/APR-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
-- 2026-11-29 · [plot_vertical_profile.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/lib/plot_vertical_profile.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/lib
+- 2026-11-30 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-11-30 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-11-30 · [ge-sid-nando3r.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-sid-nando3r.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-ruta-completa.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-completa.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-ruta-B.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-B.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-ruta-A.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-A.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-rnpy21.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-rnpy21.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-llegada-ils21.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-llegada-ils21.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-frustrada-ils21.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-frustrada-ils21.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [ge-enroute-3d.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-enroute-3d.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-11-30 · [enroute-sinviento.kml](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/enroute-sinviento.kml>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
+- 2026-11-30 · [enroute-conviento.kml](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/enroute-conviento.kml>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
+- 2026-11-30 · [SID-NANDO3R.kml](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/SID-NANDO3R.kml>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
+- 2026-11-30 · [LEMD-LLBG-llegada.kml](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/LEMD-LLBG-llegada.kml>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
+- 2026-11-30 · [LEMD-LLBG-frustrada-ILS21.kml](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/LEMD-LLBG-frustrada-ILS21.kml>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
 
 ## Asignaturas
 
