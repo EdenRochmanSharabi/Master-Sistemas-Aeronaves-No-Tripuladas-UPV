@@ -2,7 +2,7 @@
 """Tablas LaTeX (tablas/*.tex) y macros (tablas/nums.tex) a partir de csv/ (volcado de matlab/out/*.xlsx)."""
 import csv, math, os, re, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); UNIT_TIE = re.compile(r'(\d) (ft|kt|NM|kg|min)\b')
 CSV = os.path.join(HERE, 'csv'); OUT = os.path.join(HERE, 'tablas')
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(HERE, 'descripciones_es.csv'), newline='', encoding='utf-8') as fh:
@@ -41,11 +41,11 @@ def tex(s):
     return s.replace('→', r'$\rightarrow$').replace('≤', r'$\le$')
 
 def write(name, body):
-    with open(os.path.join(OUT, name + '.tex'), 'w', encoding='utf-8') as fh: fh.write(body)
+    with open(os.path.join(OUT, name + '.tex'), 'w', encoding='utf-8') as fh: fh.write(UNIT_TIE.sub(r'\1~\2', body))
 
 def longtable(cols, align, rows, caption, label, font=r'\footnotesize', sep='2.8pt'):
     n = len(cols); head = ' & '.join(cols) + r'\\'
-    s = [r'\begingroup' + font + r'\setlength{\tabcolsep}{' + sep + '}', r'\begin{longtable}{' + align + '}',
+    s = [r'\par\Needspace{12\baselineskip}\begingroup' + font + r'\setlength{\tabcolsep}{' + sep + '}', r'\begin{longtable}{' + align + '}',
          r'\caption{' + caption + r'}\label{' + label + r'}\\', r'\toprule', head, r'\midrule', r'\endfirsthead',
          r'\multicolumn{%d}{l}{\small\itshape (continuación)}\\' % n, r'\toprule', head, r'\midrule', r'\endhead',
          r'\midrule', r'\multicolumn{%d}{r}{\small\itshape continúa}\\' % n, r'\endfoot',
@@ -173,7 +173,7 @@ def proc_table(name, label, caption, distcol, pend=True):
             r'\makecell{Derrota\\(°)}', r'\makecell{$d$\\(NM)}', r'\makecell{$D$\\(NM)}' if pend else r'\makecell{$D_{\mathrm{rest}}$\\(NM)}']
     al = 'rlrrrrrrrr'
     if pend: cols.append(r'\makecell{Pend.\\(\%)}'); al += 'r'
-    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{3.5cm}'
+    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{%s}' % ('4.0cm' if pend else '5.1cm')
     return longtable(cols, al, rows, caption, label, sep='2.2pt')
 
 write('tab_sid', proc_table('SID-NANDO3R', 'tab:sid',
@@ -227,7 +227,7 @@ for r in tr:
                  i0(r['vs_med_fpm']), f(r['FPA_deg'], 2), f(r['Tr_med_pct'], 1), f(r['dist_NM'], 1), f(r['t_min'], 1), i0(r['fuel_kg']), i0(r['masa_fin_kg'])])
 foot = ' '.join(r'$^{%s}$\,%s.' % ('abc'[v-1], tex(es(k))) for k, v in notes.items())
 write('tab_vert_num', longtable(['Tramo', '$h_f$ (ft)', r'\makecell{IAS$_f$\\(kt)}', r'\makecell{TAS$_f$\\(kt)}', '$M_f$', 'VS (fpm)', 'FPA (°)', '$T_r$ (\\%)', '$d$ (NM)', '$t$ (min)', 'Comb. (kg)', '$m_f$ (kg)'],
-    'lrrrrrrrrrrr', rows,
+    r'lrrr@{\hspace{4\tabcolsep}}rrrrrrrr', rows,
     'Parámetros de cada tramo (\\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de %s~ft, %s~kt IAS y %s~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\\max}$, distancia, duración, combustible y masa final. ' % (i0(tr[0]['h_ini_ft']), i0(tr[0]['cas_ini_kt']), i0(tr[0]['tas_ini_kt'])) + foot,
     'tab:vnum'))
 

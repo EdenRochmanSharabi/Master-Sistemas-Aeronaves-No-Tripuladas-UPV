@@ -1,20 +1,21 @@
 patron,reemplazo
-^End of RWY (\w+),Extremo de la pista \1
-"^CA leg (\d+) to (\d+) ft \(position computed, see below\)","Tramo CA \1° hasta \2 ft (posición calculada, véase el texto)"
-end of (\S+) min gradient,fin de la pendiente mínima del \1
+^End of RWY (\w+),Extremo de pista \1
+"^CA leg (\d+) to (\d+) ft \(position computed, see below\)","CA \1° hasta \2 ft (posición calculada)"
+end of (\S+) min gradient,fin pend. mín. \1
 fly-over,sobrevuelo
 "^IF, ERREZ1A start","IF, inicio de la ERREZ1A"
-"^RF arc aux, brg (\d+) from centre","Auxiliar del arco RF, marcación \1°"
-"^Left turn aux, brg (\d+) from centre","Auxiliar del viraje, marcación \1°"
-"^End of left turn, DF (\w+)","Fin del viraje a la izquierda, DF a \1"
-"^CA (\d+)M to (\d+) ft \(([\d.]+) %\), turn LEFT","CA \1°M hasta \2 ft (\3 %), viraje a la izquierda"
-left turn,viraje a la izquierda
-right turn,viraje a la derecha
-then ATC / comm failure: direct (\w+),luego ATC (fallo de com.: directo a \1)
+"^RF arc aux, brg (\d+) from centre","Aux. arco RF, \1°"
+"^Left turn aux, brg (\d+) from centre","Aux. viraje, \1°"
+"^End of left turn, DF (\w+)","Fin del viraje izq., DF a \1"
+"^CA (\d+)M to (\d+) ft \(([\d.]+) %\), turn LEFT","CA \1°M hasta \2 ft (\3 %), viraje izq."
+left turn,viraje izq.
+right turn,viraje der.
+then ATC / comm failure: direct (\w+),luego ATC (fallo com.: DCT \1)
 ^RWY (\w+) threshold,Umbral de la pista \1
-"link from (\w+) by ATC, assumed","enlace desde \1 por ATC, supuesto"
-"RF arc r=([\d.]+) NM, right","arco RF de radio \1 NM, a la derecha"
-missed approach,aproximación frustrada
+"link from (\w+) by ATC, assumed","enlace ATC desde \1, supuesto"
+"RF arc r=([\d.]+) NM, right","arco RF der., r = \1 NM"
+missed approach,aprox. frustrada
+hold at (\d+),espera a \1 ft
 \bhold\b,espera
 \bmax\b,máx.
 \bmin\b,mín.
@@ -26,6 +27,11 @@ missed approach,aproximación frustrada
 ^approach$,aproximación
 ^landing$,aterrizaje
 \(límite de la carta en el segmento intermedio\),"(máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)"
+\bV2\+20\b,V$\\sb{2}$+20
+\bVapp\b,$V\\sb{app}$
+\bVat\b,$V\\sb{at}$
+\bTr\b,$T\\sb{r}$
+\bflaps\b,flap
 (\d)\.(\d),"\1,\2"
 frenos aerodinámicos,aerofrenos
 "(\d) ?%","\1\,%"

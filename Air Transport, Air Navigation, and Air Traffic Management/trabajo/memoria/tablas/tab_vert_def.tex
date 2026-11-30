@@ -1,4 +1,4 @@
-\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
+\par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{longtable}{ll>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.0cm}}
 \caption{Definición de los tramos del perfil vertical (\texttt{VERTICAL-tramos.xlsx}): tipo (SPD/PTH), segundo grado de libertad (subtipo), variables conocidas e incógnitas y configuración aerodinámica BADA~\cite{bada_manual}.}\label{tab:vdef}\\
 \toprule
@@ -15,28 +15,28 @@ Tramo & Tipo & Subtipo & Conocidas & Incógnitas & Config. & Descripción\\
 \endfoot
 \bottomrule
 \endlastfoot
-C1 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & despegue & Ascenso inicial a V2+20 = 172 kt, empuje de despegue, flaps TO\\
-C2 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & ascenso inicial & V2+20 con empuje de ascenso (reducción por ruido), flaps 1\\
-C3.1 & SPD & Tr fijo + ESF & Tr, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 172 $\rightarrow$ 220 kt IAS a empuje de ascenso (ESF 0,3)\\
-C3.2 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 220 kt (límite de velocidad hasta MD048)\\
-C3.3 & SPD & Tr fijo + ESF & Tr, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 220 $\rightarrow$ 240 kt IAS a empuje de ascenso (ESF 0,3)\\
-C3.4 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 240 kt (límite de velocidad hasta MD824)\\
-C3.5 & SPD & Tr fijo + ESF & Tr, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 240 $\rightarrow$ 290 kt IAS a empuje de ascenso (ESF 0,3)\\
-C4 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 290 kt hasta la altitud de cruce\\
-C5 & SPD & Tr fijo & IAS o Mach, Tr & VS (ROCD), FPA & ascenso & Ascenso a Mach constante 0,78 hasta la altitud de crucero\\
-K1 & PTH & Tr fijo & FPA, Tr & dV/dt & crucero & Deceleración en nivel M0,78 $\rightarrow$ M0,752 (MRC), ralentí\\
-K2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & crucero & Crucero a 34\,982 ft y Mach 0,752 constante (MRC) hasta el K3 / TOD\\
-K3 & PTH & Tr fijo & FPA, Tr & dV/dt & crucero & Aceleración en nivel M0,752 $\rightarrow$ M0,78 de descenso\\
-D4.1 & SPD & Tr ralentí & IAS o Mach, Tr = ralentí (BADA) & VS (ROD), FPA & descenso & Descenso en ralentí a Mach constante 0,78 hasta la altitud de cruce\\
-D4.2 & SPD & Tr ralentí & IAS o Mach, Tr = ralentí (BADA) & VS (ROD), FPA & descenso & Descenso en ralentí a IAS constante 280 kt hasta PIKOG (20\,500 ft)\\
-D4.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & PTH PIKOG $\rightarrow$ ZUKKO por la L609 a IAS constante 280 kt (ZUKKO máx. 13\,000 ft)\\
-D3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & PTH decelerando 280 $\rightarrow$ 250 kt hasta KONFO (11\,000 ft, ventana 10\,000--11\,000 ft)\\
-D2.1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & PTH KONFO $\rightarrow$ ERREZ (@9\,000 ft)\\
-D2.2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & tramo plano a 9\,000 ft ERREZ--IVONA--RAPIV--ALIQA--LEGOH\\
-D2.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & PTH LEGOH $\rightarrow$ ANOZA (mín. 5\,000 ft)\\
-D2.4 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & descenso & PTH ANOZA $\rightarrow$ TOPPU (mín. 4\,000 ft)\\
-D2.5 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & aproximación & PTH TOPPU $\rightarrow$ GALGA (IF, 2\,600 ft), IAS $\le$ 185 kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA), flaps 15\\
-D2.6 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & aproximación & segmento intermedio a 2\,600 ft hasta el FAP, deceleración a Vapp = Vat + 5 kt\\
-D1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & Tr & aterrizaje & senda ILS 3° hasta el umbral (183 ft), deceleración Vapp $\rightarrow$ Vat, flaps 30\\
+C1 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & Ascenso inicial a V$\sb{2}$+20 = 172~kt, empuje de despegue, flap TO\\
+C2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso inicial & V$\sb{2}$+20 con empuje de ascenso (reducción por ruido), flap 1\\
+C3.1 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 172 $\rightarrow$ 220~kt IAS a empuje de ascenso (ESF 0,3)\\
+C3.2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 220~kt (límite de velocidad hasta MD048)\\
+C3.3 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 220 $\rightarrow$ 240~kt IAS a empuje de ascenso (ESF 0,3)\\
+C3.4 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 240~kt (límite de velocidad hasta MD824)\\
+C3.5 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 240 $\rightarrow$ 290~kt IAS a empuje de ascenso (ESF 0,3)\\
+C4 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 290~kt hasta la altitud de cruce\\
+C5 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a Mach constante 0,78 hasta la altitud de crucero\\
+K1 & PTH & $T\sb{r}$ fijo & FPA, $T\sb{r}$ & dV/dt & crucero & Deceleración en nivel M0,78 $\rightarrow$ M0,752 (MRC), ralentí\\
+K2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & crucero & Crucero a 34\,982~ft y Mach 0,752 constante (MRC) hasta el K3 / TOD\\
+K3 & PTH & $T\sb{r}$ fijo & FPA, $T\sb{r}$ & dV/dt & crucero & Aceleración en nivel M0,752 $\rightarrow$ M0,78 de descenso\\
+D4.1 & SPD & $T\sb{r}$ ralentí & IAS o Mach, $T\sb{r}$ = ralentí (BADA) & VS (ROD), FPA & descenso & Descenso en ralentí a Mach constante 0,78 hasta la altitud de cruce\\
+D4.2 & SPD & $T\sb{r}$ ralentí & IAS o Mach, $T\sb{r}$ = ralentí (BADA) & VS (ROD), FPA & descenso & Descenso en ralentí a IAS constante 280~kt hasta PIKOG (20\,500~ft)\\
+D4.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH PIKOG $\rightarrow$ ZUKKO por la L609 a IAS constante 280~kt (ZUKKO máx. 13\,000~ft)\\
+D3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH decelerando 280 $\rightarrow$ 250~kt hasta KONFO (11\,000~ft, ventana 10\,000--11\,000~ft)\\
+D2.1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH KONFO $\rightarrow$ ERREZ (@9\,000~ft)\\
+D2.2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & tramo plano a 9\,000~ft ERREZ--IVONA--RAPIV--ALIQA--LEGOH\\
+D2.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH LEGOH $\rightarrow$ ANOZA (mín. 5\,000~ft)\\
+D2.4 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH ANOZA $\rightarrow$ TOPPU (mín. 4\,000~ft)\\
+D2.5 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & PTH TOPPU $\rightarrow$ GALGA (IF, 2\,600~ft), IAS $\le$ 185~kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA), flap 15\\
+D2.6 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & segmento intermedio a 2\,600~ft hasta el FAP, deceleración a $V\sb{app}$ = $V\sb{at}$ + 5~kt\\
+D1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aterrizaje & senda ILS 3° hasta el umbral (183~ft), deceleración $V\sb{app}$ $\rightarrow$ $V\sb{at}$, flap 30\\
 \end{longtable}
 \endgroup

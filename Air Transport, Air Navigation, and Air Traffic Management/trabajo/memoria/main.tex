@@ -23,6 +23,10 @@
 \renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
 \makeatletter\setlength{\@fptop}{0pt}\makeatother
 \setlist{nosep}
+% Títulos de párrafo: mismo espacio antes que un párrafo normal (parskip ya separa)
+% raggedbottom + premio a cortar antes de un título dejaba páginas a medio llenar
+\makeatletter\@secpenalty=0\makeatother
+\makeatletter\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.5\baselineskip \@plus 2pt}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small TNyCA -- Ruta LEMD 36R $\rightarrow$ LLBG 21 (B738)}\fancyhead[R]{\small Eden Rochman Sharabi}
 \fancyfoot[C]{\thepage}
@@ -34,17 +38,19 @@
 % Columnas p/X en bandera (sin huecos de justificación)
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-% Formato del apendice B del enunciado; longtable: corta entre filas
-\newcommand{\funcion}[4]{\par\Needspace{8\baselineskip}\begingroup\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
-\setlength{\LTpre}{2mm}\setlength{\LTpost}{3mm}%
-\begin{longtable}{@{}>{\bfseries\raggedright\arraybackslash}p{3.3cm}L{\dimexpr\linewidth-3.3cm-2\tabcolsep\relax}@{}}\toprule
-Función: & \texttt{#1}\\* \midrule
+% Formato del apendice B del enunciado; minipage: la ficha nunca se parte entre páginas
+\newcommand{\funcion}[4]{\par\addvspace{2mm}{\parfillskip=0pt\noindent\begin{minipage}{\linewidth}%
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{3.3cm}L{\dimexpr\linewidth-3.3cm-2\tabcolsep\relax}@{}}\toprule
+Función: & \texttt{#1}\\ \midrule
 Parámetros de entrada: & #2\\ \midrule
 Parámetros de salida: & #3\\ \midrule
 Funcionamiento: & #4\\ \bottomrule
-\end{longtable}\addtocounter{table}{-1}\endgroup}
+\end{tabular}\end{minipage}\par}\addvspace{3mm}}
 % Nombres de código: se permite cortar la línea tras «_»
 \DeclareRobustCommand{\m}[1]{{\ttfamily\def\_{\textunderscore\penalty100\relax}#1}}
+% Cadena de código entre apóstrofos rectos
+\newcommand{\q}[1]{\m{\textquotesingle#1\textquotesingle}}
+\babelhyphenation[spanish]{Disponible}
 
 \begin{document}
 
@@ -102,24 +108,16 @@ DST & LLBG & 21 & Tel Aviv -- Ben Gurión, pista 21\\ \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Ruta.} LEMD--LLBG es una ruta internacional de medio radio: \sbDist~NM según el plan SimBrief~\cite{simbrief} y \vTotalD~NM del DER 36R al umbral de la 21 según el cálculo de esta memoria. Por esa distancia basta un avión de pasillo único de medio alcance. La ruta atraviesa ocho FIR (Madrid, Barcelona, Marseille, Roma, Malta, Atenas, Nicosia y Tel Aviv) y el espacio aéreo de seis Estados con ruta libre (España, Francia, Italia, Malta, Grecia y Chipre), lo que obliga a trabajar con la documentación de ruta libre además de las rutas ATS. Los dos aeródromos disponen de procedimientos RNAV de cierta complejidad. En LEMD se ha elegido la SID NANDO3R (en lugar de la PINAR4R del ejemplo del curso). En LLBG se ha elegido la transición ERREZ1A, que tiene carta propia de transiciones a la aproximación, la aproximación de precisión ILS RWY 21 y la de no precisión RNP~Y RWY~21, cuyo recorrido lateral es distinto del de la ILS (fijos VATAT/NAMIM y un tramo RF). Se descartó la LOC~21 como aproximación de no precisión porque comparte el recorrido lateral de la ILS~21.
+\paragraph{Ruta.} LEMD--LLBG es una ruta internacional de medio radio: \sbDist~NM según el plan SimBrief~\cite{simbrief} y \vTotalD~NM del DER 36R al umbral de la 21 según el cálculo de esta memoria. Por esa distancia basta un avión de pasillo único de medio alcance. La ruta atraviesa ocho FIR (Madrid, Barcelona, Marseille, Roma, Malta, Atenas, Nicosia y Tel Aviv) y el espacio aéreo de seis Estados con ruta libre (España, Francia, Italia, Malta, Grecia y Chipre), lo que obliga a trabajar con la documentación de ruta libre además de las rutas ATS. Los dos aeródromos disponen de procedimientos RNAV de cierta complejidad. En LEMD se ha elegido la SID NANDO3R (en lugar de la PINAR4R del ejemplo del curso). En LLBG se ha elegido la transición ERREZ1A, que tiene carta propia de transiciones a la aproximación, la aproximación de precisión ILS RWY 21 y la de no precisión RNP~Y RWY~21, cuyo recorrido lateral es distinto del de la ILS (fijos VATAT/NAMIM y un tramo RF). Se descartó la LOC~21 como aproximación de no precisión porque comparte el recorrido lateral de la ILS~21.
 
-\textbf{Avión.} Se ha elegido el Boeing 737-800 (OACI B738):
+\paragraph{Avión.} Se ha elegido el Boeing 737-800 (OACI B738):
 \begin{itemize}
 \item \emph{Autonomía.} Con la masa de despegue estimada por SimBrief (\sbTOW~kg, \sbPax~pasajeros) el consumo calculado en la sección~\ref{sec:vertical} es \vFuelTot~kg para \vTotalD~NM, frente a una capacidad máxima de combustible de 20\,911~kg según el plan SimBrief (\m{max\_tanks}); el plan SimBrief estima 12\,180~kg de combustible de etapa. La ruta queda, por tanto, cómodamente dentro del alcance del avión.
 \item \emph{Aeródromos.} La pista 36R de LEMD mide 3\,500~m~$\times$~60~m, PCN 134/F/A/W/T, con elevación del umbral 1\,942~ft y del aeródromo 1\,998~ft~\cite[AD~2~LEMD]{aip_es}. La pista 21 de LLBG mide 2\,772~m~$\times$~60~m (TORA 2\,772~m, LDA 2\,772~m) y la elevación del aeródromo es 134~ft~\cite[AD~2~LLBG]{aip_il}. BADA~3.14 da para el B738 una longitud de despegue de 2\,308~m y de aterrizaje de 1\,646~m (fichero \m{B738\_\_.OPF}, bloque \emph{ground}~\cite{bada_data}), por lo que ambas pistas son suficientes. Ninguno de los dos aeródromos restringe el tipo de avión más allá de la lista de tipos ruidosos de LEMD~\cite[LEMD AD~2.21]{aip_es} (en la que no está el B738).
 \item \emph{Datos disponibles.} El B738 está en BADA~3.14 (ficheros OPF, APF, PTF~\cite{bada_data}), es el avión del ejemplo del curso y existe abundante documentación operativa; SimBrief genera el plan LIDO para este tipo.
 \end{itemize}
 
-\subsection{Cartas de navegación utilizadas}\label{sec:cartas}
-
-Todas las cartas proceden de los AIP oficiales. Las cartas de procedimiento con la ruta marcada se entregan en PDF en la carpeta \m{cartas\_marcadas/}, y los originales en \m{cartas/}; las páginas del AIP usadas para el en-ruta (ENR 1.3, 2.1, 2.2, 3.2, 4.1 y 4.4 de España, Francia, Italia, Malta, Grecia y Chipre, y ENR 2.1, 3.1 y 4.4 de Israel) se entregan como extractos en \m{cartas/ENR/}. Las fuentes son los AIP de España~\cite{aip_es}, Francia~\cite{aip_fr}, Italia~\cite{aip_it}, Malta~\cite{aip_mt}, Grecia~\cite{aip_gr} y Chipre~\cite{aip_cy} y el eAIP de Israel~\cite{aip_il}; los de Italia, Malta, Grecia y Chipre se han obtenido de EUROCONTROL EAD Basic el 29-nov-2026, en la edición vigente de cada sección. La tabla~\ref{tab:cartas} indica la fuente, la fecha o ciclo AIRAC impreso en cada carta y si los datos usados en el cálculo se han comprobado contra ella. Dos precisiones:
-\begin{itemize}
-\item El plan de vuelo SimBrief~\cite{simbrief} (\m{simbrief/LEMDLLBG\_XML\_1793965869.xml}) se generó con la base de datos de navegación \textbf{AIRAC \sbAirac{} (marzo de 2025), obsoleta} respecto de las cartas. Su SID y su STAR son procedimientos publicados, pero distintos de los elegidos. La SID, codificada NAND6W, es la NANDO6W, salida nocturna vigente de la 36R, «PISTA 36R NOCTURNO»~\cite[AD~2-LEMD SID~8]{aip_es}. La STAR, AMOS1B, es la codificación en 6 caracteres de la AMMOS1B~\cite[AD~2 LLBG STAR 21-26]{aip_il}. Del plan solo se han tomado los fijos del tramo en-ruta NANDO--ZUKKO y la previsión de viento. Todos los fijos de SID, transición y aproximaciones se han tomado de las cartas.
-\item Las cartas de LEMD corresponden al AIP de España en vigor en el momento de la consulta (AD~2~LEMD con AIRAC AMDT 10/26, WEF 29-OCT-26)~\cite{aip_es} y las de LLBG al eAIP de Israel con AIRAC AMDT 001/2026 (06 AUG 2026)~\cite{aip_il}. Con el ciclo AIRAC del 26-nov-2026 (AMDT 11/26 en España; edición 2026-11-26 en Israel) se han vuelto a descargar las cinco cartas de procedimiento (SID 7, TRANS 21-26, STAR 21-26, ILS 21 y RNP Y 21): son idénticas a las usadas, por lo que siguen vigentes.
-\end{itemize}
-
-\begin{table}[!htbp]\centering\footnotesize
+\begin{table}[!tp]\centering\footnotesize
 \caption{Cartas y documentos oficiales utilizados. «Comprobado»: las coordenadas, derrotas, distancias y restricciones usadas en el código se han cotejado con el documento. Para Italia, Malta, Grecia y Chipre la fecha es la de entrada en vigor de cada sección según EUROCONTROL EAD Basic.}
 \label{tab:cartas}
 \begin{tabularx}{\linewidth}{lL{4.4cm}cYL{2.6cm}}\toprule
@@ -141,16 +139,25 @@ Aproximación & AD 2 LLBG (datos de pista, AD 2.21) & \cite{aip_il} & 06 AUG 202
 \end{tabularx}
 \end{table}
 
+\subsection{Cartas de navegación utilizadas}\label{sec:cartas}
+
+Todas las cartas proceden de los AIP oficiales. Las cartas de procedimiento con la ruta marcada se entregan en PDF en la carpeta \m{cartas\_marcadas/}, y los originales en \m{cartas/}; las páginas del AIP usadas para el en-ruta (ENR 1.3, 2.1, 2.2, 3.2, 4.1 y 4.4 de España, Francia, Italia, Malta, Grecia y Chipre, y ENR 2.1, 3.1 y 4.4 de Israel) se entregan como extractos en \m{cartas/ENR/}. Las fuentes son los AIP de España~\cite{aip_es}, Francia~\cite{aip_fr}, Italia~\cite{aip_it}, Malta~\cite{aip_mt}, Grecia~\cite{aip_gr} y Chipre~\cite{aip_cy} y el eAIP de Israel~\cite{aip_il}; los de Italia, Malta, Grecia y Chipre se han obtenido de EUROCONTROL EAD Basic el 29-nov-2026, en la edición vigente de cada sección. La tabla~\ref{tab:cartas} indica la fuente, la fecha o ciclo AIRAC impreso en cada carta y si los datos usados en el cálculo se han comprobado contra ella. Dos precisiones:
+\begin{itemize}
+\item El plan de vuelo SimBrief~\cite{simbrief} (\m{simbrief/LEMDLLBG\_XML\_1793965869.xml}) se generó con la base de datos de navegación \textbf{AIRAC \sbAirac{} (marzo de 2025), obsoleta} respecto de las cartas. Su SID y su STAR son procedimientos publicados, pero distintos de los elegidos. La SID, codificada NAND6W, es la NANDO6W, salida nocturna vigente de la 36R, «PISTA 36R NOCTURNO»~\cite[AD~2-LEMD SID~8]{aip_es}. La STAR, AMOS1B, es la codificación en 6 caracteres de la AMMOS1B~\cite[AD~2 LLBG STAR 21-26]{aip_il}. Del plan solo se han tomado los fijos del tramo en-ruta NANDO--ZUKKO y la previsión de viento. Todos los fijos de SID, transición y aproximaciones se han tomado de las cartas.
+\item Las cartas de LEMD corresponden al AIP de España en vigor en el momento de la consulta (AD~2~LEMD con AIRAC AMDT 10/26, WEF 29-OCT-26)~\cite{aip_es} y las de LLBG al eAIP de Israel con AIRAC AMDT 001/2026 (06 AUG 2026)~\cite{aip_il}. Con el ciclo AIRAC del 26-nov-2026 (AMDT 11/26 en España; edición 2026-11-26 en Israel) se han vuelto a descargar las cinco cartas de procedimiento (SID 7, TRANS 21-26, STAR 21-26, ILS 21 y RNP Y 21): son idénticas a las usadas, por lo que siguen vigentes.
+\end{itemize}
+
+
 \subsection{Perfil horizontal: lista de fijos por fase}
 
-La tabla~\ref{tab:fijos} enumera los fijos de cada fase en el orden en que se vuelan, con el procedimiento o la ruta ATS a la que pertenecen.
+La tabla~\ref{tab:fijos} enumera los fijos de cada fase en el orden en que se vuelan, con el procedimiento o la ruta ATS a la que pertenecen.\enlargethispage{\baselineskip}
 
 \begin{table}[!htbp]\centering\footnotesize
 \caption{Fijos de la ruta por fase. Las rutas ATS y segmentos DCT del en-ruta son los del plan SimBrief~\cite{simbrief} (cadena de ruta: \texttt{\sbRoute}), cotejados con los AIP de cada Estado (sección~\ref{sec:enr-pendiente}).}
 \label{tab:fijos}
 \begin{tabularx}{\linewidth}{lL{4.6cm}Y}\toprule
 Fase & Procedimiento / ruta & Fijos\\ \midrule
-SID & NANDO3R (RWY 36R) & DER36R, CA2500 (fin del tramo CA a 2\,500 ft, calculado), MD047, MD048, MD049, MD824, MD922, NANDO\\
+SID & NANDO3R (RWY 36R) & DER36R, CA2500 (fin del tramo CA a 2\,500~ft, calculado), MD047, MD048, MD049, MD824, MD922, NANDO\\
 En-ruta & DCT & NANDO, FENXE\\
  & T257 & FENXE, MABUX, RETBA, MOPIR, LASPO\\
  & DCT (ruta libre ESPORTFRA hasta SOTAX, LFFRASE desde SOTAX) & LASPO, ORVUS, GODOX, EDULI, PTC, SOTAX, RISEP, ETOIL, XATOS\\
@@ -161,7 +168,7 @@ En-ruta & DCT & NANDO, FENXE\\
  & DCT (ruta libre HELLAS FRA hasta VANZA, NICFRA desde VANZA) & SIT, VANZA, PIKOG\\
  & L609 & PIKOG, ZUKKO\\
 Llegada & ERREZ1A (transición a RWY 21/26) & ZUKKO (IF), KONFO, ERREZ, IVONA, RAPIV, ALIQA, LEGOH, ANOZA, TOPPU\\
-IAC precisión & ILS RWY 21 & TOPPU, GALGA (IF), BG074 (FAP, 7,4 DME BN), THR21 (MAPt); frustrada: THR21, CA1000 (1\,000 ft en el ascenso al 4,5\,\%, calculado), MAT1--MAT17 y MATEND (auxiliares del viraje a la izquierda, en ascenso), GEMDA\\
+IAC precisión & ILS RWY 21 & TOPPU, GALGA (IF), BG074 (FAP, 7,4 DME BN), THR21 (MAPt); frustrada: THR21, CA1000 (1\,000~ft en el ascenso al 4,5\,\%, calculado), MAT1--MAT17 y MATEND (auxiliares del viraje a la izquierda, en ascenso), GEMDA\\
 IAC no precisión & RNP Y RWY 21 & TOPPU, GINTU (IAF), RABIN, OFFIK, VATAT, NAMIM (IF), BG217, ARC1, ARC2 (auxiliares del arco RF), BG216 (FAF), THR21 (MAPt)\\ \bottomrule
 \end{tabularx}
 \end{table}
@@ -174,7 +181,7 @@ La fase en-ruta va desde NANDO, último fijo de la SID, hasta ZUKKO, fijo inicia
 
 \subsection{Perfil horizontal sin viento}
 
-La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total NANDO--ZUKKO es \enrDist~NM y, a la TAS de 450~kt fijada por el enunciado~\cite[§3.2]{enunciado}, el tiempo es \enrTnoW{} (\enrTnoWh~h). La ruta completa SID + en-ruta + ERREZ1A + ILS~21 (44 fijos) está en \m{LEMD-LLBG-completa.kml}. La figura~\ref{fig:ge-ruta} muestra en Google Earth la ruta planificada y la trayectoria real del caso con viento, y la figura~\ref{fig:ge-3d} la misma fase en una vista 3D inclinada.
+La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total NANDO--ZUKKO es \enrDist~NM y, a la TAS de 450~kt fijada por el enunciado~\cite[§3.2]{enunciado}, el tiempo es \enrTnoW{} (\enrTnoWh~h). La ruta completa SID~+ en-ruta~+ ERREZ1A~+ ILS~21 (44 fijos) está en \m{LEMD-LLBG-completa.kml}. La figura~\ref{fig:ge-ruta} muestra en Google Earth la ruta planificada y la trayectoria real del caso con viento, y la figura~\ref{fig:ge-3d} la misma fase en una vista 3D inclinada.
 
 \input{tablas/tab_enr_sinviento.tex}
 
@@ -191,7 +198,7 @@ La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total
 \includegraphics[width=\linewidth]{ge-ruta-B.jpg}
 \caption{Recuadro B: PLH--SIT (Creta).}\label{fig:ge-ruta-B}
 \end{subfigure}
-\caption{Vista de Google Earth (versión web) de los KML entregados \m{enroute-sinviento.kml} (ruta planificada sin viento, rojo), \m{enroute-conviento.kml} (trayectoria con viento, cian) y de los de la SID y la llegada, que completan la ruta en rojo desde el DER~36R hasta THR21. Los recuadros blancos A (costa de Valencia) y B (Creta) se amplían en (b) y (c); en la vista general solo se rotulan los fijos que no se amontonan. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\caption{Vista de Google Earth (versión web) de los KML entregados \m{enroute-sinviento.kml} (ruta planificada sin viento, rojo), \m{enroute-conviento.kml} (trayectoria con viento, cian) y de los de la SID y la llegada, que completan la ruta en rojo desde el DER~36R hasta THR21. Los recuadros blancos A (costa de Valencia) y B (Creta) se amplían en (b) y (c); en la vista general solo se rotulan los fijos que no se amontonan. En todas las vistas de Google Earth se usa el estilo de mapa sin rótulos ni lugares, para que solo aparezcan los fijos de la ruta. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
 \label{fig:ge-ruta}
 \end{figure}
 
@@ -203,18 +210,18 @@ La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total
 
 \subsubsection{Fuentes de los fijos y límites de altitud de las rutas ATS}\label{sec:enr-pendiente}
 
-\textbf{Fuentes.} Los fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC y SOTAX y la ruta T257 se han cotejado con el AIP de España: T257~\cite[ENR~3.2-109/110]{aip_es} y fijos~\cite[ENR~4.4-14 a 4.4-48]{aip_es}. Sus coordenadas coinciden con las del plan con diferencias de 0,4$''$ o menos. PTC es el NDB PORTO COLOM, 401~kHz~\cite[ENR~4.1-10]{aip_es}. SOTAX (393506N 0044000E) está sobre el límite entre el FIR/UIR Barcelona y el FIR Marseille/UIR France, que entre 42°00'N y 39°00'N es el meridiano 004°40'E~\cite[ENR~2.1-1 y 2.1-3]{aip_es}. El AIP lo indica como «BDRY FIR/UIR BARCELONA / FIR MARSEILLE / UIR FRANCE»~\cite[ENR~4.4-48]{aip_es}: en SOTAX el vuelo pasa de España a Francia. SOTAX, RISEP, ETOIL y XATOS se han cotejado con el AIP de Francia~\cite[ENR~4.4-11, -29, -31 y -36]{aip_fr}. SOTAX y XATOS son puntos de entrada/salida, FRA(EX), y RISEP y ETOIL intermedios, FRA(I), del espacio LFFRASE. ZUKKO y KONFO se han cotejado con las cartas de LLBG~\cite{aip_il}. Los extractos están en \m{cartas/ENR/}.
+\paragraph{Fuentes.} Los fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC y SOTAX y la ruta T257 se han cotejado con el AIP de España: T257~\cite[ENR~3.2-109/110]{aip_es} y fijos~\cite[ENR~4.4-14 a 4.4-48]{aip_es}. Sus coordenadas coinciden con las del plan con diferencias de 0,4$''$ o menos. PTC es el NDB PORTO COLOM, 401~kHz~\cite[ENR~4.1-10]{aip_es}. SOTAX (393506N 0044000E) está sobre el límite entre el FIR/UIR Barcelona y el FIR Marseille/UIR France, que entre 42°00$'$N y 39°00$'$N es el meridiano 004°40$'$E~\cite[ENR~2.1-1 y 2.1-3]{aip_es}. El AIP lo indica como «BDRY FIR/UIR BARCELONA / FIR MARSEILLE / UIR FRANCE»~\cite[ENR~4.4-48]{aip_es}: en SOTAX el vuelo pasa de España a Francia. SOTAX, RISEP, ETOIL y XATOS se han cotejado con el AIP de Francia~\cite[ENR~4.4-11, -29, -31 y -36]{aip_fr}. SOTAX y XATOS son puntos de entrada/salida, FRA(EX), y RISEP y ETOIL intermedios, FRA(I), del espacio LFFRASE. ZUKKO y KONFO se han cotejado con las cartas de LLBG~\cite{aip_il}. Los extractos están en \m{cartas/ENR/}.
 
 El resto del tramo se ha cotejado con los AIP de Italia, Malta, Grecia y Chipre, obtenidos de EUROCONTROL EAD Basic el 29-nov-2026 (tabla~\ref{tab:cartas}): ADEXI, IBREP, OLLEK y XATOS~\cite[ENR~4.4-4, -60, -103 y -155]{aip_it}; ADEXI, OLLEK y NEVIK~\cite[ENR~4.4-1 y -5]{aip_mt}; AMAXI, NEVIK, OTREX, TIPUS y VANZA~\cite[ENR~4.4-1, -5, -6 y -8]{aip_gr} y los VOR/DME PLH y SIT~\cite[ENR~4.1-3]{aip_gr}; PIKOG, VANZA y ZUKKO~\cite[ENR~4.4-6, -7 y -8]{aip_cy}. Los doce fijos de IBREP a ZUKKO existen con el nombre del plan (AIRAC \sbAirac) y sus coordenadas coinciden con las del plan con diferencias menores de 0,01$''$. Las rutas UL144 NEVIK--PLH~\cite[ENR~3.2-11]{aip_gr}, UM978 PLH--TIPUS--OTREX--AMAXI--SIT~\cite[ENR~3.2-56/57]{aip_gr} y L609 PIKOG--ZUKKO~\cite[ENR~3.2-8]{aip_cy}, todas RNAV~5, están publicadas con esos tramos.
 
-\textbf{Fronteras FIR.} Según el ENR~2.1 de cada Estado, después de SOTAX el en-ruta cruza cuatro fronteras FIR, todas en fijos de la ruta: XATOS (Marseille/Roma, meridiano 008°00'E entre 39°00'N y 41°00'N~\cite[ENR~2.1.1.2-1]{aip_it}), OLLEK (Roma/Malta, paralelo 36°30'N~\cite[ENR~2.1-1]{aip_mt}), NEVIK (Malta/Atenas, línea 36°30'N 019°00'E -- 34°20'N 023°35'E~\cite[ENR~2.1-1]{aip_gr}, y «FIR BDRY / MALTA»~\cite[ENR~4.4-5]{aip_gr}) y VANZA (Atenas/Nicosia, meridiano 030°00'E~\cite[ENR~2.1-1]{aip_cy}, y «LCCC/LGGG BDRY»~\cite[ENR~4.4-7]{aip_cy}). El tramo ADEXI--OLLEK está aún en el FIR Roma, pero en la zona cuyo servicio presta Malta ACC por delegación~\cite[ENR~2.2-1]{aip_mt}; ADEXI es el punto de transferencia Roma/Malta ACC. PIKOG y ZUKKO están en el FIR Nicosia; la frontera Nicosia/Tel Aviv se cruza en KONFO, ya en la llegada.
+\paragraph{Fronteras FIR.} Según el ENR~2.1 de cada Estado, después de SOTAX el en-ruta cruza cuatro fronteras FIR, todas en fijos de la ruta: XATOS (Marseille/Roma, meridiano 008°00$'$E entre 39°00$'$N y 41°00$'$N~\cite[ENR~2.1.1.2-1]{aip_it}), OLLEK (Roma/Malta, paralelo 36°30$'$N~\cite[ENR~2.1-1]{aip_mt}), NEVIK (Malta/Atenas, línea 36°30$'$N 019°00$'$E -- 34°20$'$N 023°35$'$E~\cite[ENR~2.1-1]{aip_gr}, y «FIR BDRY / MALTA»~\cite[ENR~4.4-5]{aip_gr}) y VANZA (Atenas/Nicosia, meridiano 030°00$'$E~\cite[ENR~2.1-1]{aip_cy}, y «LCCC/LGGG BDRY»~\cite[ENR~4.4-7]{aip_cy}). El tramo ADEXI--OLLEK está aún en el FIR Roma, pero en la zona cuyo servicio presta Malta ACC por delegación~\cite[ENR~2.2-1]{aip_mt}; ADEXI es el punto de transferencia Roma/Malta ACC. PIKOG y ZUKKO están en el FIR Nicosia; la frontera Nicosia/Tel Aviv se cruza en KONFO, ya en la llegada.
 
-\textbf{Validez de los DCT de ruta libre.} XATOS es punto FRA(EX) e IBREP FRA(I) de FRAIT~\cite[ENR~4.4]{aip_it}, que permite DCT entre puntos publicados~\cite[ENR~1.3-7 y 2.2.1-1]{aip_it} y el DCT transfronterizo FRAIT--FRA Malta sin punto de frontera obligatorio~\cite[ENR~1.3-7]{aip_it}, \cite[ENR~1.3-2]{aip_mt}. ADEXI y OLLEK son FRA(I) en el AIP de Malta~\cite{aip_mt}. NEVIK es FRA(I) entre FL305 y FL660 y FRA(EX) entre FL195 y FL305~\cite[ENR~4.4-5]{aip_mt}; a FL350 enlaza con UL144, porque HELLAS FRA admite planificar por tramos de la red de rutas y exige un punto FRA(I) de frontera para entrar desde FRA Malta o NICFRA~\cite[ENR~1.3-10, 1.3.15.6.1.1 y 1.3.15.8.3]{aip_gr}. SIT (FRA(I)~\cite[ENR~4.1-3]{aip_gr}) DCT VANZA está dentro de HELLAS FRA; VANZA es FRA(I) entre FL305 y FL660 en los AIP de Grecia y Chipre, y el DCT transfronterizo HELLAS FRA--NICFRA está permitido entre FL305 y FL660~\cite[ENR~1.3-10]{aip_gr}, \cite[ENR~1.3-3]{aip_cy}. VANZA--PIKOG queda dentro de NICFRA, y PIKOG es FRA(I) y punto de L609~\cite[ENR~4.4-6]{aip_cy}. Los DCT de la ruta son, por tanto, válidos al nivel de crucero (FL350); SIT--VANZA no lo sería por debajo de FL305.
+\paragraph{Validez de los DCT de ruta libre.} XATOS es punto FRA(EX) e IBREP FRA(I) de FRAIT~\cite[ENR~4.4]{aip_it}, que permite DCT entre puntos publicados~\cite[ENR~1.3-7 y 2.2.1-1]{aip_it} y el DCT transfronterizo FRAIT--FRA Malta sin punto de frontera obligatorio~\cite[ENR~1.3-7]{aip_it}, \cite[ENR~1.3-2]{aip_mt}. ADEXI y OLLEK son FRA(I) en el AIP de Malta~\cite{aip_mt}. NEVIK es FRA(I) entre FL305 y FL660 y FRA(EX) entre FL195 y FL305~\cite[ENR~4.4-5]{aip_mt}; a FL350 enlaza con UL144, porque HELLAS FRA admite planificar por tramos de la red de rutas y exige un punto FRA(I) de frontera para entrar desde FRA Malta o NICFRA~\cite[ENR~1.3-10, 1.3.15.6.1.1 y 1.3.15.8.3]{aip_gr}. SIT (FRA(I)~\cite[ENR~4.1-3]{aip_gr}) DCT VANZA está dentro de HELLAS FRA; VANZA es FRA(I) entre FL305 y FL660 en los AIP de Grecia y Chipre, y el DCT transfronterizo HELLAS FRA--NICFRA está permitido entre FL305 y FL660~\cite[ENR~1.3-10]{aip_gr}, \cite[ENR~1.3-3]{aip_cy}. VANZA--PIKOG queda dentro de NICFRA, y PIKOG es FRA(I) y punto de L609~\cite[ENR~4.4-6]{aip_cy}. Los DCT de la ruta son, por tanto, válidos al nivel de crucero (FL350); SIT--VANZA no lo sería por debajo de FL305.
 
-\textbf{Límites de altitud.} El enunciado~\cite[§2.3]{enunciado} pide identificar cada ruta ATS volada y anotar sus límites de altitud en la tabla Excel. Los límites están en el fichero de datos \m{matlab/data/enroute\_limits.csv} (fijo, altitud mínima y máxima en ft, fuente), que \m{main\_enroute.m} lee por nombre de fijo y escribe en las columnas «Altitud mínima/máxima» de \m{enroute-sinviento.xlsx} y \m{enroute-conviento.xlsx}. Cada fijo lleva los límites del tramo que \emph{termina} en él, el mismo tramo cuya derrota y distancia figuran en su fila. NANDO, primer fijo, no termina ningún tramo en-ruta y no lleva límite en-ruta: sus límites son los de la SID (tabla~\ref{tab:sid}). Los límites publicados son:
+\paragraph{Límites de altitud.} El enunciado~\cite[§2.3]{enunciado} pide identificar cada ruta ATS volada y anotar sus límites de altitud en la tabla Excel. Los límites están en el fichero de datos \m{matlab/data/enroute\_limits.csv} (fijo, altitud mínima y máxima en ft, fuente), que \m{main\_enroute.m} lee por nombre de fijo y escribe en las columnas «Altitud mínima/máxima» de \m{enroute-sinviento.xlsx} y \m{enroute-conviento.xlsx}. Cada fijo lleva los límites del tramo que \emph{termina} en él, el mismo tramo cuya derrota y distancia figuran en su fila. NANDO, primer fijo, no termina ningún tramo en-ruta y no lleva límite en-ruta: sus límites son los de la SID (tabla~\ref{tab:sid}). Los límites publicados son:
 \begin{itemize}
 \item \textbf{T257} (RNAV~5~\cite[ENR~3.2-109]{aip_es}): FL155--FL660 en NANDO--FENXE y FENXE--MABUX (Madrid ACC) y FL145--FL660 en MABUX--RETBA, RETBA--MOPIR y MOPIR--LASPO (Barcelona ACC). El tramo NANDO--MABUX es CDR1 H24, afectado por la zona LED132 entre FL155 y FL460~\cite[ENR~3.2-110, nota~(1)]{aip_es}. Cuando la LED132 está activa, la ruta alternativa publicada es NANDO M871 MABUX (misma nota). El plan presenta NANDO--FENXE como DCT, pero coincide con el tramo de T257 y se le asignan sus límites.
-\item \textbf{Ruta libre española ESPORTFRA} (clase C, FL245--FL660~\cite[ENR~2.2-32]{aip_es}): su límite este es el meridiano 004°40'E entre 42°00'N y 39°00'N, el mismo del FIR/UIR Barcelona. Por tanto cubre los DCT LASPO--ORVUS--GODOX--EDULI--PTC--SOTAX. Cinco de esos fijos son puntos FRA~\cite[ENR~4.4]{aip_es}: LASPO (I), ORVUS (ID), GODOX (IA), EDULI (IAD) y SOTAX (EX); PTC es el NDB.
+\item \textbf{Ruta libre española ESPORTFRA} (clase C, FL245--FL660~\cite[ENR~2.2-32]{aip_es}): su límite este es el meridiano 004°40$'$E entre 42°00$'$N y 39°00$'$N, el mismo del FIR/UIR Barcelona. Por tanto cubre los DCT LASPO--ORVUS--GODOX--EDULI--PTC--SOTAX. Cinco de esos fijos son puntos FRA~\cite[ENR~4.4]{aip_es}: LASPO (I), ORVUS (ID), GODOX (IA), EDULI (IAD) y SOTAX (EX); PTC es el NDB.
 \item \textbf{Ruta libre francesa LFFRASE} (Marseille UAC, clase C, FL195--FL660~\cite[ENR~2.2-50]{aip_fr}): DCT SOTAX--RISEP--ETOIL--XATOS.
 \item \textbf{Ruta libre italiana FRAIT} (zona A, clase C, FL195--FL660~\cite[ENR~2.2.1-1/2]{aip_it}): DCT XATOS--IBREP--ADEXI.
 \item \textbf{Ruta libre FRA Malta} (clase C, FL195--FL660, también en la zona delegada del FIR Roma~\cite[ENR~1.3-1 y 2.2-1]{aip_mt}): DCT ADEXI--OLLEK--NEVIK.
@@ -230,9 +237,11 @@ Con estos límites \m{check\_profile} compara el perfil con el límite de cada t
 
 \paragraph{Triángulo de velocidades.} El enunciado~\cite[§3.2 y apéndice~D]{enunciado} pide un tercer caso del triángulo de velocidades, distinto del cálculo clásico del ángulo de corrección de deriva: al inicio de cada tramo se fija un rumbo igual a la derrota deseada hacia el siguiente fijo, se mantiene ese rumbo durante el tiempo necesario para recorrer la distancia del tramo a la TAS de crucero y, al final, la posición real no coincide con el fijo por efecto del viento; el siguiente tramo parte de esa posición real. Conocidos el vector TAS (módulo $V$, rumbo $\psi$) y el vector viento (intensidad $w$, dirección de procedencia $\chi_w$), la incógnita es el vector GS:
 \begin{equation}
-\vec{V}_{GS} = \vec{V}_{TAS} + \vec{W} =
-V\begin{pmatrix}\cos\psi\\ \sin\psi\end{pmatrix} + w\begin{pmatrix}\cos(\chi_w+180^\circ)\\ \sin(\chi_w+180^\circ)\end{pmatrix},\qquad
-GS = \lVert\vec{V}_{GS}\rVert,\quad \chi = \operatorname{atan2}(V_{GS,E},\,V_{GS,N}),
+\begin{split}
+\vec{V}_{GS} &= \vec{V}_{TAS} + \vec{W} =
+V\begin{pmatrix}\cos\psi\\ \sin\psi\end{pmatrix} + w\begin{pmatrix}\cos(\chi_w+180^\circ)\\ \sin(\chi_w+180^\circ)\end{pmatrix},\\[1mm]
+GS &= \lVert\vec{V}_{GS}\rVert,\qquad \chi = \operatorname{atan2}(V_{GS,E},\,V_{GS,N}),
+\end{split}
 \end{equation}
 en componentes norte y este; se suman 180° a la dirección del viento porque el plan LIDO~\cite{simbrief} la da «desde». El tiempo del tramo es $t = d/V_{TAS}$, con $d$ la distancia ortodrómica desde la posición inicial real hasta el fijo. El destino efectivo se obtiene avanzando $GS\cdot t$ sobre la derrota real $\chi$ con \m{orto\_reckon}, es decir, por la ortodrómica que sale con acimut $\chi$ (suposición~8). Esto es lo que hace \m{computeWT(lat1, lon1, lat2, lon2, windSpeed, windDir, tas)}, con la firma del enunciado~\cite[§3.2]{enunciado} más un séptimo argumento opcional (TAS, 450~kt por defecto). \m{route\_time\_wind} la llama tramo a tramo y toma como viento del tramo la previsión del fijo planificado en el que empieza (suposición~6, apéndice~\ref{ap:supuestos}). Rellena \m{tas}, \m{head}, \m{gs}, \m{track}, \m{dist}, \m{time} y las posiciones reales de \m{wp\_viento}.
 
@@ -282,7 +291,7 @@ La tabla~\ref{tab:sid} reproduce \m{SID-NANDO3R.xlsx}. Las distancias calculadas
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.9\linewidth]{SID-NANDO3R-vertical.png}
-\caption{SID NANDO3R: altitud mínima y máxima en cada fijo frente a la distancia acumulada desde el DER 36R. La carta no da altitudes máximas: el valor «sin límite» (40\,000 ft) no se dibuja.}
+\caption{SID NANDO3R: altitud mínima y máxima en cada fijo frente a la distancia acumulada desde el DER 36R. La carta no da altitudes máximas: el valor «sin límite» (40\,000~ft) no se dibuja.}
 \label{fig:sidv}
 \end{figure}
 
@@ -304,7 +313,7 @@ Las tres fases se resuelven en \m{main\_star\_app.m}: la transición ERREZ1A des
 ZUKKO es el punto final del en-ruta (L609) y el IF de la transición ERREZ1A a las pistas 21/26~\cite[AD~2 LLBG TRANS 21-26]{aip_il}; es también el IF de las STAR AMMOS1A/1B~\cite[AD~2 LLBG STAR 21-26]{aip_il}, que no se vuelan. La codificación de la carta es:
 
 \begin{table}[H]\centering\small
-\caption{Codificación de la transición ERREZ1A~\cite[AD~2 LLBG TRANS 21-26]{aip_il}. «@» = a; «+» = a o por encima; «$-$» = a o por debajo. Desde TOPPU: «seguir instrucciones ATC»; fallo de comunicaciones: «desde TOPPU descender a 2\,600 ft hacia GALGA e interceptar el ILS RWY 21».}
+\caption{Codificación de la transición ERREZ1A~\cite[AD~2 LLBG TRANS 21-26]{aip_il}. «@» = a; «+» = a o por encima; «$-$» = a o por debajo. Desde TOPPU: «seguir instrucciones ATC»; fallo de comunicaciones: «desde TOPPU descender a 2\,600~ft hacia GALGA e interceptar el ILS RWY 21».}
 \label{tab:transcarta}
 \begin{tabular}{llrrlrr}\toprule
 Tipo & Fijo & Derrota geo. (°) & Dist. (NM) & Viraje & Altitud (ft) & IAS máx. (kt)\\ \midrule
@@ -340,7 +349,7 @@ La tabla~\ref{tab:llegada} reproduce \m{LLEGADA-ERREZ1A.xlsx}. Las distancias ca
 
 \subsection{Aproximación de precisión: ILS RWY 21}\label{sec:ils}
 
-Carta ILS RWY 21 de LLBG~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}. Fijos y codificación relevantes para nuestra ruta: GALGA (IF, 320925N 0345924E, +2\,600~ft), BG074 (FAP, 320736.81N 0345813.95E, 2,1~NM de GALGA, 7,4~DME BN, +2\,600~ft), THR21 (320105.25N 0345400.81E, 7,4~NM del FAP). Senda de planeo 3,0°, RDH 50~ft, elevación del umbral 134~ft. Como altitud del punto THR21 se usa la altitud de cruce del umbral, 183~ft según la tabla de la carta (umbral 134~ft + RDH 50~ft, redondeado por la carta). OCA(H) ILS CAT~I para la categoría~D, la del B738 (sección~\ref{sec:vertical}): 324~ft (190~ft). La carta contiene una errata: en una de sus tablas la latitud de GALGA aparece como 31°09'25", cuando el resto de la carta y la geometría del procedimiento dan 32°09'25"; se ha usado 32°09'25"N.
+Carta ILS RWY 21 de LLBG~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}. Fijos y codificación relevantes para nuestra ruta: GALGA (IF, 320925N 0345924E, +2\,600~ft), BG074 (FAP, 320736.81N 0345813.95E, 2,1~NM de GALGA, 7,4~DME BN, +2\,600~ft), THR21 (320105.25N 0345400.81E, 7,4~NM del FAP). Senda de planeo 3,0°, RDH 50~ft, elevación del umbral 134~ft. Como altitud del punto THR21 se usa la altitud de cruce del umbral, 183~ft según la tabla de la carta (umbral 134~ft~+ RDH 50~ft, redondeado por la carta). OCA(H) ILS CAT~I para la categoría~D, la del B738 (sección~\ref{sec:vertical}): 324~ft (190~ft). La carta contiene una errata: en una de sus tablas la latitud de GALGA aparece como 31°09$'$25$''$, cuando el resto de la carta y la geometría del procedimiento dan 32°09$'$25$''$; se ha usado 32°09$'$25$''$N.
 
 La tabla~\ref{tab:ils} reproduce \m{APR-ILS21.xlsx}: GALGA--BG074 \ilsFapLeg~NM y BG074--THR21 \ilsFinal~NM, iguales a la carta. La pendiente media entre 2\,600 y 183~ft en \ilsFinal~NM es \ilsGPdeg°, coherente con la senda de 3°. La aproximación intermedia es GALGA--BG074 a 2\,600~ft; la final, desde el FAP. La IAS máxima de GALGA, BG074 y THR21 en la tabla es la genérica (250~kt bajo 10\,000~ft), porque la carta no limita la velocidad en esos fijos. Sus límites están en las aproximaciones iniciales, que no se vuelan: $-$230~kt en BETYO y $-$220~kt en RABIN, y $-$185~kt en HADAS y DEMOV, los fijos desde los que esas aproximaciones llegan a GALGA. La frustrada limita a 190~kt. El perfil vertical toma esos 185~kt como velocidad en GALGA (sección~\ref{sec:vertical}).
 
@@ -348,10 +357,10 @@ La tabla~\ref{tab:ils} reproduce \m{APR-ILS21.xlsx}: GALGA--BG074 \ilsFapLeg~NM 
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.7\linewidth]{APR-ILS21-vertical.png}
-\caption{Aproximación ILS 21 desde TOPPU: altitudes mínima y máxima frente a la distancia volada.}
+\caption{Aproximación ILS 21 desde TOPPU: altitudes mínima y máxima frente a la distancia volada desde ZUKKO.}
 \end{figure}
 
-\paragraph{Aproximación frustrada.} Según la carta~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}: «Initial climb 5\,000. Climb on course 204°. Upon reaching 1\,000 turn LEFT (MAX 190 KIAS) to GEMDA 5\,000 and HOLD. Missed approach requires a 4.5\,\% (270 ft/NM) climb gradient due to airspace restrictions». La derrota 204° de la carta es magnética; con la declinación de 5°E impresa en la carta (VAR 5°E) corresponde a unos 209° verdaderos. Coincide con la derrota de aproximación final publicada (204°M). Como todo el cálculo trabaja con derrotas verdaderas, el ascenso inicial se vuela en la derrota verdadera del eje de aproximación final que dan las coordenadas BG074--THR21, \misCAtrk°. Es la prolongación del localizador que la carta indica, sin el redondeo a grado entero de la cifra magnética. La frustrada (\m{main\_star\_app.m}, tabla~\ref{tab:frustrada}, figura~\ref{fig:ge-frustrada}) se construye en tres tramos, con ascenso continuo al 4,5\,\% desde el umbral (183~ft) hasta GEMDA:
+\paragraph{Aproximación frustrada.} Según la carta~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}: «Initial climb 5\,000. Climb on course 204°. Upon reaching 1\,000 turn LEFT (MAX 190 KIAS) to GEMDA 5\,000 and HOLD. Missed approach requires a 4.5\,\% (270~ft/NM) climb gradient due to airspace restrictions». La derrota 204° de la carta es magnética; con la declinación de 5°E impresa en la carta (VAR 5°E) corresponde a unos 209° verdaderos. Coincide con la derrota de aproximación final publicada (204°M). Como todo el cálculo trabaja con derrotas verdaderas, el ascenso inicial se vuela en la derrota verdadera del eje de aproximación final que dan las coordenadas BG074--THR21, \misCAtrk°. Es la prolongación del localizador que la carta indica, sin el redondeo a grado entero de la cifra magnética. La frustrada (\m{main\_star\_app.m}, tabla~\ref{tab:frustrada}, figura~\ref{fig:ge-frustrada}) se construye en tres tramos, con ascenso continuo al 4,5\,\% desde el umbral (183~ft) hasta GEMDA:
 \begin{enumerate}
 \item \emph{Ascenso en derrota 204°M hasta 1\,000~ft} (tramo CA): desde THR21 (MAPt, 183~ft) con el gradiente del 4,5\,\% de la carta, los 1\,000~ft se alcanzan a $(1000-183)/0{,}045$~ft = \misCAdist~NM; ese punto, calculado con \m{orto\_reckon}, es el auxiliar CA1000.
 \item \emph{Viraje a la izquierda a 190~kt}: se vuela, sin dejar de subir al 4,5\,\% (MATEND a 1\,930~ft), a la IAS máxima de la carta con una inclinación lateral supuesta de 25°, de modo que el radio es $r = V^2/(g\tan\phi) = 1{,}13$~NM (a 1\,000~ft la TAS es prácticamente igual a la IAS). El centro está a $r$ a la izquierda de CA1000 y el viraje termina en MATEND, el punto en el que la tangente al arco pasa por GEMDA; \m{add\_arc\_points} genera los puntos intermedios MAT1--MAT17 cada 10° (la tabla da su marcación desde el centro del viraje), como en el arco RF de la RNP~Y. El arco mide \misTurn~NM.
@@ -374,7 +383,7 @@ Carta RNP Y RWY 21 de LLBG~\cite[AD~2 LLBG IAC 21RNPY-3]{aip_il}, «RNP APCH, RF
 \Needspace{16\baselineskip}\noindent Codificación desde GINTU:
 
 \begin{table}[H]\centering\small
-\caption{Codificación de la RNP Y RWY 21~\cite[AD~2 LLBG IAC 21RNPY-3]{aip_il}. Centro del arco RF: BG999 (320504.6N 0345310.0E). VPA 3,0° (Baro-VNAV de los mínimos LNAV/VNAV: temperatura $-$10/+60~°C; VPA efectivo 2,8° a 0~°C y 3,3° a 45~°C). Frustrada idéntica a la de la ILS 21 (ascenso inicial a 5\,000 ft en derrota 204°M, a 1\,000 ft viraje a la izquierda, máx. 190 kt, a GEMDA), con el mismo modelo (tabla~\ref{tab:frustrada}).}
+\caption{Codificación de la RNP Y RWY 21~\cite[AD~2 LLBG IAC 21RNPY-3]{aip_il}. Centro del arco RF: BG999 (320504.6N 0345310.0E). VPA 3,0° (Baro-VNAV de los mínimos LNAV/VNAV: temperatura $-$10/+60~°C; VPA efectivo 2,8° a 0~°C y 3,3° a 45~°C). Frustrada idéntica a la de la ILS 21 (ascenso inicial a 5\,000~ft en derrota 204°M, a 1\,000~ft viraje a la izquierda, máx. 190~kt, a GEMDA), con el mismo modelo (tabla~\ref{tab:frustrada}).}
 \label{tab:rnpcarta}
 \begin{tabular}{llrrrr}\toprule
 Tipo & Fijo & Derrota geo. (°) & Dist. (NM) & Altitud (ft) & IAS máx. (kt)\\ \midrule
@@ -384,21 +393,27 @@ TF & OFFIK & 305,7 & 6,8 & +3\,500 & --\\
 TF & VATAT & 290,7 & 4,1 & +3\,500 & 210\\
 TF & NAMIM (IF) & 180,9 & 3,8 & +2\,500 & 185\\
 TF & BG217 & 179,5 & 4,2 & +1\,200 & 185\\
-RF & BG216 (FAF) & arco der., $r$ = 2,55 NM & 1,3 & +1\,200 & 185\\
+RF & BG216 (FAF) & arco der., $r$ = 2,55~NM & 1,3 & +1\,200 & 185\\
 TF & THR21 (MAPt) & 208,8 & 3,1 & +183 & 190\\ \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Enlace TOPPU $\rightarrow$ GINTU.} No está publicado ningún tramo desde el final de la transición hasta un IAF de la RNP~Y: se supone una instrucción ATC «directo GINTU» (suposición~5), de \rnpGintuLeg~NM. Con las coordenadas de la carta, la entrada por GINTU mide hasta VATAT 26,4~NM (TOPPU--GINTU 11,9 + 3,5 + 6,8 + 4,2~NM), y la entrada por TADOV, 20,1~NM (TOPPU--TADOV 12,8 + TADOV--VATAT 7,3~NM). Se elige GINTU porque da la trayectoria más larga, 6,3~NM más, como pide el enunciado cuando hay varias posibles~\cite[§5]{enunciado}. GINTU exige cruzarlo a 6\,000~ft o más; para enlazar con él, el avión cruza TOPPU a 6\,000~ft o más, lo que la carta permite (TOPPU +4\,000~ft, a o por encima).
+\paragraph{Enlace TOPPU $\rightarrow$ GINTU.} No está publicado ningún tramo desde el final de la transición hasta un IAF de la RNP~Y: se supone una instrucción ATC «directo GINTU» (suposición~5), de \rnpGintuLeg~NM. Con las coordenadas de la carta, la entrada por GINTU mide hasta VATAT 26,4~NM (TOPPU--GINTU 11,9~+ 3,5~+ 6,8~+ 4,2~NM), y la entrada por TADOV, 20,1~NM (TOPPU--TADOV 12,8~+ TADOV--VATAT 7,3~NM). Se elige GINTU porque da la trayectoria más larga, 6,3~NM más, como pide el enunciado cuando hay varias posibles~\cite[§5]{enunciado}. GINTU exige cruzarlo a 6\,000~ft o más; para enlazar con él, el avión cruza TOPPU a 6\,000~ft o más, lo que la carta permite (TOPPU +4\,000~ft, a o por encima).
 
 \paragraph{Puntos auxiliares del arco RF.} El tramo BG217 $\rightarrow$ BG216 es un arco de radio 2,55~NM centrado en BG999 con viraje a la derecha. La función \m{add\_arc\_points} calcula las marcaciones del centro a BG217 y a BG216 con \m{orto\_distazi} y genera puntos intermedios cada 10° con \m{orto\_reckon} (ARC1 y ARC2, marcaciones 100° y 110° desde el centro), heredando los límites del arco (+1\,200~ft, 185~kt). La longitud poligonal resultante BG217--ARC1--ARC2--BG216 es \rnpArc~NM, frente a 1,3~NM en la carta. La tabla~\ref{tab:rnp} reproduce \m{APR-RNPY21.xlsx}: las distancias de los tramos rectos (3,52; 6,83; 4,15; 3,75; 4,19 y \rnpFinal~NM) coinciden con la carta y la aproximación mide \rnpDist~NM desde TOPPU (frente a \arrToppuRest~NM por la ILS). Los límites de IAS de VATAT (210~kt), NAMIM, BG217, BG216 (185~kt) y THR21 (190~kt, frustrada) son los de la carta; los demás fijos llevan el genérico de 250~kt. La figura~\ref{fig:ge-rnp} muestra la aproximación completa en planta.
 
-\Needspace{14\baselineskip}
 \input{tablas/tab_rnp.tex}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.75\linewidth]{ge-rnpy21.jpg}
-\caption{Vista de Google Earth (versión web) del KML entregado \m{LEMD-LLBG-apr-RNPY21.kml}: aproximación RNP~Y~21 completa desde TOPPU, por GINTU, hasta THR21 (cian). A esta escala el arco RF BG217--ARC1--ARC2--BG216 apenas se distingue de una recta; su geometría está en la tabla~\ref{tab:rnp} y su perfil en la figura~\ref{fig:rnpv}. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\begin{subfigure}[b]{0.57\linewidth}\centering
+\includegraphics[width=\linewidth]{ge-rnpy21.jpg}
+\caption{Aproximación completa TOPPU--GINTU--THR21.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.37\linewidth}\centering
+\includegraphics[width=\linewidth]{ge-rnpy21-arco.jpg}
+\caption{Arco RF BG217--BG216.}
+\end{subfigure}
+\caption{Vista de Google Earth (versión web), con el estilo de mapa sin rótulos, del KML entregado \m{LEMD-LLBG-apr-RNPY21.kml}: (a) aproximación RNP~Y~21 completa desde TOPPU, por GINTU, hasta THR21 (cian); (b) ampliación del arco RF BG217--ARC1--ARC2--BG216 (geometría en la tabla~\ref{tab:rnp}, perfil en la figura~\ref{fig:rnpv}). Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
 \label{fig:ge-rnp}
 \end{figure}
 
@@ -422,19 +437,19 @@ Los coeficientes del B738 se leen del fichero \m{B738\_\_.OPF}~\cite{bada_data} 
 \label{tab:bada}
 \begin{tabularx}{\linewidth}{lYl}\toprule
 Bloque & Parámetro & Valor (B738, BADA 3.14)\\ \midrule
-Masa & referencia / mínima / máxima & 65\,300 / 41\,150 / 78\,300 kg\\
-Envolvente & V$_{MO}$ / M$_{MO}$ / techo de servicio h$_{MO}$ / h$_{\max}$ (altitud máxima a masa máxima, ISA) & 340 kt / 0,82 / 41\,000 ft / 34\,982 ft\\
-Aerodinámica & superficie alar $S$ & 124,65 m$^2$\\
- & V$_{stall}$ (CR, IC flap 1, TO flap 5, AP flap 15, LD flap 30) & 149 / 119 / 117 / 109 / 107 kt\\
+Masa & referencia / mínima / máxima & 65\,300 / 41\,150 / 78\,300~kg\\
+Envolvente & V$_{MO}$ / M$_{MO}$ / techo de servicio h$_{MO}$ / h$_{\max}$ (altitud máxima a masa máxima, ISA) & 340~kt / 0,82 / 41\,000~ft / 34\,982~ft\\
+Aerodinámica & superficie alar $S$ & 124,65~m$^2$\\
+ & V$_{stall}$ (CR, IC flap 1, TO flap 5, AP flap 15, LD flap 30) & 149 / 119 / 117 / 109 / 107~kt\\
  & C$_{D0}$ / C$_{D2}$ limpio & 0,025452 / 0,035815\\
  & C$_{D0}$ / C$_{D2}$ flap 1 (IC); flap 5 (TO) & 0,0262 / 0,0448; 0,0357 / 0,0423\\
  & C$_{D0}$ / C$_{D2}$ flap 15 (AP); flap 30 (LD) & 0,0492 / 0,0424; 0,0689 / 0,0404\\
-Empuje & C$_{Tc,1}$ / C$_{Tc,2}$ / C$_{Tc,3}$ (empuje máx. de ascenso) & 146\,590 N / 53\,872 ft / 3,0453$\cdot10^{-11}$ ft$^{-2}$\\
- & C$_{Tdes,low}$ / C$_{Tdes,high}$ / h$_{des}$ (ralentí) & 0,075573 / 0,087412 / 9\,577 ft\\
-Consumo & C$_{f1}$ / C$_{f2}$ (consumo específico) & 0,70057 kg/(min$\cdot$kN) / 1\,068,1 kt\\
- & C$_{f3}$ / C$_{f4}$ (ralentí); C$_{fcr}$ (corrección crucero) & 14,19 kg/min / 65\,932 ft; 0,92958\\
-APF & ascenso / crucero / descenso (masa alta; solo comparación, tabla~\ref{tab:apd}) &300 kt--M0,78 / 280 kt--M0,78 / M0,78--290 kt\\
-Suelo & longitud de despegue / aterrizaje & 2\,308 / 1\,646 m\\ \bottomrule
+Empuje & C$_{Tc,1}$ / C$_{Tc,2}$ / C$_{Tc,3}$ (empuje máx. de ascenso) & 146\,590~N / 53\,872~ft / 3,0453$\cdot10^{-11}$ ft$^{-2}$\\
+ & C$_{Tdes,low}$ / C$_{Tdes,high}$ / h$_{des}$ (ralentí) & 0,075573 / 0,087412 / 9\,577~ft\\
+Consumo & C$_{f1}$ / C$_{f2}$ (consumo específico) & 0,70057~kg/(min$\cdot$kN) / 1\,068,1~kt\\
+ & C$_{f3}$ / C$_{f4}$ (ralentí); C$_{fcr}$ (corrección crucero) & 14,19~kg/min / 65\,932~ft; 0,92958\\
+APF & ascenso / crucero / descenso (masa alta; solo comparación, tabla~\ref{tab:apd}) &300~kt--M0,78 / 280~kt--M0,78 / M0,78--290~kt\\
+Suelo & longitud de despegue / aterrizaje & 2\,308 / 1\,646~m\\ \bottomrule
 \end{tabularx}
 \end{table}
 
@@ -466,9 +481,9 @@ Las velocidades de ascenso y descenso del perfil son las de la base de datos. El
 
 \subsection{Altitud y velocidad de crucero; altitudes de cruce}
 
-\textbf{Altitud de crucero.} Siguiendo el enunciado~\cite[§6.3.2]{enunciado} se usa la altitud máxima de BADA a masa máxima, $h_{\max}$ = \vHcru~ft, puesto que la ruta (\vTotalD~NM) es sobradamente larga: la función \m{maxCruiseAlt} del curso devuelve el propio $h_{\max}$. Se usa el valor literal (equivalente al FL350, nivel impar, el que corresponde por la regla semicircular a las derrotas magnéticas de 000° a 179°; suposición~13) y se mantiene constante del TOC al TOD.
+\paragraph{Altitud de crucero.} Siguiendo el enunciado~\cite[§6.3.2]{enunciado} se usa la altitud máxima de BADA a masa máxima, $h_{\max}$ = \vHcru~ft, puesto que la ruta (\vTotalD~NM) es sobradamente larga: la función \m{maxCruiseAlt} del curso devuelve el propio $h_{\max}$. Se usa el valor literal (equivalente al FL350, nivel impar, el que corresponde por la regla semicircular a las derrotas magnéticas de 000° a 179°; suposición~13) y se mantiene constante del TOC al TOD.
 
-\textbf{Velocidad de crucero.} Se usa la velocidad de máximo alcance MRC~\cite[§6.3.1]{enunciado}. \m{cruise\_speeds} evalúa el vuelo nivelado ($T=D$) con el modelo BADA para cada IAS entre 0,5~V$_{MO}$ y V$_{MO}$/M$_{MO}$ a la altitud y masa dadas. Calcula el alcance específico (NM por kg de combustible), toma su máximo como MRC y como LRC la primera velocidad superior con un 1\,\% menos de alcance. Es el mismo método de \m{MAIN\_Cost\_Index.m}, sin integrar la trayectoria. Como la masa varía durante el crucero, se evalúa en la masa media de crucero en dos pasadas (la segunda con la media de las masas en TOC y TOD de la primera). A \vHcru~ft y \vMcruMed~kg resulta \textbf{MRC = M\vMcru} (\vIAScru~kt IAS, \vTAScru~kt TAS) y LRC = M\cMachLRCI{} (figura~\ref{fig:mrc}). La polar de BADA~3 no incluye resistencia de compresibilidad, de modo que la curva de alcance específico es plana a Mach alto. Por eso basta perder un 1\,\% de alcance para que la LRC quede cerca de M$_{MO}$ (0,82); es una limitación conocida del modelo, no del código. En crucero el Mach constante a altitud fija equivale a TAS constante en atmósfera ISA.
+\paragraph{Velocidad de crucero.} Se usa la velocidad de máximo alcance MRC~\cite[§6.3.1]{enunciado}. \m{cruise\_speeds} evalúa el vuelo nivelado ($T=D$) con el modelo BADA para cada IAS entre 0,5~V$_{MO}$ y V$_{MO}$/M$_{MO}$ a la altitud y masa dadas. Calcula el alcance específico (NM por kg de combustible), toma su máximo como MRC y como LRC la primera velocidad superior con un 1\,\% menos de alcance. Es el mismo método de \m{MAIN\_Cost\_Index.m}, sin integrar la trayectoria. Como la masa varía durante el crucero, se evalúa en la masa media de crucero en dos pasadas (la segunda con la media de las masas en TOC y TOD de la primera). A \vHcru~ft y \vMcruMed~kg resulta \textbf{MRC = M\vMcru} (\vIAScru~kt IAS, \vTAScru~kt TAS) y LRC = M\cMachLRCI{} (figura~\ref{fig:mrc}). La polar de BADA~3 no incluye resistencia de compresibilidad, de modo que la curva de alcance específico es plana a Mach alto. Por eso basta perder un 1\,\% de alcance para que la LRC quede cerca de M$_{MO}$ (0,82); es una limitación conocida del modelo, no del código. En crucero el Mach constante a altitud fija equivale a TAS constante en atmósfera ISA.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.72\linewidth]{VERTICAL-MRC.png}
@@ -476,7 +491,7 @@ Las velocidades de ascenso y descenso del perfil son las de la base de datos. El
 \label{fig:mrc}
 \end{figure}
 
-\textbf{Altitudes de cruce.} Con \m{CrossOverAltitude} (\m{kgbx-lib/bada}): ascenso 290~kt/M0,78 $\rightarrow$ \vHcrossClb~ft; descenso 280~kt/M0,78 $\rightarrow$ \vHcrossDes~ft; con el par 300~kt/M0,78 del ejemplo del enunciado~\cite[§6.3.3]{enunciado} la función da 29\,315~ft, que coincide con sus 29\,314~ft salvo 1~ft de redondeo; par V$_{MO}$/M$_{MO}$ = 340~kt/0,82 $\rightarrow$ 25\,992~ft. Por debajo de la altitud de cruce se asciende o desciende a IAS constante y por encima a Mach constante.
+\paragraph{Altitudes de cruce.} Con \m{CrossOverAltitude} (\m{kgbx-lib/bada}): ascenso 290~kt/M0,78 $\rightarrow$ \vHcrossClb~ft; descenso 280~kt/M0,78 $\rightarrow$ \vHcrossDes~ft; con el par 300~kt/M0,78 del ejemplo del enunciado~\cite[§6.3.3]{enunciado} la función da 29\,315~ft, que coincide con sus 29\,314~ft salvo 1~ft de redondeo; par V$_{MO}$/M$_{MO}$ = 340~kt/0,82 $\rightarrow$ 25\,992~ft. Por debajo de la altitud de cruce se asciende o desciende a IAS constante y por encima a Mach constante.
 
 \subsection{Modelo de tramo: ecuaciones y tipos}
 
@@ -504,18 +519,18 @@ donde $T=T_r\,T_{\max}$ con $T_{\max}$ el empuje máximo de ascenso ISA de BADA~
 \end{itemize}
 Ningún fijo de la SID tiene altitud máxima, por lo que no se insertan tramos planos. En todos los tramos $T_r \le 1$.
 
-\paragraph{Crucero (tramos K).} \textbf{K1}: deceleración en nivel de M0,78 a la MRC (M\vMcru) al ralentí (\vKIlen~NM). \textbf{K2}: crucero a \vHcru~ft y Mach constante, \vCruiseLen~NM, con $T_r$ variando de \vTrKIIini{} a \vTrKIIfin~\% según disminuye la masa. \textbf{K3}: aceleración en nivel de la MRC a M0,78 de descenso con el empuje máximo de crucero (0,95~$T_{\max}$, coeficiente $C_{Tcr}$~\cite[§3.7.2]{bada_manual}; \vKIIIlen~NM); al ser vuelo nivelado a la altitud de crucero cuenta como crucero, y el TOD es su final. K1--K3 consumen \vFuelCru~kg. \textbf{TOD a \vTOD~NM} del DER (\vTODpikog~NM antes de PIKOG, \vTODzukko~NM antes de ZUKKO y \vDesLen~NM del umbral). La posición del TOD se obtiene iterando sobre la masa al final de K2: se integran K3 y el descenso al ralentí desde \vHcru~ft hasta FL205 (\chkPIKOGmin~ft) para esa masa y su longitud se resta de la distancia de PIKOG. Después se vuela K2 hasta ese punto y se repite hasta que la masa cambia menos de 20~kg entre iteraciones.
+\paragraph{Crucero (tramos K).} \textbf{K1}: deceleración en nivel de M0,78 a la MRC (M\vMcru) al ralentí (\vKIlen~NM). \textbf{K2}: crucero a \vHcru~ft y Mach constante, \vCruiseLen~NM, con $T_r$ variando de \vTrKIIini{} a \vTrKIIfin\,\% según disminuye la masa. \textbf{K3}: aceleración en nivel de la MRC a M0,78 de descenso con el empuje máximo de crucero (0,95~$T_{\max}$, coeficiente $C_{Tcr}$~\cite[§3.7.2]{bada_manual}; \vKIIIlen~NM); al ser vuelo nivelado a la altitud de crucero cuenta como crucero, y el TOD es su final. K1--K3 consumen \vFuelCru~kg. \textbf{TOD a \vTOD~NM} del DER (\vTODpikog~NM antes de PIKOG, \vTODzukko~NM antes de ZUKKO y \vDesLen~NM del umbral). La posición del TOD se obtiene iterando sobre la masa al final de K2: se integran K3 y el descenso al ralentí desde \vHcru~ft hasta FL205 (\chkPIKOGmin~ft) para esa masa y su longitud se resta de la distancia de PIKOG. Después se vuela K2 hasta ese punto y se repite hasta que la masa cambia menos de 20~kg entre iteraciones.
 
 \paragraph{Descenso (tramos D).} Se construye con la envolvente inferior de los límites de la transición y la ILS (tabla~\ref{tab:des}, suposición~14) y, a diferencia del enunciado~\cite[§6.2.3]{enunciado}, se calcula hacia delante desde el TOD gracias a la iteración anterior:
 \begin{itemize}
-\item \textbf{D4}: descenso SPD al ralentí BADA. Por encima de $h_{des}$ = 9\,577~ft el ralentí es $T_r$ = C$_{Tdes,high}$ = \vTrIdle~\%, y por debajo, C$_{Tdes,low}$ = 7,56~\% (tabla~\ref{tab:bada}). D4.1 a M0,78 hasta la altitud de cruce de descenso (\vHcrossDes~ft; \vVSDIVI~fpm, \vDIVIlen~NM) y D4.2 a 280~kt hasta FL205 (\chkPIKOGmin~ft), que se alcanza exactamente en PIKOG (\vVSDIVII~fpm, \vDIVIIlen~NM): el DCT VANZA--PIKOG debe quedar dentro de NICFRA, cuyo límite inferior es FL205 (sección~\ref{sec:enr-pendiente}). D4.3: PTH a 280~kt constantes por L609 de PIKOG a ZUKKO (13\,000~ft, máximo de la carta), \vDIVIIIlen~NM con FPA \vFPADIVIII° y $T_r$ = \vTrDIVIII~\%, algo por debajo del ralentí (\vTrIdle~\%; véase abajo). ZUKKO se cruza a 280~kt: la carta no limita la IAS en ese fijo y el avión está por encima de 10\,000~ft.
-\item \textbf{D3}: PTH decelerando de 280 a 250~kt entre ZUKKO (13\,000~ft) y KONFO, FPA \vFPADIII°. La carta da en KONFO la ventana $-$11\,000/+10\,000~ft y se cruza a 11\,000~ft, el máximo. Así el tramo es lo bastante suave para decelerar sin aerofrenos, con un $T_r$ requerido de \vTrDIII~\%, por encima del ralentí BADA a esa altitud (\vTrIdle~\%). Cruzar KONFO en el mínimo de la ventana (10\,000~ft) obligaría a perder 1\,000~ft más en los mismos 11,6~NM mientras se decelera, con $T_r$ por debajo del ralentí.
-\item \textbf{D2}: desde 11\,000~ft hasta el FAP, PTH a 250~kt: D2.1 KONFO $\rightarrow$ ERREZ (9\,000~ft; FPA \vFPADIIi°, $T_r$ = \vTrDIIi~\%); D2.2 tramo plano a 9\,000~ft ERREZ--IVONA--RAPIV--ALIQA--LEGOH (36,3~NM); D2.3 LEGOH $\rightarrow$ ANOZA (5\,000~ft, FPA \vFPADIIIII°, pendiente 3,6\,\%); D2.4 ANOZA $\rightarrow$ TOPPU (4\,000~ft; $T_r$ = \vTrDIIIV~\%, por debajo del ralentí de 7,56~\%); D2.5 TOPPU $\rightarrow$ GALGA (2\,600~ft) decelerando a 185~kt con flap 15; D2.6 segmento intermedio plano a 2\,600~ft hasta el FAP decelerando a $V_{app}$ = \vVfap~kt.
+\item \textbf{D4}: descenso SPD al ralentí BADA. Por encima de $h_{des}$ = 9\,577~ft el ralentí es $T_r$ = C$_{Tdes,high}$ = \vTrIdle\,\%, y por debajo, C$_{Tdes,low}$ = 7,56\,\% (tabla~\ref{tab:bada}). D4.1 a M0,78 hasta la altitud de cruce de descenso (\vHcrossDes~ft; \vVSDIVI~fpm, \vDIVIlen~NM) y D4.2 a 280~kt hasta FL205 (\chkPIKOGmin~ft), que se alcanza exactamente en PIKOG (\vVSDIVII~fpm, \vDIVIIlen~NM): el DCT VANZA--PIKOG debe quedar dentro de NICFRA, cuyo límite inferior es FL205 (sección~\ref{sec:enr-pendiente}). D4.3: PTH a 280~kt constantes por L609 de PIKOG a ZUKKO (13\,000~ft, máximo de la carta), \vDIVIIIlen~NM con FPA \vFPADIVIII° y $T_r$ = \vTrDIVIII\,\%, algo por debajo del ralentí (\vTrIdle\,\%; véase abajo). ZUKKO se cruza a 280~kt: la carta no limita la IAS en ese fijo y el avión está por encima de 10\,000~ft.
+\item \textbf{D3}: PTH decelerando de 280 a 250~kt entre ZUKKO (13\,000~ft) y KONFO, FPA \vFPADIII°. La carta da en KONFO la ventana $-$11\,000/+10\,000~ft y se cruza a 11\,000~ft, el máximo. Así el tramo es lo bastante suave para decelerar sin aerofrenos, con un $T_r$ requerido de \vTrDIII\,\%, por encima del ralentí BADA a esa altitud (\vTrIdle\,\%). Cruzar KONFO en el mínimo de la ventana (10\,000~ft) obligaría a perder 1\,000~ft más en los mismos 11,6~NM mientras se decelera, con $T_r$ por debajo del ralentí.
+\item \textbf{D2}: desde 11\,000~ft hasta el FAP, PTH a 250~kt: D2.1 KONFO $\rightarrow$ ERREZ (9\,000~ft; FPA \vFPADIIi°, $T_r$ = \vTrDIIi\,\%); D2.2 tramo plano a 9\,000~ft ERREZ--IVONA--RAPIV--ALIQA--LEGOH (36,3~NM); D2.3 LEGOH $\rightarrow$ ANOZA (5\,000~ft, FPA \vFPADIIIII°, pendiente 3,6\,\%); D2.4 ANOZA $\rightarrow$ TOPPU (4\,000~ft; $T_r$ = \vTrDIIIV\,\%, por debajo del ralentí de 7,56\,\%); D2.5 TOPPU $\rightarrow$ GALGA (2\,600~ft) decelerando a 185~kt con flap 15; D2.6 segmento intermedio plano a 2\,600~ft hasta el FAP decelerando a $V_{app}$ = \vVfap~kt.
 \item \textbf{D1}: final por la senda ILS desde el FAP (2\,600~ft) hasta el umbral (183~ft) con FPA \vFPADI° (3° de la carta), flap 30, decelerando de $V_{app}$ a $V_{at}$ = \vVref~kt en el umbral.
 \end{itemize}
 LEGOH--ANOZA y ANOZA--TOPPU pertenecen a la llegada; como referencia de su pendiente se toma el 8\,\% máximo que PANS-OPS fija para la aproximación inicial~\cite{pansops}, \cite[§6.2.3]{enunciado}, muy por encima del 3,6\,\% de D2.3.
 
-\textbf{D4.3 y D2.4} son los únicos tramos con $T_r$ por debajo del ralentí. En D4.3 hay que perder 7\,500~ft en \vDIVIIIlen~NM (FPA \vFPADIVIII°), algo más que el descenso en ralentí a 280~kt (FPA de D4.2, \vFPADIVII°): PIKOG (FL205, NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo, de modo que el gradiente no se puede suavizar sin incumplir uno de los dos. D2.4 baja 1\,000~ft en 3,1~NM a 250~kt en configuración limpia; se mantiene así porque ANOZA (+5\,000) y TOPPU (+4\,000) son altitudes mínimas de la carta y el perfil sigue su envolvente inferior. En ambos el exceso de energía es pequeño y se absorbe con aerofrenos, práctica operativa normal en el descenso. \textbf{185~kt en GALGA}: la carta ILS no limita la velocidad en el segmento intermedio. Sin embargo, las dos aproximaciones iniciales que terminan en GALGA la limitan a $-$185~kt en HADAS y en DEMOV, los fijos anteriores al IF. Se adopta esa velocidad en GALGA para entrar en el segmento intermedio con la misma energía que el tráfico de esas aproximaciones.
+\paragraph{D4.3 y D2.4.} Son los únicos tramos con $T_r$ por debajo del ralentí. En D4.3 hay que perder 7\,500~ft en \vDIVIIIlen~NM (FPA \vFPADIVIII°), algo más que el descenso en ralentí a 280~kt (FPA de D4.2, \vFPADIVII°): PIKOG (FL205, NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo, de modo que el gradiente no se puede suavizar sin incumplir uno de los dos. D2.4 baja 1\,000~ft en 3,1~NM a 250~kt en configuración limpia; se mantiene así porque ANOZA (+5\,000) y TOPPU (+4\,000) son altitudes mínimas de la carta y el perfil sigue su envolvente inferior. En ambos el exceso de energía es pequeño y se absorbe con aerofrenos, práctica operativa normal en el descenso. \textbf{185~kt en GALGA}: la carta ILS no limita la velocidad en el segmento intermedio. Sin embargo, las dos aproximaciones iniciales que terminan en GALGA la limitan a $-$185~kt en HADAS y en DEMOV, los fijos anteriores al IF. Se adopta esa velocidad en GALGA para entrar en el segmento intermedio con la misma energía que el tráfico de esas aproximaciones.
 El descenso dura \vTdes~min y consume \vFuelDes~kg. En todos los tramos PTH, $T_r \ge 0$.
 
 \begin{table}[H]\centering\footnotesize
@@ -525,13 +540,13 @@ El descenso dura \vTdes~min y consume \vFuelDes~kg. En todos los tramos PTH, $T_
 Fijo & Tramo que termina & $h$ (ft) & IAS (kt) & Config. & Origen del valor\\ \midrule
 PIKOG & D4.2 & \chkPIKOGmin & 280 & limpia & límite inferior de NICFRA (FL205) para el DCT VANZA--PIKOG; IAS de descenso de la base de datos\\
 ZUKKO & D4.3 & 13\,000 & 280 & limpia & máximo de la carta ($-$13\,000); IAS de descenso de la base de datos\\
-KONFO & D3 & 11\,000 & 250 & limpia & máximo de la ventana 10\,000--11\,000; 250 kt desde FL100\\
+KONFO & D3 & 11\,000 & 250 & limpia & máximo de la ventana 10\,000--11\,000; 250~kt desde FL100\\
 ERREZ & D2.1 & 9\,000 & 250 & limpia & @9\,000\\
 LEGOH & D2.2 & 9\,000 & 250 & limpia & @9\,000 (tramo plano)\\
-ANOZA & D2.3 & 5\,000 & 250 & limpia & mínimo +5\,000; máx. 250 kt\\
-TOPPU & D2.4 & 4\,000 & 250 & limpia & mínimo +4\,000; máx. 250 kt\\
+ANOZA & D2.3 & 5\,000 & 250 & limpia & mínimo +5\,000; máx. 250~kt\\
+TOPPU & D2.4 & 4\,000 & 250 & limpia & mínimo +4\,000; máx. 250~kt\\
 GALGA & D2.5 & 2\,600 & 185 & flap 15 & IF +2\,600; IAS máx. de HADAS y DEMOV (carta ILS)\\
-BG074 & D2.6 & 2\,600 & \vVfap & flap 15 & FAP +2\,600; $V_{app} = V_{at}+5$ (final, categoría D: 130--185 kt)\\
+BG074 & D2.6 & 2\,600 & \vVfap & flap 15 & FAP +2\,600; $V_{app} = V_{at}+5$ (final, categoría D: 130--185~kt)\\
 THR21 & D1 & 183 & \vVref & flap 30 & cruce del umbral; $V_{at}$ a la masa real de aterrizaje\\ \bottomrule
 \end{tabularx}
 \end{table}
@@ -549,7 +564,7 @@ La figura~\ref{fig:fases} muestra el perfil calculado junto con las altitudes m�
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{VERTICAL-perfil-fases.png}
-\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada + ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan, ni tampoco el máximo FL660 del en-ruta; por eso ZUKKO solo lleva su máxima. En el en-ruta, los mínimos son los de T257, las rutas UL144, UM978 y L609 y los espacios de ruta libre de cada tramo (sección~\ref{sec:enr-pendiente}); en PIKOG el perfil pasa por el mínimo de NICFRA (FL205). Los recuadros A (NANDO--LASPO, con el ascenso hasta el TOC), B (PLH--SIT) y C (PIKOG--ZUKKO, con el TOD) del en-ruta y D (DER36R--MD047) de la salida se amplían en la fila de paneles pequeños; los fijos de esos tramos se rotulan solo en su ampliación.}
+\caption{Perfil vertical BADA (azul) frente a las altitudes mínima (verde) y máxima (rojo) de cada fase: salida, en-ruta y llegada~+ ILS 21. Las líneas punteadas verticales son el TOC y el TOD. Los límites que la carta no da (mínimo 0~ft, máximo 40\,000~ft) no se dibujan, ni tampoco el máximo FL660 del en-ruta; por eso ZUKKO solo lleva su máxima. En los procedimientos los límites son de cada fijo y la línea solo los une; en el en-ruta, cada fijo lleva el mínimo del tramo que termina en él (T257, UL144, UM978, L609 o ruta libre, sección~\ref{sec:enr-pendiente}), y en PIKOG el perfil pasa por el mínimo de NICFRA (FL205). Los recuadros A (NANDO--LASPO, con el ascenso hasta el TOC), B (PLH--SIT) y C (PIKOG--ZUKKO, con el TOD) del en-ruta y D (DER36R--MD047) de la salida se amplían en la fila de paneles pequeños; los fijos de esos tramos se rotulan solo en su ampliación.}
 \label{fig:fases}
 \end{figure}
 
@@ -563,7 +578,7 @@ La figura~\ref{fig:fases} muestra el perfil calculado junto con las altitudes m�
 
 \subsection{Combustible y tiempo; comparación de velocidades y altitudes de crucero}
 
-Para el perfil propuesto (\vHcru~ft, MRC) el combustible DER--umbral es \vFuelClb{} (ascenso) + \vFuelCru{} (crucero) + \vFuelDes{} (descenso) = \textbf{\vFuelTot~kg}, el tiempo \vTime{} (\vTimeh~h) y la masa de aterrizaje \vMldg~kg. El reparto sigue la altitud: todo tramo nivelado a la altitud de crucero (K1--K3, incluido el cambio de Mach previo al TOD) es crucero, y el descenso empieza en el TOD. La tabla~\ref{tab:consumo} (\m{VERTICAL-consumo.xlsx}) repite el cálculo completo para dos altitudes (\cHI{} y \cHII~ft) y dos velocidades (MRC y LRC de cada altitud, misma masa de referencia):
+Para el perfil propuesto (\vHcru~ft, MRC) el combustible DER--umbral es \vFuelClb{} (ascenso)~+ \vFuelCru{} (crucero)~+ \vFuelDes{} (descenso) = \textbf{\vFuelTot~kg}, el tiempo \vTime{} (\vTimeh~h) y la masa de aterrizaje \vMldg~kg. El reparto sigue la altitud: todo tramo nivelado a la altitud de crucero (K1--K3, incluido el cambio de Mach previo al TOD) es crucero, y el descenso empieza en el TOD. La tabla~\ref{tab:consumo} (\m{VERTICAL-consumo.xlsx}) repite el cálculo completo para dos altitudes (\cHI{} y \cHII~ft) y dos velocidades (MRC y LRC de cada altitud, misma masa de referencia):
 
 \input{tablas/tab_consumo.tex}
 
@@ -579,7 +594,7 @@ En lugar de suponer un valor de palanca para el «empuje de ascenso» tras la re
 \begin{equation}
 C_{pow,red} = 1 - C_{red}\,\frac{m_{\max}-m}{m_{\max}-m_{\min}},\qquad C_{red} = 0{,}15 \text{ (reactores)},
 \end{equation}
-solo por debajo de $0{,}8\,h_{\max}$ (27\,986~ft). \m{bada\_leg} (modo \m{known = 'red'}) obtiene el empuje que da ese exceso: $T = D + C_{pow,red}(T_{\max}-D)$. Con la masa de este vuelo (\sbTOW~kg, próxima a la máxima) $C_{pow,red}\approx0{,}992$ y el $T_r$ resultante en C2--C4 está entre 99,4 y 99,7\,\% (tabla~\ref{tab:vnum}); por encima de 27\,986~ft (final de C4 y C5) es el 100\,\%. La reducción es pequeña porque el B738 despega casi a masa máxima.
+solo por debajo de $0{,}8\,h_{\max}$ (27\,986~ft). \m{bada\_leg} (modo \m{known = \q{red}}) obtiene el empuje que da ese exceso: $T = D + C_{pow,red}(T_{\max}-D)$. Con la masa de este vuelo (\sbTOW~kg, próxima a la máxima) $C_{pow,red}\approx0{,}992$ y el $T_r$ resultante en C2--C4 está entre 99,4 y 99,7\,\% (tabla~\ref{tab:vnum}); por encima de 27\,986~ft (final de C4 y C5) es el 100\,\%. La reducción es pequeña porque el B738 despega casi a masa máxima.
 
 % ============================================================ 7
 \section{Conclusiones}
@@ -588,7 +603,7 @@ solo por debajo de $0{,}8\,h_{\max}$ (27\,986~ft). \m{bada\_leg} (modo \m{known 
 
 \paragraph{Resultados principales.} Sin viento, el en-ruta se vuela en \enrTnoW{} a 450~kt; con el viento previsto (de cola en casi toda la ruta) y el criterio literal del enunciado, en \enrTW{}, y en \enrTWg{} si el tiempo se calcula con la GS. Para el perfil vertical con BADA, el B738 alcanza el TOC a \vTOC~NM, cruza a \vHcru~ft y M\vMcru{} (MRC) durante \vCruiseLen~NM, inicia el descenso en el TOD a \vTOD~NM y consume \vFuelTot~kg en \vTime, cumpliendo los límites de altitud y velocidad identificados en el estudio horizontal en los \chkNlim{} fijos; el descenso cruza PIKOG a FL205, el mínimo de NICFRA.
 
-\paragraph{Comparación con SimBrief.} El plan LIDO~\cite{simbrief} estima \sbBurn~kg de combustible de etapa y \sbTime{} de vuelo con una masa de aterrizaje de \sbLDW~kg. El modelo BADA da \vFuelTot~kg (+\sbDiffFuel~kg, +\sbDiffFuelPct~\%) y \vMldg~kg de masa de aterrizaje. La coherencia es buena teniendo en cuenta las diferencias de planteamiento. SimBrief vuela con índice de coste \sbCI{} a M\sbMach{} (\sbTAS~kt TAS), con escalones de nivel (\sbSteps) y con un viento de cola medio de 28~kt (\m{avg\_wind\_comp} del XML), en \sbDist~NM con la SID/STAR de su base de datos. El perfil BADA vuela a un nivel único sobre \vTotalD~NM con los procedimientos elegidos. Los \sbDiffTmin~min más de duración se deben a que la MRC es más lenta y a que el perfil va sin viento.
+\paragraph{Comparación con SimBrief.} El plan LIDO~\cite{simbrief} estima \sbBurn~kg de combustible de etapa y \sbTime{} de vuelo con una masa de aterrizaje de \sbLDW~kg. El modelo BADA da \vFuelTot~kg (+\sbDiffFuel~kg, +\sbDiffFuelPct\,\%) y \vMldg~kg de masa de aterrizaje. La coherencia es buena teniendo en cuenta las diferencias de planteamiento. SimBrief vuela con índice de coste \sbCI{} a M\sbMach{} (\sbTAS~kt TAS), con escalones de nivel (\sbSteps) y con un viento de cola medio de 28~kt (\m{avg\_wind\_comp} del XML), en \sbDist~NM con la SID/STAR de su base de datos. El perfil BADA vuela a un nivel único sobre \vTotalD~NM con los procedimientos elegidos. Los \sbDiffTmin~min más de duración se deben a que la MRC es más lenta y a que el perfil va sin viento.
 
 \paragraph{Lecciones.} (1) Los calculadores de ruta no sustituyen al AIP. El plan SimBrief usaba un ciclo AIRAC de 2025, lo que obliga a cotejar coordenadas y rutas con el AIP vigente; sus SID y STAR (NANDO6W, nocturna, y AMOS1B, codificación de la AMMOS1B) son procedimientos publicados, pero distintos de los elegidos. Además, el enlace entre transición y aproximación (TOPPU $\rightarrow$ GALGA o GINTU) solo se entiende leyendo la carta. (2) La precisión geométrica depende de leer bien las tablas de codificación: las distancias calculadas reproducen las de las cartas con error inferior a 0,1~NM, lo que valida las coordenadas; el arco RF se aproxima con puntos cada 10°. (3) El criterio de tiempo con viento del enunciado (rumbo constante, $t=d/\mathrm{TAS}$) produce un vuelo que se separa de la ruta hasta \enrDevMax~NM y una duración distinta de la que daría $t=d/\mathrm{GS}$; conviene presentar ambos. (4) En el perfil vertical, la separación entre tramos SPD (ascenso y descenso al ralentí, con $T_r$ fijo y ROCD resultante) y PTH (descenso guiado por altitudes de carta, con $T_r$ resultante) explica dónde se necesitan aerofrenos. También explica cómo evitarlos eligiendo la altitud dentro de una ventana de la carta: cruzar KONFO en el máximo de su ventana (11\,000~ft) deja ZUKKO $\rightarrow$ KONFO por encima del ralentí, y solo PIKOG $\rightarrow$ ZUKKO (entre el mínimo de NICFRA y el máximo de ZUKKO) y ANOZA $\rightarrow$ TOPPU requieren aerofrenos. (5) La reducción de potencia de ascenso de BADA depende de la masa y es casi nula cerca de la MTOW. (6) El diseño modular (cuatro programas principales y una biblioteca de funciones con las tablas de los procedimientos como únicos datos) permite cambiar de ruta sin tocar las funciones (apéndice~\ref{ap:otra-ruta}).
 
@@ -605,21 +620,21 @@ solo por debajo de $0{,}8\,h_{\max}$ (27\,986~ft). \m{bada\_leg} (modo \m{known 
 \clearpage
 \section{Explicación de las funciones MATLAB}\label{ap:funciones}
 
-El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.m}, \m{main\_sid.m}, \m{main\_star\_app.m}, \m{main\_vertical.m}), que solo contienen los datos de la ruta y las llamadas, y la biblioteca \m{matlab/lib/} con las funciones que se describen a continuación en el formato pedido~\cite[apéndice~B]{enunciado}. Se ejecutan desde \m{matlab/} con \m{matlab -batch main\_xxx}; las salidas van a \m{matlab/out/}. Se apoyan en las bibliotecas del curso: \m{kgbx-lib/geo} (\m{orto\_distazi}, \m{orto\_reckon}), \m{kgbx-lib/kml} (\m{create\_wp}, \m{create\_attr}; \m{kmlwrite\_polyline} se usa en una copia modificada de \m{matlab/lib/}, apartado~A.4), \m{kgbx-lib/bada} (\m{LoadAircraftBADA}, \m{CrossOverAltitude}, \m{cas2tas}, \m{tas2cas}, \m{getAtmosphericData}), \m{matlab\_utilities} (\m{maxCruiseAlt}) y \m{simbrief-flightplan-example} (\m{fill\_wp}). La función \m{xml2struct} del curso no funciona en MATLAB R2026b (usa \m{toCharArray}, eliminada); se incluye una copia corregida en \m{matlab/lib/xml2struct\_r2026/} sin modificar la original.
+El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.m}, \m{main\_sid.m}, \m{main\_star\_app.m}, \m{main\_vertical.m}), que solo contienen los datos de la ruta y las llamadas, y la biblioteca \m{matlab/lib/} con las funciones que se describen a continuación en el formato pedido~\cite[apéndice~B]{enunciado}. Se ejecutan desde \m{matlab/} con \m{matlab -batch main\_xxx}; las salidas van a \m{matlab/out/}. Se apoyan en las bibliotecas del curso: \m{kgbx-lib/geo} (\m{orto\_distazi}, \m{orto\_reckon}), \m{kgbx-lib/kml} (\m{create\_wp}, \m{create\_attr}; \m{kmlwrite\_polyline} se usa en una copia modificada de \m{matlab/lib/}, apartado~\ref{ap:kml}), \m{kgbx-lib/bada} (\m{LoadAircraftBADA}, \m{CrossOverAltitude}, \m{cas2tas}, \m{tas2cas}, \m{getAtmosphericData}), \m{matlab\_utilities} (\m{maxCruiseAlt}) y \m{simbrief-flightplan-example} (\m{fill\_wp}). La función \m{xml2struct} del curso no funciona en MATLAB R2026b (usa \m{toCharArray}, eliminada); se incluye una copia corregida en \m{matlab/lib/xml2struct\_r2026/} sin modificar la original.
 
-\subsection*{A.1 Programas principales}
+\subsection{Programas principales}
 
 \begin{description}[style=nextline]
 \item[\m{main\_enroute.m}] Importa NANDO--ZUKKO del plan LIDO (\m{read\_enroute\_wp}), lee de \m{data/enroute\_limits.csv}, por nombre de fijo, los campos \m{alt\_min}/\m{alt\_max} (límites del tramo que termina en cada fijo), calcula distancias (\m{route\_distances}), tiempos sin y con viento (\m{route\_time\_nowind}, \m{route\_time\_wind}) y escribe \m{enroute-sinviento.kml/.xlsx}, \m{enroute-conviento.kml/.xlsx} (este último con las posiciones reales), que se muestran en Google Earth en las figuras~\ref{fig:ge-ruta} y~\ref{fig:ge-3d}.
 \item[\m{main\_sid.m}] Contiene la tabla \m{P} de la SID NANDO3R (nombre, coordenadas de la carta, altitud mínima, IAS máxima, descripción), la elevación y la pendiente mínima; calcula el punto CA2500, las distancias y las restricciones (\m{apply\_restrictions}) y escribe \m{SID-NANDO3R.kml/.xlsx} y la gráfica de límites.
-\item[\m{main\_star\_app.m}] Contiene las tablas \m{P} (ERREZ1A + ILS 21), \m{M} (frustrada: punto CA1000 a partir del gradiente y la altitud de viraje, viraje a la izquierda de radio $V^2/(g\tan\phi)$ con \m{add\_arc\_points} y tramo directo a GEMDA) y \m{PR} (RNP Y 21, con los puntos del arco RF de \m{add\_arc\_points}); calcula distancias restantes (\m{to\_remaining\_dist}) y límites (\m{apply\_chart\_limits}) y escribe los cuatro KML, más \m{LEMD-LLBG-completa.kml} (SID, en-ruta sin viento, ERREZ1A e ILS 21, 44 fijos), las cuatro tablas y las tres gráficas.
+\item[\m{main\_star\_app.m}] Contiene las tablas \m{P} (ERREZ1A~+ ILS 21), \m{M} (frustrada: punto CA1000 a partir del gradiente y la altitud de viraje, viraje a la izquierda de radio $V^2/(g\tan\phi)$ con \m{add\_arc\_points} y tramo directo a GEMDA) y \m{PR} (RNP Y 21, con los puntos del arco RF de \m{add\_arc\_points}); calcula distancias restantes (\m{to\_remaining\_dist}) y límites (\m{apply\_chart\_limits}) y escribe los cuatro KML, más \m{LEMD-LLBG-completa.kml} (SID, en-ruta sin viento, ERREZ1A e ILS 21, 44 fijos), las cuatro tablas y las tres gráficas.
 \item[\m{main\_vertical.m}] Carga el B738 de BADA, lee las tablas de las fases (\m{load\_phase\_table}), define los parámetros \m{P} (TOW de SimBrief, V$_2$, alturas de reducción de empuje y aceleración, velocidades de ascenso y descenso leídas de \m{matlab/data/apd\_b738.csv}, altitud de crucero y de cruce) y el programa de descenso \m{D}; calcula la MRC (\m{cruise\_speeds}) en dos pasadas, construye el perfil (\m{build\_profile}), lo comprueba (\m{check\_profile}), escribe \m{VERTICAL-tramos.xlsx}, \m{VERTICAL-comprobacion.xlsx}, \m{VERTICAL-consumo.xlsx} y las figuras, y repite el perfil para 2 altitudes $\times$ 2 velocidades.
 \end{description}
 
-\subsection*{A.2 Funciones del estudio horizontal}
+\subsection{Funciones del estudio horizontal}
 
 \funcion{read\_enroute\_wp(xmlfile, firstFix, lastFix)}
-{\m{xmlfile} = string, ruta del XML del plan LIDO de SimBrief; \m{firstFix}, \m{lastFix} = string, identificadores del primer y último fijo a importar (p.~ej. 'NANDO', 'ZUKKO')}
+{\m{xmlfile} = string, ruta del XML del plan LIDO de SimBrief; \m{firstFix}, \m{lastFix} = string, identificadores del primer y último fijo a importar (p.~ej. \q{NANDO}, \q{ZUKKO})}
 {\m{wp} = vector de struct tipo waypoint (campos de \m{create\_wp}: name, lat, lon, alt, desc, tas, head, gs, track, vr, wind, wdir, dist, time) con nombre, descripción, coordenadas y previsión de viento rellenos}
 {Convierte el XML con \m{xml2struct}, localiza los índices de los dos fijos en \m{OFP.navlog.fix}, y llama a \m{fill\_wp} para cada fijo entre ambos saltando los pseudofijos TOC y TOD de SimBrief.}
 
@@ -636,7 +651,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 \funcion{computeWT(lat1, lon1, lat2, lon2, windSpeed, windDir, tas)}
 {\m{lat1, lon1} = double, punto inicial (grados); \m{lat2, lon2} = double, destino deseado (grados); \m{windSpeed} = double, intensidad del viento (kt); \m{windDir} = double, dirección de procedencia del viento (grados, como en LIDO); \m{tas} = double opcional, TAS (kt), 450 por defecto}
 {\m{GS} = double, módulo de la velocidad sobre el suelo (kt); \m{track} = double, derrota real (grados); \m{latD, lonD} = double, coordenadas del destino efectivo}
-{Resuelve el tercer caso del triángulo de velocidades~\cite[§3.2]{enunciado}: rumbo = acimut inicial hacia el destino (\m{orto\_distazi}); vector GS = vector TAS + vector viento (dirección del viento + 180°); tiempo = distancia/TAS; destino efectivo = \m{orto\_reckon} desde el origen a GS$\cdot t$ sobre la derrota real.}
+{Resuelve el tercer caso del triángulo de velocidades~\cite[§3.2]{enunciado}: rumbo = acimut inicial hacia el destino (\m{orto\_distazi}); vector GS = vector TAS~+ vector viento (dirección del viento~+ 180°); tiempo = distancia/TAS; destino efectivo = \m{orto\_reckon} desde el origen a GS$\cdot t$ sobre la derrota real.}
 
 \funcion{route\_time\_wind(wp, tas)}
 {\m{wp} = vector de struct con lat, lon, wind, wdir; \m{tas} = double (kt)}
@@ -649,12 +664,12 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Monta una celda con cabecera y una fila por fijo (distancias convertidas de m a NM) y la escribe con \m{writecell}. Sustituye a \m{myxlswrite\_ENR} del curso.}
 
 \funcion{dms2deg(s)}
-{\m{s} = char, coordenada en formato AIP: 'ddmmss.sN' o 'dddmmss.sW' (p.~ej. '403537.1N', '0033217.6W')}
+{\m{s} = char, coordenada en formato AIP: \q{ddmmss.sN} o \q{dddmmss.sW} (p.~ej. \q{403537.1N}, \q{0033217.6W})}
 {\m{deg} = double, grados decimales (negativos para S y W)}
 {Separa grados, minutos y segundos contando desde el punto decimal (o el final) y aplica el signo según el hemisferio. Admite segundos con o sin decimales.}
 
 \funcion{build\_procedure(P)}
-{\m{P} = cell array, una fila por punto: \{nombre, 'lat', 'lon', altMinCarta, iasMaxCarta, descripción [, altMaxCarta]\}; las coordenadas pueden ser cadenas AIP o números en grados decimales; NaN cuando la carta no da límite}
+{\m{P} = cell array, una fila por punto: \{nombre, \q{lat}, \q{lon}, altMinCarta, iasMaxCarta, descripción [, altMaxCarta]\}; las coordenadas pueden ser cadenas AIP o números en grados decimales; NaN cuando la carta no da límite}
 {\m{wp} = vector de struct tipo waypoint con name, lat, lon, desc, \m{alt\_chart}, \m{ias\_chart}, \m{alt\_max\_chart} y los campos \m{alt\_min}, \m{alt\_max}, \m{ias\_min}, \m{ias\_max}, \m{slope}, \m{Total\_dist}, \m{GS} inicializados}
 {Crea cada waypoint con \m{create\_wp}, convierte las coordenadas con \m{dms2deg} si son cadenas y copia los límites de la carta. Es la única forma de introducir un procedimiento: la carta se transcribe a la tabla \m{P} y nada más.}
 
@@ -665,12 +680,12 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 
 \funcion{apply\_restrictions(wp, elev\_ft, grad, lastGradFix, altMaxDefault, iasMaxDefault)}
 {\m{wp} = vector de struct con \m{Total\_dist} (m), \m{alt\_chart}, \m{alt\_max\_chart}, \m{ias\_chart}; \m{elev\_ft} = double, elevación inicial (ft); \m{grad} = double, pendiente mínima (fracción, 0,055); \m{lastGradFix} = string, último fijo al que se aplica la pendiente; \m{altMaxDefault} = double, altitud «sin límite» (ft); \m{iasMaxDefault} = double, IAS «sin límite» (kt)}
-{\m{wp} con \m{alt\_min} (máximo entre la carta y la altitud de la pendiente; tras \m{lastGradFix} se mantiene la anterior), \m{alt\_max} (carta o valor por defecto), \m{ias\_min} (0), \m{ias\_max} (carta; si no, 250 kt bajo 10\,000 ft; si no, valor por defecto) y \m{slope} (pendiente del tramo entre altitudes mínimas, \%)}
+{\m{wp} con \m{alt\_min} (máximo entre la carta y la altitud de la pendiente; tras \m{lastGradFix} se mantiene la anterior), \m{alt\_max} (carta o valor por defecto), \m{ias\_min} (0), \m{ias\_max} (carta; si no, 250~kt bajo 10\,000~ft; si no, valor por defecto) y \m{slope} (pendiente del tramo entre altitudes mínimas, \%)}
 {Función de restricciones de la SID (sección~4 del enunciado). La pendiente se aplica a la distancia acumulada desde el primer punto.}
 
 \funcion{apply\_chart\_limits(wp, altMaxDefault, iasMaxDefault)}
 {\m{wp} = vector de struct con \m{alt\_chart}, \m{alt\_max\_chart}, \m{ias\_chart}; \m{altMaxDefault}, \m{iasMaxDefault} = double, valores «sin límite»}
-{\m{wp} con \m{alt\_min} (carta o 0), \m{alt\_max} (carta o valor por defecto), \m{ias\_min} (0) e \m{ias\_max} (carta; 250 kt si el fijo está por debajo de 10\,000 ft; valor por defecto en caso contrario, incluido un fijo sin altitud mínima cuya máxima es $\ge$ 10\,000 ft, como ZUKKO)}
+{\m{wp} con \m{alt\_min} (carta o 0), \m{alt\_max} (carta o valor por defecto), \m{ias\_min} (0) e \m{ias\_max} (carta; 250~kt si el fijo está por debajo de 10\,000~ft; valor por defecto en caso contrario, incluido un fijo sin altitud mínima cuya máxima es $\ge$ 10\,000~ft, como ZUKKO)}
 {Variante de \m{apply\_restrictions} para llegada y aproximación, sin pendiente mínima. Un límite «@» se introduce como mínimo = máximo.}
 
 \funcion{to\_remaining\_dist(wp)}
@@ -679,7 +694,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Resta cada acumulada del total. Se usa en llegada y aproximación~\cite[§5]{enunciado}.}
 
 \funcion{export\_proc\_table(file, wp, distLabel)}
-{\m{file} = string, nombre sin extensión; \m{wp} = vector de struct; \m{distLabel} = string, título de la columna de distancia total ('Distancia total (NM)', 'Distancia restante a THR21 (NM)' o, en la frustrada, 'Distancia total desde THR21 (NM)')}
+{\m{file} = string, nombre sin extensión; \m{wp} = vector de struct; \m{distLabel} = string, título de la columna de distancia total (\q{Distancia total (NM)}, \q{Distancia restante a THR21 (NM)} o, en la frustrada, \q{Distancia total desde THR21 (NM)})}
 {Fichero \m{file.xlsx} con las columnas de~\cite[fig.~14]{enunciado} (número, nombre, latitud, longitud, altitud mínima/máxima, IAS mínima/máxima, derrota, distancia, distancia total) más «Pendiente mínima (\%)» y «Descripción»}
 {Como \m{export\_route\_table}, para SID, STAR y aproximaciones; sustituye a \m{myxlswrite\_SID}.}
 
@@ -693,7 +708,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {\m{h} = manejadores de las dos curvas, para la leyenda}
 {Dibuja sobre los ejes actuales la altitud mínima (verde) y máxima (roja) de cada fijo sin representar los valores «sin límite» que usan \m{apply\_chart\_limits} y los programas principales (mínimo 0~ft, máximo 40\,000~ft), y rotula cada fijo junto a su límite en un hueco libre que no cruce el perfil, las líneas de límites ni las de TOC/TOD, con una línea guía corta si se aleja del fijo; si más de tres fijos quedan demasiado juntos, los rotula como grupo («BG217--BG216» en la RNP Y 21). Las etiquetas de TOC/TOD que se saldrían de los ejes pasan al otro lado de su línea. La usan \m{plot\_vertical\_limits} y \m{plot\_vertical\_profile}.}
 
-\subsection*{A.3 Funciones del perfil vertical}
+\subsection{Funciones del perfil vertical}
 
 \funcion{load\_phase\_table(file, d0)}
 {\m{file} = string, tabla .xlsx escrita por \m{export\_proc\_table} o \m{export\_route\_table}; \m{d0} = double, distancia de ruta (NM) del primer fijo de la tabla}
@@ -701,12 +716,12 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Lee la tabla con \m{readcell}, localiza las columnas por su cabecera, convierte celdas vacías en NaN y reconstruye la distancia acumulada a partir de la «total» o de la «restante». Encadena las fases del estudio horizontal para el vertical.}
 
 \funcion{bada\_leg(ac, W, h, cas, phase, leg\_type, FPA, known, value, hcross, esf)}
-{\m{ac} = struct BADA de \m{LoadAircraftBADA}; \m{W} = double, peso (N); \m{h} = double, altitud (m); \m{cas} = double, IAS/CAS (m/s); \m{phase} = string, configuración: 'takeoff' (flap 5), 'initialclimb' (flap 1), 'climb', 'cruise' (corrección de consumo de crucero), 'descent', 'approach' (flap 15), 'landing' (flap 30); \m{leg\_type} = 'SPD' o 'PTH'; \m{FPA} = double, ángulo de trayectoria (grados, PTH); \m{known} = 'Tr', 'idle', 'red' (SPD) o 'Tr', 'idle', 'dVdr' (PTH); \m{value} = double, valor de la variable conocida (SI); \m{hcross} = double, altitud de cruce (ft); \m{esf} = [] (valor BADA) o ESF impuesto}
+{\m{ac} = struct BADA de \m{LoadAircraftBADA}; \m{W} = double, peso (N); \m{h} = double, altitud (m); \m{cas} = double, IAS/CAS (m/s); \m{phase} = string, configuración: \q{takeoff} (flap 5), \q{initialclimb} (flap 1), \q{climb}, \q{cruise} (corrección de consumo de crucero), \q{descent}, \q{approach} (flap 15), \q{landing} (flap 30); \m{leg\_type} = \q{SPD} o \q{PTH}; \m{FPA} = double, ángulo de trayectoria (grados, PTH); \m{known} = \q{Tr}, \q{idle}, \q{red} (SPD) o \q{Tr}, \q{idle}, \q{dVdr} (PTH); \m{value} = double, valor de la variable conocida (SI); \m{hcross} = double, altitud de cruce (ft); \m{esf} = [] (valor BADA) o ESF impuesto}
 {\m{T} = empuje (N); \m{Tr} = $T/T_{\max}$; \m{D} = resistencia (N); \m{V} = TAS (m/s); \m{Wdot} = flujo de combustible (N/s, negativo); \m{hdot} = velocidad vertical (m/s); \m{Vdot} = aceleración (m/s$^2$); \m{ESF}; \m{M} = Mach}
-{Un instante del modelo de energía total de BADA~3~\cite[§3.2 y §3.6--3.9]{bada_manual}: calcula atmósfera ISA, $T_{\max}$ de ascenso, resistencia de la configuración y ESF (IAS o Mach constante según \m{hcross}, o impuesto); en SPD fija $T_r$ (valor, ralentí $C_{Tdes}$ o potencia reducida §3.8) y despeja $\dot h$ y $\dot V$; en PTH fija $\dot h = V\sin$FPA y despeja $T_r$ a partir de $\dot V$ (dado $\mathrm{d}V/\mathrm{d}r$) sin recortarlo. Consumo nominal o de ralentí cuando $T_r \le$ ralentí. Adaptada de \m{BADA\_jet3.m} del curso.}
+{Un instante del modelo de energía total de BADA~3~\cite[§3.2 y §3.6--3.9]{bada_manual}: calcula atmósfera ISA, $T_{\max}$ de ascenso, resistencia de la configuración y ESF (IAS o Mach constante según \m{hcross}, o impuesto); en SPD fija $T_r$ (valor, ralentí $C_{Tdes}$ o potencia reducida §3.8) y despeja $\dot h$ y $\dot V$; en PTH fija $\dot h = V\sin(\mathrm{FPA})$ y despeja $T_r$ a partir de $\dot V$ (dado $\mathrm{d}V/\mathrm{d}r$) sin recortarlo. Consumo nominal o de ralentí cuando $T_r \le$ ralentí. Adaptada de \m{BADA\_jet3.m} del curso.}
 
 \funcion{fly\_leg(ac, x, L)}
-{\m{ac} = struct BADA; \m{x} = struct de estado inicial: \m{t} (s), \m{r} (m a lo largo de la ruta), \m{h} (m), \m{V} (m/s), \m{W} (N); \m{L} = struct de definición del tramo: \m{name}, \m{desc}, \m{type} ('SPD'/'PTH'), \m{known}, \m{value}, \m{phase}, \m{hold} ('cas' con \m{L.cas} en kt, 'mach' con \m{L.mach}, o 'none'), \m{FPA}, \m{esf}, \m{hcross}, \m{stop} (struct con alguno de \m{h} ft, \m{r} NM, \m{cas} kt, \m{mach}), \m{dt} (s)}
+{\m{ac} = struct BADA; \m{x} = struct de estado inicial: \m{t} (s), \m{r} (m a lo largo de la ruta), \m{h} (m), \m{V} (m/s), \m{W} (N); \m{L} = struct de definición del tramo: \m{name}, \m{desc}, \m{type} (\q{SPD}/\q{PTH}), \m{known}, \m{value}, \m{phase}, \m{hold} (\q{cas} con \m{L.cas} en kt, \q{mach} con \m{L.mach}, o \q{none}), \m{FPA}, \m{esf}, \m{hcross}, \m{stop} (struct con alguno de \m{h} ft, \m{r} NM, \m{cas} kt, \m{mach}), \m{dt} (s)}
 {\m{x} = estado al final del tramo; \m{S} = struct resumen (fila de \m{VERTICAL-tramos.xlsx}: tramo, descripción, tipo, subtipo, conocidas, incógnitas, configuración, h/IAS/TAS/Mach inicial y final, VS media, FPA, $T_r$ medio/mín/máx, distancia, tiempo, combustible, masa final, nota); \m{tr} = traza (vectores t, r, h, V, cas, M, Tr, hdot, Vdot, W)}
 {Integra el tramo por Euler explícito llamando a \m{bada\_leg} en cada paso, impone la IAS o el Mach mantenidos, calcula el tiempo hasta cada condición de fin y acorta el último paso para alcanzarla exactamente; se detiene en la primera condición cumplida. Detecta tramos imposibles (ROCD nulo) y anota $T_r$ fuera de [ralentí, 1].}
 
@@ -731,7 +746,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Dibuja tres paneles, uno por fase, con los límites de \m{plot\_fix\_limits}, el TOC y el TOD y una leyenda común debajo, más una fila de ampliaciones (A: NANDO--LASPO, B: PLH--SIT, C: PIKOG--ZUKKO, D: DER36R--MD047) de los tramos con fijos muy próximos, enmarcados en los paneles principales; y otra figura de cuatro paneles con el mismo eje de distancias: altitud, IAS/TAS/Mach, empuje relativo y velocidad vertical.}
 
 \Needspace{14\baselineskip}
-\subsection*{A.4 Ficheros KML, vistas de Google Earth y cartas marcadas}
+\subsection{Ficheros KML, vistas de Google Earth y cartas marcadas}\label{ap:kml}
 
 \funcion{kmlwrite\_polyline(wp, filename, attr)}
 {\m{wp} = vector de struct tipo waypoint (name, lat, lon, alt, desc); \m{filename} = string, fichero KML de salida; \m{attr} = struct de atributos de \m{create\_attr} (colores, grosor, iconos, \m{label}, \m{altmode}, \m{extrude})}
@@ -751,9 +766,9 @@ Las figuras de Google Earth de la memoria (\ref{fig:ge-ruta}, \ref{fig:ge-3d}, \
 El software separa datos y cálculo: las funciones de \m{matlab/lib/} no contienen datos de cálculo de esta ruta, de modo que para otra ruta basta cambiar los programas principales, los ficheros de entrada y los rótulos de las gráficas. Pasos:
 
 \begin{enumerate}
-\item \textbf{Plan de vuelo.} Generar el plan LIDO en SimBrief para la nueva ruta y colocar el XML en \m{simbrief/}; en \m{main\_enroute.m} cambiar el nombre del fichero y los identificadores del primer y último fijo del en-ruta (\m{read\_enroute\_wp(..., 'NANDO', 'ZUKKO')}). Si la TAS de crucero fuera otra, cambiar \m{TAS}. Rellenar \m{matlab/data/enroute\_limits.csv} con los fijos de la nueva ruta y los límites de sus aerovías y espacios de ruta libre según el AIP (vacío si no se han verificado). \m{computeWT}, \m{route\_time\_wind} y el resto no cambian.
+\item \textbf{Plan de vuelo.} Generar el plan LIDO en SimBrief para la nueva ruta y colocar el XML en \m{simbrief/}; en \m{main\_enroute.m} cambiar el nombre del fichero y los identificadores del primer y último fijo del en-ruta (\m{read\_enroute\_wp(..., \q{NANDO}, \q{ZUKKO})}). Si la TAS de crucero fuera otra, cambiar \m{TAS}. Rellenar \m{matlab/data/enroute\_limits.csv} con los fijos de la nueva ruta y los límites de sus aerovías y espacios de ruta libre según el AIP (vacío si no se han verificado). \m{computeWT}, \m{route\_time\_wind} y el resto no cambian.
 \item \textbf{SID.} En \m{main\_sid.m} sustituir la tabla \m{P} por los fijos de la nueva carta (nombre, coordenadas en formato AIP, altitud mínima, IAS máxima, descripción; añadir una séptima columna con la altitud máxima si la carta la da), la elevación del aeródromo, la pendiente mínima y el nombre del último fijo al que se aplica (o 0,033 si la carta no da pendiente~\cite[§4]{enunciado}). Si la SID tiene arcos (DME o RF), insertar en \m{P} las filas que devuelve \m{add\_arc\_points}; si tiene tramos que no terminan en fijo (CA, VA, VI), calcular su final con \m{orto\_reckon} como se hace con CA2500. Las funciones \m{build\_procedure}, \m{route\_distances}, \m{apply\_restrictions} y \m{export\_proc\_table} no cambian.
-\item \textbf{Llegada y aproximaciones.} En \m{main\_star\_app.m} sustituir las tablas \m{P} (STAR/transición + aproximación de precisión), \m{M} (frustrada) y \m{PR} (aproximación de no precisión), el nombre del fijo que separa llegada de aproximación (\m{'TOPPU'}) y, si hay arcos, el centro, radio y extremos del arco en \m{add\_arc\_points}. Las esperas o trombones se representan añadiendo filas con sus puntos. La frustrada se construye a partir de sus parámetros (\m{MA\_GRAD}, \m{MA\_TURN\_ALT}, \m{MA\_IAS}, \m{MA\_BANK} y el fijo final): para otra carta con un tramo hasta una altitud seguido de un viraje directo a un fijo basta cambiarlos; otras formas (viraje en un fijo, tramo a radial) exigen sustituir esas filas.
+\item \textbf{Llegada y aproximaciones.} En \m{main\_star\_app.m} sustituir las tablas \m{P} (STAR/transición~+ aproximación de precisión), \m{M} (frustrada) y \m{PR} (aproximación de no precisión), el nombre del fijo que separa llegada de aproximación (\m{\q{TOPPU}}) y, si hay arcos, el centro, radio y extremos del arco en \m{add\_arc\_points}. Las esperas o trombones se representan añadiendo filas con sus puntos. La frustrada se construye a partir de sus parámetros (\m{MA\_GRAD}, \m{MA\_TURN\_ALT}, \m{MA\_IAS}, \m{MA\_BANK} y el fijo final): para otra carta con un tramo hasta una altitud seguido de un viraje directo a un fijo basta cambiarlos; otras formas (viraje en un fijo, tramo a radial) exigen sustituir esas filas.
 \item \textbf{Avión y perfil vertical.} En \m{main\_vertical.m} cambiar el fichero OPF de BADA y el fichero de velocidades de la Aircraft Performance Database (\m{matlab/data/apd\_b738.csv}, del que salen \m{cas\_clb}, \m{M\_clb}, \m{cas\_des}, \m{M\_des}), la elevación de salida \m{P.elev}, las alturas del procedimiento antirruido del nuevo aeródromo (\m{P.h\_thrred}, \m{P.h\_acc}; un procedimiento NADP genérico si el AIP no da otro), la masa de despegue (se lee del XML) y, sobre todo, el programa de descenso \m{D}: una fila por fijo de la STAR/aproximación con la altitud e IAS objetivo tomadas de las nuevas cartas, la configuración y la etiqueta del tramo. Los nombres de los ficheros de las tablas de fases (\m{load\_phase\_table}) deben coincidir con los generados en los pasos anteriores. La altitud de crucero, la MRC y las altitudes de cruce se recalculan solas; para una ruta corta \m{maxCruiseAlt} limita la altitud.
 \item \textbf{Títulos de las gráficas.} Las gráficas del perfil vertical llevan en sus títulos el nombre de la ruta y de sus procedimientos (SID, en-ruta, llegada y aproximación); hay que sustituirlos por los de la nueva ruta allí donde se definen (en \m{plot\_vertical\_profile.m} o en su llamada desde \m{main\_vertical.m}). Las vistas de Google Earth se rehacen abriendo los nuevos KML.
 \item \textbf{Nombres de salida.} Cambiar las etiquetas de los KML y los nombres de los ficheros de \m{out/} si se desea.
@@ -765,25 +780,25 @@ Casos no cubiertos que exigirían tocar la biblioteca: un en-ruta con viento var
 \section{Suposiciones y simplificaciones}\label{ap:supuestos}
 
 \begin{enumerate}
-\item \emph{SID, tramo CA:} se supone que los 2\,500 ft se alcanzan a 1,5 NM del DER (pendiente 5,5\,\% desde la elevación del aeródromo, 1\,998 ft, no desde la del umbral, 1\,942 ft).
+\item \emph{SID, tramo CA:} se supone que los 2\,500~ft se alcanzan a 1,5~NM del DER (pendiente 5,5\,\% desde la elevación del aeródromo, 1\,998~ft, no desde la del umbral, 1\,942~ft).
 \item \emph{SID, tras MD824:} se mantiene la altitud mínima alcanzada; no se aplica el 3,3\,\% genérico, porque la carta solo impone pendiente hasta MD824.
-\item \emph{Límites por defecto:} 40\,000 ft como altitud máxima cuando la carta no la da; IAS máxima 250 kt por debajo de 10\,000 ft y 350 kt («sin límite») por encima.
-\item \emph{Enlace TOPPU $\rightarrow$ GALGA (ILS):} se adopta el procedimiento de fallo de comunicaciones de la carta de transiciones (directo a GALGA a 2\,600 ft); el enlace nominal es por instrucción ATC.
+\item \emph{Límites por defecto:} 40\,000~ft como altitud máxima cuando la carta no la da; IAS máxima 250~kt por debajo de 10\,000~ft y 350~kt («sin límite») por encima.
+\item \emph{Enlace TOPPU $\rightarrow$ GALGA (ILS):} se adopta el procedimiento de fallo de comunicaciones de la carta de transiciones (directo a GALGA a 2\,600~ft); el enlace nominal es por instrucción ATC.
 \item \emph{Enlace TOPPU $\rightarrow$ GINTU (RNP Y):} no publicado; se supone instrucción ATC «directo GINTU». De los dos IAF de la carta (GINTU y TADOV) se elige GINTU porque da la ruta más larga (26,4 frente a 20,1~NM desde TOPPU hasta VATAT); TOPPU se cruza a 6\,000~ft o más para enlazar con GINTU (+6\,000).
-\item \emph{Viento:} el viento de cada tramo en-ruta es la previsión LIDO~\cite{simbrief} del fijo planificado donde empieza; TAS de 450 kt~\cite[§3.2]{enunciado}; el viento no se aplica a SID, llegada ni aproximación ni al perfil vertical.
+\item \emph{Viento:} el viento de cada tramo en-ruta es la previsión LIDO~\cite{simbrief} del fijo planificado donde empieza; TAS de 450~kt~\cite[§3.2]{enunciado}; el viento no se aplica a SID, llegada ni aproximación ni al perfil vertical.
 \item \emph{Esperas:} las esperas publicadas (ZUKKO, KONFO, ERREZ, GEMDA) no se modelan; no acortan la ruta.
 \item \emph{Rumbo constante y ortodrómica:} \m{computeWT} avanza cada tramo con \m{orto\_reckon} por la ortodrómica que sale con el acimut de la derrota real. Un rumbo constante con viento constante da una derrota constante, es decir, una loxodrómica. Se acepta la simplificación porque toda la ruta se calcula sobre ortodrómicas y cada tramo parte de la posición real alcanzada, de modo que la diferencia no se acumula de un tramo a otro. Su orden de magnitud, calculado con la misma derrota real y la misma distancia volada de cada tramo de \m{enroute-conviento.xlsx}, es la separación entre ambos puntos finales: \loxA~NM en \loxLegA{} (\loxDA~NM volados), \loxB~NM en \loxLegB{} (\loxDB~NM) y como mucho \loxRest~NM en los demás tramos (\loxRestD~NM o menos).
-\item \emph{Masa de despegue:} \m{est\_tow} del plan SimBrief (\sbTOW~kg); elevación de salida 1\,998 ft para el DER.
-\item \emph{V$_2$, V$_{at}$ y V$_{app}$:} V$_2$ = 1,2 V$_{stall,TO}$ de BADA corregida por masa ($\sqrt{m/m_{ref}}$) = 152 kt; $V_{at}$ = 1,3 V$_{stall,LD}\sqrt{m_{ldg}/m_{ref}}$ = \vVref~kt en el umbral, con la masa de aterrizaje del perfil, usada solo en el perfil. Categoría de aproximación D, determinada a la MLW (66\,361 kg): velocidad de aproximación de Boeing 142 kt~\cite{boeing_arc} y $V_{at}$ de la Aircraft Performance Database 147 kt~\cite{apd}, ambas en 141--165 kt; la fórmula de BADA da 140 kt, en el límite C/D. $V_{app} = V_{at}+5$ = \vVfap~kt en el FAP y el segmento final, dentro del intervalo de aproximación final de la categoría D (130--185 kt); mínimos de la ILS de la categoría D.
+\item \emph{Masa de despegue:} \m{est\_tow} del plan SimBrief (\sbTOW~kg); elevación de salida 1\,998~ft para el DER.
+\item \emph{V$_2$, V$_{at}$ y V$_{app}$:} V$_2$ = 1,2 V$_{stall,TO}$ de BADA corregida por masa ($\sqrt{m/m_{ref}}$) = 152~kt; $V_{at}$ = 1,3 V$_{stall,LD}\sqrt{m_{ldg}/m_{ref}}$ = \vVref~kt en el umbral, con la masa de aterrizaje del perfil, usada solo en el perfil. Categoría de aproximación D, determinada a la MLW (66\,361~kg): velocidad de aproximación de Boeing 142~kt~\cite{boeing_arc} y $V_{at}$ de la Aircraft Performance Database 147~kt~\cite{apd}, ambas en 141--165~kt; la fórmula de BADA da 140~kt, en el límite C/D. $V_{app} = V_{at}+5$ = \vVfap~kt en el FAP y el segmento final, dentro del intervalo de aproximación final de la categoría D (130--185~kt); mínimos de la ILS de la categoría D.
 \item \emph{Empuje:} C1 con $T_r$ = 1 (BADA solo modela el empuje máximo de ascenso; se usa como despegue); C2--C5 con la potencia de ascenso reducida de BADA~\cite[§3.8]{bada_manual} ($C_{red}$ = 0,15, solo bajo 0,8 $h_{\max}$); descenso D4 y K1 al ralentí BADA; K3 con el empuje máximo de crucero (0,95 $T_{\max}$).
-\item \emph{Velocidades de ascenso/descenso:} las de la Aircraft Performance Database de EUROCONTROL~\cite{apd} (290 kt/M0,78 y M0,78/280 kt; \m{matlab/data/apd\_b738.csv}), como pide el enunciado~\cite[§6]{enunciado}; el APF de BADA tiene los mismos Mach y 10 kt más de IAS (tabla~\ref{tab:apd}); C1--C2 a V$_2$+20 y crucero a la MRC~\cite[§6.2.1 y §6.3.1]{enunciado}; aceleraciones en ascenso con ESF = 0,3~\cite[§3.2]{bada_manual}.
-\item \emph{Altitud de crucero:} $h_{\max}$ literal de BADA (34\,982 ft, equivalente al FL350); crucero a Mach constante y altitud constante del TOC al TOD; sin escalones.
-\item \emph{Programa de descenso:} PIKOG a FL205, mínimo de NICFRA; altitudes de las cartas (ZUKKO 13\,000 máx.; KONFO 11\,000, máximo de su ventana 10\,000--11\,000, para decelerar sin aerofrenos; 9\,000 ERREZ--LEGOH; ANOZA 5\,000 y TOPPU 4\,000, mínimos; GALGA/BG074 2\,600; THR 183 ft); 250 kt desde FL100; 185 kt en GALGA, la IAS máxima con la que la carta ILS hace llegar a GALGA las aproximaciones iniciales (HADAS y DEMOV, $-$185 kt); $V_{app}$ = \vVfap~kt en el FAP y $V_{at}$ = \vVref~kt en el umbral (a la masa real; suposición~10); flap 15 de TOPPU a BG074 y flap 30 en final.
+\item \emph{Velocidades de ascenso y descenso:} las de la Aircraft Performance Database de EUROCONTROL~\cite{apd} (290~kt/M0,78 y M0,78/280~kt; \m{matlab/data/apd\_b738.csv}), como pide el enunciado~\cite[§6]{enunciado}; el APF de BADA tiene los mismos Mach y 10~kt más de IAS (tabla~\ref{tab:apd}); C1--C2 a V$_2$+20 y crucero a la MRC~\cite[§6.2.1 y §6.3.1]{enunciado}; aceleraciones en ascenso con ESF = 0,3~\cite[§3.2]{bada_manual}.
+\item \emph{Altitud de crucero:} $h_{\max}$ literal de BADA (34\,982~ft, equivalente al FL350); crucero a Mach constante y altitud constante del TOC al TOD; sin escalones.
+\item \emph{Programa de descenso:} PIKOG a FL205, mínimo de NICFRA; altitudes de las cartas (ZUKKO 13\,000 máx.; KONFO 11\,000, máximo de su ventana 10\,000--11\,000, para decelerar sin aerofrenos; 9\,000 ERREZ--LEGOH; ANOZA 5\,000 y TOPPU 4\,000, mínimos; GALGA/BG074 2\,600; THR 183~ft); 250~kt desde FL100; 185~kt en GALGA, la IAS máxima con la que la carta ILS hace llegar a GALGA las aproximaciones iniciales (HADAS y DEMOV, $-$185~kt); $V_{app}$ = \vVfap~kt en el FAP y $V_{at}$ = \vVref~kt en el umbral (a la masa real; suposición~10); flap 15 de TOPPU a BG074 y flap 30 en final.
 \item \emph{Tramos PTH:} el $T_r$ requerido se informa sin recortar; cuando queda por debajo del ralentí (D4.3 y D2.4) se anota «aerofrenos o FPA menor» y el consumo es el de ralentí.
 \item \emph{Perfil vertical} solo para la aproximación ILS 21; la RNP Y 21 no se modela verticalmente.
-\item \emph{Frustrada:} ascenso en la derrota verdadera del eje de aproximación final (\misCAtrk°, equivalente a los 204°M de la carta con la declinación de 5°E) con el gradiente del 4,5\,\% continuo desde 183 ft hasta GEMDA (1\,000 ft en CA1000, 4\,009 ft mínimo en GEMDA; los 5\,000 ft son la altitud de la espera); viraje a la izquierda iniciado al alcanzar 1\,000 ft y también en ascenso, a 190 kt con inclinación lateral de 25° (radio 1,13 NM, TAS $\approx$ IAS), representado con puntos cada 10°; directo a GEMDA; sin viento. No incluida en el perfil vertical.
+\item \emph{Frustrada:} ascenso en la derrota verdadera del eje de aproximación final (\misCAtrk°, equivalente a los 204°M de la carta con la declinación de 5°E) con el gradiente del 4,5\,\% continuo desde 183~ft hasta GEMDA (1\,000~ft en CA1000, 4\,009~ft mínimo en GEMDA; los 5\,000~ft son la altitud de la espera); viraje a la izquierda iniciado al alcanzar 1\,000~ft y también en ascenso, a 190~kt con inclinación lateral de 25° (radio 1,13~NM, TAS $\approx$ IAS), representado con puntos cada 10°; directo a GEMDA; sin viento. No incluida en el perfil vertical.
 \item \emph{Geometría:} distancias y derrotas ortodrómicas sobre esfera (\m{orto\_distazi}); el arco RF se aproxima por una poligonal con paso de 10°.
-\item \emph{Integración:} Euler explícito con paso de 1 s (10 s en crucero); atmósfera ISA sin viento; consumo según BADA~\cite[§3.9]{bada_manual}, con corrección de crucero $C_{fcr}$ solo en los tramos de crucero.
+\item \emph{Integración:} Euler explícito con paso de 1~s (10~s en crucero); atmósfera ISA sin viento; consumo según BADA~\cite[§3.9]{bada_manual}, con corrección de crucero $C_{fcr}$ solo en los tramos de crucero.
 \end{enumerate}
 
 % ------------------------------------------------------------
@@ -795,22 +810,22 @@ Casos no cubiertos que exigirían tocar la biblioteca: un en-ruta con viento var
 \begin{tabularx}{\linewidth}{YL{4.6cm}L{2.6cm}}\toprule
 Dato & Fuente & Estado\\ \midrule
 SID NANDO3R: codificación, coordenadas de MD047/MD048/MD049/MD824/MD922/NANDO, pendiente 5,5\,\% hasta MD824, IAS máximas & \cite[AD~2-LEMD SID~7]{aip_es} & \ok\\
-DER 36R (403157.44N 0033333.77W), elevación 1\,998 ft, pista 36R 3\,500 $\times$ 60 m, procedimiento antirruido AD 2.21 & \cite[AD~2 LEMD]{aip_es} & \ok\\
+DER 36R (403157.44N 0033333.77W), elevación 1\,998~ft, pista 36R 3\,500 $\times$ 60~m, procedimiento antirruido AD 2.21 & \cite[AD~2 LEMD]{aip_es} & \ok\\
 T257 (FL155--FL660 NANDO--MABUX, FL145--FL660 MABUX--LASPO) y fijos NANDO, FENXE, MABUX, RETBA, MOPIR, LASPO, ORVUS, GODOX, EDULI, PTC (NDB Porto Colom), SOTAX & \cite[ENR~3.2-109/110, ENR~4.4-14 a 4.4-48, ENR~4.1-10]{aip_es} & \ok\\
 Ruta libre ESPORTFRA FL245--FL660 (DCT LASPO--SOTAX) & \cite[ENR~2.2-32]{aip_es} & \ok\\
-Límite FIR/UIR Barcelona -- FIR Marseille/UIR France en 004°40'E (cruce en SOTAX) & \cite[ENR~2.1-1, 2.1-3 y 4.4-48]{aip_es} & \ok\\
+Límite FIR/UIR Barcelona -- FIR Marseille/UIR France en 004°40$'$E (cruce en SOTAX) & \cite[ENR~2.1-1, 2.1-3 y 4.4-48]{aip_es} & \ok\\
 SOTAX, RISEP, ETOIL, XATOS; ruta libre LFFRASE FL195--FL660 & \cite[ENR~4.4-11, -29, -31, -36 y ENR~2.2-50]{aip_fr} & \ok\\
-IBREP, ADEXI, OLLEK (y XATOS); ruta libre FRAIT FL195--FL660 (DCT XATOS--ADEXI); límite FIR Marseille/Roma en 008°00'E (cruce en XATOS) & \cite[ENR~4.4-4, -60, -103, -155, ENR~1.3-7, 2.2.1-1/2 y 2.1.1.2-1]{aip_it} & \ok\\
+IBREP, ADEXI, OLLEK (y XATOS); ruta libre FRAIT FL195--FL660 (DCT XATOS--ADEXI); límite FIR Marseille/Roma en 008°00$'$E (cruce en XATOS) & \cite[ENR~4.4-4, -60, -103, -155, ENR~1.3-7, 2.2.1-1/2 y 2.1.1.2-1]{aip_it} & \ok\\
 ADEXI, OLLEK, NEVIK; FRA Malta FL195--FL660 (DCT ADEXI--NEVIK); zona del FIR Roma delegada en Malta ACC; límites FIR Roma/Malta (OLLEK) y Malta/Atenas (NEVIK) & \cite[ENR~4.4-1 y -5, ENR~1.3-1/2, 2.2-1 y 2.1-1]{aip_mt} & \ok\\
 UL144 NEVIK--PLH (FL095--FL660); UM978 PLH--TIPUS--OTREX (FL115--FL660) y OTREX--AMAXI--SIT (FL105--FL660); PLH, TIPUS, OTREX, AMAXI, SIT; HELLAS FRA FL305--FL660 (DCT SIT--VANZA) & \cite[ENR~3.2-11, 3.2-56/57, 4.1-3, 4.4-1, -5, -6, -8, 1.3-9/10 y 2.1-1]{aip_gr} & \ok\\
-VANZA, PIKOG, ZUKKO; NICFRA FL205--FL660 (DCT VANZA--PIKOG); L609 PIKOG--ZUKKO (FL035--FL660); límite FIR Atenas/Nicosia en 030°00'E (cruce en VANZA) & \cite[ENR~4.4-6, -7, -8, 3.2-7/8, 1.3-2 a 1.3-4 y 2.1-1/2]{aip_cy} & \ok\\
+VANZA, PIKOG, ZUKKO; NICFRA FL205--FL660 (DCT VANZA--PIKOG); L609 PIKOG--ZUKKO (FL035--FL660); límite FIR Atenas/Nicosia en 030°00$'$E (cruce en VANZA) & \cite[ENR~4.4-6, -7, -8, 3.2-7/8, 1.3-2 a 1.3-4 y 2.1-1/2]{aip_cy} & \ok\\
 ZUKKO, KONFO y la transición ERREZ1A completa (coordenadas, distancias, altitudes, esperas, fallo de comunicaciones) & \cite[AD~2 LLBG TRANS 21-26]{aip_il} & \ok\\
-ILS 21: GALGA, BG074, THR21, GP 3°, RDH 50 ft, altitud de cruce 183 ft, frustrada, OCA & \cite[AD~2 LLBG IAC-21ILS-4]{aip_il} & \ok\\
-RNP Y 21: GINTU, RABIN, OFFIK, VATAT, NAMIM, BG217, BG216, centro BG999 y radio 2,55 NM, límites de IAS & \cite[AD~2 LLBG IAC 21RNPY-3]{aip_il} & \ok\\
-Pista 21 (2\,772 $\times$ 60 m), elevación 134 ft, AD 2.21 (NADP-1 solo para salidas) & \cite[AD~2 LLBG]{aip_il} & \ok\\
+ILS 21: GALGA, BG074, THR21, GP 3°, RDH 50~ft, altitud de cruce 183~ft, frustrada, OCA & \cite[AD~2 LLBG IAC-21ILS-4]{aip_il} & \ok\\
+RNP Y 21: GINTU, RABIN, OFFIK, VATAT, NAMIM, BG217, BG216, centro BG999 y radio 2,55~NM, límites de IAS & \cite[AD~2 LLBG IAC 21RNPY-3]{aip_il} & \ok\\
+Pista 21 (2\,772 $\times$ 60~m), elevación 134~ft, AD 2.21 (NADP-1 solo para salidas) & \cite[AD~2 LLBG]{aip_il} & \ok\\
 Parámetros del B738 & \cite{bada_data}, \cite{bada_manual} & \ok\\
 Velocidades típicas de ascenso/descenso & \cite{apd} & \ok{} (usadas en el perfil; tabla~\ref{tab:apd})\\
-MLW del 737-800 (66\,361 kg) y velocidad de aproximación (142 kt) & \cite{boeing_arc} & \ok\\
+MLW del 737-800 (66\,361~kg) y velocidad de aproximación (142~kt) & \cite{boeing_arc} & \ok\\
 Masa de despegue, consumo, tiempo y ruta del plan de referencia & \cite{simbrief} (AIRAC \sbAirac, obsoleto) & solo como referencia\\
 Resultados numéricos de esta memoria & ficheros de \m{matlab/out/} & obtenidos con el código entregado\\ \bottomrule
 \end{tabularx}
@@ -818,24 +833,23 @@ Resultados numéricos de esta memoria & ficheros de \m{matlab/out/} & obtenidos 
 
 \paragraph{Errata detectada en una carta.} La carta ILS 21 (IAC-21ILS-4) da en una de sus tablas una latitud errónea para GALGA; se describe en la sección~\ref{sec:ils}.
 
-\clearpage
 \phantomsection\addcontentsline{toc}{section}{\refname}
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\raggedright
 \bibitem{enunciado} Universitat Politècnica de València, «Transporte, Navegación y Circulación Aérea. Tarea: Cálculo de una ruta aérea», enunciado de la tarea con apéndices A--F (fichero \m{TNyCA-TA-2026-2.pdf}, 55~págs.), curso 2026--2027, sep. 2026.
-\bibitem{simbrief} SimBrief, «Plan de vuelo operacional (OFP) LIDO LEMD--LLBG, B738», generado el 06-nov-2026 con la base de datos AIRAC 2503 (ficheros \m{LEMDLLBG\_PDF\_1793965869.pdf} y \m{LEMDLLBG\_XML\_1793965869.xml}). [En línea]. Disponible: \url{https://www.simbrief.com}
-\bibitem{bada_manual} EUROCONTROL Experimental Centre, «User Manual for the Base of Aircraft Data (BADA) Revision 3.14», EEC Technical/Scientific Report No.~17/05/29-143, Brétigny-sur-Orge, Francia, jun. 2017.
-\bibitem{aip_es} ENAIRE, «AIP España», AD~2 LEMD (AIRAC AMDT 10/26, WEF 29-OCT-2026, con las cartas AD~2-LEMD SID~7 y SID~8) y ENR~2.1, 2.2, 3.2, 4.1 y 4.4 (AIRAC AMDT 11/26, WEF 26-NOV-2026); fecha de cada página en la tabla~\ref{tab:cartas}. [En línea]. Disponible: \url{https://aip.enaire.es}. Consultado: 06-nov-2026 (AD~2) y 28-nov-2026 (ENR y cartas SID del ciclo de 26-nov-2026).
-\bibitem{aip_il} Civil Aviation Authority of Israel, «eAIP Israel», AD~2 LLBG (AIRAC AMDT 001/2026, con las cartas TRANS 21-26, STAR 21-26, IAC-21ILS-4 e IAC 21RNPY-3) y ENR~2.1, 3.1 y 4.4; fecha de cada carta en la tabla~\ref{tab:cartas}. Consultado: 06-nov-2026 (AD~2) y 28-nov-2026 (ENR y cartas de la edición 2026-11-26).
-\bibitem{bada_data} EUROCONTROL, «Base of Aircraft Data (BADA), revisión 3.14: ficheros del B738 \m{B738\_\_.OPF}, \m{B738\_\_.APF} y \m{B738\_\_.PTF}», jun. 2017 (\m{B738\_\_.OPF}: creado el 30-abr-2002, modificado el 19-dic-2008).
-\bibitem{aip_fr} Service de l'information aéronautique (SIA), «AIP France», ENR~2.2 (AIRAC AMDT 12/25, 27-NOV-2025) y ENR~4.4 (eAIP A-2026-04 a A-2026-10). [En línea]. Disponible: \url{https://www.sia.aviation-civile.gouv.fr}. Consultado: 28-nov-2026.
-\bibitem{aip_it} ENAV, «AIP Italia», ENR~1.3 (27-NOV-2025), ENR~2.1 y 4.4 (01-OCT-2026) y ENR~2.2 (03-SEP-2026). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
-\bibitem{aip_mt} Civil Aviation Directorate -- Transport Malta, «AIP Malta», ENR~1.3 (25-DEC-2025), ENR~2.1 (30-NOV-2023), ENR~2.2 (14-MAY-2026) y ENR~4.4 (27-NOV-2025). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
-\bibitem{aip_gr} Hellenic Aviation Service Provider (HASP), «AIP Greece», ENR~1.3 y 3.2 (09-JUL-2026), ENR~2.1 (03-SEP-2026), ENR~4.1 (27-NOV-2025) y ENR~4.4 (14-MAY-2026). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
-\bibitem{aip_cy} Department of Civil Aviation of Cyprus, «AIP Cyprus», ENR~1.3 y 2.1 (14-MAY-2026) y ENR~3.2 y 4.4 (09-JUL-2026). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
-\bibitem{google_earth} Google LLC, «Google Earth», versión web, con las imágenes y datos de Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG (©2009); Inst. Geogr. Nacional; U.S. Geological Survey; imágenes de 14-12-2015 a 01-01-2021. [En línea]. Disponible: \url{https://earth.google.com}. Consultado: 30-nov-2026.
+\bibitem{simbrief} SimBrief, «Plan de vuelo operacional (OFP) LIDO LEMD--LLBG, B738», generado el \mbox{06-nov-2026} con la base de datos AIRAC 2503 (ficheros \m{LEMDLLBG\_PDF\_1793965869.pdf} y \m{LEMDLLBG\_XML\_1793965869.xml}). [En línea]. Disponible: \url{https://www.simbrief.com}
+\bibitem{bada_manual} \mbox{EUROCONTROL} Experimental Centre, «User Manual for the Base of Aircraft Data (BADA) Revision 3.14», EEC Technical/Scientific Report No.~17/05/29-143, Brétigny-sur-Orge, Francia, jun. 2017.
+\bibitem{aip_es} ENAIRE, «AIP España», AD~2 LEMD (AIRAC AMDT 10/26, WEF \mbox{29-OCT-2026}, con las cartas \mbox{AD~2-LEMD} SID~7 y SID~8) y ENR~2.1, 2.2, 3.2, 4.1 y 4.4 (AIRAC AMDT 11/26, WEF \mbox{26-NOV-2026}); fecha de cada página en la tabla~\ref{tab:cartas}. [En línea]. Disponible: \url{https://aip.enaire.es}. Consultado: \mbox{06-nov-2026} (AD~2) y \mbox{28-nov-2026} (ENR y cartas SID del ciclo de \mbox{26-nov-2026}).
+\bibitem{aip_il} Civil Aviation Authority of Israel, «eAIP Israel», AD~2 LLBG (AIRAC AMDT 001/2026, con las cartas TRANS 21-26, STAR 21-26, IAC-21ILS-4 e IAC 21RNPY-3) y ENR~2.1, 3.1 y 4.4; fecha de cada carta en la tabla~\ref{tab:cartas}. Consultado: \mbox{06-nov-2026} (AD~2) y \mbox{28-nov-2026} (ENR y cartas de la edición 2026-11-26).
+\bibitem{bada_data} \mbox{EUROCONTROL}, «Base of Aircraft Data (BADA), revisión 3.14: ficheros del B738 \mbox{\m{B738\_\_.OPF}}, \mbox{\m{B738\_\_.APF}} y \mbox{\m{B738\_\_.PTF}}», jun. 2017 (\mbox{\m{B738\_\_.OPF}}: creado el \mbox{30-abr-2002}, modificado el \mbox{19-dic-2008}).
+\bibitem{aip_fr} Service de l'information aéronautique (SIA), «AIP France», ENR~2.2 (AIRAC AMDT 12/25, \mbox{27-NOV-2025}) y ENR~4.4 (eAIP A-2026-04 a A-2026-10). [En línea]. Disponible: \url{https://www.sia.aviation-civile.gouv.fr}. Consultado: \mbox{28-nov-2026}.
+\bibitem{aip_it} ENAV, «AIP Italia», ENR~1.3 (\mbox{27-NOV-2025}), ENR~2.1 y 4.4 (\mbox{01-OCT-2026}) y ENR~2.2 (\mbox{03-SEP-2026}). Obtenido de \mbox{EUROCONTROL} EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: \mbox{29-nov-2026}.
+\bibitem{aip_mt} Civil Aviation Directorate -- Transport Malta, «AIP Malta», ENR~1.3 (\mbox{25-DEC-2025}), ENR~2.1 (\mbox{30-NOV-2023}), ENR~2.2 (\mbox{14-MAY-2026}) y ENR~4.4 (\mbox{27-NOV-2025}). Obtenido de \mbox{EUROCONTROL} EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: \mbox{29-nov-2026}.
+\bibitem{aip_gr} Hellenic Aviation Service Provider (HASP), «AIP Greece», ENR~1.3 y 3.2 (\mbox{09-JUL-2026}), ENR~2.1 (\mbox{03-SEP-2026}), ENR~4.1 (\mbox{27-NOV-2025}) y ENR~4.4 (\mbox{14-MAY-2026}). Obtenido de \mbox{EUROCONTROL} EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: \mbox{29-nov-2026}.
+\bibitem{aip_cy} Department of Civil Aviation of Cyprus, «AIP Cyprus», ENR~1.3 y 2.1 (\mbox{14-MAY-2026}) y ENR~3.2 y 4.4 (\mbox{09-JUL-2026}). Obtenido de \mbox{EUROCONTROL} EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: \mbox{29-nov-2026}.
+\bibitem{google_earth} Google LLC, «Google Earth», versión web, con las imágenes y datos de Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG (©2009); Inst. Geogr. Nacional; U.S. Geological Survey; imágenes de 14-12-2015 a 01-01-2021. [En línea]. Disponible: \url{https://earth.google.com}. Consultado: \mbox{30-nov-2026}.
 \bibitem{pansops} OACI, «Procedimientos para los servicios de navegación aérea -- Operación de aeronaves (PANS-OPS)», Doc~8168, vol.~II; citado según~\cite[§6.2.3 y fig.~21]{enunciado}.
-\bibitem{boeing_arc} Boeing, «Aerodrome Reference Code and Approach Speeds», rev.~A, ago. 2026. [En línea]. Disponible: \url{https://www.boeing.com/content/dam/boeing/v2/airports/faq/arcandapproachspeeds.pdf}. Consultado: 29-nov-2026.
-\bibitem{apd} EUROCONTROL, «Aircraft Performance Database: B738». [En línea]. Disponible: \url{https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B738}. Consultado: 28-nov-2026.
+\bibitem{boeing_arc} Boeing, «Aerodrome Reference Code and Approach Speeds», rev.~A, ago. 2026. [En línea]. Disponible: \url{https://www.boeing.com/content/dam/boeing/v2/airports/faq/arcandapproachspeeds.pdf}. Consultado: \mbox{29-nov-2026}.
+\bibitem{apd} \mbox{EUROCONTROL}, «Aircraft Performance Database: B738». [En línea]. Disponible: \url{https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B738}. Consultado: \mbox{28-nov-2026}.
 \end{thebibliography}
 
 \end{document}
