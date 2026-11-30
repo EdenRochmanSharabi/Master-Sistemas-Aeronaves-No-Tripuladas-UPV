@@ -7,7 +7,7 @@
 \spanishplainpercent
 \usepackage[margin=2cm,top=2.3cm,bottom=2.3cm]{geometry}
 \usepackage{graphicx,booktabs,longtable,tabularx,array,xcolor,amsmath,amssymb}
-\usepackage{caption,float,enumitem,microtype,fancyhdr,makecell,needspace}
+\usepackage{caption,subcaption,float,enumitem,microtype,fancyhdr,makecell,needspace}
 \usepackage[section,above]{placeins}
 \usepackage[parfill]{parskip}
 \usepackage[hidelinks]{hyperref}
@@ -174,14 +174,31 @@ La fase en-ruta va desde NANDO, último fijo de la SID, hasta ZUKKO, fijo inicia
 
 \subsection{Perfil horizontal sin viento}
 
-La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total NANDO--ZUKKO es \enrDist~NM y, a la TAS de 450~kt fijada por el enunciado~\cite[§3.2]{enunciado}, el tiempo es \enrTnoW{} (\enrTnoWh~h). La ruta completa SID + en-ruta + ERREZ1A + ILS~21 (44 fijos) está en \m{LEMD-LLBG-completa.kml}. La figura~\ref{fig:osm-ruta} muestra sobre un mapa base la ruta planificada y la trayectoria real del caso con viento.
+La tabla~\ref{tab:enr0} reproduce \m{enroute-sinviento.xlsx}. La distancia total NANDO--ZUKKO es \enrDist~NM y, a la TAS de 450~kt fijada por el enunciado~\cite[§3.2]{enunciado}, el tiempo es \enrTnoW{} (\enrTnoWh~h). La ruta completa SID + en-ruta + ERREZ1A + ILS~21 (44 fijos) está en \m{LEMD-LLBG-completa.kml}. La figura~\ref{fig:ge-ruta} muestra en Google Earth la ruta planificada y la trayectoria real del caso con viento, y la figura~\ref{fig:ge-3d} la misma fase en una vista 3D inclinada.
 
 \input{tablas/tab_enr_sinviento.tex}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{osm-ruta-completa.png}
-\caption{Perfil horizontal de la fase en-ruta NANDO--ZUKKO sobre mapa base OpenStreetMap: ruta planificada sin viento (azul) y trayectoria con viento (naranja, discontinua). La vista se dibuja con \m{plot\_osm\_maps.m} a partir de \m{enroute-sinviento.kml} y \m{enroute-conviento.kml}, que son los ficheros que se abren en Google Earth. Los recuadros A (NANDO--LASPO, costa de Valencia) y B (PLH--SIT, Creta) amplían los tramos con fijos muy próximos; los fijos de esos tramos se rotulan solo en su ampliación. Mapa base © colaboradores de OpenStreetMap, teselas OSM France~\cite{osm}.}
-\label{fig:osm-ruta}
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{ge-ruta-completa.jpg}
+\caption{Ruta completa DER36R--THR21.}\label{fig:ge-ruta-completa}
+\end{subfigure}\par\medskip
+\begin{subfigure}[b]{0.34\linewidth}\centering
+\includegraphics[width=\linewidth]{ge-ruta-A.jpg}
+\caption{Recuadro A: NANDO--LASPO.}\label{fig:ge-ruta-A}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.64\linewidth}\centering
+\includegraphics[width=\linewidth]{ge-ruta-B.jpg}
+\caption{Recuadro B: PLH--SIT (Creta).}\label{fig:ge-ruta-B}
+\end{subfigure}
+\caption{Vista de Google Earth (versión web) de los KML entregados \m{enroute-sinviento.kml} (ruta planificada sin viento, rojo), \m{enroute-conviento.kml} (trayectoria con viento, cian) y de los de la SID y la llegada, que completan la ruta en rojo desde el DER~36R hasta THR21. Los recuadros blancos A (costa de Valencia) y B (Creta) se amplían en (b) y (c); en la vista general solo se rotulan los fijos que no se amontonan. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-ruta}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{ge-enroute-3d.jpg}
+\caption{Vista 3D de Google Earth (versión web), inclinada 45°, de la fase en-ruta NANDO--ZUKKO a partir de los KML entregados \m{enroute-sinviento.kml} (sin viento, rojo) y \m{enroute-conviento.kml} (con viento, cian), como pide el enunciado~\cite{enunciado}. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-3d}
 \end{figure}
 
 \subsubsection{Fuentes de los fijos y límites de altitud de las rutas ATS}\label{sec:enr-pendiente}
@@ -250,7 +267,7 @@ N.º & Tipo & Fijo & Derrota mag. (geo.) & Dist. (NM) & Altitud (ft) & IAS máx.
 \end{tabular}
 \end{table}
 
-Los fijos de la SID no aparecen en el plan SimBrief, que usa la NANDO6W: es una SID publicada, pero nocturna~\cite[AD~2-LEMD SID~8]{aip_es}, distinta de la elegida. Por eso \m{main\_sid.m} los introduce directamente de la tabla de coordenadas de la carta (MD047 403537.1N 0033217.6W, MD048 404513.2N 0032133.3W, MD049 404212.4N 0031619.9W, MD824 402410.7N 0030649.4W, MD922 400758.5N 0024825.3W, NANDO 395919.9N 0021028.4W) mediante \m{build\_procedure} y \m{dms2deg}. El punto inicial es el extremo de pista DER 36R (403157.44N 0033333.77W~\cite[AD~2~LEMD]{aip_es}). El tramo CA (ascenso en rumbo 360° hasta 2\,500~ft) no termina en un fijo: su final se ha calculado con \m{orto\_reckon} suponiendo que se alcanzan 2\,500~ft con la pendiente mínima del 5,5\,\% desde la elevación del aeródromo (1\,998~ft), lo que da el punto auxiliar CA2500 a \sidCA~NM del DER (suposición~1). No hay más curvas que requieran puntos auxiliares: el tramo CF a MD047 y los TF siguientes se representan como ortodrómicas entre fijos (figura~\ref{fig:osm-sid}).
+Los fijos de la SID no aparecen en el plan SimBrief, que usa la NANDO6W: es una SID publicada, pero nocturna~\cite[AD~2-LEMD SID~8]{aip_es}, distinta de la elegida. Por eso \m{main\_sid.m} los introduce directamente de la tabla de coordenadas de la carta (MD047 403537.1N 0033217.6W, MD048 404513.2N 0032133.3W, MD049 404212.4N 0031619.9W, MD824 402410.7N 0030649.4W, MD922 400758.5N 0024825.3W, NANDO 395919.9N 0021028.4W) mediante \m{build\_procedure} y \m{dms2deg}. El punto inicial es el extremo de pista DER 36R (403157.44N 0033333.77W~\cite[AD~2~LEMD]{aip_es}). El tramo CA (ascenso en rumbo 360° hasta 2\,500~ft) no termina en un fijo: su final se ha calculado con \m{orto\_reckon} suponiendo que se alcanzan 2\,500~ft con la pendiente mínima del 5,5\,\% desde la elevación del aeródromo (1\,998~ft), lo que da el punto auxiliar CA2500 a \sidCA~NM del DER (suposición~1). No hay más curvas que requieran puntos auxiliares: el tramo CF a MD047 y los TF siguientes se representan como ortodrómicas entre fijos (figura~\ref{fig:ge-sid}).
 
 \subsection{Distancias y restricciones}
 
@@ -270,9 +287,9 @@ La tabla~\ref{tab:sid} reproduce \m{SID-NANDO3R.xlsx}. Las distancias calculadas
 \end{figure}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.8\linewidth]{osm-sid-nando3r.png}
-\caption{Perfil horizontal de la SID NANDO3R desde el DER 36R sobre mapa base OpenStreetMap, dibujado con \m{plot\_osm\_maps.m} a partir de \m{SID-NANDO3R.kml}. Mapa base © colaboradores de OpenStreetMap, teselas OSM France~\cite{osm}.}
-\label{fig:osm-sid}
+\includegraphics[width=0.85\linewidth]{ge-sid-nando3r.jpg}
+\caption{Vista de Google Earth (versión web) del KML entregado \m{SID-NANDO3R.kml}: SID NANDO3R desde el DER~36R (azul). Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-sid}
 \end{figure}
 
 \paragraph{Atenuación de ruido.} El AIP de España prescribe para el despegue en LEMD~\cite[LEMD AD~2.21]{aip_es}: hasta 450~m (1\,500~ft) sobre el aeródromo, potencia y flaps de despegue y V$_2$+10 a 20~kt; a 1\,500~ft reducir a no menos de la potencia de ascenso; de 1\,500 a 3\,000~ft mantener V$_2$+10 a 20~kt; a 3\,000~ft acelerar gradualmente a la velocidad de ascenso retrayendo flaps. Estos tramos definen C1, C2 y C3 del perfil vertical (sección~\ref{sec:vertical}). El B738 no está en la lista de tipos a los que LEMD impone las SID «X» de la 36L.
@@ -305,7 +322,7 @@ TF & TOPPU & 209,0 & 3,1 & -- & +4\,000 & 250\\ \bottomrule
 
 La tabla~\ref{tab:llegada} reproduce \m{LLEGADA-ERREZ1A.xlsx}. Las distancias calculadas (11,62; 23,19; 9,77; 10,07; 4,99; 11,46; 18,32 y 3,10~NM) coinciden con la carta; la transición mide \arrDist~NM y TOPPU queda a \arrToppuRest~NM del umbral por la ILS. Los límites se codifican así: ZUKKO máximo 13\,000~ft (sin mínimo); KONFO ventana 10\,000--11\,000~ft; ERREZ a LEGOH exactamente 9\,000~ft (mínimo = máximo); ANOZA y TOPPU mínimos de 5\,000 y 4\,000~ft; IAS máxima 250~kt desde ALIQA (carta) y en todos los fijos por debajo de 10\,000~ft; en ZUKKO y KONFO no hay límite de IAS en la carta y, al estar a 10\,000~ft o más, se deja en 350~kt («sin límite»). La figura~\ref{fig:llegv} muestra los límites verticales.
 
-\paragraph{Esperas y transición al IF.} La carta publica esperas de 1~min en ZUKKO, KONFO (virajes a la derecha) y ERREZ (izquierda); no hay trombón ni \emph{point merge}: la trayectoria publicada es única y se vuela completa. No se modelan las esperas (suposición~7). El enlace entre el final de la transición (TOPPU) y el IF de la ILS (GALGA) no está codificado («follow ATC instructions»); se ha adoptado el procedimiento de fallo de comunicaciones de la propia carta, TOPPU $\rightarrow$ GALGA directo a 2\,600~ft (suposición~4), que es \ilsGalgaLeg~NM en derrota 208,8°, prácticamente alineado con el localizador. La figura~\ref{fig:osm-llegada} muestra la transición y la aproximación ILS en planta.
+\paragraph{Esperas y transición al IF.} La carta publica esperas de 1~min en ZUKKO, KONFO (virajes a la derecha) y ERREZ (izquierda); no hay trombón ni \emph{point merge}: la trayectoria publicada es única y se vuela completa. No se modelan las esperas (suposición~7). El enlace entre el final de la transición (TOPPU) y el IF de la ILS (GALGA) no está codificado («follow ATC instructions»); se ha adoptado el procedimiento de fallo de comunicaciones de la propia carta, TOPPU $\rightarrow$ GALGA directo a 2\,600~ft (suposición~4), que es \ilsGalgaLeg~NM en derrota 208,8°, prácticamente alineado con el localizador. La figura~\ref{fig:ge-llegada} muestra la transición y la aproximación ILS en planta.
 
 \input{tablas/tab_llegada.tex}
 
@@ -316,9 +333,9 @@ La tabla~\ref{tab:llegada} reproduce \m{LLEGADA-ERREZ1A.xlsx}. Las distancias ca
 \end{figure}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.85\linewidth]{osm-llegada-ils21.png}
-\caption{Perfil horizontal de la transición ERREZ1A (azul) y de la aproximación ILS 21 desde TOPPU (naranja) sobre mapa base OpenStreetMap, dibujado con \m{plot\_osm\_maps.m} a partir de \m{LEMD-LLBG-llegada.kml} y \m{LEMD-LLBG-apr-ILS21.kml}. Mapa base © colaboradores de OpenStreetMap, teselas OSM France~\cite{osm}.}
-\label{fig:osm-llegada}
+\includegraphics[width=0.75\linewidth]{ge-llegada-ils21.jpg}
+\caption{Vista de Google Earth (versión web) de los KML entregados \m{LEMD-LLBG-llegada.kml} (transición ERREZ1A, naranja) y \m{LEMD-LLBG-apr-ILS21.kml} (aproximación ILS~21 desde TOPPU, verde). Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-llegada}
 \end{figure}
 
 \subsection{Aproximación de precisión: ILS RWY 21}\label{sec:ils}
@@ -330,11 +347,11 @@ La tabla~\ref{tab:ils} reproduce \m{APR-ILS21.xlsx}: GALGA--BG074 \ilsFapLeg~NM 
 \input{tablas/tab_ils.tex}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{APR-ILS21-vertical.png}
+\includegraphics[width=0.7\linewidth]{APR-ILS21-vertical.png}
 \caption{Aproximación ILS 21 desde TOPPU: altitudes mínima y máxima frente a la distancia volada.}
 \end{figure}
 
-\paragraph{Aproximación frustrada.} Según la carta~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}: «Initial climb 5\,000. Climb on course 204°. Upon reaching 1\,000 turn LEFT (MAX 190 KIAS) to GEMDA 5\,000 and HOLD. Missed approach requires a 4.5\,\% (270 ft/NM) climb gradient due to airspace restrictions». La derrota 204° de la carta es magnética; con la declinación de 5°E impresa en la carta (VAR 5°E) corresponde a unos 209° verdaderos. Coincide con la derrota de aproximación final publicada (204°M). Como todo el cálculo trabaja con derrotas verdaderas, el ascenso inicial se vuela en la derrota verdadera del eje de aproximación final que dan las coordenadas BG074--THR21, \misCAtrk°. Es la prolongación del localizador que la carta indica, sin el redondeo a grado entero de la cifra magnética. La frustrada (\m{main\_star\_app.m}, tabla~\ref{tab:frustrada}, figura~\ref{fig:osm-frustrada}) se construye en tres tramos, con ascenso continuo al 4,5\,\% desde el umbral (183~ft) hasta GEMDA:
+\paragraph{Aproximación frustrada.} Según la carta~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}: «Initial climb 5\,000. Climb on course 204°. Upon reaching 1\,000 turn LEFT (MAX 190 KIAS) to GEMDA 5\,000 and HOLD. Missed approach requires a 4.5\,\% (270 ft/NM) climb gradient due to airspace restrictions». La derrota 204° de la carta es magnética; con la declinación de 5°E impresa en la carta (VAR 5°E) corresponde a unos 209° verdaderos. Coincide con la derrota de aproximación final publicada (204°M). Como todo el cálculo trabaja con derrotas verdaderas, el ascenso inicial se vuela en la derrota verdadera del eje de aproximación final que dan las coordenadas BG074--THR21, \misCAtrk°. Es la prolongación del localizador que la carta indica, sin el redondeo a grado entero de la cifra magnética. La frustrada (\m{main\_star\_app.m}, tabla~\ref{tab:frustrada}, figura~\ref{fig:ge-frustrada}) se construye en tres tramos, con ascenso continuo al 4,5\,\% desde el umbral (183~ft) hasta GEMDA:
 \begin{enumerate}
 \item \emph{Ascenso en derrota 204°M hasta 1\,000~ft} (tramo CA): desde THR21 (MAPt, 183~ft) con el gradiente del 4,5\,\% de la carta, los 1\,000~ft se alcanzan a $(1000-183)/0{,}045$~ft = \misCAdist~NM; ese punto, calculado con \m{orto\_reckon}, es el auxiliar CA1000.
 \item \emph{Viraje a la izquierda a 190~kt}: se vuela, sin dejar de subir al 4,5\,\% (MATEND a 1\,930~ft), a la IAS máxima de la carta con una inclinación lateral supuesta de 25°, de modo que el radio es $r = V^2/(g\tan\phi) = 1{,}13$~NM (a 1\,000~ft la TAS es prácticamente igual a la IAS). El centro está a $r$ a la izquierda de CA1000 y el viraje termina en MATEND, el punto en el que la tangente al arco pasa por GEMDA; \m{add\_arc\_points} genera los puntos intermedios MAT1--MAT17 cada 10° (la tabla da su marcación desde el centro del viraje), como en el arco RF de la RNP~Y. El arco mide \misTurn~NM.
@@ -345,9 +362,9 @@ La longitud total THR21--GEMDA es \misDist~NM. El viraje empieza exactamente al 
 \input{tablas/tab_frustrada.tex}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.8\linewidth]{osm-frustrada-ils21.png}
-\caption{Perfil horizontal de la aproximación frustrada ILS 21 sobre mapa base OpenStreetMap: ascenso en el eje de pista hasta CA1000, viraje a la izquierda de radio 1,13~NM hasta MATEND y directo a GEMDA. Dibujado con \m{plot\_osm\_maps.m} a partir de \m{LEMD-LLBG-frustrada-ILS21.kml}. Mapa base © colaboradores de OpenStreetMap, teselas OSM France~\cite{osm}.}
-\label{fig:osm-frustrada}
+\includegraphics[width=0.65\linewidth]{ge-frustrada-ils21.jpg}
+\caption{Vista de Google Earth (versión web) del KML entregado \m{LEMD-LLBG-frustrada-ILS21.kml}: aproximación frustrada ILS~21 (magenta), con ascenso en el eje de pista hasta CA1000, viraje a la izquierda de radio 1,13~NM hasta MATEND y directo a GEMDA. Los puntos auxiliares del viraje (MAT1--MAT17) no se rotulan. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-frustrada}
 \end{figure}
 
 \subsection{Aproximación de no precisión: RNP Y RWY 21}
@@ -374,20 +391,21 @@ TF & THR21 (MAPt) & 208,8 & 3,1 & +183 & 190\\ \bottomrule
 
 \paragraph{Enlace TOPPU $\rightarrow$ GINTU.} No está publicado ningún tramo desde el final de la transición hasta un IAF de la RNP~Y: se supone una instrucción ATC «directo GINTU» (suposición~5), de \rnpGintuLeg~NM. Con las coordenadas de la carta, la entrada por GINTU mide hasta VATAT 26,4~NM (TOPPU--GINTU 11,9 + 3,5 + 6,8 + 4,2~NM), y la entrada por TADOV, 20,1~NM (TOPPU--TADOV 12,8 + TADOV--VATAT 7,3~NM). Se elige GINTU porque da la trayectoria más larga, 6,3~NM más, como pide el enunciado cuando hay varias posibles~\cite[§5]{enunciado}. GINTU exige cruzarlo a 6\,000~ft o más; para enlazar con él, el avión cruza TOPPU a 6\,000~ft o más, lo que la carta permite (TOPPU +4\,000~ft, a o por encima).
 
-\paragraph{Puntos auxiliares del arco RF.} El tramo BG217 $\rightarrow$ BG216 es un arco de radio 2,55~NM centrado en BG999 con viraje a la derecha. La función \m{add\_arc\_points} calcula las marcaciones del centro a BG217 y a BG216 con \m{orto\_distazi} y genera puntos intermedios cada 10° con \m{orto\_reckon} (ARC1 y ARC2, marcaciones 100° y 110° desde el centro), heredando los límites del arco (+1\,200~ft, 185~kt). La longitud poligonal resultante BG217--ARC1--ARC2--BG216 es \rnpArc~NM, frente a 1,3~NM en la carta. La tabla~\ref{tab:rnp} reproduce \m{APR-RNPY21.xlsx}: las distancias de los tramos rectos (3,52; 6,83; 4,15; 3,75; 4,19 y \rnpFinal~NM) coinciden con la carta y la aproximación mide \rnpDist~NM desde TOPPU (frente a \arrToppuRest~NM por la ILS). Los límites de IAS de VATAT (210~kt), NAMIM, BG217, BG216 (185~kt) y THR21 (190~kt, frustrada) son los de la carta; los demás fijos llevan el genérico de 250~kt. La figura~\ref{fig:osm-rf} muestra el arco en planta.
+\paragraph{Puntos auxiliares del arco RF.} El tramo BG217 $\rightarrow$ BG216 es un arco de radio 2,55~NM centrado en BG999 con viraje a la derecha. La función \m{add\_arc\_points} calcula las marcaciones del centro a BG217 y a BG216 con \m{orto\_distazi} y genera puntos intermedios cada 10° con \m{orto\_reckon} (ARC1 y ARC2, marcaciones 100° y 110° desde el centro), heredando los límites del arco (+1\,200~ft, 185~kt). La longitud poligonal resultante BG217--ARC1--ARC2--BG216 es \rnpArc~NM, frente a 1,3~NM en la carta. La tabla~\ref{tab:rnp} reproduce \m{APR-RNPY21.xlsx}: las distancias de los tramos rectos (3,52; 6,83; 4,15; 3,75; 4,19 y \rnpFinal~NM) coinciden con la carta y la aproximación mide \rnpDist~NM desde TOPPU (frente a \arrToppuRest~NM por la ILS). Los límites de IAS de VATAT (210~kt), NAMIM, BG217, BG216 (185~kt) y THR21 (190~kt, frustrada) son los de la carta; los demás fijos llevan el genérico de 250~kt. La figura~\ref{fig:ge-rnp} muestra la aproximación completa en planta.
 
 \Needspace{14\baselineskip}
 \input{tablas/tab_rnp.tex}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.75\linewidth]{osm-rnpy21-arco-rf.png}
-\caption{Detalle del arco RF de la RNP Y 21 (BG217--ARC1--ARC2--BG216) sobre mapa base OpenStreetMap, dibujado con \m{plot\_osm\_maps.m} a partir de \m{LEMD-LLBG-apr-RNPY21.kml}. Mapa base © colaboradores de OpenStreetMap, teselas OSM France~\cite{osm}.}
-\label{fig:osm-rf}
+\includegraphics[width=0.75\linewidth]{ge-rnpy21.jpg}
+\caption{Vista de Google Earth (versión web) del KML entregado \m{LEMD-LLBG-apr-RNPY21.kml}: aproximación RNP~Y~21 completa desde TOPPU, por GINTU, hasta THR21 (cian). A esta escala el arco RF BG217--ARC1--ARC2--BG216 apenas se distingue de una recta; su geometría está en la tabla~\ref{tab:rnp} y su perfil en la figura~\ref{fig:rnpv}. Imágenes y datos: Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG; Inst. Geogr. Nacional; U.S. Geological Survey~\cite{google_earth}.}
+\label{fig:ge-rnp}
 \end{figure}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.8\linewidth]{APR-RNPY21-vertical.png}
+\includegraphics[width=0.7\linewidth]{APR-RNPY21-vertical.png}
 \caption{Aproximación RNP Y 21 desde TOPPU: altitudes mínima y máxima frente a la distancia volada. BG217--BG216 agrupa BG217, ARC1, ARC2 y BG216 (arco RF).}
+\label{fig:rnpv}
 \end{figure}
 
 % ============================================================ 6
@@ -592,7 +610,7 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 \subsection*{A.1 Programas principales}
 
 \begin{description}[style=nextline]
-\item[\m{main\_enroute.m}] Importa NANDO--ZUKKO del plan LIDO (\m{read\_enroute\_wp}), lee de \m{data/enroute\_limits.csv}, por nombre de fijo, los campos \m{alt\_min}/\m{alt\_max} (límites del tramo que termina en cada fijo), calcula distancias (\m{route\_distances}), tiempos sin y con viento (\m{route\_time\_nowind}, \m{route\_time\_wind}) y escribe \m{enroute-sinviento.kml/.xlsx}, \m{enroute-conviento.kml/.xlsx} (este último con las posiciones reales), que \m{plot\_osm\_maps.m} dibuja en la figura~\ref{fig:osm-ruta}.
+\item[\m{main\_enroute.m}] Importa NANDO--ZUKKO del plan LIDO (\m{read\_enroute\_wp}), lee de \m{data/enroute\_limits.csv}, por nombre de fijo, los campos \m{alt\_min}/\m{alt\_max} (límites del tramo que termina en cada fijo), calcula distancias (\m{route\_distances}), tiempos sin y con viento (\m{route\_time\_nowind}, \m{route\_time\_wind}) y escribe \m{enroute-sinviento.kml/.xlsx}, \m{enroute-conviento.kml/.xlsx} (este último con las posiciones reales), que se muestran en Google Earth en las figuras~\ref{fig:ge-ruta} y~\ref{fig:ge-3d}.
 \item[\m{main\_sid.m}] Contiene la tabla \m{P} de la SID NANDO3R (nombre, coordenadas de la carta, altitud mínima, IAS máxima, descripción), la elevación y la pendiente mínima; calcula el punto CA2500, las distancias y las restricciones (\m{apply\_restrictions}) y escribe \m{SID-NANDO3R.kml/.xlsx} y la gráfica de límites.
 \item[\m{main\_star\_app.m}] Contiene las tablas \m{P} (ERREZ1A + ILS 21), \m{M} (frustrada: punto CA1000 a partir del gradiente y la altitud de viraje, viraje a la izquierda de radio $V^2/(g\tan\phi)$ con \m{add\_arc\_points} y tramo directo a GEMDA) y \m{PR} (RNP Y 21, con los puntos del arco RF de \m{add\_arc\_points}); calcula distancias restantes (\m{to\_remaining\_dist}) y límites (\m{apply\_chart\_limits}) y escribe los cuatro KML, más \m{LEMD-LLBG-completa.kml} (SID, en-ruta sin viento, ERREZ1A e ILS 21, 44 fijos), las cuatro tablas y las tres gráficas.
 \item[\m{main\_vertical.m}] Carga el B738 de BADA, lee las tablas de las fases (\m{load\_phase\_table}), define los parámetros \m{P} (TOW de SimBrief, V$_2$, alturas de reducción de empuje y aceleración, velocidades de ascenso y descenso leídas de \m{matlab/data/apd\_b738.csv}, altitud de crucero y de cruce) y el programa de descenso \m{D}; calcula la MRC (\m{cruise\_speeds}) en dos pasadas, construye el perfil (\m{build\_profile}), lo comprueba (\m{check\_profile}), escribe \m{VERTICAL-tramos.xlsx}, \m{VERTICAL-comprobacion.xlsx}, \m{VERTICAL-consumo.xlsx} y las figuras, y repite el perfil para 2 altitudes $\times$ 2 velocidades.
@@ -713,17 +731,14 @@ El código está en \m{matlab/}: cuatro programas principales (\m{main\_enroute.
 {Dibuja tres paneles, uno por fase, con los límites de \m{plot\_fix\_limits}, el TOC y el TOD y una leyenda común debajo, más una fila de ampliaciones (A: NANDO--LASPO, B: PLH--SIT, C: PIKOG--ZUKKO, D: DER36R--MD047) de los tramos con fijos muy próximos, enmarcados en los paneles principales; y otra figura de cuatro paneles con el mismo eje de distancias: altitud, IAS/TAS/Mach, empuje relativo y velocidad vertical.}
 
 \Needspace{14\baselineskip}
-\subsection*{A.4 Ficheros KML, mapas y cartas marcadas}
+\subsection*{A.4 Ficheros KML, vistas de Google Earth y cartas marcadas}
 
 \funcion{kmlwrite\_polyline(wp, filename, attr)}
 {\m{wp} = vector de struct tipo waypoint (name, lat, lon, alt, desc); \m{filename} = string, fichero KML de salida; \m{attr} = struct de atributos de \m{create\_attr} (colores, grosor, iconos, \m{label}, \m{altmode}, \m{extrude})}
 {Fichero KML con la ruta como línea ortodrómica (\m{tessellate}) y un marcador por fijo con nombre y descripción}
-{Copia de la función del curso (\m{kgbx-lib/kml}) en \m{matlab/lib/}, que la sustituye en el camino de búsqueda. Solo cambian dos cosas: el \m{<name>} del documento KML es \m{attr.label} (o el nombre del fichero sin ruta) en lugar de la ruta completa, y al terminar no abre el fichero en Google Earth, para poder ejecutar los programas por lotes.}
+{Copia de la función del curso (\m{kgbx-lib/kml}) en \m{matlab/lib/}, que la sustituye en el camino de búsqueda. Cambia en cuatro cosas: el \m{<name>} del documento KML es \m{attr.label} (o el nombre del fichero sin ruta) en lugar de la ruta completa; la línea se dibuja con grosor 3 y \m{clampToGround} (la ruta es 2-D, de altitud 0, y así se pega al relieve en lugar de quedar oculta bajo él); el \m{styleUrl} de los fijos lleva la \m{\#} que faltaba (\m{\#inline1}), sin la cual Google Earth no aplicaba su estilo; y al terminar no abre el fichero en Google Earth, para poder ejecutar los programas por lotes. El color, opaco, lo fija cada programa principal por fase: SID azul celeste, en-ruta sin viento rojo y con viento cian, llegada naranja, ILS~21 verde, frustrada magenta y RNP~Y~21 cian.}
 
-\funcion{plot\_osm\_maps.m (programa) y sus funciones locales}
-{Ninguno: lee los KML de \m{matlab/out/} indicados en la tabla \m{V} del propio programa (vista, título, líneas con color y estilo, fijos, fijos sin etiqueta y fijos de encuadre)}
-{Ficheros PNG \m{osm-*.png} en \m{matlab/out/}, copiados a \m{memoria/fig/}; teselas descargadas en \m{matlab/osm\_cache/}}
-{Para cada vista: \m{read\_kml(dir, base)} extrae del KML la primera línea (\m{LineString}) y los fijos (\m{Placemark} sin línea); \m{pick\_zoom(lat, lon, S)} elige el mayor nivel de zoom cuyo encuadre, con margen y relación de aspecto fijos, cabe en el número máximo de teselas; \m{merc(lat, lon, z, tile)} proyecta a píxeles Web Mercator; \m{fetch\_mosaic(box, z, S)} compone el mosaico de teselas OpenStreetMap (servidor OSM France, rótulos latinos), descargando solo las que no están en la caché; \m{place\_labels(ax, keep, fx, fy, box, S)} coloca cada etiqueta en la primera de 20 posiciones candidatas que no se solapa con otra ni sale del mapa; y \m{draw\_view(...)} dibuja el mapa base, las líneas, los fijos, la leyenda y la atribución, y exporta la figura.}
+Las figuras de Google Earth de la memoria (\ref{fig:ge-ruta}, \ref{fig:ge-3d}, \ref{fig:ge-sid}, \ref{fig:ge-llegada}, \ref{fig:ge-frustrada} y \ref{fig:ge-rnp}) no las genera ningún programa: se obtuvieron abriendo los KML entregados de \m{matlab/out/} en Google Earth (versión web), sin modificarlos, y capturando cada vista.
 
 \funcion{calibrar\_marcar() (en \m{cartas\_marcadas/})}
 {Ninguno: lee las tablas \m{SID-NANDO3R.xlsx}, \m{LLEGADA-ERREZ1A.xlsx}, \m{APR-ILS21.xlsx}, \m{FRUSTRADA-ILS21.xlsx} (la frustrada, dibujada en rojo en la carta ILS~21) y \m{APR-RNPY21.xlsx} de \m{matlab/out/}, y de \m{cartas\_marcadas/build/} la imagen de cada carta y las posiciones de las etiquetas de su retícula; la lanza \m{build.sh}}
@@ -740,7 +755,7 @@ El software separa datos y cálculo: las funciones de \m{matlab/lib/} no contien
 \item \textbf{SID.} En \m{main\_sid.m} sustituir la tabla \m{P} por los fijos de la nueva carta (nombre, coordenadas en formato AIP, altitud mínima, IAS máxima, descripción; añadir una séptima columna con la altitud máxima si la carta la da), la elevación del aeródromo, la pendiente mínima y el nombre del último fijo al que se aplica (o 0,033 si la carta no da pendiente~\cite[§4]{enunciado}). Si la SID tiene arcos (DME o RF), insertar en \m{P} las filas que devuelve \m{add\_arc\_points}; si tiene tramos que no terminan en fijo (CA, VA, VI), calcular su final con \m{orto\_reckon} como se hace con CA2500. Las funciones \m{build\_procedure}, \m{route\_distances}, \m{apply\_restrictions} y \m{export\_proc\_table} no cambian.
 \item \textbf{Llegada y aproximaciones.} En \m{main\_star\_app.m} sustituir las tablas \m{P} (STAR/transición + aproximación de precisión), \m{M} (frustrada) y \m{PR} (aproximación de no precisión), el nombre del fijo que separa llegada de aproximación (\m{'TOPPU'}) y, si hay arcos, el centro, radio y extremos del arco en \m{add\_arc\_points}. Las esperas o trombones se representan añadiendo filas con sus puntos. La frustrada se construye a partir de sus parámetros (\m{MA\_GRAD}, \m{MA\_TURN\_ALT}, \m{MA\_IAS}, \m{MA\_BANK} y el fijo final): para otra carta con un tramo hasta una altitud seguido de un viraje directo a un fijo basta cambiarlos; otras formas (viraje en un fijo, tramo a radial) exigen sustituir esas filas.
 \item \textbf{Avión y perfil vertical.} En \m{main\_vertical.m} cambiar el fichero OPF de BADA y el fichero de velocidades de la Aircraft Performance Database (\m{matlab/data/apd\_b738.csv}, del que salen \m{cas\_clb}, \m{M\_clb}, \m{cas\_des}, \m{M\_des}), la elevación de salida \m{P.elev}, las alturas del procedimiento antirruido del nuevo aeródromo (\m{P.h\_thrred}, \m{P.h\_acc}; un procedimiento NADP genérico si el AIP no da otro), la masa de despegue (se lee del XML) y, sobre todo, el programa de descenso \m{D}: una fila por fijo de la STAR/aproximación con la altitud e IAS objetivo tomadas de las nuevas cartas, la configuración y la etiqueta del tramo. Los nombres de los ficheros de las tablas de fases (\m{load\_phase\_table}) deben coincidir con los generados en los pasos anteriores. La altitud de crucero, la MRC y las altitudes de cruce se recalculan solas; para una ruta corta \m{maxCruiseAlt} limita la altitud.
-\item \textbf{Títulos de las gráficas.} Las gráficas del perfil vertical llevan en sus títulos el nombre de la ruta y de sus procedimientos (SID, en-ruta, llegada y aproximación); hay que sustituirlos por los de la nueva ruta allí donde se definen (en \m{plot\_vertical\_profile.m} o en su llamada desde \m{main\_vertical.m}). Lo mismo con los títulos de las vistas de \m{plot\_osm\_maps.m}.
+\item \textbf{Títulos de las gráficas.} Las gráficas del perfil vertical llevan en sus títulos el nombre de la ruta y de sus procedimientos (SID, en-ruta, llegada y aproximación); hay que sustituirlos por los de la nueva ruta allí donde se definen (en \m{plot\_vertical\_profile.m} o en su llamada desde \m{main\_vertical.m}). Las vistas de Google Earth se rehacen abriendo los nuevos KML.
 \item \textbf{Nombres de salida.} Cambiar las etiquetas de los KML y los nombres de los ficheros de \m{out/} si se desea.
 \end{enumerate}
 
@@ -817,7 +832,7 @@ Resultados numéricos de esta memoria & ficheros de \m{matlab/out/} & obtenidos 
 \bibitem{aip_mt} Civil Aviation Directorate -- Transport Malta, «AIP Malta», ENR~1.3 (25-DEC-2025), ENR~2.1 (30-NOV-2023), ENR~2.2 (14-MAY-2026) y ENR~4.4 (27-NOV-2025). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
 \bibitem{aip_gr} Hellenic Aviation Service Provider (HASP), «AIP Greece», ENR~1.3 y 3.2 (09-JUL-2026), ENR~2.1 (03-SEP-2026), ENR~4.1 (27-NOV-2025) y ENR~4.4 (14-MAY-2026). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
 \bibitem{aip_cy} Department of Civil Aviation of Cyprus, «AIP Cyprus», ENR~1.3 y 2.1 (14-MAY-2026) y ENR~3.2 y 4.4 (09-JUL-2026). Obtenido de EUROCONTROL EAD Basic. [En línea]. Disponible: \url{https://www.ead.eurocontrol.int}. Consultado: 29-nov-2026.
-\bibitem{osm} Colaboradores de OpenStreetMap, «OpenStreetMap», base de datos cartográfica bajo licencia ODbL; teselas del estilo OSM France (\url{https://tile.openstreetmap.fr}). [En línea]. Disponible: \url{https://www.openstreetmap.org}. Teselas descargadas: 28-nov-2026.
+\bibitem{google_earth} Google LLC, «Google Earth», versión web, con las imágenes y datos de Google; Landsat / Copernicus; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; IBCAO; GeoBasis-DE/BKG (©2009); Inst. Geogr. Nacional; U.S. Geological Survey; imágenes de 14-12-2015 a 01-01-2021. [En línea]. Disponible: \url{https://earth.google.com}. Consultado: 30-nov-2026.
 \bibitem{pansops} OACI, «Procedimientos para los servicios de navegación aérea -- Operación de aeronaves (PANS-OPS)», Doc~8168, vol.~II; citado según~\cite[§6.2.3 y fig.~21]{enunciado}.
 \bibitem{boeing_arc} Boeing, «Aerodrome Reference Code and Approach Speeds», rev.~A, ago. 2026. [En línea]. Disponible: \url{https://www.boeing.com/content/dam/boeing/v2/airports/faq/arcandapproachspeeds.pdf}. Consultado: 29-nov-2026.
 \bibitem{apd} EUROCONTROL, «Aircraft Performance Database: B738». [En línea]. Disponible: \url{https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B738}. Consultado: 28-nov-2026.
