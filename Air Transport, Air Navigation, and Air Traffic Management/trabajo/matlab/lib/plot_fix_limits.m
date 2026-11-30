@@ -84,7 +84,9 @@ function [box, ok] = place_group(ax, self, x, y, yGrp, c, p, len, gap)
 % sideways and then away from them; the leader of label i starts at x(i), y(i).
 MAX_SHIFT = 4;                         % largest sideways shift tried, in label widths (half steps)
 MAX_LEVELS = 10;                       % steps of one gap away from the fixes
-xl = ax.XLim; yl = ax.YLim;
+EDGE_PAD_PT = 4;                       % clearance from the y axes, in points
+pos = getpixelposition(ax); xPad = EDGE_PAD_PT*get(0, 'ScreenPixelsPerInch')/72*diff(ax.XLim)/pos(3);
+xl = ax.XLim + [1 -1]*xPad; yl = ax.YLim;
 [B, X, Y] = obstacles(ax, self);
 shifts = [0, reshape([-1; 1]*(0.5:0.5:MAX_SHIFT), 1, [])]*p;
 n = numel(c); alt = mod(0:n - 1, 2)' == 1; one = true(n, 1);

@@ -31,7 +31,7 @@ KML_COLOR_SID = 'ffff8000';   % aabbggrr, opaque azure
 attr = create_attr(); attr.label = 'NANDO3R'; attr.edgecolor = KML_COLOR_SID;
 kmlwrite_polyline(wp, fullfile(out,'SID-NANDO3R.kml'), attr);
 export_proc_table(fullfile(out,'SID-NANDO3R'), wp, 'Distancia total (NM)');
-plot_vertical_limits(wp, 'SID NANDO3R - perfil vertical mínimo/máximo', fullfile(out,'SID-NANDO3R-vertical.png'));
+plot_vertical_limits(wp, 'SID NANDO3R – perfil vertical mínimo/máximo', fullfile(out,'SID-NANDO3R-vertical.png'));
 fprintf('SID NANDO3R: %d puntos, %.1f NM\n', numel(wp), wp(end).Total_dist/1852);
 for i=1:numel(wp), fprintf('%-7s trk %5.1f  d %5.1f NM  tot %5.1f  alt %5d-%d  IAS<=%d\n', ...
    wp(i).name, wp(i).track, wp(i).dist/1852, wp(i).Total_dist/1852, wp(i).alt_min, wp(i).alt_max, wp(i).ias_max); end

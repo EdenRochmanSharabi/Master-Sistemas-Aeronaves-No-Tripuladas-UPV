@@ -54,4 +54,12 @@ for o = findall(gca, 'Type', 'line', 'LineWidth', 0.5)'
         assert(~all(tu > 1e-6 & tu <= 1), 'a leader crosses the profile at x = %.1f', s(1,1));
     end
 end
+close(f);
+
+EDGE_CLEAR_WIDTHS = 0.3;
+f = figure('Visible', 'off', 'Units', 'inches', 'Position', [0 0 5.4 3.0], 'DefaultAxesFontSize', 8); hold on;
+plot_fix_limits([0 11.9 15.4 22.3 38.7], [4000 6000 4000 3500 183], 66000*ones(1, 5), ...
+                {'TOPPU','GINTU','RABIN','OFFIK','THR21'}, @(h) legend(h, 'mín', 'máx', 'Location', 'southoutside'));
+T = findall(gca, 'Type', 'text'); E = reshape([T.Extent], 4, [])'; xl = xlim;
+assert(all(E(:,1) - xl(1) >= EDGE_CLEAR_WIDTHS*E(:,3)), 'a label touches the left edge of the axes');
 close(f); fprintf('test_plot_fix_limits: OK (%d labels)\n', size(B, 1));

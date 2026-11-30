@@ -86,7 +86,10 @@ f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 
 plot(C.M, C.mileage*1000, 'b-', 'LineWidth', 1.5); hold on; grid on;
 plot(C.M_mrc, max(C.mileage)*1000, 'rx', C.M_lrc, 0.99*max(C.mileage)*1000, 'bx', 'MarkerSize', 10, 'LineWidth', 2);
 xlabel('Mach'); ylabel('Alcance específico (NM / 1000 kg)'); legend('BADA B738', 'MRC', 'LRC', 'Location', 'southeast');
-title(sprintf('Crucero a %.0f ft, masa %.0f kg', P.h_cruise, m_cru)); exportgraphics(f, fullfile(out,'VERTICAL-MRC.png'), 'Resolution', 300, 'BackgroundColor', 'white'); close(f);
+THIN_SPACE = char(8201);
+thousands = @(x) regexprep(sprintf('%.0f', x), '\d(?=(\d{3})+$)', ['$0' THIN_SPACE]);
+title(sprintf('Crucero a %s ft, masa %s kg', thousands(P.h_cruise), thousands(m_cru)));
+plot_comma_ticks(f); exportgraphics(f, fullfile(out,'VERTICAL-MRC.png'), 'Resolution', 300, 'BackgroundColor', 'white'); close(f);
 
 fprintf('B738  TOW %.0f kg (SimBrief)  V2 %d kt  hmax %.0f ft  Vmo/Mmo %g/%g\n', P.m_tow, P.v2, ac.envelope.hmax, ac.envelope.Vmo, ac.envelope.Mmo);
 fprintf('Crossover: ascenso %.0f/M%.2f -> %.0f ft | descenso %.0f/M%.2f -> %.0f ft | Vmo/Mmo -> %.0f ft\n', ...

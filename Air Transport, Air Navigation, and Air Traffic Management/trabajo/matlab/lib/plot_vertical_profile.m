@@ -12,7 +12,7 @@ FIG_W_IN = 6.7; FONT_PT = 8; DPI = 300;    % printed at the full A4 text width
 FIG_OPTS = {'Visible', 'off', 'Theme', 'light', 'Units', 'inches', 'DefaultAxesFontSize', FONT_PT, 'DefaultTextFontSize', FONT_PT};
 XLBL = 'Distancia desde el DER 36R (NM)';
 r = tr.r*M2NM; h = tr.h*M2FT; d = [F.d];
-lim = [0, dPhase, max(d)]; ttl = {'Salida (SID NANDO3R)', 'En-ruta (NANDO - ZUKKO)', 'Llegada ERREZ1A + ILS 21'};
+lim = [0, dPhase, max(d)]; ttl = {'Salida (SID NANDO3R)', 'En-ruta (NANDO–ZUKKO)', 'Llegada ERREZ1A + ILS 21'};
 PHASE_TILES = [1 4; 5 4; 13 4];        % tile index and width (columns) of each phase panel
 ZOOMS = {'A', 'NANDO', 'LASPO', 2, 9; 'B', 'PLH', 'SIT', 2, 10; ...
          'C', 'PIKOG', 'ZUKKO', 2, 11; 'D', 'DER36R', 'MD047', 1, 12};   % letter, first/last fix, phase, tile
@@ -22,12 +22,12 @@ names = {F.name}; amin = [F.alt_min]; amax = [F.alt_max];
 [zx, hidden] = zoom_ranges(ZOOMS, ZOOM_EVENT, names, d, ZOOM_PAD_FRAC);
 f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN FIG_H_IN]);
 t = tiledlayout(f, 4, 4, 'TileSpacing', 'compact', 'Padding', 'compact');
-xlabel(t, XLBL, 'FontSize', FONT_PT); ylabel(t, 'Altitud (ft)', 'FontSize', FONT_PT);
 shown = names; shown(hidden) = {''};
 for k = 1:3
     x = [lim(k), lim(k+1)] + [-1 1]*X_PAD_FRAC*(lim(k+1) - lim(k));
     j = d >= lim(k) - 1e-6 & d <= lim(k+1) + 1e-6; z = [ZOOMS{:,4}] == k;
     [ax, hp] = draw_panel(t, PHASE_TILES(k,:), ttl{k}, x, r, h, R);
+    if k == 3, xlabel(ax, XLBL); end
     plot_fix_limits(d(j), amin(j), amax(j), shown(j), ...
         @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1));
 end
@@ -38,13 +38,13 @@ for z = 1:size(ZOOMS, 1)
     draw_panel(t, [ZOOMS{z,5} 1], sprintf('%s: %s–%s', ZOOMS{z,1:3}), x, r, h, R);
     plot_fix_limits(d(j), amin(j), amax(j), names(j));
 end
-exportgraphics(f, file1, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
+plot_comma_ticks(f); exportgraphics(f, file1, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 
 f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN 6.4]);
 t = tiledlayout(f, 4, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = nexttile(t); plot(r, h, 'b-', 'LineWidth', 1.5); grid on; hold on; ax.YAxis.Exponent = 0;
 mark_toc_tod(R, [0, max(r)]); ylim([0, Y_HEADROOM*max(h)]); ylabel('Altitud (ft)');
-title(t, 'Perfil vertical LEMD 36R - LLBG 21 (B738, BADA 3.14)', 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
+title(t, 'Perfil vertical LEMD 36R – LLBG 21 (B738, BADA 3.14)', 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
 ax(2) = nexttile(t); plot(r, tr.cas*MPS2KTS, 'b-', r, tr.V*MPS2KTS, 'r-', 'LineWidth', 1.2); grid on;
 yyaxis right; plot(r, tr.M, 'Color', MACH_COLOR, 'LineWidth', 1.2); ylim([0 1]); ylabel('Mach');
 ax(2).YAxis(2).Color = MACH_COLOR; yyaxis left; ylabel('Velocidad (kt)');
@@ -52,7 +52,7 @@ legend('IAS (CAS)', 'TAS', 'Mach', 'Location', 'south', 'Orientation', 'horizont
 ax(3) = nexttile(t); plot(r, 100*tr.Tr, 'b-', 'LineWidth', 1.2); grid on; ylabel('Empuje T/T_{max} (%)'); ylim([0, 100*Y_HEADROOM]);
 ax(4) = nexttile(t); plot(r, tr.hdot*MPS2FPM, 'r-', 'LineWidth', 1.2); grid on; ylabel('Vel. vertical (fpm)');
 linkaxes(ax, 'x'); xlim(ax(1), [0, max(r)]); xlabel(t, XLBL, 'FontSize', FONT_PT);
-exportgraphics(f, file2, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
+plot_comma_ticks(f); exportgraphics(f, file2, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 end
 
 function [zx, hidden] = zoom_ranges(Z, events, names, d, padFrac)
@@ -68,6 +68,7 @@ end
 
 function [ax, hp] = draw_panel(t, tile, ttl, x, r, h, R)
 ax = nexttile(t, tile(1), [1 tile(2)]); hold on; grid on; ax.YAxis.Exponent = 0; title(ttl);
+if mod(tile(1) - 1, t.GridSize(2)) == 0, ylabel(ax, 'Altitud (ft)'); end
 s = r >= x(1) & r <= x(2);
 hp = plot(r(s), h(s), 'b-', 'LineWidth', 1.6);
 mark_toc_tod(R, x); xlim(x);

@@ -7,7 +7,7 @@ f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 
 hold on; grid on;
 xlabel('Distancia (NM)'); ylabel('Altitud (ft)'); title(ttl);
 plot_fix_limits([wp.Total_dist] / 1852, [wp.alt_min], [wp.alt_max], {wp.name}, @add_legend);
-exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
+plot_comma_ticks(f); exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 end
 
 function add_legend(h)

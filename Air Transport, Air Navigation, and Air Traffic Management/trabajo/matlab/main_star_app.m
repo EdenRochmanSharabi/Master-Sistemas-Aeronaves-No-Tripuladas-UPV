@@ -89,8 +89,8 @@ attr = create_attr(); attr.label = 'LEMD-LLBG ruta completa (SID NANDO3R, en-rut
 attr.edgecolor = KML_COLOR_COMPLETE;
 kmlwrite_polyline(wpAll, fullfile(out, 'LEMD-LLBG-completa.kml'), attr);
 
-plot_vertical_limits(cum(1:iT),  'Llegada ERREZ1A - perfil vertical mín./máx.', fullfile(out,'LLEGADA-vertical.png'));
-plot_vertical_limits(cum(iT:end),'ILS 21 - perfil vertical mín./máx.',          fullfile(out,'APR-ILS21-vertical.png'));
+plot_vertical_limits(cum(1:iT),  'Llegada ERREZ1A – perfil vertical mín./máx.', fullfile(out,'LLEGADA-vertical.png'));
+plot_vertical_limits(cum(iT:end),'ILS 21 – perfil vertical mín./máx.',          fullfile(out,'APR-ILS21-vertical.png'));
 
 fprintf('Total ZUKKO->THR21: %.1f NM | llegada %.1f NM\n', wpCum(end).Total_dist/1852, wpCum(iT).Total_dist/1852);
 for i=1:numel(wp), fprintf('%-6s trk %6.1f  d %5.1f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
@@ -125,7 +125,7 @@ for i=1:numel(cumR), cumR(i).alt_min = wpR(i).alt_min; cumR(i).alt_max = wpR(i).
 attr = create_attr(); attr.label = 'LLBG RNP Y 21 aproximacion'; attr.edgecolor = KML_COLOR_RNP;
 kmlwrite_polyline(wpR, fullfile(out,'LEMD-LLBG-apr-RNPY21.kml'), attr);
 export_proc_table(fullfile(out,'APR-RNPY21'), wpR, 'Distancia restante a THR21 (NM)');
-plot_vertical_limits(cumR, 'RNP Y 21 - perfil vertical mín./máx.', fullfile(out,'APR-RNPY21-vertical.png'));
+plot_vertical_limits(cumR, 'RNP Y 21 – perfil vertical mín./máx.', fullfile(out,'APR-RNPY21-vertical.png'));
 fprintf('\nRNP Y 21 desde TOPPU: %d puntos, %.1f NM (ILS 21 desde TOPPU: %.1f NM)\n', numel(wpR), cumR(end).Total_dist/1852, wp(iT).Total_dist/1852);
 for i=1:numel(wpR), fprintf('%-6s trk %6.1f  d %5.2f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
    wpR(i).name, wpR(i).track, wpR(i).dist/1852, wpR(i).Total_dist/1852, wpR(i).alt_min, wpR(i).alt_max, wpR(i).ias_max); end
