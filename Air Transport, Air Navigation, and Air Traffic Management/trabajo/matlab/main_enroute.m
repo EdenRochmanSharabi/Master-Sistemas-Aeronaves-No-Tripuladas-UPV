@@ -29,9 +29,11 @@ w0 = route_time_nowind(wp, TAS);
 w1 = route_time_wind(wp, TAS);
 
 % --- Outputs ----------------------------------------------------------------
-attr = create_attr(); attr.label = 'LEMD-LLBG en-ruta';
+KML_COLOR_NOWIND = 'ff0000ff';   % aabbggrr, opaque red
+KML_COLOR_WIND   = 'ffffff00';   % opaque cyan
+attr = create_attr(); attr.label = 'LEMD-LLBG en-ruta'; attr.edgecolor = KML_COLOR_NOWIND;
 kmlwrite_polyline(w0, fullfile(out,'enroute-sinviento.kml'), attr);
-attr.label = 'LEMD-LLBG en-ruta con viento (posiciones reales)';
+attr.label = 'LEMD-LLBG en-ruta con viento (posiciones reales)'; attr.edgecolor = KML_COLOR_WIND;
 wreal = w1; for i=1:numel(wreal), wreal(i).lat = w1(i).lat_real; wreal(i).lon = w1(i).lon_real; end
 kmlwrite_polyline(wreal, fullfile(out,'enroute-conviento.kml'), attr);
 export_route_table(fullfile(out,'enroute-sinviento'), w0);

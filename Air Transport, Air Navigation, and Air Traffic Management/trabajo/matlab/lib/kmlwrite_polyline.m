@@ -1,6 +1,12 @@
 function kmlwrite_polyline(wp,filename,attr)
 % Copy of kgbx-lib/kml/kmlwrite_polyline.m (course library), shadowing it.
-% Only change: the Document <name> is attr.label or the bare file name.
+% Changes: Document <name> is attr.label or the file name; the 2-D route
+% (alt 0) is drawn clamped to the terrain with a 3 px line; waypoint
+% styleUrl gets its missing '#'.
+LINE_WIDTH = 3;
+ALT_MODE   = 'clampToGround';
+attr.edgewidth = LINE_WIDTH;
+attr.altmode   = ALT_MODE;
 
 [~, base, ext] = fileparts(filename);
 docName = [base ext];
@@ -44,7 +50,7 @@ for j=1:length(wp)
         if ~strcmp(wp(j).desc,'')
             fprintf(fid1,'\n\t<description>%s</description>',wp(j).desc);
         end
-        fprintf(fid1,'\n\t<styleUrl>inline1</styleUrl>');
+        fprintf(fid1,'\n\t<styleUrl>#inline1</styleUrl>');
         fprintf(fid1,'\n\t<Point>');
         fprintf(fid1,'\n\t\t<altitudeMode>%s</altitudeMode>',attr.altmode);
         fprintf(fid1,'\n\t\t<coordinates>');

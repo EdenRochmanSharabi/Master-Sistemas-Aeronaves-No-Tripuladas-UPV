@@ -27,7 +27,8 @@ wp = route_distances(wp);
 wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', 40000, 350);
 
 % --- Outputs ---------------------------------------------------------------
-attr = create_attr(); attr.label = 'NANDO3R';
+KML_COLOR_SID = 'ffff8000';   % aabbggrr, opaque azure
+attr = create_attr(); attr.label = 'NANDO3R'; attr.edgecolor = KML_COLOR_SID;
 kmlwrite_polyline(wp, fullfile(out,'SID-NANDO3R.kml'), attr);
 export_proc_table(fullfile(out,'SID-NANDO3R'), wp, 'Distancia total (NM)');
 plot_vertical_limits(wp, 'SID NANDO3R - perfil vertical mínimo/máximo', fullfile(out,'SID-NANDO3R-vertical.png'));

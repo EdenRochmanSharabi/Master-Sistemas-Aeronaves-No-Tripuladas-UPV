@@ -58,10 +58,18 @@ wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr{4}, MA_G
 for i = 1:numel(wp_missed), wp_missed(i).alt_min = min(wp_missed(i).alt_min, MA_HOLD_ALT); end
 
 % --- Outputs ------------------------------------------------------------------
+KML_COLOR_ARRIVAL  = 'ff0080ff';   % aabbggrr, opaque orange
+KML_COLOR_ILS      = 'ff00ff00';   % opaque green
+KML_COLOR_MISSED   = 'ffff00ff';   % opaque magenta
+KML_COLOR_RNP      = 'ffffff00';   % opaque cyan
+KML_COLOR_COMPLETE = 'ff0000ff';   % opaque red, as the no-wind en-route
 attr = create_attr();
-attr.label = 'LEMD-LLBG llegada ERREZ1A';   kmlwrite_polyline(wp_llegada, fullfile(out,'LEMD-LLBG-llegada.kml'), attr);
-attr.label = 'LLBG ILS 21 aproximacion';    kmlwrite_polyline(wp_apr,     fullfile(out,'LEMD-LLBG-apr-ILS21.kml'), attr);
-attr.label = 'LLBG ILS 21 frustrada';       kmlwrite_polyline(wp_missed,  fullfile(out,'LEMD-LLBG-frustrada-ILS21.kml'), attr);
+attr.label = 'LEMD-LLBG llegada ERREZ1A'; attr.edgecolor = KML_COLOR_ARRIVAL;
+kmlwrite_polyline(wp_llegada, fullfile(out,'LEMD-LLBG-llegada.kml'), attr);
+attr.label = 'LLBG ILS 21 aproximacion';  attr.edgecolor = KML_COLOR_ILS;
+kmlwrite_polyline(wp_apr,     fullfile(out,'LEMD-LLBG-apr-ILS21.kml'), attr);
+attr.label = 'LLBG ILS 21 frustrada';     attr.edgecolor = KML_COLOR_MISSED;
+kmlwrite_polyline(wp_missed,  fullfile(out,'LEMD-LLBG-frustrada-ILS21.kml'), attr);
 export_proc_table(fullfile(out,'LLEGADA-ERREZ1A'), wp_llegada, 'Distancia restante a THR21 (NM)');
 export_proc_table(fullfile(out,'APR-ILS21'),       wp_apr,     'Distancia restante a THR21 (NM)');
 export_proc_table(fullfile(out,'FRUSTRADA-ILS21'), wp_missed,  'Distancia total desde THR21 (NM)');
@@ -78,6 +86,7 @@ fprintf(2, '%s [devlog] main_star_app.complete_kml fixes=%d links_removed=%d\n',
         char(datetime('now', 'Format', 'HH:mm:ss')), height(R), nnz(isLink));
 wpAll = struct('name', R.Nombre, 'lat', num2cell(R{:,2}), 'lon', num2cell(R{:,3}), 'alt', 0, 'desc', R{:,4});
 attr = create_attr(); attr.label = 'LEMD-LLBG ruta completa (SID NANDO3R, en-ruta, ERREZ1A, ILS 21)';
+attr.edgecolor = KML_COLOR_COMPLETE;
 kmlwrite_polyline(wpAll, fullfile(out, 'LEMD-LLBG-completa.kml'), attr);
 
 plot_vertical_limits(cum(1:iT),  'Llegada ERREZ1A - perfil vertical mín./máx.', fullfile(out,'LLEGADA-vertical.png'));
@@ -113,7 +122,7 @@ wpR = to_remaining_dist(wpR);
 wpR = apply_chart_limits(wpR, 40000, 350);
 for i=1:numel(cumR), cumR(i).alt_min = wpR(i).alt_min; cumR(i).alt_max = wpR(i).alt_max; end
 
-attr = create_attr(); attr.label = 'LLBG RNP Y 21 aproximacion';
+attr = create_attr(); attr.label = 'LLBG RNP Y 21 aproximacion'; attr.edgecolor = KML_COLOR_RNP;
 kmlwrite_polyline(wpR, fullfile(out,'LEMD-LLBG-apr-RNPY21.kml'), attr);
 export_proc_table(fullfile(out,'APR-RNPY21'), wpR, 'Distancia restante a THR21 (NM)');
 plot_vertical_limits(cumR, 'RNP Y 21 - perfil vertical mín./máx.', fullfile(out,'APR-RNPY21-vertical.png'));
