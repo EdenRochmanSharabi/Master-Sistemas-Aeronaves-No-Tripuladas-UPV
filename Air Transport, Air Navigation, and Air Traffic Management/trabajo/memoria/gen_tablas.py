@@ -9,7 +9,7 @@ with open(os.path.join(HERE, 'descripciones_es.csv'), newline='', encoding='utf-
     ES = [(re.compile(r['patron']), r['reemplazo']) for r in csv.DictReader(fh)]
 
 def es(s):
-    """Texto de las salidas MATLAB en español (pares de descripciones_es.csv, en orden)."""
+    """Formato LaTeX de los textos MATLAB (pares de descripciones_es.csv, en orden)."""
     for pat, rep in ES: s = pat.sub(rep, s)
     return s
 print(time.strftime('%H:%M:%S') + ' [devlog] gen_tablas.es.load pairs=%d' % len(ES), file=sys.stderr)
@@ -88,7 +88,7 @@ for k, (r, x) in enumerate(zip(e1, ex)):
 write('tab_enr_conviento', longtable(
     ['N.º', 'Fijo', 'Rumbo (°)', 'Derrota real (°)', 'GS (kt)', '$d$ (NM)', '$D$ (NM)', 'Desv. (NM)', '$t_{d/\\mathrm{TAS}}$ (s)', '$t_{d/\\mathrm{GS}}$ (s)'],
     'rlrrrrrrrr', rows,
-    'Fase en-ruta con viento (\\texttt{enroute-conviento.xlsx}; el rumbo, la desviación y $t_{d/\\mathrm{GS}}$ los calcula \\texttt{route\\_time\\_wind} aunque no figuran en el Excel). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\\mathrm{TAS}}$ es el criterio literal del enunciado~\\cite[§3.2]{enunciado} (tiempo volado a rumbo constante); $t_{d/\\mathrm{GS}}$ el criterio alternativo.',
+    'Fase en-ruta con viento (\\texttt{enroute-conviento.xlsx}; el rumbo, la desviación y $t_{d/\\mathrm{GS}}$, calculados por \\texttt{route\\_time\\_wind}, figuran en su hoja «Comparación»). Cada tramo parte de la posición real alcanzada al final del anterior; $d$ es la distancia desde esa posición al siguiente fijo planificado y Desv.\\ la distancia entre la posición real al final del tramo y el fijo. $t_{d/\\mathrm{TAS}}$ es el criterio literal del enunciado~\\cite[§3.2]{enunciado} (tiempo volado a rumbo constante); $t_{d/\\mathrm{GS}}$ el criterio alternativo.',
     'tab:enr1'))
 
 D0 = num(e0[-1]['Distancia total (NM)']); T0 = num(e0[-1]['Tiempo total (s)'])
@@ -155,17 +155,12 @@ NO_LIMIT_TXT = '-- = sin límite en la carta (en el Excel, 0 ft, 40\\,000 ft o 3
 def lim(x, kind):
     return '--' if num(x) == NO_LIMIT[kind] else i0(x)
 
-def track(r):
-    """Derrota del tramo; 0 con distancia > 0 es el norte verdadero (360°)."""
-    t = num(r['Derrota (°)'])
-    return f(360.0, 1) if t == 0 and num(r['Distancia (NM)']) > 0 else f(t, 1)
-
 def proc_table(name, label, caption, distcol, pend=True):
     rows = []
     for r in rd(name):
         slope = r.get('Pendiente mínima (%)', '')
         row = [r['Número'], r['Nombre'], f(r['Latitud (°)'], 4), f(r['Longitud (°)'], 4), lim(r['Altitud mínima (ft)'], 'alt_min'),
-               lim(r['Altitud máxima (ft)'], 'alt_max'), lim(r['IAS máxima (kt)'], 'ias_max'), track(r), f(r['Distancia (NM)'], 2), f(r[distcol], 2)]
+               lim(r['Altitud máxima (ft)'], 'alt_max'), lim(r['IAS máxima (kt)'], 'ias_max'), f(r['Derrota (°)'], 1), f(r['Distancia (NM)'], 2), f(r[distcol], 2)]
         if pend: row.append(f(slope, 2) if slope else '--')
         row.append(tex(es(r['Descripción'])))
         rows.append(row)

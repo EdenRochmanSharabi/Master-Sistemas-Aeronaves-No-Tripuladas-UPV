@@ -1,41 +1,10 @@
 patron,reemplazo
-^End of RWY (\w+),Extremo de pista \1
-"^CA leg (\d+) to (\d+) ft \(position computed, see below\)","CA \1° hasta \2 ft (posición calculada)"
-end of (\S+) min gradient,fin pend. mín. \1
-fly-over,sobrevuelo
-"^IF, ERREZ1A start","IF, inicio de la ERREZ1A"
-"^RF arc aux, brg (\d+) from centre","Aux. arco RF, \1°"
-"^Left turn aux, brg (\d+) from centre","Aux. viraje, \1°"
-"^End of left turn, DF (\w+)","Fin del viraje izq., DF a \1"
-"^CA (\d+)M to (\d+) ft \(([\d.]+) %\), turn LEFT","CA \1°M hasta \2 ft (\3 %), viraje izq."
-left turn,viraje izq.
-right turn,viraje der.
-then ATC / comm failure: direct (\w+),luego ATC (fallo com.: DCT \1)
-^RWY (\w+) threshold,Umbral de la pista \1
-"link from (\w+) by ATC, assumed","enlace ATC desde \1, supuesto"
-"RF arc r=([\d.]+) NM, right","arco RF der., r = \1 NM"
-missed approach,aprox. frustrada
-hold at (\d+),espera a \1 ft
-\bhold\b,espera
-\bmax\b,máx.
-\bmin\b,mín.
-^takeoff$,despegue
-^initialclimb$,ascenso inicial
-^climb$,ascenso
-^cruise$,crucero
-^descent$,descenso
-^approach$,aproximación
-^landing$,aterrizaje
-\(límite de la carta en el segmento intermedio\),"(máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)"
 \bV2\+20\b,V$\\sb{2}$+20
 \bVapp\b,$V\\sb{app}$
 \bVat\b,$V\\sb{at}$
 \bTr\b,$T\\sb{r}$
-\bflaps\b,flap
 (\d)\.(\d),"\1,\2"
-frenos aerodinámicos,aerofrenos
 "(\d) ?%","\1\,%"
-\b(\d+) grados\b,\1°
 "(?<![\d,])(\d{1,2})(\d{3})(?!\d)","\1\,\2"
 (\d)-(\d),\1--\2
 (?<=\b[A-Z0-9]{5})-(?=[A-Z0-9]{5}\b),--

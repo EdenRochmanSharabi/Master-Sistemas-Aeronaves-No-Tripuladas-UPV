@@ -1,5 +1,5 @@
 "Número","Nombre","Latitud (°)","Longitud (°)","Altitud mínima (ft)","Altitud máxima (ft)","IAS mínima (kt)","IAS máxima (kt)","Derrota (°)","Distancia (NM)","Distancia restante a THR21 (NM)","Pendiente mínima (%)","Descripción"
-1,"TOPPU",32.252167,35.051806,4000,40000,0,250,208.7,3.1,16.03,,"TF 209.0T (min 4000); then ATC / comm failure: direct GALGA"
-2,"GALGA",32.156944,34.99,2600,40000,0,250,208.8,6.52,9.5,,"IF ILS 21 (min 2600)"
+1,"TOPPU",32.252167,35.051806,4000,40000,0,250,208.7,3.1,16.03,,"TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)"
+2,"GALGA",32.156944,34.99,2600,40000,0,250,208.8,6.52,9.5,,"IF ILS 21 (mín. 2600)"
 3,"BG074",32.126892,34.970542,2600,40000,0,250,208.7,2.06,7.45,,"FAP ILS 21 (7.4 DME BN)"
-4,"THR21",32.018125,34.900225,183,40000,0,250,208.7,7.45,0,,"RWY 21 threshold"
+4,"THR21",32.018125,34.900225,183,40000,0,250,208.7,7.45,0,,"Umbral de la pista 21"
