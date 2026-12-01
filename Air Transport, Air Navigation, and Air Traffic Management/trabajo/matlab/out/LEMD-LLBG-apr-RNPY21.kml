@@ -60,7 +60,7 @@
 </Placemark>
 <Placemark>
 	<name>TOPPU</name>
-	<description>TF 209.0T (min 4000); then ATC / comm failure: direct GALGA</description>
+	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -69,7 +69,7 @@
 </Placemark>
 <Placemark>
 	<name>GINTU</name>
-	<description>IAF RNP Y 21 (link from TOPPU by ATC, assumed)</description>
+	<description>IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -123,7 +123,7 @@
 </Placemark>
 <Placemark>
 	<name>ARC1</name>
-	<description>RF arc aux, brg 100 from centre</description>
+	<description>Aux. arco RF, 100°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -132,7 +132,7 @@
 </Placemark>
 <Placemark>
 	<name>ARC2</name>
-	<description>RF arc aux, brg 110 from centre</description>
+	<description>Aux. arco RF, 110°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -141,7 +141,7 @@
 </Placemark>
 <Placemark>
 	<name>BG216</name>
-	<description>FAF, RF arc r=2.55 NM, right</description>
+	<description>FAF, arco RF der., r = 2.55 NM</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

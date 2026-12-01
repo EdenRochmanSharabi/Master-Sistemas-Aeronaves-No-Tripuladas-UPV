@@ -53,7 +53,7 @@
 </Placemark>
 <Placemark>
 	<name>TOPPU</name>
-	<description>TF 209.0T (min 4000); then ATC / comm failure: direct GALGA</description>
+	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -62,7 +62,7 @@
 </Placemark>
 <Placemark>
 	<name>GALGA</name>
-	<description>IF ILS 21 (min 2600)</description>
+	<description>IF ILS 21 (mín. 2600)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -80,7 +80,7 @@
 </Placemark>
 <Placemark>
 	<name>THR21</name>
-	<description>RWY 21 threshold</description>
+	<description>Umbral de la pista 21</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

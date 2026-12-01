@@ -22,6 +22,8 @@ windVec = windSpeed * [cosd(windTo); sind(windTo)];
 gsVec   = tasVec + windVec;
 GS      = norm(gsVec);
 track   = mod(atan2d(gsVec(2), gsVec(1)), 360);
+NORTH_TOL_DEG = 1e-6;                               % rounding noise
+if d > 0 && track < NORTH_TOL_DEG, track = 360; end % north is 360
 t_h     = (d / NM2m) / tas;                         % hours flying
 [latD, lonD] = orto_reckon(lat1, lon1, GS * t_h * NM2m, track);
 end

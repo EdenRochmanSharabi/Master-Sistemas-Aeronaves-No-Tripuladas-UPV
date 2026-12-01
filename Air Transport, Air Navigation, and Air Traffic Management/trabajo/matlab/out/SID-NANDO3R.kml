@@ -57,7 +57,7 @@
 </Placemark>
 <Placemark>
 	<name>DER36R</name>
-	<description>End of RWY 36R (AD 2 LEMD)</description>
+	<description>Extremo de pista 36R (AD 2 LEMD)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -66,7 +66,7 @@
 </Placemark>
 <Placemark>
 	<name>CA2500</name>
-	<description>CA leg 360 to 2500 ft (position computed, see below)</description>
+	<description>CA 360° hasta 2500 ft (posición calculada)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -102,7 +102,7 @@
 </Placemark>
 <Placemark>
 	<name>MD824</name>
-	<description>TF 158.0 (end of 5.5% min gradient)</description>
+	<description>TF 158.0 (fin pend. mín. 5.5%)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -120,7 +120,7 @@
 </Placemark>
 <Placemark>
 	<name>NANDO</name>
-	<description>TF 106.3, fly-over</description>
+	<description>TF 106.3, sobrevuelo</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

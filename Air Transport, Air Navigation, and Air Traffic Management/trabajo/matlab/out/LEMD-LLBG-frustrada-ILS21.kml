@@ -79,7 +79,7 @@
 </Placemark>
 <Placemark>
 	<name>CA1000</name>
-	<description>CA 204M to 1000 ft (4.5 %), turn LEFT</description>
+	<description>CA 204°M hasta 1000 ft (4.5 %), viraje izq.</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -88,7 +88,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT1</name>
-	<description>Left turn aux, brg 289 from centre</description>
+	<description>Aux. viraje, 289°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -97,7 +97,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT2</name>
-	<description>Left turn aux, brg 279 from centre</description>
+	<description>Aux. viraje, 279°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -106,7 +106,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT3</name>
-	<description>Left turn aux, brg 269 from centre</description>
+	<description>Aux. viraje, 269°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -115,7 +115,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT4</name>
-	<description>Left turn aux, brg 259 from centre</description>
+	<description>Aux. viraje, 259°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -124,7 +124,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT5</name>
-	<description>Left turn aux, brg 249 from centre</description>
+	<description>Aux. viraje, 249°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -133,7 +133,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT6</name>
-	<description>Left turn aux, brg 239 from centre</description>
+	<description>Aux. viraje, 239°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -142,7 +142,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT7</name>
-	<description>Left turn aux, brg 229 from centre</description>
+	<description>Aux. viraje, 229°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -151,7 +151,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT8</name>
-	<description>Left turn aux, brg 219 from centre</description>
+	<description>Aux. viraje, 219°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -160,7 +160,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT9</name>
-	<description>Left turn aux, brg 209 from centre</description>
+	<description>Aux. viraje, 209°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -169,7 +169,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT10</name>
-	<description>Left turn aux, brg 199 from centre</description>
+	<description>Aux. viraje, 199°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -178,7 +178,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT11</name>
-	<description>Left turn aux, brg 189 from centre</description>
+	<description>Aux. viraje, 189°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -187,7 +187,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT12</name>
-	<description>Left turn aux, brg 179 from centre</description>
+	<description>Aux. viraje, 179°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -196,7 +196,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT13</name>
-	<description>Left turn aux, brg 169 from centre</description>
+	<description>Aux. viraje, 169°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -205,7 +205,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT14</name>
-	<description>Left turn aux, brg 159 from centre</description>
+	<description>Aux. viraje, 159°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -214,7 +214,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT15</name>
-	<description>Left turn aux, brg 149 from centre</description>
+	<description>Aux. viraje, 149°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -223,7 +223,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT16</name>
-	<description>Left turn aux, brg 139 from centre</description>
+	<description>Aux. viraje, 139°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -232,7 +232,7 @@
 </Placemark>
 <Placemark>
 	<name>MAT17</name>
-	<description>Left turn aux, brg 129 from centre</description>
+	<description>Aux. viraje, 129°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -241,7 +241,7 @@
 </Placemark>
 <Placemark>
 	<name>MATEND</name>
-	<description>End of left turn, DF GEMDA</description>
+	<description>Fin del viraje izq., DF a GEMDA</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -250,7 +250,7 @@
 </Placemark>
 <Placemark>
 	<name>GEMDA</name>
-	<description>DF, missed approach, hold at 5000</description>
+	<description>DF, aprox. frustrada, espera a 5000 ft</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

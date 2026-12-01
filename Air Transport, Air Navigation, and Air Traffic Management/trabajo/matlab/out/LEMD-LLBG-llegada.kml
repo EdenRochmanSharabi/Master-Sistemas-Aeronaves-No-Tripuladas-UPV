@@ -58,7 +58,7 @@
 </Placemark>
 <Placemark>
 	<name>ZUKKO</name>
-	<description>IF, ERREZ1A start (max 13000)</description>
+	<description>IF, inicio de la ERREZ1A (máx. 13000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -76,7 +76,7 @@
 </Placemark>
 <Placemark>
 	<name>ERREZ</name>
-	<description>TF 071.5T, left turn (@9000)</description>
+	<description>TF 071.5T, viraje izq. (@9000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -94,7 +94,7 @@
 </Placemark>
 <Placemark>
 	<name>RAPIV</name>
-	<description>TF 094.9T, right turn (@9000)</description>
+	<description>TF 094.9T, viraje der. (@9000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -103,7 +103,7 @@
 </Placemark>
 <Placemark>
 	<name>ALIQA</name>
-	<description>TF 094.9T (@9000, max 250)</description>
+	<description>TF 094.9T (@9000, máx. 250)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -112,7 +112,7 @@
 </Placemark>
 <Placemark>
 	<name>LEGOH</name>
-	<description>TF 094.9T (@9000, max 250)</description>
+	<description>TF 094.9T (@9000, máx. 250)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -121,7 +121,7 @@
 </Placemark>
 <Placemark>
 	<name>ANOZA</name>
-	<description>TF 209.0T, right turn (min 5000)</description>
+	<description>TF 209.0T, viraje der. (mín. 5000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -130,7 +130,7 @@
 </Placemark>
 <Placemark>
 	<name>TOPPU</name>
-	<description>TF 209.0T (min 4000); then ATC / comm failure: direct GALGA</description>
+	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

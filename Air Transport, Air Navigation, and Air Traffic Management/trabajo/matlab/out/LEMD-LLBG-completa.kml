@@ -93,7 +93,7 @@
 </Placemark>
 <Placemark>
 	<name>DER36R</name>
-	<description>End of RWY 36R (AD 2 LEMD)</description>
+	<description>Extremo de pista 36R (AD 2 LEMD)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -102,7 +102,7 @@
 </Placemark>
 <Placemark>
 	<name>CA2500</name>
-	<description>CA leg 360 to 2500 ft (position computed, see below)</description>
+	<description>CA 360° hasta 2500 ft (posición calculada)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -138,7 +138,7 @@
 </Placemark>
 <Placemark>
 	<name>MD824</name>
-	<description>TF 158.0 (end of 5.5% min gradient)</description>
+	<description>TF 158.0 (fin pend. mín. 5.5%)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -156,7 +156,7 @@
 </Placemark>
 <Placemark>
 	<name>NANDO</name>
-	<description>TF 106.3, fly-over</description>
+	<description>TF 106.3, sobrevuelo</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -374,7 +374,7 @@
 </Placemark>
 <Placemark>
 	<name>ERREZ</name>
-	<description>TF 071.5T, left turn (@9000)</description>
+	<description>TF 071.5T, viraje izq. (@9000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -392,7 +392,7 @@
 </Placemark>
 <Placemark>
 	<name>RAPIV</name>
-	<description>TF 094.9T, right turn (@9000)</description>
+	<description>TF 094.9T, viraje der. (@9000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -401,7 +401,7 @@
 </Placemark>
 <Placemark>
 	<name>ALIQA</name>
-	<description>TF 094.9T (@9000, max 250)</description>
+	<description>TF 094.9T (@9000, máx. 250)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -410,7 +410,7 @@
 </Placemark>
 <Placemark>
 	<name>LEGOH</name>
-	<description>TF 094.9T (@9000, max 250)</description>
+	<description>TF 094.9T (@9000, máx. 250)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -419,7 +419,7 @@
 </Placemark>
 <Placemark>
 	<name>ANOZA</name>
-	<description>TF 209.0T, right turn (min 5000)</description>
+	<description>TF 209.0T, viraje der. (mín. 5000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -428,7 +428,7 @@
 </Placemark>
 <Placemark>
 	<name>TOPPU</name>
-	<description>TF 209.0T (min 4000); then ATC / comm failure: direct GALGA</description>
+	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -437,7 +437,7 @@
 </Placemark>
 <Placemark>
 	<name>GALGA</name>
-	<description>IF ILS 21 (min 2600)</description>
+	<description>IF ILS 21 (mín. 2600)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -455,7 +455,7 @@
 </Placemark>
 <Placemark>
 	<name>THR21</name>
-	<description>RWY 21 threshold</description>
+	<description>Umbral de la pista 21</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

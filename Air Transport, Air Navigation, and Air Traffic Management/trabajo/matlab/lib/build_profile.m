@@ -25,9 +25,9 @@ base = struct('hcross', P.hcross_clb, 'dt', P.dt, 'esf', [], 'FPA', 0, 'hold', '
 % C1 / C2: V2+20 at take-off thrust up to the thrust reduction height, then
 % at climb thrust up to the acceleration height (noise abatement, AD 2.21)
 L = base; L.type = 'SPD'; L.known = 'Tr'; L.hold = 'cas'; L.cas = P.v2 + 20;
-L.name = 'C1'; L.desc = sprintf('Ascenso inicial a V2+20 = %d kt, empuje de despegue, flaps TO', L.cas);
+L.name = 'C1'; L.desc = sprintf('Ascenso inicial a V2+20 = %d kt, empuje de despegue, flap TO', L.cas);
 L.phase = 'takeoff'; L.value = P.tr_to; L.stop = struct('h', P.elev + P.h_thrred); go(L);
-L.name = 'C2'; L.desc = 'V2+20 con empuje de ascenso (reducción por ruido), flaps 1';
+L.name = 'C2'; L.desc = 'V2+20 con empuje de ascenso (reducción por ruido), flap 1';
 L.phase = 'initialclimb'; L.known = 'red'; L.value = 0; L.stop = struct('h', P.elev + P.h_acc); go(L);
 
 % C3 .. C5: driven by the SID limits (IAS max at fixes, 250 kt below 10000 ft,

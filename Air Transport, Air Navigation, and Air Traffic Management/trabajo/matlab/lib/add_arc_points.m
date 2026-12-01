@@ -12,6 +12,6 @@ R = cell(0, 6);
 for k = 1:n
     b = mod(brg1 + sgn * k * stepDeg, 360);
     [la, lo] = orto_reckon(cLat, cLon, r_NM * 1852, b);
-    R(end+1,:) = {sprintf('%s%d', prefix, k), la, lo, altMin, iasMax, sprintf('RF arc aux, brg %.0f from centre', b)}; %#ok<AGROW>
+    R(end+1,:) = {sprintf('%s%d', prefix, k), la, lo, altMin, iasMax, sprintf('Aux. arco RF, %.0f°', b)}; %#ok<AGROW>
 end
 end

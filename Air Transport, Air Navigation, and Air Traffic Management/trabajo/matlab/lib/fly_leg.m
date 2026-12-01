@@ -95,7 +95,9 @@ switch [L.type '/' L.known]
     case 'PTH/dVdr', S.subtipo = 'dV/dr fijo'; S.conocidas = 'FPA, dV/dr (IAS inicial y final)'; S.incognitas = 'Tr';
     otherwise,       S.subtipo = 'Tr fijo';    S.conocidas = 'FPA, Tr';                      S.incognitas = 'dV/dt';
 end
-S.config = L.phase;
+CONFIG_ES = struct('takeoff', 'despegue', 'initialclimb', 'ascenso inicial', 'climb', 'ascenso', ...
+    'cruise', 'crucero', 'descent', 'descenso', 'approach', 'aproximación', 'landing', 'aterrizaje');
+S.config = CONFIG_ES.(L.phase);
 S.h_ini_ft = tr.h(1)*M2FT;      S.h_fin_ft = tr.h(end)*M2FT;
 S.cas_ini_kt = tr.cas(1)*MPS2KTS; S.cas_fin_kt = tr.cas(end)*MPS2KTS;
 S.tas_ini_kt = tr.V(1)*MPS2KTS;   S.tas_fin_kt = tr.V(end)*MPS2KTS;
@@ -112,7 +114,7 @@ S.masa_fin_kg = tr.W(end) / G;
 S.nota = '';
 if min(tr.h) < ac.enginethrust.h_des*0.3048, ct_idle = ac.enginethrust.Ctcdeslow; else, ct_idle = ac.enginethrust.Ctcdeshigh; end
 if strcmp(L.type, 'PTH') && min(tr.Tr) < ct_idle
-    S.nota = 'Tr requerido < ralentí BADA: frenos aerodinámicos o FPA menor'; end
-if min(tr.Tr) < 0, S.nota = 'Tr<0: frenos aerodinámicos / FPA menor'; end
+    S.nota = 'Tr requerido < ralentí BADA: aerofrenos o FPA menor'; end
+if min(tr.Tr) < 0, S.nota = 'Tr<0: aerofrenos / FPA menor'; end
 if max(tr.Tr) > 1, S.nota = 'Tr>1: empuje insuficiente'; end
 end
