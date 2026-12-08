@@ -15,7 +15,7 @@ import sys
 
 PATRONES = {
     "correo": re.compile(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I),
-    "teléfono": re.compile(r"(?<![\d.,])(?:\+34[\s.-]?)?[679]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}(?![\d.,])"),
+    "teléfono": re.compile(r"(?<![\d.,])(?:\+34[ \t.-]?)?[679]\d{2}[ \t.-]?\d{3}[ \t.-]?\d{3}(?![\d.,])"),
     "DNI/NIE": re.compile(r"\b(?:\d{8}|[XYZ]\d{7})[A-HJ-NP-TV-Z]\b"),
     "IBAN": re.compile(r"\bES\d{2}(?:\s?\d{4}){5}\b"),
 }
