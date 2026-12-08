@@ -1,0 +1,41 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,longtable,array,xcolor,microtype}
+\definecolor{acento}{HTML}{1F4E79}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\begin{document}
+{\LARGE\bfseries Datos de B1 para B2}\\[2pt]
+{\small Trabajo UAS, caso D: pulverizador agrícola. Aeronave de ala fija eléctrica, MTOW 905\,kg, con 4 motores EMRAX 188.}
+
+\vspace{6pt}
+«Vacío» es el avión sin fertilizante y con batería: $905-395=510$\,kg. Las cifras salen de la memoria de B1, salvo las marcadas como estimadas, que siguen el \emph{Aircraft Design: A Conceptual Approach} de Raymer (ecuaciones 16.52 a 16.54 y tablas 6.3, 6.4 y 16.1). La memoria no se ha modificado por esta petición.
+
+\small
+\begin{longtable}{@{}>{\raggedright}p{2.6cm} >{\raggedright}p{4.6cm} >{\raggedright}p{4.9cm} p{2.2cm}@{}}
+\toprule
+Dato & Valor y unidades & Origen & Fiabilidad \\
+\midrule\endhead
+Masas & 905\,kg lleno; 510\,kg vacío (batería 188, motores 51,6, estructura 270) & Tabla de masas de B1 & Calculado \\
+Ala & $S=19{,}1$\,m$^2$; $b=13{,}1$\,m; cuerda media 1,46\,m; AR $=9$ & Memoria de B1 & Calculado \\
+Inercias, lleno (kg\,m$^2$) & $I_{xx}$ 2430 a 4490; $I_{yy}$ 955 a 1640; $I_{zz}$ 3500 a 4460 & Raymer, ec.\ 16.52 a 16.54 y tabla 16.1, con $L=7{,}08$\,m (tabla 6.3). Rango entre las clases «monomotor de hélice» y «bimotor de hélice» & Estimado (unos $\pm$40\,\%) \\
+Inercias, vacío (kg\,m$^2$) & $I_{xx}$ 1370 a 2530; $I_{yy}$ 540 a 920; $I_{zz}$ 1980 a 2510 & Igual, con 510\,kg & Estimado (unos $\pm$40\,\%) \\
+Cola & $S_{HT}\approx3{,}7$\,m$^2$; $S_{VT}\approx2{,}7$\,m$^2$; brazo $\approx3{,}7$\,m & Coeficientes de volumen de cola agrícola de Raymer (0,50 y 0,04), con un brazo del 52,5 \% de $L$ (motores en el ala) & Estimado \\
+Proporción de timones & --- & La memoria no la fija & No disponible \\
+Derivadas y eficacias & $C_{L\alpha}$ del ala $\approx5{,}0$\,/rad (Helmbold, AR $=9$, sin flecha). Amortiguamientos y eficacia de mandos: --- & Solo se ha calculado $C_{L\alpha}$ & Estimado / No disponible \\
+Actuadores EMA & --- & La memoria da el tipo, la doble CAN y el reparto en dos DC/DC, pero no ancho de banda, velocidad, recorrido ni retardo & No disponible \\
+Inversores & Frecuencia eléctrica 466\,Hz en pasada y 603\,Hz a régimen máximo; consigna de par por CAN & Memoria de B1, apartado 1.6.2 & Calculado. Respuesta de par y frecuencia del bus: No disponible \\
+Centro de gravedad & Packs y depósito sobre el CG, que se mueve poco al vaciar el depósito. Sin posición ni margen estático & Memoria de B1, apartado 1.5.3 & No disponible \\
+Vaciado de emergencia & No hay sistema. La bomba da 13,3\,L/min para la pulverización normal (22,5\,min), lo que no sirve como vaciado rápido & Memoria de B1, apartado 1.6.5 & No disponible; decisión de diseño de B1 \\
+Aviónica & 0,4\,kW de media para aviónica, actuadores y bomba, juntos & Datos de B1, marcados como escenario & Estimado. Sin desglose, sin capacidad de los DC/DC y sin margen calculado para sensores de B2 \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+Las inercias y la cola son puntos de partida de dimensionado, no valores de diseño. B1 podría cerrar los datos que faltan: posición del CG, proporción de timones, ancho de banda y retardo de los actuadores, y si habrá vaciado de emergencia.
+
+\end{document}

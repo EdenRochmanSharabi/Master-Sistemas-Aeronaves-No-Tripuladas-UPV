@@ -1,0 +1,388 @@
+{
+ "catalog": {
+  "description": "Inputs for the B1 sizing of the mission D agricultural UAV. Each entry: value, unit, source. 'scenario' marks a design choice or an engineering estimate, not a measured figure.",
+  "sources": {
+   "enunciado": "Trabajo_Sistemas_UAVs.pdf, mission D",
+   "pyka_p2": "Pyka, Pelican 2 Spray System, https://flypyka.com/pelican-2",
+   "avweek_p2": "Aviation Week, Pyka Unveils Upgraded Pelican Autonomous Ag Aircraft, 2025",
+   "nutrien_uan": "Nutrien, UAN-32 product data, density at 20 C",
+   "molicel_p45b": "Molicel INR-21700-P45B datasheet (copy at imrbatteries.com)",
+   "emrax_188": "EMRAX 188 datasheet v1.7, 2025",
+   "raymer": "Raymer, Aircraft Design: A Conceptual Approach, 6th ed., AIAA",
+   "mccormick": "McCormick, Aerodynamics, Aeronautics and Flight Mechanics, 2nd ed., Wiley",
+   "isa": "ISO 2533 standard atmosphere"
+  }
+ },
+ "params": {
+  "tank_volume": {
+   "value": 300,
+   "unit": "L",
+   "source": "enunciado"
+  },
+  "min_operating_speed": {
+   "value": 100,
+   "unit": "km/h",
+   "source": "enunciado"
+  },
+  "operation_time": {
+   "value": 30,
+   "unit": "min",
+   "source": "enunciado"
+  },
+  "fertilizer_density": {
+   "value": 1.318,
+   "unit": "kg/L",
+   "source": "nutrien_uan (UAN-32, densest common liquid fertilizer)"
+  },
+  "spray_speed": {
+   "value": 120,
+   "unit": "km/h",
+   "source": "scenario: inside Pelican 2 application range 60-70 kt (pyka_p2)"
+  },
+  "swath_width": {
+   "value": 18,
+   "unit": "m",
+   "source": "pyka_p2"
+  },
+  "spray_height": {
+   "value": 3,
+   "unit": "m",
+   "source": "scenario: usual ag-aircraft pass height"
+  },
+  "turn_time_fraction": {
+   "value": 0.25,
+   "unit": "-",
+   "source": "scenario: turn at each headland"
+  },
+  "turn_bank_angle": {
+   "value": 45,
+   "unit": "deg",
+   "source": "scenario"
+  },
+  "reserve_time": {
+   "value": 10,
+   "unit": "min",
+   "source": "scenario: return and go-around with full tank"
+  },
+  "climb_height": {
+   "value": 100,
+   "unit": "m",
+   "source": "scenario: transit height AGL"
+  },
+  "climb_rate": {
+   "value": 2.5,
+   "unit": "m/s",
+   "source": "scenario: below the continuous-power climb rate"
+  },
+  "sea_level_pressure": {
+   "value": 101325,
+   "unit": "Pa",
+   "source": "isa"
+  },
+  "hot_day_temperature": {
+   "value": 35,
+   "unit": "degC",
+   "source": "scenario: Spanish summer, ISA+20"
+  },
+  "gas_constant_air": {
+   "value": 287.05,
+   "unit": "J/(kg K)",
+   "source": "isa"
+  },
+  "gamma_air": {
+   "value": 1.4,
+   "unit": "-",
+   "source": "isa"
+  },
+  "sea_level_density": {
+   "value": 1.225,
+   "unit": "kg/m3",
+   "source": "isa"
+  },
+  "gravity": {
+   "value": 9.80665,
+   "unit": "m/s2",
+   "source": "isa"
+  },
+  "ref_payload": {
+   "value": 300,
+   "unit": "kg",
+   "source": "pyka_p2"
+  },
+  "ref_empty_with_battery": {
+   "value": 335,
+   "unit": "kg",
+   "source": "pyka_p2"
+  },
+  "ref_gross_weight": {
+   "value": 635,
+   "unit": "kg",
+   "source": "pyka_p2"
+  },
+  "ref_battery_total": {
+   "value": 90,
+   "unit": "kWh",
+   "source": "pyka_p2"
+  },
+  "ref_battery_sets": {
+   "value": 5,
+   "unit": "-",
+   "source": "pyka_p2 (5 sets of 3 packs, one set on board: assumption)"
+  },
+  "ref_endurance": {
+   "value": 35,
+   "unit": "min",
+   "source": "avweek_p2"
+  },
+  "ref_stall_speed": {
+   "value": 35,
+   "unit": "kt",
+   "source": "pyka_p2 (flaps)"
+  },
+  "ref_span": {
+   "value": 11.5,
+   "unit": "m",
+   "source": "pyka_p2"
+  },
+  "ref_power": {
+   "value": 100,
+   "unit": "kW",
+   "source": "pyka_p2 (4 motors combined)"
+  },
+  "stall_speed_flaps": {
+   "value": 20,
+   "unit": "m/s",
+   "source": "scenario: EAS at MTOW, close to Pelican 2 (18 m/s)"
+  },
+  "cl_max_flaps": {
+   "value": 1.9,
+   "unit": "-",
+   "source": "raymer (single slotted flap, typical)"
+  },
+  "aspect_ratio": {
+   "value": 9,
+   "unit": "-",
+   "source": "scenario"
+  },
+  "skin_friction_equivalent": {
+   "value": 0.0055,
+   "unit": "-",
+   "source": "raymer Table 12.3, light single engine"
+  },
+  "wetted_area_ratio": {
+   "value": 4.0,
+   "unit": "-",
+   "source": "raymer Fig. 3.6, typical light aircraft"
+  },
+  "spray_gear_drag_increment": {
+   "value": 0.008,
+   "unit": "-",
+   "source": "scenario: fixed gear and spray booms"
+  },
+  "cell_capacity": {
+   "value": 4.5,
+   "unit": "Ah",
+   "source": "molicel_p45b (typical)"
+  },
+  "cell_nominal_voltage": {
+   "value": 3.6,
+   "unit": "V",
+   "source": "molicel_p45b"
+  },
+  "cell_max_voltage": {
+   "value": 4.2,
+   "unit": "V",
+   "source": "molicel_p45b"
+  },
+  "cell_cutoff_voltage": {
+   "value": 2.5,
+   "unit": "V",
+   "source": "molicel_p45b"
+  },
+  "cell_bms_min_voltage": {
+   "value": 3.0,
+   "unit": "V",
+   "source": "scenario: BMS cut-off above datasheet minimum"
+  },
+  "cell_mass": {
+   "value": 69,
+   "unit": "g",
+   "source": "molicel_p45b (max)"
+  },
+  "cell_max_current": {
+   "value": 45,
+   "unit": "A",
+   "source": "molicel_p45b (continuous)"
+  },
+  "cell_resistance": {
+   "value": 15,
+   "unit": "mOhm",
+   "source": "molicel_p45b (DCR 10 s)"
+  },
+  "cell_diameter": {
+   "value": 21.55,
+   "unit": "mm",
+   "source": "molicel_p45b"
+  },
+  "cell_length": {
+   "value": 70.15,
+   "unit": "mm",
+   "source": "molicel_p45b"
+  },
+  "pack_cell_mass_fraction": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "scenario: structure, cooling, fire box, BMS, contactors"
+  },
+  "pack_cell_volume_fraction": {
+   "value": 0.5,
+   "unit": "-",
+   "source": "scenario"
+  },
+  "series_cells": {
+   "value": 96,
+   "unit": "-",
+   "source": "scenario: ~350 V bus"
+  },
+  "cells_per_module_series": {
+   "value": 12,
+   "unit": "-",
+   "source": "scenario: 12S modules"
+  },
+  "parallel_packs": {
+   "value": 4,
+   "unit": "-",
+   "source": "scenario: one pack per motor bus, swappable"
+  },
+  "usable_soc_window": {
+   "value": 0.9,
+   "unit": "-",
+   "source": "scenario: BMS keeps SoC between 5 and 95 %"
+  },
+  "end_of_life_soh": {
+   "value": 0.8,
+   "unit": "-",
+   "source": "molicel_p45b (cycle criterion C500 >= 80 %)"
+  },
+  "motor_count": {
+   "value": 4,
+   "unit": "-",
+   "source": "scenario: as Pelican 2 (pyka_p2), one motor inoperative"
+  },
+  "motor_mass": {
+   "value": 7.9,
+   "unit": "kg",
+   "source": "emrax_188 (heaviest variant)"
+  },
+  "motor_peak_torque": {
+   "value": 100,
+   "unit": "N m",
+   "source": "emrax_188"
+  },
+  "motor_continuous_torque": {
+   "value": 48,
+   "unit": "N m",
+   "source": "emrax_188 (liquid cooled variant)"
+  },
+  "motor_peak_power": {
+   "value": 60,
+   "unit": "kW",
+   "source": "emrax_188"
+  },
+  "motor_pole_pairs": {
+   "value": 10,
+   "unit": "-",
+   "source": "emrax_188"
+  },
+  "motor_efficiency": {
+   "value": 0.94,
+   "unit": "-",
+   "source": "scenario: below the 96 % peak of emrax_188 at part load"
+  },
+  "inverter_efficiency": {
+   "value": 0.97,
+   "unit": "-",
+   "source": "scenario: SiC three-phase inverter"
+  },
+  "inverter_mass": {
+   "value": 5,
+   "unit": "kg",
+   "source": "scenario: 60 kW class inverter"
+  },
+  "wiring_efficiency": {
+   "value": 0.99,
+   "unit": "-",
+   "source": "scenario"
+  },
+  "propeller_diameter": {
+   "value": 1.3,
+   "unit": "m",
+   "source": "scenario: checked against tip Mach"
+  },
+  "propeller_blades": {
+   "value": 3,
+   "unit": "-",
+   "source": "scenario"
+  },
+  "tip_mach_limit": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "raymer (noise and compressibility limit)"
+  },
+  "design_advance_ratio": {
+   "value": 0.55,
+   "unit": "-",
+   "source": "scenario: fixed pitch, climb-cruise compromise"
+  },
+  "propeller_profile_factor": {
+   "value": 0.85,
+   "unit": "-",
+   "source": "scenario: real over ideal efficiency"
+  },
+  "static_figure_of_merit": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "scenario"
+  },
+  "rolling_friction": {
+   "value": 0.08,
+   "unit": "-",
+   "source": "raymer (grass strip, conservative)"
+  },
+  "takeoff_ground_cl": {
+   "value": 0.6,
+   "unit": "-",
+   "source": "scenario: flaps down, ground attitude"
+  },
+  "liftoff_stall_ratio": {
+   "value": 1.1,
+   "unit": "-",
+   "source": "raymer"
+  },
+  "piston_bsfc": {
+   "value": 0.3,
+   "unit": "kg/kWh",
+   "source": "raymer (light piston engines, 0.4-0.5 lb/hp/h)"
+  },
+  "piston_specific_power": {
+   "value": 1.0,
+   "unit": "kW/kg",
+   "source": "scenario: light aviation piston engine"
+  },
+  "fuel_system_mass": {
+   "value": 10,
+   "unit": "kg",
+   "source": "scenario: tank, pumps, valves, lines"
+  },
+  "gasoline_density": {
+   "value": 0.72,
+   "unit": "kg/L",
+   "source": "scenario: aviation/automotive gasoline"
+  },
+  "avionics_power": {
+   "value": 0.4,
+   "unit": "kW",
+   "source": "scenario: autopilot, radios, actuators, pump average"
+  }
+ }
+}

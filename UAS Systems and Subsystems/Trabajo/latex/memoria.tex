@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\sisetup{output-decimal-marker={,}, group-digits=false, per-mode=symbol, detect-all}
+\setlist{itemsep=3pt, topsep=4pt, leftmargin=*}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\definecolor{acento}{HTML}{1F4E79}
+\definecolor{suave}{HTML}{DCE6F1}
+
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Trabajo UAS. Caso D: pulverizador agrícola}
+\fancyhead[R]{\small\color{gray}Eden Rochman}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\input{generado/valores_B1.tex}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{gray}Sistemas y Subsistemas de Aeronaves no Tripuladas (UAS)\\
+  Universitat Politècnica de València}\\[10pt]
+  {\LARGE\bfseries Caso D: pulverizador agrícola no tripulado}\\[6pt]
+  {\large Bloque B1. Sistema propulsivo, aerodinámico y energético}\\[10pt]
+  {\large Eden Rochman}
+\end{center}
+\vspace{4pt}
+{\color{acento}\hrule height 0.8pt}
+\vspace{6pt}
+
+\input{B1.tex}
+
+\input{referencias.tex}
+\end{document}
