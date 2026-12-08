@@ -32,7 +32,7 @@ Se dimensiona con un caso conservador: el depósito permanece lleno durante toda
 La velocidad mínima de \SI{100}{\kilo\metre\per\hour} y la duración de \SI{30}{min} con unos \SI{400}{kg} de carga descartan el globo o dirigible (LTA): su velocidad es baja y su superficie frontal lo hace inviable con viento. Entre ala rotatoria y ala fija decide la potencia necesaria. Un avión de este tamaño alcanza una eficiencia aerodinámica $L/D$ de \vLDmax\ (apartado~\ref{sec:aero}); un helicóptero en vuelo de avance tiene una eficiencia equivalente varias veces menor, y un multirrotor aún menos, porque sostiene todo el peso con potencia inducida. El único pulverizador de ala rotatoria con una capacidad comparable, el Rotor Sprayhawk (un Robinson R44 no tripulado con depósito de unos \SI{110}{gal}), necesita un motor de combustión y \SI{1135}{kg} de peso máximo \cite{sprayhawk}. La misión D no exige despegue vertical, a diferencia de las misiones A, B y F. El avión puede operar desde una pista agrícola de tierra o hierba, la misma que usan los aviones de fumigación tripulados; la carrera de despegue estimada es de \vGroundRoll\,m (apartado~\ref{sec:prop}). Por ello se elige \textbf{ala fija} convencional: ala alta recta, tren triciclo fijo y barras de pulverización en el borde de salida.
 
 \subsubsection{Tamaño}
-Con un peso máximo al despegue (MTOW) de \vMTOW\,kg y \vSpan\,m de envergadura, la aeronave queda muy por encima de los MAV y SUAV, que no superan unas decenas de kilogramos. Por masa y tamaño encaja en los \textbf{TUAS} (UAS tácticos), que abarcan aeronaves de cientos de kilogramos que operan a baja o media cota \cite{austin}. No es un MALE ni un HALE: vuela a pocos metros del suelo y su autonomía es de unos \SI{40}{min}, no de decenas de horas.
+Con un peso máximo al despegue (MTOW) de \vMTOW\,kg y \vSpan\,m de envergadura, la aeronave queda muy por encima de los MAV y SUAV, que no superan unas decenas de kilogramos. Por masa y tamaño es un UAS civil de gran tamaño, por encima de los MAV y SUAV, que operan a baja cota. No es un MALE ni un HALE: vuela a pocos metros del suelo y su autonomía es de unos \SI{40}{min}, no de decenas de horas.
 
 \subsubsection{Nivel de autonomía}
 Se elige un \textbf{SA-UAS} (semiautónomo). La aeronave ejecuta sola el patrón de pasadas, los virajes de cabecera y la apertura y cierre de boquillas a partir del plano de la parcela, porque a \SI{3}{m} del suelo y \vSprayMs\,m/s un piloto remoto no podría mantener la altura y el solape con la precisión necesaria. Un piloto remoto supervisa la operación y puede abortar, mandar regresar o ejecutar la terminación de vuelo. Un FA-UAS no es compatible con la responsabilidad del piloto remoto que exige el marco europeo, y un RPAS puro no es viable a esa altura y velocidad.
@@ -204,7 +204,7 @@ Cada pack lleva su propio BMS, y un BMS maestro los coordina y se comunica por b
 \subsection{Propulsión, sustentación y control}\label{sec:prop}
 
 \subsubsection{Arquitectura}
-La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque del ala, cada uno con su inversor y su hélice tractora (figura~\ref{fig:arquitectura}). Los cuatro packs alimentan un bus común de alta tensión, cada uno a través de su fusible y su contactor. Dos convertidores DC/DC redundantes generan el bus de \SI{28}{V} de aviónica, actuadores y bomba de pulverización. Una batería auxiliar de \SI{28}{V} mantiene el control de vuelo y la terminación de vuelo si se pierde el bus de alta tensión.
+La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque del ala, cada uno con su inversor y su hélice tractora (figura~\ref{fig:arquitectura}). Los cuatro packs alimentan un bus común de alta tensión, cada uno a través de su fusible y su contactor. Dos convertidores DC/DC redundantes generan el bus de \SI{28}{V} de aviónica, actuadores y bomba de pulverización. Un convertidor DC/DC adicional alimenta el radar altímetro, que necesita entre 9 y \SI{16}{V}. Una batería auxiliar de \SI{28}{V} mantiene el control de vuelo y la terminación de vuelo si se pierde el bus de alta tensión.
 
 \begin{figure}[h]
   \centering
@@ -284,7 +284,7 @@ Para vaciar los \SI{300}{\litre} durante las pasadas de la misión (\vSprayTime\
   \caption{Características principales de la aeronave.}
   \begin{tabularx}{\textwidth}{l X}
     \toprule
-    Tipo & Ala fija, TUAS, SA-UAS, categoría específica (SORA) \\
+    Tipo & Ala fija, UAS civil, SA-UAS, categoría específica (SORA) \\
     Masas & MTOW \vMTOW\,kg; carga \vPayload\,kg; batería \vBatteryMass\,kg \\
     Ala & $S=\vWingArea$\,m$^2$, $b=\vSpan$\,m, $A=9$, $W/S=\vWingLoadingKg$\,kg/m$^2$, $V_S=\vStallKmh$\,km/h con flaps \\
     Aerodinámica & $C_{D0}=\vCDzero$, $e=\vOswald$, $(L/D)_{max}=\vLDmax$ \\
