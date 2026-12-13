@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-13 · [BITACORA.md](<notas/aerotech/BITACORA.md>) · notas/aerotech
-- 2026-12-08 · [Respuesta_B1_a_B2.tex](<UAS Systems and Subsystems/Trabajo/Respuesta_B1_a_B2.tex>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-08 · [Respuesta_B1_a_B2.pdf](<UAS Systems and Subsystems/Trabajo/Respuesta_B1_a_B2.pdf>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-08 · [memoria.pdf](<UAS Systems and Subsystems/Trabajo/latex/memoria.pdf>) · UAS Systems and Subsystems/Trabajo/latex
-- 2026-12-08 · [B1.tex](<UAS Systems and Subsystems/Trabajo/latex/B1.tex>) · UAS Systems and Subsystems/Trabajo/latex
-- 2026-12-08 · [state.md](<UAS Systems and Subsystems/Trabajo/state.md>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-08 · [referencias.tex](<UAS Systems and Subsystems/Trabajo/latex/referencias.tex>) · UAS Systems and Subsystems/Trabajo/latex
-- 2026-12-08 · [memoria.tex](<UAS Systems and Subsystems/Trabajo/latex/memoria.tex>) · UAS Systems and Subsystems/Trabajo/latex
-- 2026-12-08 · [valores_B1.tex](<UAS Systems and Subsystems/Trabajo/latex/generado/valores_B1.tex>) · UAS Systems and Subsystems/Trabajo/latex/generado
-- 2026-12-08 · [curva_potencia.csv](<UAS Systems and Subsystems/Trabajo/latex/generado/curva_potencia.csv>) · UAS Systems and Subsystems/Trabajo/latex/generado
-- 2026-12-08 · [CODEMAP.md](<UAS Systems and Subsystems/Trabajo/CODEMAP.md>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-08 · [BITACORA.md](<UAS Systems and Subsystems/Trabajo/BITACORA.md>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-08 · [test_calculos_B1.py](<UAS Systems and Subsystems/Trabajo/B1/test_calculos_B1.py>) · UAS Systems and Subsystems/Trabajo/B1
-- 2026-12-08 · [datos_B1.json](<UAS Systems and Subsystems/Trabajo/B1/datos_B1.json>) · UAS Systems and Subsystems/Trabajo/B1
-- 2026-12-08 · [calculos_B1.py](<UAS Systems and Subsystems/Trabajo/B1/calculos_B1.py>) · UAS Systems and Subsystems/Trabajo/B1
+- 2026-12-13 · [xlsx2csv.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/xlsx2csv.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-13 · [tab_virajes.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_virajes.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_vert_num.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_num.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_sid.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_sid.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_rnp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_rnp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_llegada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_llegada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_ils.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_ils.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_frustrada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_frustrada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_enr_sinviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_sinviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_enr_comp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_comp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_consumo.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_consumo.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [tab_comprobacion.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_comprobacion.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [nums.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/nums.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
+- 2026-12-13 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-13 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
 
 ## Asignaturas
 
