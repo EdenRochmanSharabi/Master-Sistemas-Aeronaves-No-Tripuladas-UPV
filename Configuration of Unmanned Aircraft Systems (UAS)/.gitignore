@@ -17,6 +17,9 @@ __pycache__/
 *.toc
 *.synctex.gz
 
+# Versiones completas de la presentación (sin tope de peso): se quedan en local; se versiona la ligera
+presentacion/final/completa/
+
 # Secuencias de fotogramas regenerables con presentacion/blender/producir.py (centenares de MB)
 presentacion/assets/3d/aproximacion/
 presentacion/assets/3d/giro/
