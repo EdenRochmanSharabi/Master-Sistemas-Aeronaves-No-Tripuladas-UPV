@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
-\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{4.0cm}}
-\caption{Aproximación frustrada ILS RWY 21 (\texttt{FRUSTRADA-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\,000~ft con el gradiente del 4,5\,\%; MAT1--MAT17 y MATEND: puntos auxiliares del viraje a la izquierda a 190~kt, cada 10°; MATEND $\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:frustrada}\\
+\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.9cm}}
+\caption{Aproximación frustrada ILS RWY 21 (\texttt{FRUSTRADA-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\,000~ft con el gradiente del 4,5\,\%; MAT1--MAT34 y MATEND: puntos auxiliares del viraje a la izquierda a 190~kt, cada 5°; MATEND $\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:frustrada}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D$\\(NM)} & \makecell{Pend.\\(\%)} & Descripción (carta)\\
 \midrule
@@ -17,24 +17,41 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 \endlastfoot
 1 & THR21 & 32,0181 & 34,9002 & 183 & -- & 250 & 0,0 & 0,00 & 0,00 & -- & MAPt\\
 2 & CA1000 & 31,9745 & 34,8720 & 1\,000 & -- & 250 & 208,7 & 2,99 & 2,99 & 4,50 & CA 204°M hasta 1\,000~ft (4,5\,\%), viraje izq.\\
-3 & MAT1 & 31,9715 & 34,8705 & 1\,054 & -- & 190 & 203,7 & 0,20 & 3,18 & 4,50 & Aux. viraje, 289°\\
-4 & MAT2 & 31,9683 & 34,8695 & 1\,108 & -- & 190 & 193,7 & 0,20 & 3,38 & 4,50 & Aux. viraje, 279°\\
-5 & MAT3 & 31,9650 & 34,8693 & 1\,161 & -- & 190 & 183,7 & 0,20 & 3,58 & 4,50 & Aux. viraje, 269°\\
-6 & MAT4 & 31,9618 & 34,8697 & 1\,215 & -- & 190 & 173,7 & 0,20 & 3,77 & 4,50 & Aux. viraje, 259°\\
-7 & MAT5 & 31,9586 & 34,8708 & 1\,269 & -- & 190 & 163,7 & 0,20 & 3,97 & 4,50 & Aux. viraje, 249°\\
-8 & MAT6 & 31,9557 & 34,8725 & 1\,323 & -- & 190 & 153,7 & 0,20 & 4,17 & 4,50 & Aux. viraje, 239°\\
-9 & MAT7 & 31,9531 & 34,8748 & 1\,376 & -- & 190 & 143,7 & 0,20 & 4,36 & 4,50 & Aux. viraje, 229°\\
-10 & MAT8 & 31,9508 & 34,8776 & 1\,430 & -- & 190 & 133,7 & 0,20 & 4,56 & 4,50 & Aux. viraje, 219°\\
-11 & MAT9 & 31,9490 & 34,8808 & 1\,484 & -- & 190 & 123,7 & 0,20 & 4,76 & 4,50 & Aux. viraje, 209°\\
-12 & MAT10 & 31,9477 & 34,8843 & 1\,538 & -- & 190 & 113,7 & 0,20 & 4,95 & 4,50 & Aux. viraje, 199°\\
-13 & MAT11 & 31,9469 & 34,8881 & 1\,591 & -- & 190 & 103,7 & 0,20 & 5,15 & 4,50 & Aux. viraje, 189°\\
-14 & MAT12 & 31,9467 & 34,8919 & 1\,645 & -- & 190 & 93,7 & 0,20 & 5,35 & 4,50 & Aux. viraje, 179°\\
-15 & MAT13 & 31,9470 & 34,8958 & 1\,699 & -- & 190 & 83,7 & 0,20 & 5,54 & 4,50 & Aux. viraje, 169°\\
-16 & MAT14 & 31,9479 & 34,8995 & 1\,753 & -- & 190 & 73,7 & 0,20 & 5,74 & 4,50 & Aux. viraje, 159°\\
-17 & MAT15 & 31,9494 & 34,9029 & 1\,807 & -- & 190 & 63,7 & 0,20 & 5,94 & 4,50 & Aux. viraje, 149°\\
-18 & MAT16 & 31,9513 & 34,9060 & 1\,860 & -- & 190 & 53,7 & 0,20 & 6,13 & 4,50 & Aux. viraje, 139°\\
-19 & MAT17 & 31,9537 & 34,9087 & 1\,914 & -- & 190 & 43,7 & 0,20 & 6,33 & 4,50 & Aux. viraje, 129°\\
-20 & MATEND & 31,9545 & 34,9094 & 1\,930 & -- & 190 & 37,2 & 0,06 & 6,39 & 4,50 & Fin del viraje izq., DF a GEMDA\\
-21 & GEMDA & 32,0572 & 34,9967 & 4\,009 & 5\,000 & 190 & 35,7 & 7,60 & 13,99 & 4,50 & DF, aprox. frustrada, espera a 5\,000~ft\\
+3 & MAT1 & 31,9730 & 34,8712 & 1\,027 & -- & 190 & 206,2 & 0,10 & 3,09 & 4,50 & Aux. viraje, 294°\\
+4 & MAT2 & 31,9715 & 34,8705 & 1\,054 & -- & 190 & 201,2 & 0,10 & 3,19 & 4,50 & Aux. viraje, 289°\\
+5 & MAT3 & 31,9699 & 34,8699 & 1\,081 & -- & 190 & 196,2 & 0,10 & 3,28 & 4,50 & Aux. viraje, 284°\\
+6 & MAT4 & 31,9683 & 34,8695 & 1\,108 & -- & 190 & 191,2 & 0,10 & 3,38 & 4,50 & Aux. viraje, 279°\\
+7 & MAT5 & 31,9667 & 34,8693 & 1\,135 & -- & 190 & 186,2 & 0,10 & 3,48 & 4,50 & Aux. viraje, 274°\\
+8 & MAT6 & 31,9650 & 34,8693 & 1\,162 & -- & 190 & 181,2 & 0,10 & 3,58 & 4,50 & Aux. viraje, 269°\\
+9 & MAT7 & 31,9634 & 34,8694 & 1\,188 & -- & 190 & 176,2 & 0,10 & 3,68 & 4,50 & Aux. viraje, 264°\\
+10 & MAT8 & 31,9618 & 34,8697 & 1\,215 & -- & 190 & 171,2 & 0,10 & 3,78 & 4,50 & Aux. viraje, 259°\\
+11 & MAT9 & 31,9602 & 34,8702 & 1\,242 & -- & 190 & 166,2 & 0,10 & 3,87 & 4,50 & Aux. viraje, 254°\\
+12 & MAT10 & 31,9586 & 34,8708 & 1\,269 & -- & 190 & 161,2 & 0,10 & 3,97 & 4,50 & Aux. viraje, 249°\\
+13 & MAT11 & 31,9571 & 34,8716 & 1\,296 & -- & 190 & 156,2 & 0,10 & 4,07 & 4,50 & Aux. viraje, 244°\\
+14 & MAT12 & 31,9557 & 34,8725 & 1\,323 & -- & 190 & 151,2 & 0,10 & 4,17 & 4,50 & Aux. viraje, 239°\\
+15 & MAT13 & 31,9543 & 34,8736 & 1\,350 & -- & 190 & 146,2 & 0,10 & 4,27 & 4,50 & Aux. viraje, 234°\\
+16 & MAT14 & 31,9531 & 34,8748 & 1\,377 & -- & 190 & 141,2 & 0,10 & 4,37 & 4,50 & Aux. viraje, 229°\\
+17 & MAT15 & 31,9519 & 34,8761 & 1\,404 & -- & 190 & 136,2 & 0,10 & 4,46 & 4,50 & Aux. viraje, 224°\\
+18 & MAT16 & 31,9508 & 34,8776 & 1\,431 & -- & 190 & 131,2 & 0,10 & 4,56 & 4,50 & Aux. viraje, 219°\\
+19 & MAT17 & 31,9498 & 34,8791 & 1\,458 & -- & 190 & 126,2 & 0,10 & 4,66 & 4,50 & Aux. viraje, 214°\\
+20 & MAT18 & 31,9490 & 34,8808 & 1\,484 & -- & 190 & 121,2 & 0,10 & 4,76 & 4,50 & Aux. viraje, 209°\\
+21 & MAT19 & 31,9482 & 34,8825 & 1\,511 & -- & 190 & 116,2 & 0,10 & 4,86 & 4,50 & Aux. viraje, 204°\\
+22 & MAT20 & 31,9477 & 34,8843 & 1\,538 & -- & 190 & 111,2 & 0,10 & 4,96 & 4,50 & Aux. viraje, 199°\\
+23 & MAT21 & 31,9472 & 34,8862 & 1\,565 & -- & 190 & 106,2 & 0,10 & 5,05 & 4,50 & Aux. viraje, 194°\\
+24 & MAT22 & 31,9469 & 34,8881 & 1\,592 & -- & 190 & 101,2 & 0,10 & 5,15 & 4,50 & Aux. viraje, 189°\\
+25 & MAT23 & 31,9467 & 34,8900 & 1\,619 & -- & 190 & 96,2 & 0,10 & 5,25 & 4,50 & Aux. viraje, 184°\\
+26 & MAT24 & 31,9467 & 34,8919 & 1\,646 & -- & 190 & 91,2 & 0,10 & 5,35 & 4,50 & Aux. viraje, 179°\\
+27 & MAT25 & 31,9468 & 34,8939 & 1\,673 & -- & 190 & 86,2 & 0,10 & 5,45 & 4,50 & Aux. viraje, 174°\\
+28 & MAT26 & 31,9470 & 34,8958 & 1\,700 & -- & 190 & 81,2 & 0,10 & 5,55 & 4,50 & Aux. viraje, 169°\\
+29 & MAT27 & 31,9474 & 34,8976 & 1\,727 & -- & 190 & 76,2 & 0,10 & 5,65 & 4,50 & Aux. viraje, 164°\\
+30 & MAT28 & 31,9479 & 34,8995 & 1\,754 & -- & 190 & 71,2 & 0,10 & 5,74 & 4,50 & Aux. viraje, 159°\\
+31 & MAT29 & 31,9486 & 34,9012 & 1\,780 & -- & 190 & 66,2 & 0,10 & 5,84 & 4,50 & Aux. viraje, 154°\\
+32 & MAT30 & 31,9494 & 34,9029 & 1\,807 & -- & 190 & 61,2 & 0,10 & 5,94 & 4,50 & Aux. viraje, 149°\\
+33 & MAT31 & 31,9503 & 34,9045 & 1\,834 & -- & 190 & 56,2 & 0,10 & 6,04 & 4,50 & Aux. viraje, 144°\\
+34 & MAT32 & 31,9513 & 34,9060 & 1\,861 & -- & 190 & 51,2 & 0,10 & 6,14 & 4,50 & Aux. viraje, 139°\\
+35 & MAT33 & 31,9525 & 34,9074 & 1\,888 & -- & 190 & 46,2 & 0,10 & 6,24 & 4,50 & Aux. viraje, 134°\\
+36 & MAT34 & 31,9537 & 34,9087 & 1\,915 & -- & 190 & 41,2 & 0,10 & 6,33 & 4,50 & Aux. viraje, 129°\\
+37 & MATEND & 31,9545 & 34,9094 & 1\,931 & -- & 190 & 37,2 & 0,06 & 6,39 & 4,50 & Fin del viraje izq., DF a GEMDA\\
+38 & GEMDA & 32,0572 & 34,9967 & 4\,010 & 5\,000 & 190 & 35,7 & 7,60 & 14,00 & 4,50 & DF, aprox. frustrada, espera a 5\,000~ft\\
 \end{longtable}
 \endgroup

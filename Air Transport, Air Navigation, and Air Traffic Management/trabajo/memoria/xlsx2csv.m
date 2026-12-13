@@ -16,8 +16,9 @@ for i = 1:numel(f)
 end
 
 xml = fullfile(root, 'simbrief', 'LEMDLLBG_XML_1793965869.xml');
-wp = route_distances(read_enroute_wp(xml, 'NANDO', 'ZUKKO'));
-w1 = route_time_wind(wp, 450);
+TAS = 450;   % kt, as main_enroute
+wp = build_enroute(xml, 'NANDO', 'ZUKKO', fullfile(mat, 'data', 'enroute_limits.csv'), NaN);   % wind case: no fly-by
+w1 = route_time_wind(wp, TAS);
 c = {'Nombre','Rumbo','Derrota_real','GS','WCA_equiv','Lat_real','Lon_real','Desv_NM','t_dTAS_s','t_dGS_s'};
 for i = 1:numel(w1)
     c(end+1,:) = {w1(i).name, w1(i).head, w1(i).track, w1(i).GS, w1(i).track - w1(i).head, ...

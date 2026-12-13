@@ -63,6 +63,12 @@ def tabular(cols, align, rows, caption, label, font=r'\footnotesize', pos='htbp'
     return '\n'.join(s) + '\n'
 
 N = {}
+AUX = re.compile(r'^\w+[-+]\d+$')   # puntos auxiliares de los virajes de paso (is_aux_point.m)
+FT_M = 0.3048
+def aux(r): return bool(AUX.match(r['Nombre']))
+def by(tab, name): return next(r for r in tab if r['Nombre'] == name)
+FLYBY_TXT = ('FIJO$-k$ / FIJO$+k$: puntos auxiliares del viraje de paso, cada 5° desde el punto medio del arco, que lleva '
+             'el nombre y los límites del fijo (sección~\\ref{sec:flyby})')
 
 # ---------------------------------------------------------------- en-ruta
 e0 = rd('enroute-sinviento'); e1 = rd('enroute-conviento'); ex = rd('enroute-viento-extra')
@@ -75,7 +81,7 @@ write('tab_enr_sinviento', longtable(
     ['N.º', 'Fijo', 'Lat (°)', 'Lon (°)', r'\makecell{Alt mín\\(ft)}', r'\makecell{Derrota\\(°)}', r'\makecell{$d$\\(NM)}', r'\makecell{$D$\\(NM)}',
      r'\makecell{Viento\\(°/kt)}', r'\makecell{GS\\(kt)}', r'\makecell{$t$\\(s)}'],
     'rlrrrrrrrrr', rows,
-    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín: límite inferior del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); el máximo es %s~ft (FL660) en todos los tramos; -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); fuentes AIP de cada límite en la sección~\\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo~\\cite{simbrief} (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450 kt (%s en ZUKKO).' % (i0(amax.pop()), hms(num(e0[-1]['Tiempo total (s)']))),
+    'Fase en-ruta NANDO--ZUKKO sin viento (\\texttt{enroute-sinviento.xlsx}). Alt mín: límite inferior del tramo que termina en el fijo (\\texttt{matlab/data/enroute\\_limits.csv}); el máximo es %s~ft (FL660) en todos los tramos; -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\\ref{tab:sid}); fuentes AIP de cada límite en la sección~\\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo~\\cite{simbrief} (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS %s kt (%s en ZUKKO); ' % (i0(amax.pop()), i0(e0[1]['GS (kt)']), hms(num(e0[-1]['Tiempo total (s)']))) + FLYBY_TXT + '; un punto auxiliar lleva el límite del tramo en que está.',
     'tab:enr0'))
 
 rows = []
@@ -94,7 +100,7 @@ write('tab_enr_conviento', longtable(
 D0 = num(e0[-1]['Distancia total (NM)']); T0 = num(e0[-1]['Tiempo total (s)'])
 D1 = num(e1[-1]['Distancia total (NM)']); T1 = num(e1[-1]['Tiempo total (s)']); T1g = num(ex[-1]['t_dGS_s'])
 gs1 = [num(x['GS']) for x in ex[1:]]
-N.update(enrFijos=len(e0), enrDist=f(D0, 1), enrTnoW=hms(T0), enrTnoWh=f(T0/3600, 2),
+N.update(enrFijos=sum(not aux(r) for r in e0), enrAux=sum(aux(r) for r in e0),enrDist=f(D0, 1), enrTnoW=hms(T0), enrTnoWh=f(T0/3600, 2),
          enrDistW=f(D1, 1), enrTW=hms(T1), enrTWh=f(T1/3600, 2), enrTWg=hms(T1g), enrTWgh=f(T1g/3600, 2),
          enrGSmin=f(min(gs1), 0), enrGSmax=f(max(gs1), 0), enrGSmed=f(D1/(T1g/3600), 0),
          enrDevMax=f(max(num(x['Desv_NM']) for x in ex), 1),
@@ -168,41 +174,67 @@ def proc_table(name, label, caption, distcol, pend=True):
             r'\makecell{Derrota\\(°)}', r'\makecell{$d$\\(NM)}', r'\makecell{$D$\\(NM)}' if pend else r'\makecell{$D_{\mathrm{rest}}$\\(NM)}']
     al = 'rlrrrrrrrr'
     if pend: cols.append(r'\makecell{Pend.\\(\%)}'); al += 'r'
-    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{%s}' % ('4.0cm' if pend else '5.1cm')
+    cols.append('Descripción (carta)'); al += r'>{\raggedright\arraybackslash}p{%s}' % ('3.9cm' if pend else '4.5cm')
     return longtable(cols, al, rows, caption, label, sep='2.2pt')
 
+def arc_run(table, prefix):
+    """('PRIMERO--ÚLTIMO', paso en grados) de los puntos prefijo+n, paso = cambio de derrota entre dos de sus tramos."""
+    p = [r for r in rd(table) if re.fullmatch(prefix + r'\d+', r['Nombre'])]
+    return p[0]['Nombre'] + '--' + p[-1]['Nombre'], f(abs(num(p[-1]['Derrota (°)']) - num(p[-2]['Derrota (°)'])), 0)
+ARC_TXT, ARC_STEP = arc_run('APR-RNPY21', 'ARC'); MAT_TXT, MAT_STEP = arc_run('FRUSTRADA-ILS21', 'MAT')
+
 write('tab_sid', proc_table('SID-NANDO3R', 'tab:sid',
-    'SID NANDO3R desde el DER 36R (\\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta~\\cite[AD~2-LEMD SID~7]{aip_es}, altitud de la pendiente mínima del 5,5\\,\\% desde 1\\,998 ft hasta MD824); IAS máx = límite de la carta o 250 kt por debajo de 10\\,000 ft; ' + NO_LIMIT_TXT + '. Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (' + f(next(r for r in rd('SID-NANDO3R') if r['Nombre'] == 'MD047')['Derrota (°)'], 1) + '°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas.',
+    'SID NANDO3R desde el DER 36R (\\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta~\\cite[AD~2-LEMD SID~7]{aip_es}, altitud de la pendiente mínima del 5,5\\,\\% desde 1\\,998 ft hasta MD824); IAS máx = límite de la carta o 250 kt por debajo de 10\\,000 ft; ' + NO_LIMIT_TXT + '. Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (' + f(next(r for r in rd('SID-NANDO3R') if r['Nombre'] == 'MD047')['Derrota (°)'], 1) + '°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas; ' + FLYBY_TXT + '; en la SID, un punto auxiliar lleva la altitud mínima de la pendiente.',
     'Distancia total (NM)'))
 write('tab_llegada', proc_table('LLEGADA-ERREZ1A', 'tab:llegada',
-    'Transición ERREZ1A de ZUKKO a TOPPU (\\texttt{LLEGADA-ERREZ1A.xlsx}; carta~\\cite[\\cTRANS]{aip_il}). $D_{\\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\\,000» en la carta se codifica como mínimo = máximo = 9\\,000 ft; ' + NO_LIMIT_TXT + '.',
+    'Transición ERREZ1A de ZUKKO a TOPPU (\\texttt{LLEGADA-ERREZ1A.xlsx}; carta~\\cite[\\cTRANS]{aip_il}). $D_{\\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\\,000» en la carta se codifica como mínimo = máximo = 9\\,000 ft; ' + NO_LIMIT_TXT + '; ' + FLYBY_TXT + '.',
     'Distancia restante a THR21 (NM)', pend=False))
 write('tab_ils', proc_table('APR-ILS21', 'tab:ils',
     'Aproximación de precisión ILS RWY 21 desde TOPPU (\\texttt{APR-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}). ' + NO_LIMIT_TXT + '.', 'Distancia restante a THR21 (NM)', pend=False))
 write('tab_rnp', proc_table('APR-RNPY21', 'tab:rnp',
-    'Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\\texttt{APR-RNPY21.xlsx}; carta~\\cite[\\cRNP]{aip_il}). ARC1 y ARC2 son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55 NM, paso 10°). ' + NO_LIMIT_TXT + '.',
+    'Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\\texttt{APR-RNPY21.xlsx}; carta~\\cite[\\cRNP]{aip_il}). ' + ARC_TXT + ' son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55 NM, paso ' + ARC_STEP + '°); ' + FLYBY_TXT + '. ' + NO_LIMIT_TXT + '.',
     'Distancia restante a THR21 (NM)', pend=False))
 write('tab_frustrada', proc_table('FRUSTRADA-ILS21', 'tab:frustrada',
-    'Aproximación frustrada ILS RWY 21 (\\texttt{FRUSTRADA-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\\,000 ft con el gradiente del 4,5\\,\\%; MAT1--MAT17 y MATEND: puntos auxiliares del viraje a la izquierda a 190 kt, cada 10°; MATEND $\\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). ' + NO_LIMIT_TXT + '.',
+    'Aproximación frustrada ILS RWY 21 (\\texttt{FRUSTRADA-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: fin del ascenso en derrota 204°M (verdadera en la columna «Derrota») hasta 1\\,000 ft con el gradiente del 4,5\\,\\%; ' + MAT_TXT + ' y MATEND: puntos auxiliares del viraje a la izquierda a 190 kt, cada ' + MAT_STEP + '°; MATEND $\\rightarrow$ GEMDA: directo al fijo de espera (suposición~17). ' + NO_LIMIT_TXT + '.',
     'Distancia total desde THR21 (NM)'))
+
+PHASES = [('SID', 'SID'), ('ENRUTA', 'En-ruta'), ('LLEGADA', 'Llegada'), ('RNPY21', 'RNP Y 21')]
+vir = [(label, t) for key, label in PHASES for t in rd('VIRAJES-' + key)]
+rows = [[label, t['fijo'], f(abs(num(t['delta_derrota_deg'])), 1) + (' der.' if num(t['delta_derrota_deg']) > 0 else ' izq.'),
+         lim(t['ias_max_kt'], 'ias_max') if t['ias_max_kt'] else '--', i0(t['tas_kt']), f(t['radio_NM'], 2),
+         f(t['anticipacion_NM'], 2), t['puntos_aux'], f(t['ahorro_NM'], 2)] for label, t in vir]
+write('tab_virajes', tabular(['Fase', 'Fijo', r'$\Delta$ derrota (°)', r'\makecell{IAS máx\\(kt)}', r'\makecell{TAS\\(kt)}',
+    r'\makecell{$r$\\(NM)}', r'\makecell{Anticipación\\$r\tan(\Delta/2)$ (NM)}', r'\makecell{Puntos\\aux.}', r'\makecell{Ahorro\\(NM)}'],
+    'llrrrrrrr', rows,
+    'Virajes de paso modelados (\\texttt{VIRAJES-*.xlsx}). IAS máx: límite de la tabla del fijo (-- = sin límite: se vuela la IAS de ascenso o descenso de la APD; en-ruta, TAS de crucero). TAS a la altitud mínima de la tabla (ISA); $r = \\mathrm{TAS}^2/(g\\tan 25°)$; puntos aux.: FIJO$-k$ y FIJO$+k$, tangentes incluidas; ahorro: $2r\\tan(\\Delta/2) - r\\Delta$ frente al vértice.',
+    'tab:virajes'))
+legoh = next(t for _, t in vir if t['fijo'] == 'LEGOH')
+N.update(fbN=len(vir), fbSaved=f(sum(num(t['ahorro_NM']) for _, t in vir), 1), fbAux=sum(int(t['puntos_aux']) for _, t in vir),
+         fbLegohD=f(num(legoh['delta_derrota_deg']), 0), fbLegohR=f(legoh['radio_NM'], 2), fbLegohA=f(legoh['anticipacion_NM'], 2),
+         fbLegohTAS=i0(legoh['tas_kt']), fbLegohSaved=f(legoh['ahorro_NM'], 2))
 
 sid = rd('SID-NANDO3R'); arr = rd('LLEGADA-ERREZ1A'); ils = rd('APR-ILS21'); rnp = rd('APR-RNPY21')
 mis = {r['Nombre']: r for r in rd('FRUSTRADA-ILS21')}
 N.update(misCAtrk=f(mis['CA1000']['Derrota (°)'], 1), misCAdist=f(mis['CA1000']['Distancia (NM)'], 2),
          misTurn=f(num(mis['MATEND']['Distancia total desde THR21 (NM)']) - num(mis['CA1000']['Distancia total desde THR21 (NM)']), 2),
          misDF=f(mis['GEMDA']['Distancia (NM)'], 2))
-N.update(sidDist=f(sid[-1]['Distancia total (NM)'], 1), sidN=len(sid), sidCA=f(sid[1]['Distancia (NM)'], 2),
-         sidMDVIIIIIIValt=i0(sid[5]['Altitud mínima (ft)']), sidMDOIVVIIalt=i0(sid[2]['Altitud mínima (ft)']),
-         sidMDOIVVIIIalt=i0(sid[3]['Altitud mínima (ft)']), sidMDOIVIXalt=i0(sid[4]['Altitud mínima (ft)']),
-         sidMDVIIIIIIVD=f(sid[5]['Distancia total (NM)'], 1),
+N.update(sidDist=f(sid[-1]['Distancia total (NM)'], 1), sidN=sum(not aux(r) for r in sid), sidCA=f(by(sid, 'CA2500')['Distancia (NM)'], 2),
+         sidMDVIIIIIIValt=i0(by(sid, 'MD824')['Altitud mínima (ft)']), sidMDOIVVIIalt=i0(by(sid, 'MD047')['Altitud mínima (ft)']),
+         sidMDOIVVIIIalt=i0(by(sid, 'MD048')['Altitud mínima (ft)']), sidMDOIVIXalt=i0(by(sid, 'MD049')['Altitud mínima (ft)']),
+         sidMDVIIIIIIVD=f(by(sid, 'MD824')['Distancia total (NM)'], 1),
          arrDist=f(num(arr[0]['Distancia restante a THR21 (NM)']) - num(arr[-1]['Distancia restante a THR21 (NM)']), 1),
          arrTotal=f(arr[0]['Distancia restante a THR21 (NM)'], 1), arrToppuRest=f(arr[-1]['Distancia restante a THR21 (NM)'], 1),
          misDist=f(rd('FRUSTRADA-ILS21')[-1]['Distancia total desde THR21 (NM)'], 1),
          ilsN=len(ils), rnpN=len(rnp), rnpDist=f(rnp[0]['Distancia restante a THR21 (NM)'], 1),
-         rnpArc=f(sum(num(r['Distancia (NM)']) for r in rnp[7:10]), 2),
-         rnpGintuLeg=f(rnp[1]['Distancia (NM)'], 1), ilsGalgaLeg=f(ils[1]['Distancia (NM)'], 1),
-         ilsFapLeg=f(ils[2]['Distancia (NM)'], 2), ilsFinal=f(ils[3]['Distancia (NM)'], 2), rnpFinal=f(rnp[-1]['Distancia (NM)'], 2),
-         ilsGPdeg=f(math.degrees(math.atan((2600-183)*0.3048/(num(ils[3]['Distancia (NM)'])*1852))), 2))
+         rnpArc=f(num(by(rnp, 'BG217')['Distancia restante a THR21 (NM)']) - num(by(rnp, 'BG216')['Distancia restante a THR21 (NM)']), 2),
+         rnpArcN=sum(1 for r in rnp if re.fullmatch(r'ARC\d+', r['Nombre'])), rnpArcRun=ARC_TXT, rnpArcStep=ARC_STEP,
+         misTurnRun=MAT_TXT, misTurnStep=MAT_STEP,
+         rnpGintuLeg=f(by(rnp, 'GINTU')['Distancia (NM)'], 1), ilsGalgaLeg=f(by(ils, 'GALGA')['Distancia (NM)'], 1),
+         ilsFapLeg=f(by(ils, 'BG074')['Distancia (NM)'], 2), ilsFinal=f(by(ils, 'THR21')['Distancia (NM)'], 2), rnpFinal=f(rnp[-1]['Distancia (NM)'], 2),
+         ilsGPdeg=f(math.degrees(math.atan((num(by(ils, 'BG074')['Altitud mínima (ft)']) - num(by(ils, 'THR21')['Altitud mínima (ft)'])) * FT_M
+                                           / (num(by(ils, 'THR21')['Distancia (NM)']) * NM_M))), 2))
+route = sid + e0[1:] + arr[1:] + ils[1:]   # los fijos de enlace (NANDO, ZUKKO, TOPPU) una sola vez
+N.update(routeFixes=sum(not aux(r) for r in route), routeAux=sum(aux(r) for r in route), routePts=len(route))
 
 # ---------------------------------------------------------------- vertical
 tr = rd('VERTICAL-tramos')
@@ -248,7 +280,9 @@ N.update(vTOC=f(toc, 1), vTOD=f(tod, 1), vNlegs=len(tr), vNclb=len(clb), vNcru=l
          vMDVIIIIIIVh=i0(leg('C3.4')['h_fin_ft']), vMDOIVVIIIh=i0(leg('C3.2')['h_fin_ft']), vCruiseLen=f(num(leg('K2')['dist_NM']), 1),
          vDIVIlen=f(leg('D4.1')['dist_NM'], 1), vDIVIIlen=f(leg('D4.2')['dist_NM'], 1), vKIlen=f(leg('K1')['dist_NM'], 1), vKIIIlen=f(leg('K3')['dist_NM'], 1),
          vCItop=i0(leg('C1')['h_fin_ft']), vCIItop=i0(leg('C2')['h_fin_ft']), vCIIIVh=i0(leg('C3.5')['h_fin_ft']),
-         vTotalD=f(tr[-1]['dist_fin_NM'], 1), vDesLen=f(num(tr[-1]['dist_fin_NM']) - tod, 1))
+         vDIIIlen=f(leg('D3')['dist_NM'], 1), vDIIIIlen=f(leg('D2.2')['dist_NM'], 1),
+         vSlopeDIIIII=f(100*math.tan(math.radians(-num(leg('D2.3')['FPA_deg']))), 1),
+         vTotalD=f(tr[-1]['dist_fin_NM'], 1),vDesLen=f(num(tr[-1]['dist_fin_NM']) - tod, 1))
 
 co = rd('VERTICAL-consumo')
 rows = [[i0(r['h_crucero_ft']), r['velocidad'], f(r['Mach'], 3), f(r['TOC_NM'], 1), f(r['TOD_NM'], 1), f(r['crucero_NM'], 1),
