@@ -1,0 +1,169 @@
+id,valor,unidad,etiqueta,descripcion,respaldo_csv
+nsga_poblacion,100,,C,Tamaño de la población de NSGA-II (pruebas del artículo original),Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+nsga_generaciones,200,,E,Generaciones de cada ejecución sobre la aeronave (20 000 evaluaciones por semilla),
+nsga_semillas,11,,E,Número de semillas fijas (0 a 10) para la mediana y la dispersión,
+nsga_probabilidad_cruce,0.9,,C,Probabilidad de cruce SBX,Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+nsga_indice_cruce,20,,C,Índice de distribución del cruce SBX,Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+nsga_indice_mutacion,20,,C,Índice de distribución de la mutación polinomial (probabilidad 1/n por variable),Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+zdt_variables,30,,C,Número de variables de ZDT1,Zitzler Deb y Thiele 2000 (ZDT)|ZDT1
+zdt_coeficiente_g,9,,C,Coeficiente de la función g de ZDT1,Zitzler Deb y Thiele 2000 (ZDT)|ZDT1
+zdt_generaciones,250,,E,Generaciones de la validación en ZDT1 (criterio del estudio),
+zdt_referencia,1,,C,Coordenadas del punto de referencia (1; 1) del hipervolumen de ZDT1,Zitzler Deb y Thiele 2000 (ZDT)|hipervolumen del frente de ZDT1
+zdt_aceptacion_hipervolumen,0.99,,E,Fracción mínima del hipervolumen exacto que debe alcanzar la mediana de las semillas,
+zdt_aceptacion_distancia,0.001,,E,Distancia generacional media máxima al frente analítico de ZDT1,
+hv_referencia_relativa,1.1,,E,Punto de referencia del hipervolumen de la aeronave en múltiplos de los objetivos del diseño actual,Zitzler y Thiele 1999 (hipervolumen)|metrica
+sensibilidad_paso,10,%,E,Variación de cada variable alrededor del diseño elegido en el estudio de sensibilidad,
+carga_alar_minimo,25,kg/m2,E,Cota inferior de la carga alar (Penguin BE 27.2; velero 30 en la tabla 5.5 de Raymer),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5"
+carga_alar_maximo,45,kg/m2,E,Cota superior de la carga alar (Elektra One 46.9),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5"
+alargamiento_minimo,9,,E,Cota inferior del alargamiento (Velis Electro 12; Penguin BE 13.8),Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+alargamiento_maximo,18,,E,Cota superior del alargamiento (envergadura y validez de Nita y Scholz),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+estrechamiento_minimo,0.3,,E,Cota inferior del estrechamiento (óptimo sin flecha 0.45),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 84, Fig. 4.23 y 4.24"
+estrechamiento_maximo,1.0,,E,Cota superior del estrechamiento (ala rectangular),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 84, Fig. 4.23 y 4.24"
+espesor_perfil_minimo,0.09,,E,Cota inferior del espesor relativo del ala (bajo Reynolds),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 19, p. 724, Tabla 19.1"
+espesor_perfil_maximo,0.18,,E,Cota superior del espesor relativo del ala (peso del ala por la ec. 15.46),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 19, p. 724, Tabla 19.1"
+velocidad_crucero_minimo,18,m/s,E,Cota inferior de la velocidad de medida (MASC-3 20; calibración de la sonda),ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+velocidad_crucero_maximo,32,m/s,E,Cota superior de la velocidad de medida (BOREAL 20-36),ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+fraccion_bateria_minimo,0.18,,E,Cota inferior de la fracción de batería (Penguin BE 0.21),Penguin BE (UAV Factory / Edge Autonomy)|fraccion_bateria
+fraccion_bateria_maximo,0.35,,E,Cota superior de la fracción de batería (Velis Electro 0.25),Pipistrel Velis Electro (Virus SW 128)|fraccion_bateria
+coeficiente_volumen_horizontal_minimo,0.35,,E,Cota inferior del coeficiente de volumen horizontal,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4"
+coeficiente_volumen_horizontal_maximo,0.70,,C,Cota superior del coeficiente de volumen horizontal (aviación general monomotor),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4"
+coeficiente_volumen_vertical_minimo,0.025,,E,Cota inferior del coeficiente de volumen vertical,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4"
+coeficiente_volumen_vertical_maximo,0.050,,E,Cota superior del coeficiente de volumen vertical,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4"
+fraccion_brazo_cola_minimo,0.45,,E,Cota inferior del brazo de cola entre la longitud de referencia (motor detrás: 45-50 %),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160"
+fraccion_brazo_cola_maximo,0.65,,E,Cota superior del brazo de cola entre la longitud de referencia (velero 0.65),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|brazo_cola_fraccion_longitud
+fin_flap_minimo,0.40,,E,Cota inferior del fin del flap en fracción de la semienvergadura,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2"
+fin_flap_maximo,0.70,,E,Cota superior del fin del flap en fracción de la semienvergadura,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2"
+margen_energia_minimo,0,%,E,Margen de energía mínimo sobre la energía utilizable con la reserva incluida,
+envergadura_maxima,5.0,m,E,Envergadura máxima por la base automática y el manejo en tierra (análogos 3.3-4.8 m),
+margen_estatico_minimo,5,%,C,Margen estático mínimo en las cuatro esquinas de carga,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 16, p. 593, Ec. (16.11)"
+margen_estatico_maximo,20,%,E,Margen estático máximo en las cuatro esquinas de carga (Cessna 172: 19 %),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 16, p. 593, Ec. (16.11)"
+fraccion_crecimiento_masa,20,%,C,Holgura de masa exigida como fracción de la masa en vacío (crecimiento en desarrollo),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 582, Fig. 15.4"
+factor_velocidad_minima,1.3,,C,Velocidad de medida mínima en múltiplos de la de pérdida limpia,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 125"
+viscosidad_nivel_mar,0.000017894,Pa s,C,Viscosidad dinámica del aire a nivel del mar (atmósfera estándar internacional),
+gamma_aire,1.4,,C,Relación de calores específicos del aire,
+cf_laminar_coeficiente,1.328,,C,Coeficiente de la fricción laminar de placa plana (ec. 12.26),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 420, Ec. (12.26) y (12.27)"
+cf_turbulento_coeficiente,0.455,,E,Coeficiente de la fricción turbulenta de Prandtl y Schlichting sin corrección de Mach (sustituye a la ec. 12.27 ilegible hasta cotejarla),
+cf_turbulento_exponente,2.58,,E,Exponente del logaritmo del Reynolds en la fricción turbulenta de Prandtl y Schlichting,
+corte_rugosidad_coeficiente,38.21,,C,Coeficiente del Reynolds de corte por rugosidad (ec. 12.28),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 421, Ec. (12.28) y Tabla 12.5"
+corte_rugosidad_exponente,1.053,,C,Exponente del Reynolds de corte por rugosidad (ec. 12.28),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 421, Ec. (12.28) y Tabla 12.5"
+rugosidad_superficie,0.00000052,m,C,Rugosidad del compuesto moldeado liso (Raymer cap. 12 p. 421 tabla 12.5),
+fraccion_laminar_ala,50,%,C,Flujo laminar alcanzable en ala y colas de compuesto moldeado liso,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4"
+fraccion_laminar_fuselaje,25,%,C,Flujo laminar alcanzable en góndola y botalones de compuesto moldeado liso,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4"
+factor_laminar_estela,0.85,,E,Factor del laminar en la estela de la hélice (0.8 a 0.9): botalones y cola,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4"
+mojada_base,1.977,,C,Término constante del área mojada de superficies (ec. 7.12),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 7, p. 204, Ec. (7.11) y (7.12)"
+mojada_espesor,0.52,,C,Coeficiente del espesor en el área mojada de superficies (ec. 7.12),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 7, p. 204, Ec. (7.11) y (7.12)"
+posicion_espesor_maximo,0.3,,E,Posición del espesor máximo de los perfiles en fracción de la cuerda,
+ff_espesor_coeficiente,0.6,,C,Coeficiente del término de espesor del factor de forma de superficies (ec. 12.30),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)"
+ff_espesor_cuarta,100,,C,Coeficiente del término de cuarta potencia del espesor (ec. 12.30),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)"
+ff_mach_coeficiente,1.34,,C,Coeficiente del término de Mach del factor de forma de superficies (ec. 12.30),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)"
+ff_mach_exponente,0.18,,C,Exponente del Mach del factor de forma de superficies (ec. 12.30),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)"
+ff_mach_tope,1,,E,Tope del término de Mach: a Mach 0.07 valdría 0.84 y rebajaría el factor incompresible (decisión conservadora del estudio),
+ff_cuerpo_base,0.9,,C,Término constante del factor de forma de cuerpos (ec. 12.31 de la sexta edición),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)"
+ff_cuerpo_coeficiente,5,,C,Coeficiente del término de finura del factor de forma de cuerpos (ec. 12.31),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)"
+ff_cuerpo_exponente,1.5,,C,Exponente de la finura del factor de forma de cuerpos (ec. 12.31),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)"
+ff_cuerpo_divisor,400,,C,Divisor del término lineal de finura del factor de forma de cuerpos (ec. 12.31),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)"
+ff_incremento_timon,10,%,C,Aumento del incremento del factor de forma de las colas con timón de charnela,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 423, Ec. (12.32) y (12.33)"
+ff_factor_cierre_propulsora,0.5,,C,Factor del incremento del factor de forma de la góndola con cierre ante una hélice propulsora en marcha (Raymer cap. 12 p. 423: a la mitad),
+interferencia_ala,1.0,,C,Factor de interferencia del ala alta,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425"
+interferencia_gondola,1.0,,C,Factor de interferencia de la góndola (fuselaje),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425"
+interferencia_cola,1.03,,C,Factor de interferencia de la cola en V limpia,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425"
+interferencia_botalon,1.0,,C,Factor de interferencia de los botalones (como el fuselaje),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425"
+protuberancias,7.5,%,E,Fugas y protuberancias sobre la resistencia parásita (5-10 % en aviones de hélice): mástil de sonda; antenas y luces,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 431, Tabla 12.8"
+resistencia_rueda_carenada,0.13,,C,D/q de la rueda con carenado referido a su área frontal,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 429, Tabla 12.6"
+resistencia_pata_carenada,0.05,,C,D/q de la pata carenada referido a su área frontal,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 429, Tabla 12.6"
+ruedas_tren,3,,E,Ruedas del tren triciclo fijo carenado,
+diametro_rueda,0.13,m,E,Diámetro de las ruedas del tren,
+ancho_rueda,0.04,m,E,Ancho de las ruedas del tren,
+longitud_pata,0.20,m,E,Longitud de cada pata del tren (también longitud del tren en las ec. 15.50 y 15.51),
+cuerda_pata,0.03,m,E,Cuerda de la pata carenada,
+longitud_gondola,1.40,m,E,Longitud de la góndola de morro a cierre ante la hélice (bodegas; mástil de sonda aparte),
+diametro_gondola,0.24,m,E,Diámetro máximo de la góndola (cartucho de batería y carga útil),
+posicion_diametro_maximo_gondola,0.30,,E,Posición del diámetro máximo de la góndola en fracción de su longitud,
+radio_morro_gondola,0.25,,E,Radio del morro truncado (asiento del mástil de sonda) entre el radio máximo,
+radio_cierre_gondola,0.35,,E,Radio del cierre ante la hélice (motor) entre el radio máximo,
+diametro_botalon_cola,0.040,m,E,Diámetro exterior de los botalones de cola (tubo de carbono),
+espesor_pared_botalon,0.0015,m,E,Espesor de pared del tubo de carbono de los botalones,
+densidad_carbono,1600,kg/m3,E,Densidad del laminado de carbono de los botalones,
+numero_botalones,2,,E,Botalones que unen el ala con la cola en V invertida,
+espesor_cola,0.12,,E,Espesor relativo de los perfiles de la cola (NACA 0012),
+relacion_longitud_bibiga,0.69,,C,Longitud total entre envergadura de la bibiga (Penguin BE),Penguin BE (UAV Factory / Edge Autonomy)|relacion_longitud_envergadura
+eta_perfil,0.95,,C,Eficiencia del perfil en la pendiente de sustentación (ec. 12.6),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 399-400, Ec. (12.6) a (12.8)"
+factor_fuselaje_coeficiente,1.07,,C,Coeficiente del factor de sustentación del fuselaje (ec. 12.9),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 400, Ec. (12.9)"
+factor_fuselaje_tope,0.98,,C,Tope del producto (Sexp/Sref) F (ec. 12.9),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 400, Ec. (12.9)"
+flecha_ala,0,deg,E,Flecha de la línea de cuartos de cuerda del ala,
+nita_f4,0.0524,,C,Coeficiente de cuarto grado de f(lambda) del factor de Oswald,"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_f3,0.15,,C,Coeficiente de tercer grado (restado) de f(lambda),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_f2,0.1659,,C,Coeficiente de segundo grado de f(lambda),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_f1,0.0706,,C,Coeficiente de primer grado (restado) de f(lambda),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_f0,0.0119,,C,Término independiente de f(lambda),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_delta_base,-0.357,,C,Término constante de Delta lambda,"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_delta_coeficiente,0.45,,C,Coeficiente de la exponencial de Delta lambda,"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_delta_exponente,0.0375,,C,Coeficiente de la flecha en la exponencial de Delta lambda (por grado),"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_fuselaje,2,,C,Coeficiente de (dF/b)^2 en ke_F,"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+nita_ke_d0,0.804,,C,Factor ke_D0 de aviación general,"Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3"
+factor_clmax_flap,0.9,,C,Factor de la ec. 12.21 del incremento de CLmax con flap,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2"
+incremento_cl_flap_sencillo,0.9,,C,Incremento de clmax del flap sencillo (tabla 12.2),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2"
+rendimiento_controlador,0.98,,C,Rendimiento del controlador del motor,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756"
+rendimiento_motor,0.95,,C,Rendimiento del motor eléctrico,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756"
+rendimiento_helice,0.80,,C,Rendimiento típico de la hélice,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756"
+perdida_propulsora,3.5,%,E,Pérdida de rendimiento de la hélice propulsora en la estela del ala (2-5 %),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 13, p. 487, Ec. (13.21)"
+coeficiente_flujo_descendente,2,,E,Coeficiente de d epsilon/d alpha = 2 CLalpha/(pi A) del ala elíptica (orden de la fig. 16.11),
+eficiencia_cola,0.9,,E,Relación de presiones dinámicas en la cola,
+coeficiente_momento_gondola,0.015,1/deg,E,Coeficiente K_fus del momento de la góndola (fig. 16.14 a cotejar),
+raymer_ala_coeficiente,0.036,,C,Coeficiente de la ec. 15.46 (masa del ala),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_superficie,0.758,,C,Exponente de la superficie alar en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_combustible,0.0035,,C,Exponente del combustible en el ala en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_alargamiento,0.6,,C,Exponente del alargamiento en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_presion,0.006,,C,Exponente de la presión dinámica en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_estrechamiento,0.04,,C,Exponente del estrechamiento en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_espesor,-0.3,,C,Exponente de 100 t/c en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+raymer_ala_exp_carga,0.49,,C,Exponente de Nz Wdg en la ec. 15.46,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)"
+masa_combustible_ala,1,lb,E,Combustible en el ala de la ec. 15.46: no hay; 1 lb deja el término en 1 (exponente 0.0035),
+raymer_horizontal_coeficiente,0.016,,C,Coeficiente de la ec. 15.47 (cola horizontal),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_carga,0.414,,C,Exponente de Nz Wdg en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_presion,0.168,,C,Exponente de la presión dinámica en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_superficie,0.896,,C,Exponente de la superficie en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_espesor,-0.12,,C,Exponente de 100 t/c en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_alargamiento,0.043,,C,Exponente del alargamiento en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_horizontal_exp_estrechamiento,-0.02,,C,Exponente del estrechamiento en la ec. 15.47,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)"
+raymer_vertical_coeficiente,0.073,,C,Coeficiente de la ec. 15.48 (cola vertical; Raymer cap. 15 p. 576),
+raymer_vertical_cola_t,0.2,,C,Coeficiente de Ht/Hv en la ec. 15.48,
+raymer_vertical_exp_carga,0.376,,C,Exponente de Nz Wdg en la ec. 15.48,
+raymer_vertical_exp_presion,0.122,,C,Exponente de la presión dinámica en la ec. 15.48,
+raymer_vertical_exp_superficie,0.873,,C,Exponente de la superficie en la ec. 15.48,
+raymer_vertical_exp_espesor,-0.49,,C,Exponente de 100 t/c en la ec. 15.48,
+raymer_vertical_exp_alargamiento,0.357,,C,Exponente del alargamiento en la ec. 15.48,
+raymer_vertical_exp_estrechamiento,0.039,,C,Exponente del estrechamiento en la ec. 15.48,
+relacion_altura_cola,0,,E,Ht/Hv de la ec. 15.48: cola en V sin cola en T,
+raymer_fuselaje_coeficiente,0.052,,C,Coeficiente de la ec. 15.49 (fuselaje),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_fuselaje_exp_superficie,1.086,,C,Exponente del área mojada en la ec. 15.49,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_fuselaje_exp_carga,0.177,,C,Exponente de Nz Wdg en la ec. 15.49,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_fuselaje_exp_brazo,-0.051,,C,Exponente del brazo de cola en la ec. 15.49,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_fuselaje_exp_finura,-0.072,,C,Exponente de L/D en la ec. 15.49,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_fuselaje_exp_presion,0.241,,C,Exponente de la presión dinámica en la ec. 15.49,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)"
+raymer_tren_principal_coeficiente,0.095,,C,Coeficiente de la ec. 15.50 (tren principal; Raymer cap. 15 p. 576),
+raymer_tren_principal_exp_carga,0.768,,C,Exponente de Nl Wl en la ec. 15.50,
+raymer_tren_principal_exp_longitud,0.409,,C,Exponente de la longitud del tren en la ec. 15.50,
+raymer_tren_morro_coeficiente,0.125,,C,Coeficiente de la ec. 15.51 (tren de morro; Raymer cap. 15 p. 576),
+raymer_tren_morro_exp_carga,0.566,,C,Exponente de Nl Wl en la ec. 15.51,
+raymer_tren_morro_exp_longitud,0.845,,C,Exponente de la longitud del tren en la ec. 15.51,
+reduccion_tren_fijo,-1.4,%,C,Corrección de la masa del tren fijo en fracción de W0,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2"
+factor_carga_tren,3,,E,Factor de carga del tren (Nl = 1.5 veces este valor),
+estrechamiento_cola,0.5,,E,Estrechamiento de la cola (0.3 a 0.6 en la tabla 4.3),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 111, Tabla 4.3"
+factor_compuesto_ala,0.875,,E,Factor de compuesto avanzado del ala (0.85-0.90),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4"
+factor_compuesto_colas,0.855,,E,Factor de compuesto avanzado de las colas (0.83-0.88),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4"
+factor_compuesto_fuselaje,0.925,,E,Factor de compuesto avanzado de la góndola (0.90-0.95),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4"
+factor_compuesto_tren,0.975,,E,Factor de compuesto avanzado del tren (0.95-1.0),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4"
+penguin_energia_especifica,145,Wh/kg,C,Energía específica del pack del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|energia_especifica_pack
+penguin_carga_alar,27.2,kg/m2,C,Carga alar del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
+penguin_alargamiento,13.8,,C,Alargamiento del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+posicion_masa_ala,40,%,C,Centro de masas del ala en porcentaje de la cuerda media aerodinámica,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2"
+posicion_masa_gondola,45,%,E,Centro de masas de la estructura de la góndola en porcentaje de su longitud (40-50 %),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2"
+posicion_ala_gondola,0.55,,E,Cuarto de cuerda del ala en fracción de la longitud de la góndola desde el morro,
+posicion_carga_gondola,0.45,,E,Centro de la bodega de carga útil en fracción de la góndola (justo delante del ala para que 0 a 6 kg no muevan el centrado),
+posicion_avionica_gondola,0.40,,E,Centro de la aviónica en fracción de la góndola,
+posicion_paracaidas_gondola,0.75,,E,Centro del contenedor del paracaídas en fracción de la góndola (compuerta superior delante de la hélice),
+inicio_bodega_bateria,0.25,,E,Comienzo de la bodega de batería en fracción de la góndola,
+fin_bodega_bateria,0.80,,E,Final de la bodega de batería en fracción de la góndola,
+tolerancia_bateria,0.02,m,E,Tolerancia de posición del cartucho en la base automática,
+posicion_tren_cma,25,%,E,Centro de masas del tren en porcentaje de la cuerda media (principal detrás y de morro delante),
