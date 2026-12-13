@@ -1,0 +1,394 @@
+{
+ "rutas": {
+  "valores": "../../cs/tablas/valores.tex",
+  "stl": "../../cs/modelo3d/ala_fija_BRISA.stl",
+  "salida": "../assets/3d",
+  "blender": "blender",
+  "ffmpeg": "ffmpeg",
+  "nice": 10
+ },
+ "unidades": {
+  "mm_a_m": 0.001,
+  "m_por_km": 1000,
+  "ms_por_s": 1000,
+  "canal_max": 255,
+  "decimales": 4,
+  "porcentaje": 100,
+  "mm_por_m": 1000
+ },
+ "verificacion": {
+  "tolerancia_relativa": 0.001,
+  "cotas": {
+   "Envergadura": "y",
+   "LongitudTotal": "x"
+  }
+ },
+ "partes": {
+  "Ala": "cuerpo",
+  "Fuselaje": "cuerpo",
+  "EstabilizadorHorizontal": "cuerpo",
+  "Deriva": "cuerpo",
+  "Helice": "acento",
+  "Tren": "acento"
+ },
+ "material": {
+  "rugosidad": 0.62,
+  "rugosidad_acento": 0.5,
+  "especular": 0.3
+ },
+ "paleta": {
+  "gris": "#5B6770",
+  "grisosc": "#424A50",
+  "rojo": "#D73333",
+  "rojo_noche": "#E5554F",
+  "blanco": "#FFFFFF",
+  "maqueta": "#EDEDEA",
+  "suelo": "#D3D3CF",
+  "plataforma": "#BEBEBA",
+  "edificio": "#E4E4E0",
+  "nube": "#F4F4F3",
+  "cristal_cuerpo": "#F1F3F6",
+  "sol_claro": "#FFF8EB",
+  "ambiente_claro": "#FFFFFF",
+  "sol_noche": "#C2D9FF",
+  "ambiente_noche": "#8AA3C7",
+  "luz_babor": "#E5554F",
+  "luz_estribor": "#39B77A",
+  "luz_cola": "#FFFFFF",
+  "fondo": "#F4F4F3"
+ },
+ "estilos": {
+  "upv": {
+   "cuerpo": "gris",
+   "acento": "rojo",
+   "sol": "sol_claro",
+   "sol_fuerza": 2.6,
+   "ambiente": "ambiente_claro",
+   "ambiente_fuerza": 0.55
+  },
+  "maqueta": {
+   "cuerpo": "maqueta",
+   "acento": "rojo",
+   "sol": "sol_claro",
+   "sol_fuerza": 3.2,
+   "ambiente": "ambiente_claro",
+   "ambiente_fuerza": 0.6
+  },
+  "cristal": {
+   "cuerpo": "cristal_cuerpo",
+   "acento": "rojo_noche",
+   "sol": "sol_noche",
+   "sol_fuerza": 2.4,
+   "ambiente": "ambiente_noche",
+   "ambiente_fuerza": 0.35
+  }
+ },
+ "luz": {
+  "elevacion": 42,
+  "azimut": -50,
+  "angulo_deg": 4,
+  "cuarto_giro": 90
+ },
+ "render": {
+  "motor": "BLENDER_EEVEE",
+  "muestras": 32,
+  "fps": 24,
+  "vista": "Standard"
+ },
+ "heroe": {
+  "resolucion": [
+   2400,
+   1500
+  ],
+  "camara": {
+   "azimut": 228,
+   "elevacion": 24,
+   "fov": 30,
+   "margen": 0.86,
+   "objetivo_z": 0.0
+  }
+ },
+ "giro": {
+  "resolucion": [
+   1280,
+   800
+  ],
+  "fotogramas": 96,
+  "vuelta_deg": 360,
+  "camara": {
+   "azimut": 228,
+   "elevacion": 20,
+   "fov": 30,
+   "margen": 1.12,
+   "objetivo_z": 0.0
+  }
+ },
+ "aproximacion": {
+  "resolucion": [
+   1920,
+   1080
+  ],
+  "segundos": 13,
+  "exageracion_vertical": 3,
+  "exageracion_lateral": 2,
+  "escala_dron": 70,
+  "distancia_umbral_m": 400,
+  "ancho_volumen_factor": 1.5,
+  "senda_deg": 3,
+  "pista": {
+   "largo_m": 2500,
+   "ancho_m": 45,
+   "alto_m": 0.5
+  },
+  "marcas": {
+   "eje_largo_m": 30,
+   "eje_hueco_m": 20,
+   "eje_ancho_m": 1.5,
+   "piano_n": 8,
+   "piano_largo_m": 50,
+   "piano_ancho_m": 2.5,
+   "piano_hueco_m": 2.5,
+   "toma_largo_m": 75,
+   "toma_ancho_m": 10,
+   "toma_distancia_m": 300,
+   "alto_m": 0.6,
+   "toma_fraccion_ancho": 0.25
+  },
+  "calle_rodaje": {
+   "ancho_m": 25,
+   "separacion_m": 180
+  },
+  "plataforma": {
+   "largo_m": 700,
+   "ancho_m": 220,
+   "x_m": -1500,
+   "alto_m": 0.4
+  },
+  "edificios": [
+   {
+    "x_m": -1650,
+    "y_m": 470,
+    "largo_m": 260,
+    "ancho_m": 70,
+    "alto_m": 22
+   },
+   {
+    "x_m": -1350,
+    "y_m": 460,
+    "largo_m": 80,
+    "ancho_m": 60,
+    "alto_m": 14
+   },
+   {
+    "x_m": -1170,
+    "y_m": 455,
+    "largo_m": 14,
+    "ancho_m": 14,
+    "alto_m": 45
+   },
+   {
+    "x_m": -1900,
+    "y_m": 450,
+    "largo_m": 120,
+    "ancho_m": 90,
+    "alto_m": 18
+   }
+  ],
+  "base_dron": {
+   "x_m": -1100,
+   "y_m": 330,
+   "lado_m": 40,
+   "alto_m": 6
+  },
+  "suelo": {
+   "radio_m": 26000,
+   "grosor_m": 40,
+   "vertices": 128,
+   "centro_x_m": 1800
+  },
+  "despegue": {
+   "x_m": -1100,
+   "y_m": 0
+  },
+  "rodadura_m": 800,
+  "lineas": {
+   "estela_m": 9,
+   "senda_m": 6,
+   "nivel_m": 5,
+   "volumen_m": 14,
+   "fuerza": 1.0,
+   "resolucion_curva": 4
+  },
+  "muestreo_m": 20,
+  "rotulos": {
+   "tamano_m": 170,
+   "separacion_m": 320,
+   "extrusion_m": 0
+  },
+  "fija_fraccion": 0.47,
+  "camara": {
+   "azimut": -22,
+   "elevacion": 24,
+   "distancia": 11200,
+   "fov": 44,
+   "objetivo": [
+    1500,
+    0,
+    650
+   ],
+   "clip": 60000
+  },
+  "planta": {
+   "escala_orto": 9300,
+   "objetivo": [
+    1700,
+    0
+   ],
+   "camara": {
+    "azimut": 0,
+    "elevacion": 90,
+    "distancia": 20000,
+    "fov": 40,
+    "clip": 60000
+   }
+  },
+  "suavizado_m": 300,
+  "suavizado_muestras": 9,
+  "estilo_luz": "maqueta",
+  "cierre_s": 1
+ },
+ "transiciones": {
+  "resolucion": [
+   1920,
+   1080
+  ],
+  "segundos": 1.25,
+  "cruce": {
+   "escala_orto": 9,
+   "inicio_x": -8,
+   "fin_x": 8,
+   "alabeo_deg": 8,
+   "estelas": [
+    [
+     -0.5,
+     0.03
+    ],
+    [
+     0.5,
+     0.03
+    ],
+    [
+     0,
+     0.14
+    ],
+    [
+     0,
+     -0.11
+    ],
+    [
+     -0.25,
+     0.22
+    ],
+    [
+     0.25,
+     -0.2
+    ]
+   ],
+   "estela_largo": 6,
+   "estela_m": 0.018,
+   "camara": {
+    "azimut": 20,
+    "elevacion": 12,
+    "distancia": 12,
+    "fov": 30
+   }
+  },
+  "corrientes": {
+   "lineas": 14,
+   "escala_orto": 10,
+   "amplitud": 0.6,
+   "ondas": 1.5,
+   "grosor": 0.022,
+   "desfase": 0.025,
+   "trazo": 0.3,
+   "semilla": 7,
+   "roja": 6,
+   "puntos": 64,
+   "camara": {
+    "azimut": 0,
+    "elevacion": 0,
+    "distancia": 10,
+    "fov": 30
+   }
+  },
+  "nubes": {
+   "grupos": 34,
+   "bolas_min": 5,
+   "bolas_max": 9,
+   "radio_min": 1.2,
+   "radio_max": 2.6,
+   "dispersion": 2.4,
+   "campo_x": 22,
+   "campo_z": 12,
+   "profundidad": 60,
+   "recorrido": 60,
+   "subdivisiones": 1,
+   "semilla": 3,
+   "pared": 30,
+   "corredor": 9,
+   "pared_radio": 4,
+   "camara": {
+    "azimut": 0,
+    "elevacion": 0,
+    "distancia": 1,
+    "fov": 60
+   },
+   "mirada": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "video": {
+  "codec": "libx264",
+  "pix_fmt": "yuv420p",
+  "crf": 20,
+  "fondo": "fondo",
+  "crf_webm": 32,
+  "codec_webm": "libvpx-vp9",
+  "pix_fmt_alfa": "yuva420p"
+ },
+ "silueta": {
+  "resolucion": [
+   2400,
+   1500
+  ],
+  "margen": 1.02,
+  "color": "grisosc",
+  "fuerza": 1.0,
+  "camara": {
+   "azimut": 0,
+   "elevacion": 90,
+   "distancia": 10,
+   "fov": 30
+  },
+  "tolerancia_punta_m": 0.002,
+  "luz_radio_m": 0.03,
+  "xmlns": "http://www.w3.org/2000/svg",
+  "luces": {
+   "babor": "luz_babor",
+   "estribor": "luz_estribor",
+   "cola": "luz_cola"
+  }
+ },
+ "producir": {
+  "cola_error": 3000,
+  "fotograma_fijo": {
+   "giro": 1,
+   "cruce": 16,
+   "corrientes": 16,
+   "nubes": 6
+  }
+ }
+}
