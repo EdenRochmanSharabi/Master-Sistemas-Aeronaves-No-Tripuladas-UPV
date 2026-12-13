@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "file_lines": 300,
+ "layers": [
+  {
+   "name": "core",
+   "purpose": "what the project computes and reads: data lookup by name and the aircraft design calculations, with no output",
+   "paths": [
+    "cs/scripts/core/"
+   ]
+  },
+  {
+   "name": "output",
+   "purpose": "writes LaTeX tables, figures and macros from what core computes",
+   "paths": [
+    "cs/scripts/output/"
+   ]
+  },
+  {
+   "name": "cli",
+   "purpose": "the entry point that reads arguments and prints the JSON reply",
+   "paths": [
+    "cs/scripts/cli.py"
+   ]
+  }
+ ],
+ "roots": [
+  "."
+ ],
+ "capabilities": [
+  {
+   "use": "argparse",
+   "layers": [
+    "cli"
+   ]
+  }
+ ],
+ "exempt": [
+  "previo/",
+  "Configuraci\u00f3ndeAeronavesnoTripuladasUAS/",
+  "presentacion/"
+ ],
+ "ceilings": [],
+ "declined": null,
+ "decisions": [
+  {
+   "at": "2026-12-13T19:33:35.150204+01:00",
+   "verb": "set",
+   "subject": "layers",
+   "why": "El generador del white paper del multirrotor se archivo en previo/; las capas ya solo apuntan al codigo vigente en cs/scripts"
+  },
+  {
+   "at": "2026-12-13T20:24:52.736119+01:00",
+   "verb": "set",
+   "subject": "exempt",
+   "why": "La presentacion es una copia de la plantilla del master con sus propios scripts de exportacion; es material vendorizado y no codigo del generador de la CS"
+  }
+ ]
+}

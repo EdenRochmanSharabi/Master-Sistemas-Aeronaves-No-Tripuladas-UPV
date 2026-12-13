@@ -1,0 +1,44 @@
+# Bitácora · Misión BRISA
+
+## 2026-11-16
+- Misión definida: perfiles de brisa marina 0 a 500 m en el Campus de Gandia.
+- Primer plan (7 pág.) y listado de características (5 pág.) en LaTeX con estilo de presentación; revisados con agy.
+- El autor pide estilo white paper científico y ningún dato sin resolver: investigación a fondo con dos agentes. CSV pasa de 107 a 326 filas.
+- Hallazgos que cambian el diseño: autonomía real del CopterSonde (15 a 20 min, no 30), TRACER-UAS como análogo directo, el campus cae dentro de la zona UAS TMA Valencia de ENAIRE (sobre 305 m AGL), la brisa de Valencia queda bajo 400 m.
+- Consultoría fable: base de diseño con dos tipos de vuelo (A y B), cambio de batería, límite de viento doble. Decisiones del autor delegadas: sodar obligatorio, cambio de batería, techo 500 m con 300 m degradado.
+- Infraestructura construida por agentes: generador de tablas y figuras desde los CSV, bibliografía de 98 entradas con autores y DOI, siglas verificadas con fuente, texto largo compilado (22 páginas, versión intermedia).
+
+## 2026-11-30
+- Cambio de reglas de trabajo: los agentes de apoyo usan el modelo de mayor capacidad permitido para el trabajo con criterio y las auditorías.
+- El autor presenta por partes y pide una versión más esquemática, con un poco de cada sección. Decisión: cuatro partes autocontenidas de 1 a 2 páginas, PDF conjunto y un PDF por parte, con las mismas cifras (macros) que el texto largo.
+- En paralelo, integración en el texto largo de siglas, Meteodrone SSE con datos del fabricante (preprint de Lee et al. retirado), discrepancias entre fuentes y bibliografía abreviada.
+- El autor encuentra el enunciado (PDF de la asignatura). Pide una aeronave certificada y una CS específica con estructura EASA, no una misión en categoría específica. Se para el agente de la versión esquemática. Decisiones del autor: escalar a aeronave certificada; me pasa los apuntes de las unidades didácticas 2 a 5 y la rúbrica; primero el documento y luego la presentación; el white paper actual queda como anexo.
+- El autor deja la asignatura completa en `ConfiguracióndeAeronavesnoTripuladasUAS/`. Leídas UD0 a UD5: el curso es conceptual (misión y requisitos, morfologías, sistemas, clasificación abierta/específica/certificada, propulsión). Archivados en `previo/` la copia v1 y los restos de la versión esquemática. Las fechas de entrega no son asunto del asistente (indicación del autor).
+- El autor pide que nada quede antiguo, sin actualizar ni sin revisar, sobre todo lo que vaya al white paper o a la presentación.
+- Concepto aprobado por el autor: ala fija eléctrica convencional de unos 50 kg, categoría certificada, escenario aeropuerto (viento y cizalladura en aproximación). Terminan dos investigaciones: marco normativo (`cs/datos/normativa_cs.csv`, 103 filas) y alas fijas similares (`cs/datos/ala_fija_similares.csv`, 170 filas).
+
+## 2026-12-13 (redacción de la CS)
+- Plan de redacción y formato común de requisitos (`cs/plan_redaccion.md`, `cs/estilo_cs.tex`). Bibliografía con fecha de consulta corregida (13 de diciembre).
+- Geometría y ráfagas hechas y verificadas: con VC operativa de 25 m/s el factor de carga límite es 3,93; con la VC mínima de CS-23 (44,1 m/s) sube a 6,16; carga última 1,5 veces la límite. Base del ejemplo trabajado de la CS.
+- Redactadas la introducción a la CS y las Subpartes A, B, D a I (63 requisitos, 2 AMC y 1 GM con tabla de trazabilidad). Lanzadas la introducción y la misión (W1a) y la Subparte C con apéndices y mantenimiento (W3).
+- Se borró un archivo temporal de 5 KB que un agente dejó fuera del scratchpad (`/tmp/err_unused.txt`).
+
+## 2026-12-13 (incidente y dimensionado)
+- Incidente: al pedir la pausa suave intercambié los identificadores de los dos agentes en marcha; el mensaje de pausa del dimensionado llegó al agente de bibliografía y viceversa. Detectado por el propio agente del dimensionado, que ya había terminado. Corregido con un mensaje al agente de bibliografía con el nombre de punto de control correcto. Lección: confirmar a qué tarea corresponde cada identificador antes de escribir.
+- Dimensionado del ala fija terminado y verificado (código en `cs/scripts/`, 22 pruebas, 141 macros, 4 tablas). Resultados y decisiones en `state.md`.
+
+## 2026-12-13 (herramientas 3D)
+- El autor pide usar Fusion 360 y Blender (MCP) para el dron, animaciones 3D, transiciones y escenarios de la presentación. Comprobado: ningún MCP de Blender ni Fusion estaba conectado en este proyecto; Blender 5.2.3 está instalado con su sistema de piezas del máster; Fusion está instalado y su MCP existía solo en el proyecto «Diseño y fabricación». Con autorización del autor se registra `autodesk-fusion` en ámbito local de este proyecto (alta de servidor MCP), queda conectado. Blender: scripts por línea de comandos y MCP solo si hace falta retocar a mano.
+
+## 2026-12-13 (decisión posterior)
+- El autor confirma que hay que hacer también la presentación de 5 minutos. Se recupera en la rúbrica (criterios 15 y 16) y en `state.md`; se hará tras cerrar el paper.
+
+## 2026-12-13 (resumen de la sesión)
+- Migración hecha: `fuentes`, `latex` y `siglas` pasan a `cs/scripts/` con los md5 de las 8 salidas idénticos y 10 pruebas; el white paper del multirrotor, el plan y la configuración iniciales quedan en `previo/`. `design.json` actualizado a las rutas vigentes.
+- Auditoría de la normativa: 61 filas auditadas, 51 verificadas, 7 corregidas, 3 dudosas; 16 filas nuevas de ráfagas. Hallazgos: la SC Light-UAS no tiene artículo de ráfaga, no hay requisito numérico de cizalladura para UAS (la FAA lo cubre con demostración en vuelo y limitaciones), y JARUS CS-LUAS no permite copiar texto.
+- Lanzados el dimensionado y la bibliografía nueva.
+
+## 2026-12-13
+- Sesión retomada tras dos semanas. `state.md` estaba desfasado y se reescribe. Las señales del plugin marcan la regla del `design.json` como incumplida: pendiente de decidir con el autor.
+- Decisiones del autor: instalar `design.json` con tres capas (núcleo, salida, entrada); ejemplo del aspecto más relevante: cargas por ráfaga y cizalladura; archivar el white paper del multirrotor y reutilizar sus datos; el trabajo es un paper y la presentación queda diferida. El autor aporta la rúbrica de otra asignatura (Certificación y Mantenimiento de UAS) como inspiración: `rubrica_propia.md` incorpora sus pesos (la CS el 50 %, apéndices con AMC y GM, mantenimiento con tabla de programa) y los factores multiplicativos de estructura, lenguaje y presentación. Reiterado por el autor: la aeronave es un ala fija.
+- Agente de integración terminó: texto largo de 21 páginas sin errores; quedan abiertos la fila de humedad del CS3 de la ficha InterMet, obras duplicadas en la bibliografía y filas del CSV que citan el preprint retirado.
