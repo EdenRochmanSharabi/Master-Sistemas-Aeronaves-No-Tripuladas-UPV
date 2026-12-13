@@ -32,6 +32,11 @@ c.circ   = fijos(sid);
 c.carta  = fijos_carta(sid);
 c.etiq   = {{'CA2500', 'CA 2500 ft', 'west', 6, 8}};
 c.leyenda = {735, 83, 'west'};
+% recuadro "NANDO3R, PINAR4R, RBO4R, VTB2R" (~1:500 000, otra escala y origen): se calibra con los
+% simbolos de sus fijos; 'aprox' = centro aproximado (bp) de cada simbolo, afinado sobre la imagen.
+fi = {'MD047'; 'MD048'; 'MD049'};
+c.inset = struct('clip', [601 556 796 780], 'fijos', {fi}, 'aprox', [637.2 704.9; 721.7 603.1; 764.6 634.8], ...
+                 'll', cell2mat(cellfun(@(n) posicion_carta(sid, c.carta, n), fi, 'UniformOutput', false)));
 C{end+1} = c;
 
 % ---------- TRANS ERREZ1A (LLBG TRANS 21-26, p.1; A4 girada 595 x 842) ----------
@@ -69,10 +74,12 @@ C{end+1} = c;
 % ---------- RNP Y 21 (IAC RNPY21, p.1; A4 vertical) ----------
 c = struct('id', 'LLBG_IAC_RNPY21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-c.tramos = {ruta(rnp, {'TOPPU'; 'GINTU'}, 'dashed'), entre(rnp, 'GINTU', 'THR21', 'solid')};
+% entrada desde ANOZA (tabla de la llegada) -> viraje de paso TOPPU (todas sus filas) -> enlace supuesto -> procedimiento
+entrada = struct('estilo', 'solid', 'nombres', {{'ANOZA'; 'TOPPU-6'}}, 'll', [coords(lle, {'ANOZA'}); coords(rnp, {'TOPPU-6'})]);
+c.tramos = {entrada, entre(rnp, 'TOPPU-6', 'TOPPU+6', 'solid'), ruta(rnp, {'TOPPU+6'; 'GINTU'}, 'dashed'), entre(rnp, 'GINTU', 'THR21', 'solid')};
 c.circ   = fijos(rnp);
 c.carta  = fijos_carta(rnp);
-c.etiq   = {{'TOPPU-GINTU', 'enlace asumido (ATC)', 'west', 4, 0}};
+c.etiq   = {{'TOPPU+6-GINTU', 'enlace asumido (ATC)', 'west', 4, 0}};
 c.leyenda = {95, 821, 'west'};
 c.sin_lineas = true;   % esta carta solo dibuja las lineas de 32N y 35E; el resto son marcas del borde
 C{end+1} = c;
@@ -105,7 +112,12 @@ for k = 1:numel(C)
     M = ajustar_modelo(P, nM, nP);
     pr('  %d meridianos x %d paralelos -> %d intersecciones; modelo %s\n', nM, nP, size(P,1), M.desc);
     pr('  RMS ajuste %.2f bp = %.2f mm (max %.2f mm); RMS leave-one-out %.2f mm\n', M.rms, M.rms*MM, M.max*MM, M.loo*MM);
-    escribir_tex(fullfile(build, [c.id '.tex']), c, M);
+    MI = [];
+    if isfield(c, 'inset')
+        [MI, res] = calibrar_inset(dk, pxpt, c.inset);
+        pr('  recuadro: semejanza con %d fijos (%s), residuo por fijo [mm]: %s\n', numel(c.inset.fijos), strjoin(c.inset.fijos', ','), mat2str(res*MM, 2));
+    end
+    escribir_tex(fullfile(build, [c.id '.tex']), c, M, MI);
 end
 fclose(fid);
 end
@@ -297,16 +309,57 @@ for i = 1:height(T)
 end
 end
 
+% ======================= recuadro de detalle =======================
+function ll = posicion_carta(T, carta, nombre)
+% Posicion del simbolo publicado: la de 'fijo de carta' si existe, la de la tabla si no.
+if isKey(carta, nombre), ll = carta(nombre); else, ll = coords(T, {nombre}); end
+end
+
+function [M, res] = calibrar_inset(dk, pxpt, ins)
+% El recuadro no tiene reticula: semejanza (traslacion, giro, escala; 4 parametros)
+% lat/lon -> pagina ajustada a los centros de los simbolos de sus fijos (6 ecuaciones con 3 fijos).
+xy = cell2mat(arrayfun(@(i) centro_simbolo(dk, pxpt, ins.aprox(i,:)), (1:size(ins.aprox,1))', 'UniformOutput', false));
+lat0 = mean(ins.ll(:,1)); lon0 = mean(ins.ll(:,2)); k = cosd(lat0);
+u = (ins.ll(:,2)-lon0)*k; w = -(ins.ll(:,1)-lat0);          % este, sur (y de pagina crece hacia abajo)
+n = size(u,1); Z = zeros(n,1); O = ones(n,1);
+q = [O Z u w; Z O w -u] \ [xy(:,1); xy(:,2)];                % [tx ty p q]: x = tx+p*u+q*w, y = ty-q*u+p*w
+M = struct('lon0', lon0, 'lat0', lat0, 'I', [0 1 0], 'J', [0 0 1], 'ax', [q(1); q(3)*k; -q(4)], 'ay', [q(2); -q(4)*k; -q(3)]);
+res = sqrt(sum((proyectar(M, ins.ll) - xy).^2, 2));
+end
+
+function xy = centro_simbolo(dk, pxpt, xy0)
+% Centro del simbolo de fijo (circulo fino de radio ~3,6 bp): maximo de la oscuridad media
+% sobre el anillo, buscado en +-5 bp alrededor de xy0 y en radios de 3,0 a 4,2 bp.
+[dx, dy, R] = ndgrid(-5:0.1:5, -5:0.1:5, 3.0:0.2:4.2);
+a = linspace(0, 2*pi, 49); a(end) = [];
+s = zeros(size(dx));
+for t = a
+    X = (xy0(1) + dx + R*cos(t))*pxpt + 0.5; Y = (xy0(2) + dy + R*sin(t))*pxpt + 0.5;
+    s = s + interp2(dk, X, Y, 'linear', 0);
+end
+[~, j] = max(s(:));
+xy = [xy0(1) + dx(j), xy0(2) + dy(j)];
+end
+
 % ======================= TikZ =======================
-function escribir_tex(file, c, M)
+function escribir_tex(file, c, M, MI)
 f = fopen(file, 'w');
 fprintf(f, '%% Generado por calibrar_marcar.m: %s con la ruta calculada encima.\n', c.id);
 fprintf(f, '\\documentclass{article}\n\\usepackage[paperwidth=%.3fbp,paperheight=%.3fbp,margin=0pt]{geometry}\n', c.W, c.H);
 fprintf(f, '\\usepackage{graphicx,tikz}\n\\pagestyle{empty}\n\\begin{document}\\noindent\n');
 fprintf(f, '\\begin{tikzpicture}[remember picture,overlay,x=1bp,y=1bp]\n');
 fprintf(f, '\\node[anchor=south west,inner sep=0pt] at (current page.south west) {\\includegraphics[page=1]{%s}};\n', c.pdf);
+dibujar(f, c, M, c.clip);
+if ~isempty(MI), ci = c; ci.etiq = {}; dibujar(f, ci, MI, c.inset.clip); end   % el recuadro lleva su propia rotulacion
+fprintf(f, '\\node[red,font=\\sffamily\\fontsize{6}{7}\\selectfont,anchor=%s,inner sep=2pt,draw=red,line width=0.3pt,fill=white] at ([shift={(%.2f,%.2f)}]current page.south west) {Ruta marcada por el alumno -- trabajo TNyCA -- la l\\''inea roja es la ruta calculada};\n', ...
+        c.leyenda{3}, c.leyenda{1}, c.H - c.leyenda{2});
+fprintf(f, '\\end{tikzpicture}\n\\end{document}\n');
+fclose(f);
+end
+
+function dibujar(f, c, M, clip)
 fprintf(f, '\\begin{scope}[shift={(current page.south west)}]\n');
-fprintf(f, '\\clip (%.2f,%.2f) rectangle (%.2f,%.2f);\n', c.clip(1), c.H-c.clip(2), c.clip(3), c.H-c.clip(4));
+fprintf(f, '\\clip (%.2f,%.2f) rectangle (%.2f,%.2f);\n', clip(1), c.H-clip(2), clip(3), c.H-clip(4));
 todos = struct('nombre', {}, 'xy', {});
 for t = c.tramos
     t = t{1}; xy = proyectar(M, t.ll); xy(:,2) = c.H - xy(:,2);
@@ -326,10 +379,6 @@ for e = c.etiq
             e{3}, p.xy(1)+e{4}, p.xy(2)-e{5}, e{2});
 end
 fprintf(f, '\\end{scope}\n');
-fprintf(f, '\\node[red,font=\\sffamily\\fontsize{6}{7}\\selectfont,anchor=%s,inner sep=2pt,draw=red,line width=0.3pt,fill=white] at ([shift={(%.2f,%.2f)}]current page.south west) {Ruta marcada por el alumno -- trabajo TNyCA -- la l\\''inea roja es la ruta calculada};\n', ...
-        c.leyenda{3}, c.leyenda{1}, c.H - c.leyenda{2});
-fprintf(f, '\\end{tikzpicture}\n\\end{document}\n');
-fclose(f);
 end
 
 function r = tern(c, a, b), if c, r = a; else, r = b; end, end

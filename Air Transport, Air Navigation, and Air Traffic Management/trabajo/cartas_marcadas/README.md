@@ -4,7 +4,7 @@ Copias en PDF de la página 1 de cada carta oficial (vector, sin alterar) con la
 calculada por el código de `matlab/` dibujada encima en rojo (línea 1,2 pt, un círculo
 por fijo). Las coordenadas se leen directamente de `matlab/out/*.xlsx`: la línea pasa por
 todas las filas de la tabla, incluidos los puntos auxiliares de los virajes de paso
-(`FIJO-k`/`FIJO+k`, cada 5°: SID MD048, MD049, MD922; llegada KONFO, LEGOH; RNP Y VATAT),
+(`FIJO-k`/`FIJO+k`, cada 5°: SID MD048, MD049, MD922; llegada KONFO, LEGOH; RNP Y TOPPU y VATAT),
 el arco RF (ARC1-ARC5) y el viraje de la frustrada (MAT1-MATEND). Los círculos solo van en
 los fijos (no en los auxiliares); en un viraje de paso el círculo se dibuja en la posición
 del fijo publicado (`fijo de carta` de la descripción), no en el punto medio del arco, por
@@ -12,11 +12,11 @@ lo que la línea roja corta la esquina junto al símbolo de la carta.
 
 | PDF | Carta original | Qué se marca |
 |---|---|---|
-| `SID_7_NANDO3R_marcada.pdf` | `cartas/LEMD/SID_7.pdf` | SID NANDO3R: DER 36R, CA2500 (punto calculado, etiqueta "CA 2500 ft"), MD047, MD048, MD049, MD824, MD922, NANDO |
+| `SID_7_NANDO3R_marcada.pdf` | `cartas/LEMD/SID_7.pdf` | SID NANDO3R: DER 36R, CA2500 (punto calculado, etiqueta "CA 2500 ft"), MD047, MD048, MD049, MD824, MD922, NANDO; también en el recuadro de detalle "NANDO3R, PINAR4R, RBO4R, VTB2R" (DER 36R, CA2500, MD047, MD048, MD049 y el tramo hacia MD824) |
 | `LLBG_TRANS_ERREZ1A_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_TRANS-21-26-1.pdf` | Transición ERREZ1A: ZUKKO, KONFO, ERREZ, IVONA, RAPIV, ALIQA, LEGOH, ANOZA, TOPPU |
 | `LLBG_STAR_ZUKKO-KONFO_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf` | Solo el tramo común ZUKKO-KONFO (referencia) |
 | `LLBG_IAC_ILS21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf` | ILS 21: TOPPU -> GALGA (discontinua, "enlace asumido": fallo de comunicaciones de la carta TRANS) -> BG074 -> THR21; frustrada (`FRUSTRADA-ILS21.xlsx`): THR21 -> CA1000 ("CA 1000 ft", cae sobre la marca "1 000" de la carta) -> viraje izq. -> GEMDA. La carta dibuja el viraje más abierto (esquemático) |
-| `LLBG_IAC_RNPY21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf` | RNP Y 21: TOPPU -> GINTU (discontinua, "enlace asumido (ATC)") -> RABIN -> OFFIK -> VATAT -> NAMIM -> BG217 -> arco RF (centro BG999, r = 2,55 NM; puntos ARC1-ARC5 cada 5° de `APR-RNPY21.xlsx`) -> BG216 -> THR21 |
+| `LLBG_IAC_RNPY21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf` | RNP Y 21: entrada ANOZA -> viraje de paso en TOPPU (filas TOPPU-6 ... TOPPU+6; círculo en la posición de carta) -> GINTU (discontinua desde TOPPU+6, "enlace asumido (ATC)") -> RABIN -> OFFIK -> VATAT -> NAMIM -> BG217 -> arco RF (centro BG999, r = 2,55 NM; puntos ARC1-ARC5 cada 5° de `APR-RNPY21.xlsx`) -> BG216 -> THR21 |
 
 ## Método de calibración (las cartas no tienen georreferencia)
 
@@ -30,7 +30,8 @@ lo que la línea roja corta la esquina junto al símbolo de la carta.
    lat/lon -> (x, y) de página (recoge la convergencia de meridianos y la curvatura de los
    paralelos de la proyección cónica; en la SID, A3 a 1:1 000 000, un afín simple se
    desviaría ~2 mm).
-4. TikZ dibuja la ruta sobre la carta incluida como PDF vectorial (`pdflatex`).
+4. Recuadro de la SID ("NANDO3R, PINAR4R, RBO4R, VTB2R", ~1:500 000, otra escala y origen dentro de la misma página): no tiene retícula, así que se calibra con los símbolos de sus fijos MD047, MD048 y MD049. `calibrar_marcar.m` afina el centro de cada símbolo sobre la imagen (máximo de oscuridad sobre el anillo) y ajusta una semejanza (traslación, giro, escala; 6 ecuaciones, 4 parámetros); residuo 0,01-0,03 mm. La ruta se dibuja ahí recortada al recuadro.
+5. TikZ dibuja la ruta sobre la carta incluida como PDF vectorial (`pdflatex`).
 
 RMS del ajuste en las intersecciones de la retícula (1 bp = 0,353 mm); `calibracion.txt`
 tiene el detalle por línea:
@@ -59,8 +60,7 @@ procedimiento.
   ZUKKO-KONFO, que es el único marcado.
 - TOPPU queda en el borde superior del plano de las dos cartas IAC: el enlace discontinuo
   arranca en el marco.
-- En la SID no se marca el recuadro ampliado "NANDO3R, PINAR4R, RBO4R, VTB2R" (solo el
-  plano principal).
+- En el recuadro de la SID, la marca "2500" de la carta es esquemática: CA2500 (posición calculada, 1,5 NM tras el extremo de pista) cae ~0,9 NM más allá de ella.
 - Los enlaces TOPPU-GALGA y TOPPU-GINTU no son tramos publicados (suposiciones 4 y 5 de
   `BITACORA.md`); se dibujan discontinuos y etiquetados.
 - Cartas en ruta: no marcadas (no están descargadas; pendiente).
