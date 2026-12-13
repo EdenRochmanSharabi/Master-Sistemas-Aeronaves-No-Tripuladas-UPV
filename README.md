@@ -6,6 +6,8 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-13 · [AD2.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LLBG/AD2.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LLBG
+- 2026-12-13 · [AD2_LEMD_en.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LEMD/AD2_LEMD_en.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LEMD
 - 2026-12-13 · [state.md](<Configuration of Unmanned Aircraft Systems (UAS)/state.md>) · Configuration of Unmanned Aircraft Systems (UAS)
 - 2026-12-13 · [test_optimizacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_optimizacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
 - 2026-12-13 · [valores.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/valores.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
@@ -19,8 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-13 · [frente.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/frente.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
 - 2026-12-13 · [estudio.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estudio.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
 - 2026-12-13 · [estructura.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estructura.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [estabilidad.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estabilidad.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [aerodinamica.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/aerodinamica.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
 
 ## Asignaturas
 
