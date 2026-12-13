@@ -1,0 +1,138 @@
+id,valor,unidad,etiqueta,descripcion,respaldo_csv
+masa_despegue,50,kg,E,Masa máxima de despegue del concepto (Skylark 3 eléctrico: 48 kg),Skylark 3 electrico (Elbit Systems)|masa_maxima_despegue
+carga_util,6,kg,E,Carga útil de sensores (5-7.7 kg en ScanEagle; Orbiter 3; BOREAL y Penguin BE),Penguin BE (UAV Factory / Edge Autonomy)|carga_util
+fraccion_bateria,0.25,,E,Fracción de la masa al despegue que es batería (Penguin BE 0.21; Velis 0.25),Pipistrel Velis Electro (Virus SW 128)|fraccion_bateria
+energia_especifica,160,Wh/kg,E,Energía específica de pack cualificado (Penguin BE 145; Velis 149-168; Hepperle hasta 200),Pipistrel Velis Electro (Virus SW 128)|energia_especifica_pack
+carga_alar,33,kg/m2,E,Carga alar (Penguin BE 27.2; Elektra One 46.9),Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
+alargamiento,13,,E,Alargamiento (Penguin BE 13.8; Velis 12),Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+velocidad_crucero,25,m/s,E,Velocidad de crucero y de medida (ALADINA 25-28; Penguin BE 22; ScanEagle 25-30),ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+finura,12,,E,Finura aerodinámica en crucero (Velis 15 en mejor planeo),Pipistrel Velis Electro (Virus SW 128)|finura_aerodinamica
+eficiencia_total,0.75,,C,Eficiencia total de batería a hélice (Hepperle fig. 15),Hepperle 2012 (DLR; STO-MP-AVT-209)|eta_total_supuesta_figura15
+eficiencia_ascenso,0.75,,C,Eficiencia de la planta en ascenso: la misma cadena de batería a hélice que en crucero (Hepperle fig. 15),Hepperle 2012 (DLR; STO-MP-AVT-209)|eta_total_supuesta_figura15
+cl_max_limpio,1.3,,C,Coeficiente de sustentación máximo con ala limpia (Penguin BE),Penguin BE (UAV Factory / Edge Autonomy)|CL_max_ala_limpia
+cl_max_flaps,1.8,,E,Coeficiente de sustentación máximo con flaps (decisión de escenario sin análogo en los datos),
+velocidad_perdida_objetivo,18,m/s,E,Velocidad de pérdida objetivo máxima (ALADINA: velocidad mínima 18 m/s),ALADINA (Carolo P360; TU Braunschweig)|velocidad_perdida
+profundidad_descarga,80,%,C,Profundidad de descarga utilizable (Biczyski et al. 2020),Metodo de dimensionado de multirrotores (Biczyski et al. 2020)|profundidad_descarga_recomendada_LiPo
+reserva,20,min,E,Reserva adicional en vuelo a potencia de crucero (escenario de vuelo visual),
+carga_fija,60,W,E,Carga eléctrica fija de aviónica; enlace de mando y control y sensores,
+velocidad_vertical,2.5,m/s,E,Velocidad de ascenso y descenso de los perfiles (ArcticShark 0.25-7.6),ArcticShark (Navmar TigerShark XP-AS; ARM/DOE)|velocidad_ascenso_descenso_ms
+techo,500,m,R,Techo de la medida sobre el terreno en la senda de aproximación,
+nivel_bajo,100,m,E,Altura del tramo horizontal bajo,
+nivel_medio,250,m,E,Altura del tramo horizontal medio,
+nivel_alto,400,m,E,Altura del tramo horizontal alto,
+longitud_tramo,5,km,E,Longitud de cada tramo horizontal de medida,
+idas_vueltas_nivel,1,,E,Patrones de ida y vuelta por nivel de medida,
+angulo_alabeo,30,deg,E,Ángulo de alabeo de los virajes de 180 grados entre tramos,
+tiempo_despegue,1,min,E,Despegue y salida a potencia de ascenso,
+tiempo_aproximacion,2,min,E,Aproximación y aterrizaje a potencia de crucero,
+estrechamiento,0.5,,E,Relación entre la cuerda de punta y la de raíz del ala trapecial (decisión de escenario sin análogo en los datos),
+relacion_longitud_envergadura,0.60,,E,Longitud total entre envergadura (Velis Electro 0.60 con hélice delantera; Penguin BE 0.69; ScanEagle 0.55; Tekever AR3 0.40),Pipistrel Velis Electro (Virus SW 128)|relacion_longitud_envergadura
+fraccion_brazo_cola,0.60,,C,Brazo de cola entre longitud del fuselaje con hélice delantera (Raymer en Barua et al. 2013),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|brazo_cola_fraccion_longitud
+coeficiente_volumen_horizontal,0.50,,C,Coeficiente de volumen de la cola horizontal (Raymer: velero y construcción amateur),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_horizontal
+coeficiente_volumen_vertical,0.040,,C,Coeficiente de volumen de la cola vertical (Raymer: construcción amateur y aviación general monomotor),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_vertical
+alargamiento_cola_horizontal,5,,E,Alargamiento de la cola horizontal (Roskam: 4.0-6.3 en aviación general monomotor),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|alargamiento_cola_horizontal
+alargamiento_cola_vertical,1.5,,E,Alargamiento de la cola vertical (Raymer: 1.5-2.0 en veleros; Roskam: 0.9-2.2 en monomotores),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|alargamiento_cola_vertical
+eficiencia_envergadura,0.95,,E,Factor de eficiencia de envergadura de la pendiente de sustentación (ejemplo 5.21 de Bijl y Timmer),Bijl y Timmer (TU Delft AE1101; Anderson cap. 5)|factor_eficiencia_envergadura
+espesor_perfil,0.12,,E,Espesor relativo máximo de los perfiles del modelo 3D de Fusion: NACA 2412 en el ala y NACA 0012 en la cola,
+curvatura_perfil_ala,0.02,,E,Curvatura máxima relativa del perfil NACA 2412 del ala del modelo 3D,
+posicion_curvatura_perfil_ala,0.40,,E,Posición de la curvatura máxima del perfil NACA 2412 en fracción de la cuerda,
+posicion_centro_aerodinamico,0.25,,E,Centro aerodinámico del ala y de las colas en fracción de la cuerda desde el borde de ataque (cuarto de cuerda),
+relacion_diametro_longitud,0.10,,E,Diámetro máximo del fuselaje entre la longitud total (fineza 10 del modelo 3D),
+posicion_diametro_maximo,0.30,,E,Posición del diámetro máximo del fuselaje en fracción de la longitud total,
+radio_morro_relativo,0.25,,E,Radio del morro elíptico truncado (asiento de la hélice) entre el radio máximo del fuselaje,
+radio_cola_relativo,0.12,,E,Radio final del cono de cola cosenoidal entre el radio máximo del fuselaje,
+relacion_helice_envergadura,0.15,,E,Diámetro de la hélice bipala tractora entre la envergadura (a revisar al dimensionar la planta propulsora),
+semicuerda_pala_relativa,0.07,,E,Semicuerda de la pala elíptica entre el radio de la hélice,
+altura_ala_relativa,0.75,,E,Altura de la línea de cuerdas del ala alta sobre el eje del fuselaje entre el radio máximo del fuselaje,
+relacion_via_longitud,0.25,,E,Vía del tren triciclo fijo entre la longitud total,
+relacion_rueda_longitud,0.025,,E,Radio de las ruedas entre la longitud total,
+posicion_rueda_delantera,0.15,,E,Posición de la rueda delantera desde el morro en fracción de la longitud total,
+fraccion_tren_principal,0.5,,E,Distancia del tren principal detrás del centro aerodinámico del ala en fracción de la cuerda de raíz,
+holgura_suelo_helice,0.05,m,E,Distancia vertical entre la punta inferior de la hélice y el suelo,
+rafaga_vc,15.24,m/s,C,Velocidad de ráfaga de diseño a VC (CS 23.333(c)),CS-23 Amendment 4 (EASA)|rafaga_vc
+rafaga_vd,7.62,m/s,C,Velocidad de ráfaga de diseño a VD (CS 23.333(c)),CS-23 Amendment 4 (EASA)|rafaga_vd
+alivio_numerador,0.88,,C,Numerador del factor de alivio de ráfaga (CS 23.341(c)),CS-23 Amendment 4 (EASA)|alivio_rafaga
+alivio_constante,5.3,,C,Constante del denominador del factor de alivio de ráfaga (CS 23.341(c)),CS-23 Amendment 4 (EASA)|alivio_rafaga
+coeficiente_vc_minima,33,,C,Coeficiente de la VC mínima de CS 23.335(a) (kt con W/S en lb/ft2),CS-23 Amendment 4 (EASA)|coeficiente_vc_minima
+factor_vd_vc,1.25,,C,Relación mínima entre VD y VC (CS 23.335(b)(1) y CS-LUAS.335),CS-23 Amendment 4 (EASA)|factor_vd_vc
+factor_vd_vc_minima,1.40,,C,Relación mínima entre VD y la VC mínima en categoría normal (CS 23.335(b)(2)),CS-23 Amendment 4 (EASA)|factor_vd_vc_minima
+factor_seguridad,1.5,,C,Factor de seguridad entre carga última y carga límite (CS 23.303),CS-23 Amendment 4 (EASA)|factor_seguridad
+maniobra_base,2.1,,C,Término constante del factor de maniobra positivo (CS-LUAS.337),JARUS CS-LUAS (Edition 0.3)|factor_maniobra_limite
+maniobra_coeficiente,10900,kg,C,Numerador del factor de maniobra positivo (CS-LUAS.337),JARUS CS-LUAS (Edition 0.3)|factor_maniobra_limite
+maniobra_masa_referencia,4536,kg,C,Masa sumada en el denominador del factor de maniobra positivo (CS-LUAS.337),JARUS CS-LUAS (Edition 0.3)|factor_maniobra_limite
+maniobra_maximo,3.8,,C,Valor que el factor de maniobra positivo no necesita superar (CS-LUAS.337),JARUS CS-LUAS (Edition 0.3)|factor_maniobra_limite
+maniobra_fraccion_negativa,0.4,,C,Fracción del factor positivo que fija el negativo (CS-LUAS.337),JARUS CS-LUAS (Edition 0.3)|factor_maniobra_limite
+gravedad,9.80665,m/s2,C,Gravedad normal (atmósfera estándar internacional),
+densidad_nivel_mar,1.225,kg/m3,C,Densidad del aire a nivel del mar (atmósfera estándar internacional),
+temperatura_nivel_mar,288.15,K,C,Temperatura a nivel del mar (atmósfera estándar internacional),
+gradiente_termico,0.0065,K/m,C,Gradiente térmico de la troposfera (atmósfera estándar internacional),
+constante_aire,287.05,J/(kg K),C,Constante del aire seco (atmósfera estándar internacional),
+penguin_masa,21.5,kg,C,Masa máxima de despegue del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|masa_maxima_despegue
+penguin_masa_vacio,14.9,kg,C,Masa en vacío del Penguin BE con batería,Penguin BE (UAV Factory / Edge Autonomy)|masa_vacio
+penguin_carga_autonomia,2.8,kg,C,Carga útil con la que el Penguin BE publica su autonomía,Penguin BE (UAV Factory / Edge Autonomy)|autonomia
+penguin_energia,640,Wh,C,Energía de batería del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|energia_bateria
+penguin_velocidad,22,m/s,C,Velocidad de crucero del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|velocidad_crucero
+penguin_autonomia,110,min,C,Autonomía publicada del Penguin BE (con 2.8 kg de carga),Penguin BE (UAV Factory / Edge Autonomy)|autonomia
+velis_masa,600,kg,C,Masa máxima de despegue del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|masa_maxima_despegue
+velis_energia_pack,11.0,kWh,C,Energía de cada pack del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|energia_bateria
+velis_packs,2,,C,Número de packs del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|energia_bateria
+velis_velocidad,88,kt,C,Velocidad de crucero verdadera del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|velocidad_crucero
+velis_potencia_crucero,35,kW,C,Potencia de crucero del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|potencia_crucero
+velis_autonomia,50,min,C,Autonomía típica publicada del Velis Electro (más reserva de vuelo visual),Pipistrel Velis Electro (Virus SW 128)|autonomia
+fraccion_cuerda_flap,0.30,,C,Cuerda del flap sencillo de charnela (plain flap) entre la cuerda local del ala,Scholz (HAW Hamburg; Aircraft Design cap. 8 High Lift)|flap_cuerda_fraccion
+fin_flap,0.60,,E,Fin del flap en fracción de la semienvergadura; empieza en el costado del fuselaje (ejemplo de Sadraey),Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_flap_ejemplo
+fraccion_cuerda_aleron,0.25,,C,Cuerda del alerón entre la cuerda local del ala (extremo superior de Sadraey 0.15-0.25: lleva el área de alerones dentro de su 5-10 % del ala),Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos
+inicio_aleron,0.62,,E,Inicio del alerón en fracción de la semienvergadura (Sadraey: 0.6-0.8; junto al fin del flap),Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos
+fin_aleron,0.95,,C,Fin del alerón en fracción de la semienvergadura (Cessna 182),Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_cessna_182
+fraccion_cuerda_timon_profundidad,0.43,,C,Cuerda del timón de profundidad entre la cuerda de la cola horizontal (Roskam: aviación general monomotor),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|timon_profundidad_cuerda_fraccion
+fraccion_cuerda_timon_direccion,0.41,,C,Cuerda del timón de dirección entre la cuerda de la deriva (Roskam: aviación general monomotor),Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|timon_direccion_cuerda_fraccion
+adelanto_sonda,2.0,,E,Adelanto de la punta de las sondas ante el borde de ataque de la punta del ala en cuerdas de punta: botalón de cada punta (avión tractor: el morro queda en la estela que MASC-3 evita con hélice propulsora),MASC-3 (Univ. Tubingen)|disposicion_sensores
+diametro_botalon,0.020,m,E,Diámetro exterior del tubo de los botalones de sonda (decisión de escenario: tubo de carbono que aloja los conductos de presión),
+factor_potencia_pico,1.25,,E,Potencia eléctrica pico del motor entre la potencia de ascenso (margen para despegue con ráfaga y motor y al aire),
+motor_referencia_potencia,4400,W,C,Potencia máxima del motor de referencia durante 180 s,T-MOTOR AT7215 KV200|potencia_maxima
+motor_referencia_masa,550,g,C,Masa del motor de referencia con cable,T-MOTOR AT7215 KV200|masa
+motor_referencia_diametro,81.4,mm,C,Diámetro del motor de referencia,T-MOTOR AT7215 KV200|dimensiones
+motor_referencia_longitud,57.9,mm,C,Longitud del motor de referencia,T-MOTOR AT7215 KV200|dimensiones
+holgura_radial_motor,0.005,m,E,Holgura radial entre el motor y el carenado del morro (pared y aire de refrigeración),
+relacion_longitud_ojiva,1.0,,E,Longitud de la ojiva entre su diámetro (decisión de escenario: ojiva ojival que cierra el morro truncado),
+relacion_entrada_refrigeracion,0.25,,E,Área de la entrada de refrigeración bajo el morro entre el área frontal del motor (decisión de escenario a validar en ensayo térmico),
+relacion_aspecto_entrada,2.0,,E,Ancho entre alto de la entrada de refrigeración rectangular,
+bateria_referencia_energia,666,Wh,C,Energía del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|energia_pack
+bateria_referencia_masa,2525,g,C,Masa del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|masa_pack
+bateria_referencia_largo,206,mm,C,Largo del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
+bateria_referencia_ancho,90,mm,C,Ancho del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
+bateria_referencia_alto,65,mm,C,Alto del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
+holgura_bodega_bateria,0.15,,E,Volumen añadido de la bodega de batería sobre el del pack (guías y conector del cambio automático),
+fraccion_lado_bodega,0.60,,E,Lado de la sección cuadrada de las bodegas entre el diámetro máximo del fuselaje (cuadrado inscrito: 0.71),
+posicion_bateria,0.30,,E,Centro de la bodega de batería en fracción de la longitud total (bajo el diámetro máximo; compuerta inferior para el cambio automático),
+relacion_bodega_carga,0.10,,E,Longitud de la bodega de carga útil entre la longitud total (compuerta superior),
+posicion_carga_util,0.20,,E,Centro de la bodega de carga útil en fracción de la longitud total (delante del ala),
+posicion_avionica,0.42,,E,Centro de la aviónica y del enlace en fracción de la longitud total (bajo el ala),
+velocidad_descenso_paracaidas,15,ft/s,C,Velocidad de descenso objetivo bajo paracaídas a nivel del mar,Fruity Chutes Iris Ultra (IFC-120-S)|velocidad_descenso
+coeficiente_resistencia_paracaidas,2.2,,C,Coeficiente de resistencia del paracaídas anular referido a su diámetro nominal,Fruity Chutes Iris Ultra (IFC-120-S)|coeficiente_resistencia
+paracaidas_referencia_diametro,120,in,C,Diámetro nominal del paracaídas de referencia,Fruity Chutes Iris Ultra (IFC-120-S)|paracaidas_compacto
+paracaidas_referencia_masa,22,oz,C,Masa del paracaídas de referencia,Fruity Chutes Iris Ultra (IFC-120-S)|paracaidas_compacto
+densidad_empaquetado_paracaidas,0.18,oz/in3,C,Densidad del paracaídas empaquetado en bolsa de despliegue,Fruity Chutes Iris Ultra (IFC-120-S)|densidad_empaquetado
+factor_sistema_paracaidas,1.5,,E,Masa del sistema de terminación de vuelo entre la del dosel (bolsa; eyector; liberador y disparo independiente),
+fraccion_diametro_contenedor,0.55,,E,Diámetro del contenedor cilíndrico del paracaídas entre el diámetro máximo del fuselaje,
+posicion_paracaidas,0.49,,E,Centro del contenedor del paracaídas en fracción de la longitud total (compuerta superior tras el borde de salida del ala),
+velocidad_luz,299792458,m/s,C,Velocidad de la luz en el vacío (definición del SI),
+frecuencia_enlace_inferior,5030,MHz,C,Límite inferior de la banda C del enlace C2 de UAS,Banda C del enlace C2 de UAS (FAA; uAvionix)|banda_enlace
+frecuencia_enlace_superior,5091,MHz,C,Límite superior de la banda C del enlace C2 de UAS,Banda C del enlace C2 de UAS (FAA; uAvionix)|banda_enlace
+frecuencia_adsb,1090,MHz,C,Frecuencia del ADS-B Out de squitter ampliado,14 CFR 91.225 (FAA; ADS-B Out)|frecuencia_adsb
+antena_gnss_diametro,27.5,mm,C,Diámetro de la antena GNSS helicoidal,Tallysman HC871E|dimensiones_antena
+antena_gnss_altura,49.6,mm,C,Altura de la antena GNSS helicoidal,Tallysman HC871E|dimensiones_antena
+posicion_antena_gnss,0.58,,E,Antena GNSS sobre el fuselaje en fracción de la longitud total (cielo despejado; lejos del motor),
+posicion_antena_enlace,0.65,,E,Antenas del enlace C2 (una arriba y otra abajo: dos canales; BRISA.2710) en fracción de la longitud total,
+posicion_antena_adsb,0.55,,E,Antena del ADS-B bajo el fuselaje en fracción de la longitud total (detrás del tren principal),
+fraccion_cuerda_luces_navegacion,0.50,,E,Luces de navegación (roja izquierda y verde derecha) en las puntas del ala en fracción de la cuerda de punta,
+fraccion_cuerda_luz_anticolision,0.50,,E,Luz estroboscópica anticolisión en la punta de la deriva en fracción de su cuerda,
+relacion_longitud_carenado,2.5,,E,Longitud de los carenados de rueda entre el diámetro de rueda,
+relacion_ancho_carenado,0.5,,E,Ancho de los carenados de rueda entre el diámetro de rueda,
+fraccion_masa_ala,0.32,,E,Masa de la estructura del ala entre la masa en vacío (reparto de escenario a contrastar con el modelo de Fusion),
+fraccion_masa_fuselaje,0.24,,E,Masa de la estructura del fuselaje entre la masa en vacío,
+fraccion_masa_colas,0.06,,E,Masa de la cola horizontal y la deriva con sus timones entre la masa en vacío,
+fraccion_masa_tren,0.08,,E,Masa del tren triciclo fijo con carenados entre la masa en vacío,
+fraccion_masa_controlador,0.02,,E,Masa del controlador del motor entre la masa en vacío,
+fraccion_masa_helice,0.02,,E,Masa de la hélice y la ojiva entre la masa en vacío,
+fraccion_masa_avionica,0.10,,E,Masa de la aviónica; el enlace C2; DAA; ADS-B; antenas y luces entre la masa en vacío,
