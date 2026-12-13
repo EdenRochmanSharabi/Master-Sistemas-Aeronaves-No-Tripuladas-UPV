@@ -10,7 +10,7 @@ function [legs, tr, R] = build_profile(ac, P)
 %  - descent: D4 idle SPD (Mach, then IAS) down to the first fix of P.des, then PTH
 %    legs (fixed FPA and dV/dr, Tr unknown) through the STAR/approach schedule.
 % Input:  ac = BADA aircraft; P = parameters (see main_vertical): m_tow (kg),
-%         elev (ft), v2 (kt), h_thrred, h_acc (ft AAL), tr_to, tr_clb, cas_clb,
+%         elev (ft, AAL reference), h_start (ft, at the DER), v2 (kt), h_thrred, h_acc (ft AAL), tr_to, tr_clb, cas_clb,
 %         M_clb, hcross_clb, cas_des, M_des, hcross_des, h_cruise (ft), M_cruise,
 %         sid (fix struct array with d, alt_max, ias_max), des (descent schedule
 %         cell: name, d NM, h ft, cas kt, config, leg label, description), dt (s)
@@ -25,7 +25,7 @@ TOD_ITER_MAX = 5; TOD_MASS_TOL_KG = 20;               % TOD iteration on the mas
 CRUISE_DT_S = 10;                                     % time step of the long cruise leg
 H_FL100 = O.fl100_ft; IAS_FL100 = O.ias_below_fl100_kt;
 legs = []; tr = [];
-x = struct('t', 0, 'r', 0, 'h', P.elev*FT2M, 'V', 0, 'W', P.m_tow*G);
+x = struct('t', 0, 'r', 0, 'h', P.h_start*FT2M, 'V', 0, 'W', P.m_tow*G);
 base = struct('hcross', P.hcross_clb, 'dt', P.dt, 'esf', [], 'FPA', 0, 'hold', 'none', 'value', []);
 
 % ========================= CLIMB ============================================

@@ -30,8 +30,8 @@ dof = @(n) fix(strcmp({fix.name}, n)).d;        % route distance of a fix (NM)
 % --- Parameters of the profile ----------------------------------------------
 fp = xml2struct(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'));
 P.m_tow = str2double(fp.OFP.weights.est_tow.Text);      % kg, SimBrief estimated TOW
-LEMD_ELEV_FT = 1998;   % ft, aerodrome elevation (AIP LEMD AD 2.2): start and AAL reference
-P.elev  = LEMD_ELEV_FT;
+P.elev  = O.lemd_elev_ft;                               % ft, AAL reference of AD 2.21
+P.h_start = O.der36r_elev_ft + O.der_screen_height_ft;   % ft, crossing the DER at screen height
 P.v2    = round(C0.CVMIN_TO*ac.aero.takeoff.Vstall*sqrt(P.m_tow/ac.mass.m_ref)); % kt, BADA, mass-corrected
 P.h_thrred = O.h_thrred_aal_ft; P.h_acc = O.h_acc_aal_ft;   % ft AAL, LEMD AD 2.21 noise abatement
 P.tr_to = 1.0; P.tr_clb = NaN;                          % take-off Tr; climb Tr is computed (BADA 3.8 Cpow,red, Cred = 0.15)

@@ -35,6 +35,13 @@ for i=2:numel(wreal), wreal(i).name = [wreal(i).name ' (real)']; end   % positio
 kmlwrite_polyline(wreal, fullfile(out,'enroute-conviento.kml'), attr);
 export_route_table(fullfile(out,'enroute-sinviento'), w0);
 export_route_table(fullfile(out,'enroute-conviento'), wp_viento, w0);
+MERCATOR_INSETS = {'NANDO', 'LASPO', [0.58 0.57 0.33 0.36]; ...   % normalized position
+                   'PLH',   'SIT',   [0.52 0.14 0.30 0.23]};
+try
+    plot_enroute_mercator(w0, wreal, MERCATOR_INSETS, fullfile(out,'ENRUTA-mercator.png'));
+catch err
+    warning('main_enroute:mercator', 'Figura Mercator no generada: %s', err.message);
+end
 
 fprintf('Fixes: %d | Distancia planificada: %.1f NM\n', numel(wp), w0(end).Total_dist/C.NM2M);
 fprintf('Sin viento : %.0f s = %.2f h\n', w0(end).time, w0(end).time/C.S_PER_H);

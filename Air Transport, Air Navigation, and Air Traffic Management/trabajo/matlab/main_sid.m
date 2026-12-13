@@ -18,9 +18,8 @@ P = { ...
  'MD922',  '400758.5N',  '0024825.3W',  13000, NaN, 'TF 138.9'; ...
  'NANDO',  '395919.9N',  '0021028.4W',  13000, NaN, 'TF 106.3, sobrevuelo'};
 GRAD = 0.055;   % min climb gradient 5.5% up to MD824 (chart)
-DER_ELEV_FT = 1922;   % THR 18L (AD 2.12 LEMD), 500 m from the DER 36R: nearest published elevation
 C = constants(); O = ops_limits(); FT2M = C.FT2M;
-ELEV = DER_ELEV_FT + O.pdg_origin_above_der_ft;   % origin of the minimum gradient (PANS-OPS)
+ELEV = O.der36r_elev_ft + O.pdg_origin_above_der_ft;   % origin of the minimum gradient (PANS-OPS)
 wp = build_procedure(P);
 
 % --- CA leg: climb on heading CA_HDG_DEG until CA_ALT_FT at the minimum gradient
