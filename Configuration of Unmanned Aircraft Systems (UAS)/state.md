@@ -10,10 +10,6 @@ Aeronave aprobada: ala fija eléctrica convencional, MTOM 50 kg, perfilador aut�
 - Texto escrito: `cs/texto/04_intro_cs.tex`, `05a_cs_ab.tex`, `05b_cs_dhi.tex`. Mapa en CODEMAP.md; plan y reparto en `cs/plan_redaccion.md`; formato de requisitos en `cs/estilo_cs.tex`.
 - MCP de Fusion cargado y conectado. En Fusion hay un documento del autor, «learn», con cambios sin guardar: no se toca.
 
-## En curso (agentes)
-- W1a: `01_introduccion.tex` y `02_mision.tex`.
-- W3: `05c_cs_c.tex` (Subparte C), `06_apendices.tex` (ICA, AMC de ráfagas con el ejemplo, AMC de energía) y `07_mantenimiento.tex`.
-
 ## Cada herramienta para lo que mejor hace
 Fusion: sólido paramétrico, propiedades físicas (masa, centro de masas, inercia), disposición interior, cortes, STEP. Blender: render, luz, animación, transiciones y escenas, en vídeo y fotograma estático. LaTeX con TikZ y pgfplots: figuras técnicas vectoriales y tablas ligadas a los datos (planos 2D y simulación de Fusion están en «preview»).
 
@@ -23,6 +19,9 @@ Fusion: sólido paramétrico, propiedades físicas (masa, centro de masas, inerc
 2b. La sección se divide en SUBSECCIONES que siguen el proceso de diseño del libro de Raymer, *Aircraft Design: A Conceptual Approach*, sexta edición (en la carpeta principal del máster; se cita por capítulo, página y ecuación, sin copiar su texto) y el temario de la asignatura de diseño de aeronaves del máster (guía de redacción, configuración eléctrica, polar, punto de diseño, carga de pago frente a alcance, estabilidad y centrado, diagrama de maniobra). El autor pide CITARLE MUCHO: cada subsección cita a Raymer con localizador (capítulo, página impresa del libro y número de ecuación, figura o tabla que se usa), varias veces por subsección, para cada fórmula, coeficiente típico y criterio de diseño que se aplique; su ficha de bibliografía se verifica en la editorial (AIAA). Capítulos clave: 2, 3 y 6 (dimensionamiento), 4 (perfil y geometría), 5 (potencia y carga alar), 7 y 8 (configuración), 12 (aerodinámica), 14 (estructuras y cargas), 15 (pesos), 16 (estabilidad), 17 (actuaciones), 19 (estudios de compromiso y optimización) y 20 (aviones eléctricos).
 3. Colores del avión: azul y blanco (azul de la paleta del lenguaje visual `#2F68B0`; luces de navegación aparte).
 4. Todo el paper y los modelos 3D se regeneran desde los parámetros del diseño elegido (macros). Los datos de detalle (A5) se mantienen y se ajustan a la configuración final.
+
+## Configuración decidida (autor, 13-dic)
+Bibiga propulsora (ala alta, hélice tras el ala entre dos botalones, cola en V invertida, sondas T/HR y 5 orificios en mástil de morro, paracaídas en compuerta superior, tren triciclo fijo carenado). Estudio: `cs/datos/base_optimizacion.md`, `diseno_conceptual.csv`. Optimizador NSGA-II: resumen en el cuerpo, detalle en anexo. Fuentes nuevas por añadir a la bibliografía (agente B2). Después: B1 código del optimizador, rehacer geometría y detalles, Fusion v2, Blender, `03_diseno.tex`.
 
 ## Por lanzar (en orden)
 1. MODELO REAL del dron (el autor pide que sea el dron de verdad, no una simplificación): A5 registra como parámetros (E) los detalles (flaps y alerones, timones, mástil de sonda de aire y de T y HR, motor con ojiva, compuertas de batería y paracaídas, antenas C2, GNSS y ADS-B, luces de navegación, carenados del tren); luego Fusion 2 hace el modelo exterior detallado y el interior (batería, carga útil, motor, aviónica, paracaídas) con masas, centro de masas, inercias, margen de centrado y vista de corte; Blender rehace los renders con materiales reales; el dibujo acotado añade charnelas y equipos. Cada elemento ligado a un requisito de la CS. Pendiente de preguntar al autor qué más mejorar.

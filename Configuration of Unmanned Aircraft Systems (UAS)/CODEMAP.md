@@ -34,3 +34,9 @@ Tablas generadas en `cs/tablas/`: `valores.tex` (macros `\v...`), `ficha_diseno.
 - `previo/`: material archivado, no entregable: `white_paper_multirrotor_2026-12-13/` (white paper del multirrotor con su generador), `v1_2026-11-30/` (copia de seguridad previa), `esquema_parcial_sin_revisar_2026-11-30/`, y el plan y la configuración iniciales.
 
 Devlogs de `cs/scripts/`: pendientes `devlogs.py prove` y `strip` (commit aparte).
+
+## Optimización (NSGA-II, bibiga propulsora)
+- `cs/scripts/core/nsga2.py` (algoritmo), `frente.py` (hipervolumen 2D exacto, ZDT1, distancia generacional), `aerodinamica.py`, `estructura.py`, `estabilidad.py`, `optimizacion.py` (diseño candidato y problema), `estudio.py` (semillas, frente, elección, sensibilidad). Pruebas: `cs/tests/test_optimizacion.py`.
+- `cs/scripts/output/resultado.py` (lee y escribe el CSV de resultados), `optimizacion_tex.py` (macros `\vOpt...`, tablas `opt_*` y figuras `opt_pareto`, `opt_convergencia`).
+- Datos: `cs/datos/parametros_optimizacion.csv` (168 parámetros con fuente), `resultado_optimizacion.csv` (generado), `base_optimizacion.md` y `diseno_conceptual.csv` (estudio con Raymer).
+- Comandos: `.venv/bin/python cs/scripts/cli.py optimizar --json` (unos 2,5 min); `cli.py --json` regenera las salidas.
