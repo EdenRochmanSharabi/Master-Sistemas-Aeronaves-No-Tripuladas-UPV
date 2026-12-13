@@ -1,0 +1,178 @@
+url,clave,tipo,verificado,notas
+https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html,raf643d6c,article,si,Metadatos de Crossref y de la página del editor.
+https://amt.copernicus.org/articles/13/2833/2020/,r94b24500,article,si,Metadatos de Crossref y de la página del editor.
+https://amt.copernicus.org/articles/19/3667/2026/,r4a5e0a1a,article,si,Metadatos de Crossref y de la página del editor.
+https://ust-media.com/ust-magazine/UST058/62,rbc07d69c,article,parcial,Sin autor: el informe de feria no está firmado (revisado el texto completo de la página 62). Sin DOI.
+https://web.archive.org/web/20250806033950/https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-evtol-designs/approved-drones-eu-operations/pr-176-mm-670,r31475476,misc,si,Copia web.archive.org (2025-08-06) de la ficha oficial de EASA; se cita la obra original. Título 'PR-176 - MM-670'; 'DVR Drone Issuance Date 29 Aug 2024'.
+https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf,reaa996c4,techreport,si,"Portada: 'White Paper August 2022, Date 24. August 2022, Author Meteomatics, Version 4.0'."
+https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr,r9b758f33,article,si,Registro de repositorio del artículo AMT (DOI en la ficha); orden de autores del editor (CU Scholar los lista en otro orden). Metadatos de Crossref.
+https://csl.noaa.gov/groups/csl3/instruments/halo/,re57468d1,misc,parcial,Año: la página no muestra fecha.
+https://www.nsstc.uah.edu/mapnet/facilities/instruments/lidar.php,re52211f2,misc,parcial,Año: la página no muestra fecha.
+https://amof.ac.uk/?p=318,rf9e1418c,misc,parcial,Año: la página no muestra fecha.
+https://www.ku.ac.ae/?p=107262,r8a796b8e,misc,si,Fecha de publicación 2025-06-12 en los metadatos schema.org (datePublished) de la página.
+https://amt.copernicus.org/articles/5/1121/2012/amt-5-1121-2012.pdf,rbedda557,article,si,Metadatos de Crossref y primera página del PDF.
+https://radiometrics.com/wp-content/uploads/2021/10/loehnert_jamc09.pdf,r31ca2e37,article,si,PDF del artículo alojado por Radiometrics; DOI en el PDF; metadatos de Crossref.
+https://phanossci.com/p/sfas-flat-array-sodar/,r3ec853b3,misc,parcial,La URL devuelve 403 (Cloudflare); revisada la copia web.archive.org 20260210190037. Año: no consta (solo article:modified_time 2026-01-21).
+https://www.noaa.inl.gov/capabilities/radar/radar.htm,r86a02bf9,misc,parcial,La URL devuelve 403 (Cloudflare); revisada la copia web.archive.org 20250525190545. Año: no consta.
+https://www.fulcrum3d.com/wp-content/uploads/2020/03/Fulcrum3D-Sodar-Specification.pdf,rcb0d81e1,manual,parcial,Año: no consta en el PDF (solo metadatos de creación 2020 y ruta de subida 2020/03).
+https://armgov.svcs.arm.gov/publications/fact-sheets/docs/doe-sc-arm-20-015.pdf,r4d034a9c,techreport,si,"Pie del PDF: 'DOE/SC-ARM-20-015, Revised December 2025'."
+https://efmlab.nd.edu/research-infrastructure/vaisala-digicora-tethersonde-system-tt12,r56def22d,misc,parcial,Año: la página no muestra fecha (solo © 2026 del sitio).
+https://figtree.us.com/?p=15,ra275a370,misc,parcial,Año: la página no muestra fecha de publicación (solo pie '© Copyright 2022 FigTree Environmental').
+https://spaces.awi.de/download/attachments/183009332/RS41SGP_Datasheet.pdf?api=v2,rafdaa401,manual,si,Pie del PDF: 'Ref. B211444EN-D ©Vaisala 2016'.
+https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/IOM-116_TECO-2014/Session%201/O1_4_Survo_VaisalaRS41.pdf,rddd59812,inproceedings,si,"Autores del PDF; congreso, lugar y fechas (7-9 de julio de 2014) del programa TECO-2014 en old.wmo.int. Sin DOI."
+https://amt.copernicus.org/articles/12/1311/2019/amt-12-1311-2019.xml,r7a41bf25,article,si,XML JATS del artículo (autores y fecha en el XML); metadatos de Crossref.
+https://sparv.vertel.se/blog/blog-1/windsonds2-25,rde000fd9,misc,si,"La URL devuelve cuerpo vacío a clientes no navegador; la misma entrada se leyó en sparv.io/blog/blog-1/windsonds2-25 ('September 20, 2025 by Sparv Embedded AB, Benoit Dervieux')."
+https://shareok.org/items/e97a911a-b3ce-42ee-a43a-60f6e9eb7bfd,rfc7c1f99,phdthesis,si,Metadatos del registro SHAREOK (citation_*); tipo según la colección 'OU - Dissertations'.
+https://essd.copernicus.org/preprints/essd-2026-784/essd-2026-784.pdf,r4e5cba7f,article,si,Preprint (posted-content en Crossref): sin volumen ni páginas por ser preprint.
+https://amt.copernicus.org/preprints/amt-2019-453/amt-2019-453.pdf,r60e28785,article,si,Preprint (posted-content): sin volumen ni páginas por ser preprint. Crossref: is-preprint-of 10.5194/amt-13-3855-2020.
+https://acp.copernicus.org/articles/25/3425/2025/acp-25-3425-2025.html,r79de544f,article,si,Metadatos de Crossref y de la página del editor.
+https://www.mdpi.com/2504-446X/10/2/118,r45d62ab6,article,si,mdpi.com devuelve 403 a clientes automáticos; verificado en la copia web.archive.org 20260207081726 y en Crossref.
+https://voljournals.utk.edu/utk_gradthes/5612,rfcb638f3,mastersthesis,si,"voljournals.utk.edu bloquea con verificación anti-bot; metadatos de trace.tennessee.edu/utk_gradthes/5612 (Date Issued May 15, 2020; Master of Science, Aerospace Engineering)."
+https://www.colorado.edu/research/musas-cif/coptersonde-cs3,r05b06dd5,misc,parcial,Año: la página no muestra fecha (solo marca interna de edición 2025-09-30 en el JavaScript).
+https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf,r7b6ffed8,misc,si,"Autores y título del README; año y DOI del conjunto de datos en DataCite (M2HATS: CopterSonde WxUAS Profile Data. Version 1.0, publicationYear 2024). El README no trae fecha."
+https://www.meteomatics.com/en/meteodrones-technology/,r9716dab5,misc,parcial,Año: la página no muestra fecha propia (solo fechas de noticias enlazadas).
+https://meteomatics.com/en/meteobase,r5789893b,misc,parcial,Año: la página no muestra fecha.
+https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404,r1495d090,misc,si,Encabezado del texto consolidado en EUR-Lex.
+https://www.easa.europa.eu/en/document-library/agency-decisions/ed-decision-2025018r,r3590af3f,misc,si,Página de EASA: fecha '29 Sep 2025'.
+https://www.epsglobal.com/Media-Library/EPSGlobal/Products/files/ist/HYT271.pdf,ra10c6186,manual,parcial,Año: no consta en el PDF (solo metadatos de creación 2021).
+https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf,r77d512c0,manual,parcial,Año: no consta en el PDF (metadatos de creación y ruta de subida 2024/06).
+https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf,re69f5fe9,misc,parcial,Año: no consta en el PDF (metadatos de creación 2026-09 y ruta de subida 2026/10).
+https://essd.copernicus.org/articles/16/2525/2024/,r3947cb6f,article,si,Metadatos de Crossref y de la página del editor.
+https://repository.library.noaa.gov/view/noaa/76104/noaa_76104_DS1.pdf,r0a7dd71e,article,si,El PDF devuelve 403 a curl; registro noaa/76104 identificado con WebFetch de la ficha y con el buscador; metadatos de Crossref.
+https://www.osti.gov/servlets/purl/2572372,rcd9d6122,article,si,La portada BNL solo nombra a F. Lappin y G. de Boer; autores completos del artículo final según Crossref; DOI de la API de OSTI.
+https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf,rd2cd972d,article,si,Copia de web.archive.org; se cita la obra original. Metadatos de Crossref y del PDF.
+https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf,r8769d9e8,article,si,"preprint retirado por los autores (estado en la página de ESSD: ""this preprint has been withdrawn by the authors""). Preprint (posted-content): sin volumen ni páginas."
+https://amt.copernicus.org/articles/15/6789/2022/,r9bdf4cd8,article,si,Metadatos de Crossref y de la página del editor.
+https://www.intermetsystems.com/wp-content/uploads/2025/07/202021-10-iMet-XQ2-Data-Sheet.pdf,r93443259,misc,parcial,Año: no consta en el PDF (metadatos de creación y ruta de subida 2025/07).
+https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html,rbe59747a,article,si,Metadatos de Crossref y de la página del editor.
+https://amt.copernicus.org/articles/18/2103/2025/,rf2fd5339,article,si,Metadatos de Crossref y de la página del editor.
+https://amt.copernicus.org/articles/18/3035/2025/,rb6a2e6bb,article,si,Metadatos de Crossref y de la página del editor.
+https://www.licor.com/support/LI-550/topics/specifications.html,r9b397d9f,manual,parcial,Página de manual en línea sin fecha (solo © 2026 del sitio).
+https://www.unmannedsystemstechnology.com/wp-content/uploads/2018/08/TriSonica-Mini-Anemometer-Datasheet.pdf,rd0b93158,manual,parcial,El PDF no tiene título impreso (se usa el del nombre del fichero) ni año.
+https://www.uniquegroup.com/wp-content/uploads/2022/10/WindMaster-iss7-Datasheet.pdf,ref4d8c54,manual,si,Pie del PDF: 'Copyright © Gill Instruments 2022'; título PDF 'WindMaster iss7 Datasheet'.
+https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf,r43029aa0,article,si,Copia de web.archive.org; se cita la obra original. Metadatos de Crossref y del PDF.
+https://repositorio.aemet.es/bitstream/20.500.11765/11891/1/ATMOSRES-D-15-00371R2_final1.pdf,r4bf3e4b7,article,si,Manuscrito aceptado sin DOI impreso; DOI hallado por búsqueda de título en Crossref (título y autores coinciden con el PDF).
+https://web.archive.org/web/2023/https://downloads.hindawi.com/journals/jat/2020/9689604.pdf,re091c89f,article,si,Copia de web.archive.org; se cita la obra original. Metadatos de Crossref y del PDF.
+https://www.openstreetmap.org/way/29701959,rfb4b6897,misc,parcial,Objeto de base de datos sin fecha de publicación; versión 9 en la página.
+https://www.openstreetmap.org/way/1385318545,r99aebd93,misc,parcial,Objeto de base de datos sin fecha de publicación; versión 1 en la página.
+https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf,r5e7bebbb,manual,si,Cabecera del PDF: 'AIP AD 2-LEVC-1 ESPAÑA WEF 29-OCT-26'.
+https://aip.enaire.es/AIP/contenido_AIP/ENR/LE_ENR_2_1_en.pdf,re7aecd24,manual,si,Cabecera del PDF: 'AIP ENR 2.1-1 ESPAÑA WEF 01-OCT-26'.
+https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2,r68409b4a,misc,parcial,Capa de servicio ArcGIS REST sin fecha ni descripción (descripción del servicio: 'Mxd para mapa de drones web').
+https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/0,r101edcf9,misc,parcial,Capa de servicio ArcGIS REST sin fecha ni descripción (descripción del servicio: 'Mxd para mapa de drones web').
+https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/3,rd3a0073b,misc,parcial,Capa de servicio ArcGIS REST sin fecha ni descripción (descripción del servicio: 'Mxd para mapa de drones web').
+https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf,r7b29296f,article,si,Metadatos de Crossref y primera página del PDF.
+https://dialnet.unirioja.es/descarga/articulo/2159603.pdf,rc86c4ee5,article,si,"Metadatos de la ficha Dialnet 2159603 (Dialnet: 'Millán Muñoz, Millán'; el PDF firma 'Millán M. Millán'). Sin DOI."
+https://www.divulgameteo.es/fotos/meteoroteca/Modelo-Mediterr%C3%A1neo.pdf,r283e5f19,article,si,"La URL es una traducción al español sin datos de edición; se cita el original (J. Climate 2005), DOI hallado por título en Crossref."
+https://meetingorganizer.copernicus.org/FOGDEW2010/FOGDEW2010-38-1.pdf,r8d5d642a,inproceedings,parcial,Resumen de congreso sin DOI; el PDF solo da iniciales de los nombres de pila.
+https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf,r8a2e6326,article,si,Copia en repositorio AEMET; DOI en el PDF; metadatos de Crossref.
+https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt,re6cbcaed,misc,parcial,"Fichero de texto sin cabecera, título ni fecha."
+https://www.aec.es/wp-media/uploads/2016-DM-Redes-de-observacion-de-AEMET.-Variables-medidas-y-control-de-calidad-de-los-datos.pdf,rb297fbd1,misc,parcial,"Presentación sin autor personal ni fecha impresa; año 2016 tomado del nombre del fichero y de los metadatos PDF ('RedesObservacionAEMET_12052016', creado 2016-05-13)."
+https://www.aemet.es/es/idi/observacion/observacion_convencional,r3e514cfb,misc,parcial,Año: la página no muestra fecha.
+https://bulk.meteostat.net/v2/stations/lite.json.gz,rb635462e,misc,parcial,Fichero JSON comprimido sin título ni fecha; el título describe el recurso por su ruta.
+https://discomap.eea.europa.eu/map/fme/metadata/PanEuropean_metadata.csv,rc907743b,misc,parcial,Fichero CSV sin título ni fecha; el título describe el contenido (metadatos de puntos de muestreo de calidad del aire).
+https://enterprise.dji.com/dock-2/specs,r625d83ab,misc,parcial,Año: la página no muestra fecha.
+https://enterprise.dji.com/dock-3/specs,rfd6cc12b,misc,parcial,Año: la página no muestra fecha.
+https://enterprise-insights.dji.com/blog/dji-dock-4-battery-swapping-dock,rcbc9382d,misc,si,"Entrada fechada 'October 14, 2026', autor 'DJI Enterprise'."
+https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf,r07f0afcc,article,si,PDF del mismo artículo que la versión HTML; metadatos de Crossref y primera página del PDF.
+https://www.vaisala.com/sites/default/files/documents/RS-Comparison-White-Paper-B211317EN.pdf,r7fbfb63d,techreport,si,Pie del PDF: 'Ref. B211317EN-B ©Vaisala 2014'.
+https://licor.com/products/trisonica/LI-550-mini,r11b5f85b,misc,parcial,Año: la página no muestra fecha.
+https://fttechnologies.com/wind-sensors/lightweight,r688eea9a,misc,parcial,Año: la página no muestra fecha.
+https://uavionix.com/products/pingrx-pro/,rc480bf79,misc,parcial,"La URL devuelve 403 a clientes automáticos; revisada la copia web.archive.org 20250528022913 (article:modified_time 2023-09-25, no impreso)."
+https://amt.copernicus.org/articles/14/3795/2021/amt-14-3795-2021.pdf,r4f8fe222,article,si,Metadatos de Crossref y primera página del PDF.
+https://amt.copernicus.org/articles/15/5465/2022/amt-15-5465-2022.pdf,r96454f88,article,si,Metadatos de Crossref y primera página del PDF.
+https://amt.copernicus.org/articles/11/4291/2018/amt-11-4291-2018.pdf,r2855e8d4,article,si,Metadatos de Crossref y primera página del PDF.
+https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.pdf,r61983b32,article,si,PDF del mismo artículo que la versión HTML; metadatos de Crossref y primera página del PDF.
+https://www.cambridge.org/core/journals/flow/article/effects-of-rotor-separation-on-the-axial-descent-performance-of-dualrotor-configurations/BE7FE0D2E732E777CBD43F8E65CA0692,rd814d576,article,si,Número de artículo E7 en lugar de páginas; metadatos de Crossref y de la página del editor.
+https://docs.px4.io/main/en/advanced_config/parameter_reference.html,rb5aa3c98,manual,parcial,Documentación viva sin fecha ni versión numerada (rama main).
+https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.pdf,r7089f60f,article,si,PDF del mismo artículo que la versión HTML; metadatos de Crossref y primera página del PDF.
+https://www.osti.gov/biblio/1825058,r1de0ad3b,misc,si,"Ficha OSTI de un conjunto de datos: autor, fecha (2021-03-30) y DOI de la API de OSTI y DataCite."
+https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf,r7dcac97e,manual,parcial,"Hoja de producto de una página sin fecha ni autor impresos (el texto habla de Meteomatics; el nombre del fichero dice 2021, no se usa como año). La página de la sesión 60255 del congreso solo carga con JavaScript."
+https://essd.copernicus.org/articles/12/3357/2020/essd-12-3357-2020.pdf,rf4d65ddf,article,si,Metadatos de Crossref y primera página del PDF.
+https://artefacts-discovery.researcher.life/full_text/DA-2/c2/c28118b240bc386884ef723ac7f6e77b/full_text/7cb02abf4fba99dc197dcfbc11c220c4.pdf,r6344f372,article,si,Copia de terceros del artículo BAMS; DOI impreso en el PDF ('DOI: 10.1175/BAMS-D-24-0037.1'); metadatos de Crossref.
+https://enterprise.dji.com/dock-4/specs,r4bd12fb7,misc,parcial,Año: la página no muestra fecha.
+https://support.skydio.com/hc/article_attachments/50099725285275,r86d39c99,manual,si,"Título del PDF; historial de revisiones: revisión 4 del 15 de octubre de 2026; '© 2026 Skydio, Inc.'."
+https://www.skydio.com/dock/technical-specs,rcfd3356b,misc,parcial,Año: la página no muestra fecha (solo © 2026 del sitio).
+https://www.janes.com/defence-news/air-platforms/latest/aero-a2z-airobotics-partner-to-manufacture-autonomous-drone-in-a-box-solution,r2c76e42b,misc,si,Firma en la página: 'By Akshara Parakala | 28 July 2023'.
+https://dronelife.com/2024/03/05/american-robotics-optimus-system-redefining-commercial-drone-applications/,rf346ad1c,misc,si,Autor (meta author 'Miriam McNabb') y fecha (article:published_time 2024-03-06 UTC; ruta de la URL 2024/03/05) de la página.
+https://percepto.co/wp-content/uploads/2022/05/Percepto-Air-data-sheet.pdf,rf04c6565,manual,parcial,Año: no consta de forma explícita; el PDF solo lleva el código 'OP-3-01-4/2022' (metadatos de creación 2022-04).
+https://nhess.copernicus.org/articles/22/4011/2022/nhess-22-4011-2022.pdf,r98e21f60,article,si,Metadatos de Crossref y primera página del PDF.
+https://www.meteorologicaltechnologyinternational.com/news/meteorological-technology-world-expo/meteomatics-to-demonstrate-its-meteodrones-at-meteorological-technology-world-expo.html,r8f3f2bc9,misc,si,Autor (meta author 'Dan Symonds') y fecha (article:published_time 2023-05-24) de la página.
+http://publications.europa.eu/resource/celex/32012R0748,rebba41cd,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32012R0748).
+http://publications.europa.eu/resource/celex/32018R1139,r83fcab99,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32018R1139).
+http://publications.europa.eu/resource/celex/32019R0945,r1a57f9e2,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32019R0945).
+http://publications.europa.eu/resource/celex/32019R0947,rb0b9cade,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32019R0947).
+http://publications.europa.eu/resource/celex/32024R1107,r04f6f555,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32024R1107).
+http://publications.europa.eu/resource/celex/32024R1108,r746a607e,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32024R1108).
+http://publications.europa.eu/resource/celex/32024R1109,r4df1063a,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32024R1109).
+http://publications.europa.eu/resource/celex/32024R1110,r4dee252c,misc,si,La URL devuelve el RDF de la obra; título y DOUE del texto original en EUR-Lex (CELEX 32024R1110).
+http://jarus-rpas.org/wp-content/uploads/2023/05/jar_01_doc_jarus_certification_specification_for_lurs_-_30_oct_2013.pdf,r60f1db22,techreport,si,Portada: 'WG-3 Airworthiness ... (CS-LURS) Version 1.0 30-10-2013'.
+http://jarus-rpas.org/wp-content/uploads/2023/06/jar_05_doc_rlp_concept_upgraded.pdf,r54e5bfec,techreport,si,Características del documento: 'JAR_doc_13 ... Edition: V1.0 Edition Date: 01/05/2016'; estado 'Working Draft'.
+http://jarus-rpas.org/wp-content/uploads/2023/06/jar_07_doc_CS_LUAS.pdf,r90350443,techreport,si,Portada: 'JAR_DEL_WG3_D.04 Edition 0.3 Edition Date: November 2016 Status: Final'.
+http://jarus-rpas.org/wp-content/uploads/2023/06/jar_13_doc_CS_UAS.pdf,r9fe53a16,techreport,si,Portada: 'JARUS-DEL-WG3- CS-UAS-D.04 Edition Number: 1.0 Edition Date: 6. September 2019'.
+http://jarus-rpas.org/wp-content/uploads/2023/07/jar_04_doc_amc_rpas_1309_issue_2_2.pdf,reff8329c,techreport,si,Portada: 'AMC RPAS.1309 Issue 2 ... Issue 2 - November 2015'.
+http://jarus-rpas.org/wp-content/uploads/2024/03/CS-UAS-Annex-B-MSO-Issue-1.0.pdf,r66098c92,techreport,si,"Portada: 'JARUS WG-AW CS-UAS, Annex B for MSO Edition Number: 1.0 Edition Date: 13 March 2024 Status: RELEASE'."
+http://jarus-rpas.org/wp-content/uploads/2024/06/SORA-v2.5-Main-Body-Release-JAR_doc_25.pdf,r7e1f7d04,techreport,si,Portada: 'JAR-DEL-SRM-SORA-MB-2.5 Edition Number 2.5 Edition Date 13.05.2024 Status Release'.
+https://aeronautics.netrise.co.il/wp-content/uploads/2023/01/Orbiter3.pdf,rdbb8fb9d,misc,parcial,Ficha de 2 páginas sin fecha ni nombre de fabricante en el texto (alojada en aeronautics.netrise.co.il); revisado el PDF completo y sus metadatos (creado 2023-02-14).
+https://amt.copernicus.org/articles/8/1627/2015/amt-8-1627-2015.pdf,rbaae7d7b,article,si,Metadatos de Crossref y primera página del PDF.
+https://armgov.svcs.arm.gov/publications/fact-sheets/docs/doe-sc-arm-25-026.pdf,ra7a56d45,techreport,si,Pie del PDF: 'DOE/SC-ARM-25-026 December 2025'.
+https://asr.science.energy.gov/meetings/stm/2018/presentations/625.pdf,rc09901d7,misc,si,"Portada: 'ArcticShark - Update BEAT SCHMID Manager, ARM Aerial Facility ARM/ASR Meeting March 19, 2018'."
+https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/electric-aircraft/,ref4a5566,incollection,si,Autor y fecha de los metadatos citation_* de la página (citation_publication_date 2023-01-01; Crossref da 2022 para el libro). Sin DOI de capítulo: la página no lo muestra y Crossref (prefijo 10.15394) no devuelve este capítulo.
+https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/flight-range-endurance/,r1bcd172e,incollection,si,"Autor y fecha de los metadatos citation_* de la página (citation_publication_date 2023-01-01; Crossref da 2022 para el libro). DOI de la página, confirmado en Crossref."
+https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/helicopters/,r7a120391,incollection,si,"Autor y fecha de los metadatos citation_* de la página (citation_publication_date 2023-01-01; Crossref da 2022 para el libro). Sin DOI: la página muestra 10.15394/eaglepub.2022.1066.9, pero en Crossref ese DOI es el capítulo 'Fluid Statics & the Hydrostatic Equation'."
+https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/maneuvers-gusts/,r227f915e,incollection,si,"Autor y fecha de los metadatos citation_* de la página (citation_publication_date 2023-01-01; Crossref da 2022 para el libro). DOI de la página, confirmado en Crossref (título allí 'Maneuvers & Gusts')."
+https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/maximum-lift-stalling-spinning/,r8c84eb1c,incollection,si,"Autor y fecha de los metadatos citation_* de la página (citation_publication_date 2023-01-01; Crossref da 2022 para el libro). DOI de la página, confirmado en Crossref."
+https://elbitsystems.com/sites/default/files/2025-02/skylark-3-hybrid.pdf,r88af36e1,manual,si,Pie del PDF: '© 2016'. Ojo: el PDF se creó en 2020 y se modificó en 2021; se cita el año impreso.
+https://elib.dlr.de/78726/1/MP-AVT-209-09.pdf,r4abe1fae,inproceedings,si,"Ficha elib DLR 78726: 'Hepperle, Martin (2012) Electric Flight - Potential and Limitations. Energy Efficient Technologies and Concepts of Operation, 2012-10-22 - 2012-10-24, Lisbon, Portugal'. Sin DOI."
+https://en.wikipedia.org/wiki/PC-Aero_Elektra_One,r64f3c3a4,misc,si,Año de la última revisión de la página (dateModified 2025-11-08 en schema.org).
+https://insitu.com/wp-content/uploads/2025/04/ScanEagle_ProductCard_DU040825.pdf,r9ee9fcef,manual,si,Pie del PDF: 'Copyright © 2024 Insitu. All rights reserved. DU040825'.
+https://ir.amprius.com/news-events/press-releases/detail/174/amprius-introduces-sicore500-high-energy-density-cells-for-unmanned-aviation,ra069ec13,misc,si,Fecha de publicación 2026-09-02 (meta published_time) de la página.
+https://journals.ametsoc.org/view/journals/atot/39/3/JTECH-D-21-0126.1.xml,r1a4eb0c3,article,si,Metadatos de Crossref y de la página del editor.
+https://mdpi-res.com/d_attachment/atmosphere/atmosphere-13-00035/article_deploy/atmosphere-13-00035.pdf,r1fdc6bf9,article,si,"Metadatos de Crossref y primera página del PDF ('Atmosphere 2022, 13, 35'; Crossref fecha la publicación en línea el 2021-12-27)."
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6566615/,rcec9a3ef,article,si,Copia en PubMed Central; se cita la obra original. Metadatos de Crossref y de la página.
+https://store.astm.org/f3116_f3116m-24.html,r8dbb5fad,misc,si,"Norma de pago: designación 'ASTM F3116/F3116M-24', comité F44, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3178-16.html,rc4714fc3,misc,si,"Norma de pago: designación 'ASTM F3178-16', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3201-24.html,r7f8806a4,misc,si,"Norma de pago: designación 'ASTM F3201-24', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3264-24.html,r58860cd1,misc,si,"Norma de pago: designación 'ASTM F3264-24', comité F44, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3298-19.html,rdce16181,misc,si,"Norma de pago: designación 'ASTM F3298-19', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3322-22.html,r2402232b,misc,si,"Norma de pago: designación 'ASTM F3322-22', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3442_f3442m-23.html,r5558c9f9,misc,si,"Norma de pago: designación 'ASTM F3442/F3442M-23', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://store.astm.org/f3478-20.html,r3347915f,misc,si,"Norma de pago: designación 'ASTM F3478-20', comité F38, 'Active Standard' y DOI de la página pública del store; año = sufijo de la designación."
+https://www.avweb.com/features/pipistrel-velis-electro-certified-electric/,red278c69,misc,parcial,"Sin autor: la firma solo muestra el usuario 'paulb' (revisada la página y su schema.org). Fecha 'Monday, May 15, 2023'."
+https://www.easa.europa.eu/en/certification-specifications/cs-lsa-light-sport-aeroplanes,rf1bf8a64,misc,parcial,"Página índice sin fecha propia (lectura mediante descarga web; desafío JS de EASA). Lista, según resumen no literal: 'CS-LSA Amendment 1' 30/07/2013 (Annex to ED Decision 2013/015/R) e 'Initial issue' 27/06/2011."
+https://www.easa.europa.eu/en/certification-specifications/cs-vlr-very-light-rotorcraft,r33a5c784,misc,parcial,"Página índice sin fecha propia (lectura mediante descarga web). Lista, según resumen no literal: 'CS-VLR Amendment 3' 17/12/2018 (Annex to ED Decision 2018/015/R) y enmiendas anteriores."
+https://www.easa.europa.eu/en/certification-specifications/light-unmanned-aircraft-systems,r1a4f9893,misc,parcial,"Página índice sin fecha propia ('Light Unmanned Aircraft Systems | EASA'); lista de 22 documentos (SC Light UAS 22 Dec 2021 a 31 Mar 2026, según resumen no literal)."
+https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-22-sailplanes-and-powered-sailplanes,ra70b36c6,misc,parcial,"Página índice sin fecha propia (lectura mediante descarga web). Lista, según resumen no literal: 'CS-22 Amendment 3' 17/09/2021 y enmiendas anteriores."
+https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-initial-airworthiness-and-environmental,rc5fffbe6,misc,si,Título literal de la página: '... (Regulation (EU) No 748/2012) - Revision from November 2025'; fecha de publicación 28/11/2025 (resumen de la lectura).
+https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-unmanned-aircraft-systems-regulations-eu,rba84d8d7,misc,si,Título literal de la página: 'Easy Access Rules for Unmanned Aircraft Systems - Revision from June 2026'; fecha de publicación 30/06/2026 (resumen de la lectura).
+https://www.easa.europa.eu/en/downloads/126318/en,rc4fa034d,manual,si,Portada del PDF (pdftotext): 'Guidelines on Design verification for UAS operated in the ‘specific’ category Issue 3 26 09 2023'.
+https://www.easa.europa.eu/en/downloads/134365/en,r0edd0d06,manual,si,Portada del PDF: 'Doc. No.: SC Light-UAS High Risk 01 Issue: 01 Date: 22 December 2021 ... Final'.
+https://www.easa.europa.eu/en/downloads/137635/en,r89011830,manual,si,Portada del PDF: 'Easy Access Rules for Small Rotorcraft (CS-27) (Amendment 10) ... Published February 2023'.
+https://www.easa.europa.eu/en/downloads/140564/en,r2f3f617e,manual,si,Portada del PDF: 'Easy Access Rules for small category VCA (SC-VTOL + MOC) (Revision 0) ... Published October 2024'.
+https://www.easa.europa.eu/en/downloads/142242/en,r0c8c5e38,manual,si,Portada del PDF: 'Doc. No: MOC-4 SC-VTOL Issue: 2 Date: 11 July 2025'.
+https://www.easa.europa.eu/en/downloads/143486/en,r705e0bb7,manual,si,Portada del PDF: 'CS-23 Amendment 6 / AMC & GM to CS-23 Issue 5 13 April 2026 ... Annex to ED Decision 2026/003/R'.
+https://www.easa.europa.eu/en/downloads/1687/en,r6850b63e,manual,si,Portada del PDF: 'ED Decision 2003/18/RM Final 14/11/2003 ... DECISION NO. 2003/18/RM ... of 14 November 2003'.
+https://www.easa.europa.eu/pl/downloads/20704/en,r08839923,manual,si,Portada del PDF: 'TCDS No.: EASA.A.573 Virus SW 121 Date: 19 November 2025 Issue: 13'.
+https://www.easa.europa.eu/sites/default/files/dfu/CS-23%20Amendment%204.pdf,r78f67b98,manual,si,Portada del PDF: 'Annex to ED Decision 2015/018/R ... CS-23 Amendment 4 15 July 2015'.
+https://www.easa.europa.eu/sites/default/files/dfu/final_moc_light-uas_2510-01_sail_v_and_vi.pdf,rd7375401,manual,si,Portada del PDF: 'Doc. No.: MOC Light-UAS High Risk.2510-01 ... Issue: 01 Date: 11 February 2025 ... Final'.
+https://www.easa.europa.eu/sites/default/files/dfu/special_condition_sc_light-uas_medium_risk_01.pdf,r3cd78c16,manual,si,Portada del PDF: 'Doc. No.: SC Light-UAS Medium Risk 01 Issue: 01 Date: 17 December 2020 ... Final'.
+https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-14?part=21&section=21.17,r37cef723,misc,si,Texto '§ 21.17 Designation of applicable regulations.'; fecha de vigencia de la API de versiones del eCFR (title 14 'up_to_date_as_of' 2026-12-10).
+https://www.edrmagazine.eu/elbit-systems-the-skylark-3-goes-hybrid-and-more-than-trebles-its-endurance,r4e05b08d,misc,si,La URL falla por certificado TLS autofirmado; revisada la copia web.archive.org 20260810041352. Autor (meta author) y fecha (article:published_time 2022-02-15).
+https://www.electronicdesign.com/markets/automotive/article/21199617/solar-powered-pseudo-satellite-aircraft-logs-first-flight-of-26-days,r37cd9acd,misc,si,Autor (meta author 'Bill Schweber') y fecha (date-pub 2019-01-11) de la página.
+https://www.eurocae.net/new-publication-ed-271a-masps-for-detect-and-avoid-traffic-for-remotely-piloted-aircraft-systems-in-airspace-classes-a-g-under-ifr/,r394c07e7,misc,si,Autor (meta author 'Amanda Moumen') y fecha (article:published_time 2024-11-25) de la página. Norma de pago: se cita el anuncio público.
+https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf,r3ef3807f,techreport,si,Cabecera: 'AC No: 20-115D ... Date: 07/21/2017'.
+https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-152A.pdf,rb45653eb,techreport,si,Cabecera: 'Date: 10/7/22 AC No: 20-152A'.
+https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-184.pdf,rdff132b5,techreport,si,Cabecera: 'Date: 10/15/15 ... AC No: 20-184'.
+https://www.faa.gov/sites/faa.gov/files/2022-08/TSO_C213a_Draft_Public_Comment.pdf,rc1b1e4d8,techreport,parcial,"Borrador para comentario público: la fecha efectiva figura en blanco ('Effective Date: {mm/dd/yy}'); sin año impreso (metadatos del PDF 2022-08-18, ruta 2022-08)."
+https://www.govinfo.gov/content/pkg/FR-2020-09-18/pdf/2020-17882.pdf,rdae6cd70,article,si,"Cabecera: 'Federal Register Vol. 85, No. 182 Friday, September 18, 2020 ... [Docket No. FAA-2019-1038] ... ACTION: Notice of policy'; páginas 58251 a 58255."
+https://www.govinfo.gov/content/pkg/FR-2022-03-17/pdf/2022-05608.pdf,rcab6b8ec,article,si,"Cabecera: 'Federal Register / Vol. 87, No. 52 / Thursday, March 17, 2022'; [Docket No. FAA-2020-1087]; el documento ocupa las páginas 15055 a 15067 (normativa_cs.csv dice 15056)."
+https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf,r717fb5c8,manual,si,Portada: 'Battery Guidance Document ... Revised for the 2026 Regulations'; pie '01/01/2026'.
+https://www.pipistrel-aircraft.com/products/velis-electro/,r2eb86712,misc,si,Fecha de publicación 2023-03-07 en los metadatos schema.org (datePublished) de la página.
+https://www.prnewswire.com/news-releases/li-s-energy-finalises-new-high-power-cells-for-fast-drones-robotics-and-communications-302933718.html,r3d9b60c1,misc,si,Autor (meta author 'Li-S Energy Limited') y fecha (datePublished 2026-11-09) de la página.
+https://www.rtca.org/wp-content/uploads/2026/03/SC-228-TOR-Rev-24_Approved-2026-03-10.pdf,r07ebf870,techreport,si,"Portada: 'RTCA Paper No. 053-26/PMC-2816 March 10, 2026 TERMS OF REFERENCE RTCA Special Committee 228'. DO-365C es de pago: se cita el mandato público del SC-228."
+https://www.tekever.com/wp-content/uploads/2026/03/TEKEVER_AR3EVO_AR3_Defence_2025_digital.pdf,r9293f0ef,misc,parcial,Año: el folleto no imprime fecha (solo el título de metadatos 'TEKEVER_brochures_digital_2025' y creación 2025-09-06).
+https://www.textronsystems.com/sites/default/files/_documents/Aerosonde_Datasheet_Textron%20Systems.pdf,r2e6816fe,manual,si,Pie: '© 2023 Textron Systems Corporation'; 'NAVAIR Public Release 2022-177'.
+https://www.textronsystems.com/sites/default/files/_documents/TS_Aerosonde%20UAS%20Family%20of%20Products_Brochure_Air_WEB_V1.pdf,r4a8139a6,manual,si,Pie: '© 2026 Textron Systems Corporation'.
+https://www.timeshighereducation.com/research/tsinghua-shenzhen-international-graduate-school/tsinghua-sigs-team-develops-high-energy-lithium-sulfur-battery-help-drones-fly-farther,rcb0859ec,misc,parcial,Sin autor: contenido patrocinado sin firma (revisados la página y sus meta). Fecha '25 Nov 2026' (article:published_time).
+https://www.unmannedsystemstechnology.com/wp-content/uploads/2014/11/Penguin-BE-Datasheet.pdf,rf718fef8,manual,parcial,"Año: la ficha no imprime fecha ('Datasheet v 1.1'; metadatos 2021-03-22, ruta 2014/11)."
+https://www.fzt.haw-hamburg.de/pers/Scholz/Aero/AERO_TN_TailSizing_13-04-15.pdf,r46fd347e,techreport,si,"Portada del PDF: 'Empennage Statistics and Sizing Methods for Dorsal Fins / Priyanka Barua, Tahir Sousa, Dieter Scholz / 2013-04-15 / Technical Note AERO_TN_TailSizing_13-04-15'. Sin DOI."
+https://ocw.tudelft.nl/wp-content/uploads/AE1101-Aero-6.pdf,r01b5f93e,misc,parcial,"Año: las diapositivas no imprimen fecha (metadatos del PDF 2012-12-22; no se halló la página del curso que enlaza el archivo en ocw.tudelft.nl). Portada: 'Introduction to Aerospace Engineering, Lecture slides, Aerodynamics 11&12, Prof. H. Bijl, ir. N. Timmer'; nombres de pila solo con inicial."
