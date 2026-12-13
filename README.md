@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-13 · [xlsx2csv.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/xlsx2csv.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [tab_virajes.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_virajes.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_vert_num.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_num.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_vert_def.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_def.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_sid.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_sid.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_rnp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_rnp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_llegada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_llegada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_frustrada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_frustrada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_enr_sinviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_sinviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_consumo.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_consumo.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_comprobacion.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_comprobacion.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [nums.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/nums.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [gen_tablas.py](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/gen_tablas.py>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-13 · [state.md](<Configuration of Unmanned Aircraft Systems (UAS)/state.md>) · Configuration of Unmanned Aircraft Systems (UAS)
+- 2026-12-13 · [test_optimizacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_optimizacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [valores.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/valores.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [opt_zdt.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_zdt.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [opt_formulacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_formulacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [opt_comparacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_comparacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [resultado.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/resultado.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
+- 2026-12-13 · [optimizacion_tex.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/optimizacion_tex.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
+- 2026-12-13 · [optimizacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/optimizacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [nsga2.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/nsga2.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [frente.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/frente.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [estudio.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estudio.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [estructura.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estructura.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [estabilidad.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estabilidad.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
+- 2026-12-13 · [aerodinamica.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/aerodinamica.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
 
 ## Asignaturas
 
