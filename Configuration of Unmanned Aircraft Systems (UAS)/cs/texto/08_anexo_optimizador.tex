@@ -1,0 +1,224 @@
+\section{Apéndice C. Optimización evolutiva del diseño}
+\label{sec:anexo_optimizador}
+
+Este apéndice documenta la optimización resumida en la sección~\ref{sec:diseno_optimizacion}: la formulación, los modelos de cada disciplina con sus ecuaciones, el algoritmo, su validación, los resultados completos, la forma de reproducirlos y los límites del estudio. Sigue el mismo orden del proceso de diseño conceptual de Raymer, que pone la optimización al final del bucle de dimensionado y análisis \citep[cap.~2, p.~19, fig.~2.4]{rc4adbe7a}, y los temas del curso de diseño de aeronaves del máster: polar por componentes, punto de diseño, estabilidad y centrado y diagrama de maniobra. Cada coeficiente del modelo está en un archivo de parámetros con su valor, su etiqueta y su fuente, y el código lo lee por nombre; ninguna cifra está escrita dentro del código.
+
+\subsection{Formulación}
+\label{sec:anexo_formulacion}
+
+Las variables de decisión son ocho: carga alar $W/S$, alargamiento $A$, estrechamiento $\lambda$, espesor relativo $t/c$, velocidad de medida $V$, coeficientes de volumen de cola $c_{HT}$ y $c_{VT}$ y brazo de cola entre longitud de referencia $l_t/L$. El algoritmo trabaja con cada variable normalizada entre sus cotas,
+\begin{equation}
+x_i = x_{i,\min} + \xi_i\,(x_{i,\max} - x_{i,\min}), \qquad \xi_i \in [0, 1],
+\label{eq:anx_normalizacion}
+\end{equation}
+con las cotas de la \cref{tab:opt_formulacion}. La carga alar, el alargamiento, el estrechamiento y el espesor son las variables de los estudios de compromiso habituales de Raymer \citep[cap.~19, p.~724, tabla~19.1]{rc4adbe7a}. Sus cotas salen de los análogos y de los intervalos típicos: la carga alar, del Penguin BE \citep{rf718fef8} y de la tabla de cargas alares históricas \citep[cap.~5, p.~124, tabla~5.5]{rc4adbe7a}; el estrechamiento, de la distribución de sustentación \citep[cap.~4, p.~84, fig.~4.23 y 4.24]{rc4adbe7a}; los coeficientes de volumen, de la tabla de valores típicos \citep[cap.~6, p.~160, tabla~6.4]{rc4adbe7a} y del estudio de colas de Barua, Sousa y Scholz \citep{r46fd347e}; y la velocidad de medida, de los análogos de medida atmosférica \citep{rbaae7d7b,r1a4eb0c3}.
+
+Los dos objetivos se minimizan:
+\begin{equation}
+f_1 = E_{\mathit{nec}}, \qquad f_2 = \Delta n(V_C),
+\label{eq:anx_objetivos}
+\end{equation}
+donde $E_{\mathit{nec}}$ es la energía de la misión tipo con la reserva y $\Delta n(V_C)$ el incremento del factor de carga por ráfaga a la velocidad de crucero de diseño operativa (ec.~(\ref{eq:rafaga}) del medio aceptable de cumplimiento, AMC, \emph{acceptable means of compliance}, de ráfagas). Están en conflicto a través de la carga alar: un ala grande y poco cargada vuela con menos potencia y responde más a la ráfaga.
+
+Cada restricción se escribe normalizada como $g_j \ge 0$:
+\begin{align}
+g_1 &= 1 - \frac{V_{S,\mathit{flap}}(h_{\mathit{techo}})}{V_{S,\mathit{obj}}}, &
+g_2 &= \frac{M_E - M_{E,\min}}{100}, \notag\\
+g_3 &= \frac{V}{1{,}3\,V_{S}(h_{\mathit{techo}})} - 1, &
+g_{4,5} &= \frac{\mathit{SM}_{\min} - 5}{100},\ \frac{20 - \mathit{SM}_{\max}}{100}, \notag\\
+g_{6,7} &= \frac{x_{\mathit{cart}} - x_{\mathit{ini}}}{L_g},\ \frac{x_{\mathit{fin}} - x_{\mathit{cart}}}{L_g}, &
+g_8 &= 1 - \frac{b}{b_{\max}}, \label{eq:anx_restricciones}\\
+g_9 &= \frac{h_m - 20}{100}\,\frac{m_e}{m_0}, &
+g_{10} &= 1 - \frac{M_{\mathit{raíz}}}{M_{\mathit{adm}}}, \notag
+\end{align}
+con $V_{S,\mathit{obj}}$ = \vVelocidadPerdidaObjetivo\etiqE\,m/s; $M_E$ el margen de energía en porcentaje; $\mathit{SM}$ el margen estático en porcentaje de la cuerda media aerodinámica en las cuatro esquinas de carga; $x_{\mathit{cart}}$ la posición del cartucho de batería y $x_{\mathit{ini}}$, $x_{\mathit{fin}}$ y $L_g$ el principio y el final de su bodega y la longitud de la góndola; $h_m$ la holgura de masa en porcentaje de la masa en vacío $m_e$; y $M$ el momento flector último en la raíz y el admisible. Cada una protege un requisito de CS-BRISA: $g_1$, BRISA.2110; $g_2$, BRISA.2431; $g_3$, BRISA.2150 y BRISA.2180; $g_4$ y $g_5$, BRISA.2145 y BRISA.2100; $g_6$ y $g_7$, BRISA.2445; $g_8$, BRISA.2850; $g_9$, BRISA.2100; y $g_{10}$, BRISA.2235. La violación total de un diseño es $\sum_j \max(0, -g_j)$.
+
+La fracción de batería no es variable. Para cada candidato se busca la masa de batería $m_b$ justa para el margen mínimo, con la misión volada a la masa real $m = m_e + m_b + m_{\mathit{carga}}$:
+\begin{equation}
+m_b = \frac{E_{\mathit{nec}}(m_e + m_b + m_{\mathit{carga}})}{(1 - M_{E,\min}/100)\,E_{sb}\,p_d},
+\label{eq:anx_bateria}
+\end{equation}
+con $E_{sb}$ = \vEnergiaEspecifica\etiqE\,Wh/kg y $p_d$ la profundidad de descarga de \vProfundidadDescarga\etiqC\,\%. La ecuación se resuelve por el método de la secante en pocas iteraciones. Es la ecuación de dimensionado eléctrico de Raymer con la masa al despegue fija \citep[cap.~20, p.~760, ec.~(20.11)]{rc4adbe7a}: lo que en Raymer es la masa resultante, aquí es la holgura hasta la MTOM, que $g_9$ exige que cubra el crecimiento de masa en desarrollo \citep[cap.~15, p.~582, fig.~15.4]{rc4adbe7a}.
+
+\subsection{Modelos}
+\label{sec:anexo_modelos}
+
+\subsubsection*{Aerodinámico}
+
+La resistencia parásita se suma por componentes (ala, cola en V, góndola, botalones y tren) con la ec.~(\ref{eq:dis_cd0}) \citep[cap.~12, p.~417, ec.~(12.24)]{rc4adbe7a}. Para cada componente de longitud característica $\ell$, que es la cuerda media aerodinámica en las superficies y la longitud en los cuerpos,
+\begin{align}
+R &= \frac{\rho\,V\,\ell}{\mu}, \qquad R_{\mathit{corte}} = 38{,}21\,(\ell/k)^{1{,}053}, \qquad R_{\mathit{ef}} = \min(R, R_{\mathit{corte}}), \label{eq:anx_reynolds}\\
+C_f &= f_{\mathit{lam}}\,\frac{1{,}328}{\sqrt{R_{\mathit{ef}}}} + (1 - f_{\mathit{lam}})\,\frac{0{,}455}{(\log_{10} R_{\mathit{ef}})^{2{,}58}}, \label{eq:anx_friccion}
+\end{align}
+con el número de Reynolds \citep[cap.~12, p.~418, ec.~(12.25)]{rc4adbe7a}, el corte por rugosidad con $k$ del compuesto moldeado liso \citep[cap.~12, p.~421, ec.~(12.28) y tabla~12.5]{rc4adbe7a}, la fricción laminar de placa plana \citep[cap.~12, p.~420, ec.~(12.26)]{rc4adbe7a} y la fracción laminar $f_{\mathit{lam}}$ de 50\,\% en superficies y 25\,\% en cuerpos, multiplicada por 0,85\etiqE{} en los botalones y la cola, que están en la estela de la hélice \citep[cap.~12, p.~419, tabla~12.4]{rc4adbe7a}. La fricción turbulenta es la de Prandtl y Schlichting sin corrección de compresibilidad\etiqE: sustituye a la ec.~(12.27) de Raymer \citep[cap.~12, p.~420, ec.~(12.27)]{rc4adbe7a}, que no es legible en la copia consultada, hasta cotejarla en el libro impreso; la curva de la fig.~12.22 \citep[cap.~12, p.~421, fig.~12.22]{rc4adbe7a} sirve de comprobación de orden de magnitud.
+
+Los factores de forma son
+\begin{align}
+\mathit{FF}_{\mathit{sup}} &= \left[1 + \frac{0{,}6}{(x/c)_m}\,\frac{t}{c} + 100\left(\frac{t}{c}\right)^4\right]\min\!\left[1;\ 1{,}34\,M^{0{,}18}(\cos\Lambda_m)^{0{,}28}\right], \label{eq:anx_ff_superficie}\\
+\mathit{FF}_{\mathit{cuerpo}} &= 0{,}9 + \frac{5}{f^{1{,}5}} + \frac{f}{400}, \qquad f = \frac{\ell}{d}, \label{eq:anx_ff_cuerpo}
+\end{align}
+\citep[cap.~12, p.~422, ec.~(12.30) y (12.31)]{rc4adbe7a}, \citep[cap.~12, p.~423, ec.~(12.33)]{rc4adbe7a}, con $(x/c)_m$ = 0,3\etiqE. A Mach 0,07 el término de compresibilidad de la ec.~(12.30) vale menos que 1 y rebajaría el factor por debajo de su valor incompresible; se limita a 1\etiqE, que es lo conservador. Las colas con timón de charnela aumentan en un 10\,\% el incremento del factor, y el cierre de la góndola ante una hélice propulsora en marcha lo reduce a la mitad \citep[cap.~12, p.~423]{rc4adbe7a}. Las áreas mojadas de las superficies son
+\begin{equation}
+S_{\mathit{wet}} = S_{\mathit{exp}}\,(1{,}977 + 0{,}52\,t/c)
+\label{eq:anx_mojada}
+\end{equation}
+\citep[cap.~7, p.~204, ec.~(7.12)]{rc4adbe7a}; la de la góndola se integra por troncos de cono sobre su contorno, y la de los botalones es la de dos cilindros. Los factores de interferencia son 1,0 para ala alta, góndola y botalones y 1,03 para la cola en V \citep[cap.~12, p.~425]{rc4adbe7a}. El tren carenado aporta la resistencia por área frontal de ruedas con carenado, 0,13, y de patas carenadas, 0,05 \citep[cap.~12, p.~429, tabla~12.6]{rc4adbe7a}, y las fugas y protuberancias un 7,5\,\%\etiqE{} \citep[cap.~12, p.~431, tabla~12.8]{rc4adbe7a}. La suma se multiplica por el factor de calibración $k_{CD}$ = \vOptFactorResistenciaElegido\etiqD, que se describe más abajo.
+
+El factor de Oswald es el de Nita y Scholz \citep{r5469a710}:
+\begin{align}
+e &= e_{\mathit{teo}}\,k_{e,F}\,k_{e,D0}\,k_{e,M}, \qquad e_{\mathit{teo}} = \frac{1}{1 + f(\lambda - \Delta\lambda)\,A}, \notag\\
+f(\lambda) &= 0{,}0524\,\lambda^4 - 0{,}15\,\lambda^3 + 0{,}1659\,\lambda^2 - 0{,}0706\,\lambda + 0{,}0119, \label{eq:anx_oswald}\\
+\Delta\lambda &= -0{,}357 + 0{,}45\,e^{0{,}0375\,\varphi_{25}}, \qquad k_{e,F} = 1 - 2\left(\frac{d_F}{b}\right)^2, \qquad k_{e,D0} = 0{,}804, \qquad k_{e,M} = 1, \notag
+\end{align}
+con la flecha $\varphi_{25}$ en grados, $d_F$ el diámetro de la góndola y $k_{e,D0}$ el de aviación general. Raymer da su propia fórmula para el ala recta y advierte que no vale para alargamientos de velero \citep[cap.~12, p.~444, ec.~(12.48)]{rc4adbe7a}, y propone un método alternativo por succión de borde de ataque \citep[cap.~12, p.~447, ec.~(12.57)]{rc4adbe7a}. La polar y la finura son
+\begin{equation}
+C_D = C_{D0} + K\,C_L^2, \quad K = \frac{1}{\pi A e}, \quad C_L = \frac{2\,W}{\rho\,V^2\,S}, \quad \left(\frac{L}{D}\right)_{\max} = \frac{1}{2\sqrt{C_{D0}\,K}}
+\label{eq:anx_polar}
+\end{equation}
+\citep[cap.~12, p.~396, ec.~(12.4)]{rc4adbe7a}, \citep[cap.~12, p.~444, ec.~(12.47)]{rc4adbe7a}, \citep[cap.~17, p.~640, ec.~(17.13) a (17.15)]{rc4adbe7a}. La pendiente de sustentación del ala es
+\begin{equation}
+C_{L\alpha} = \frac{2\pi A}{2 + \sqrt{4 + \dfrac{A^2\beta^2}{\eta^2}\left(1 + \dfrac{\tan^2\Lambda_{\max t}}{\beta^2}\right)}}\,\frac{S_{\mathit{exp}}}{S_{\mathit{ref}}}\,F, \qquad F = 1{,}07\left(1 + \frac{d}{b}\right)^2
+\label{eq:anx_pendiente}
+\end{equation}
+con $\beta^2 = 1 - M^2$, $\eta$ = 0,95 y el producto $(S_{\mathit{exp}}/S_{\mathit{ref}})F$ limitado a 0,98 \citep[cap.~12, p.~399-400, ec.~(12.6) a (12.9)]{rc4adbe7a}; la de la cola usa la misma expresión con su alargamiento. El coeficiente máximo con flaps es
+\begin{equation}
+C_{L,\max,\mathit{flap}} = C_{L,\max} + 0{,}9\,\Delta c_{l,\max}\,\frac{S_{\mathit{flap}}}{S}\cos\Lambda_{HL}, \qquad \Delta c_{l,\max} = 0{,}9
+\label{eq:anx_flap}
+\end{equation}
+\citep[cap.~12, p.~415, ec.~(12.21) y tabla~12.2]{rc4adbe7a}, con $S_{\mathit{flap}}$ el área de ala desde el costado de la góndola hasta el final del flap \citep[cap.~12, p.~416, fig.~12.21]{rc4adbe7a}, y las velocidades de pérdida salen de la ec.~(\ref{eq:dis_perdida}) \citep[cap.~5, p.~126, ec.~(5.6)]{rc4adbe7a}.
+
+\subsubsection*{De masas}
+
+Las masas de los grupos estructurales salen de las ecuaciones de aviación general de Raymer, en libras, pies cuadrados y libras por pie cuadrado, y se convierten a kilogramos:
+\begin{align}
+W_{\mathit{ala}} &= 0{,}036\,S_w^{0{,}758}\,W_{fw}^{0{,}0035}\left(\frac{A}{\cos^2\Lambda}\right)^{0{,}6} q^{0{,}006}\,\lambda^{0{,}04}\left(\frac{100\,t/c}{\cos\Lambda}\right)^{-0{,}3}(N_z W_{dg})^{0{,}49}, \label{eq:anx_ala}\\
+W_{HT} &= 0{,}016\,(N_z W_{dg})^{0{,}414}\,q^{0{,}168}\,S_{HT}^{0{,}896}\left(\frac{100\,t/c}{\cos\Lambda}\right)^{-0{,}12}\left(\frac{A}{\cos^2\Lambda_{HT}}\right)^{0{,}043}\lambda_h^{-0{,}02}, \label{eq:anx_ht}\\
+W_{VT} &= 0{,}073\left(1 + 0{,}2\,\frac{H_t}{H_v}\right)(N_z W_{dg})^{0{,}376}\,q^{0{,}122}\,S_{VT}^{0{,}873}\left(\frac{100\,t/c}{\cos\Lambda_{VT}}\right)^{-0{,}49}\left(\frac{A}{\cos^2\Lambda_{VT}}\right)^{0{,}357}\lambda_{vt}^{0{,}039}, \label{eq:anx_vt}\\
+W_{\mathit{fus}} &= 0{,}052\,S_f^{1{,}086}\,(N_z W_{dg})^{0{,}177}\,L_t^{-0{,}051}\,(L/D)^{-0{,}072}\,q^{0{,}241}, \label{eq:anx_fus}\\
+W_{\mathit{tren}} &= 0{,}095\,(N_l W_l)^{0{,}768}\left(\frac{L_m}{12}\right)^{0{,}409} + 0{,}125\,(N_l W_l)^{0{,}566}\left(\frac{L_n}{12}\right)^{0{,}845} - 0{,}014\,W_0, \label{eq:anx_tren}
+\end{align}
+\citep[cap.~15, p.~575, ec.~(15.46)]{rc4adbe7a}, \citep[cap.~15, p.~576, ec.~(15.47) a (15.51)]{rc4adbe7a}, \citep[cap.~15, p.~568, tabla~15.2]{rc4adbe7a}. El ala no lleva combustible, y $W_{fw}$ se toma de 1\,lb para anular su término, como pide Raymer; la cola en V suma la horizontal y la vertical con $H_t/H_v$ = 0; la góndola entra como fuselaje con su área mojada y sin término de presurización; y el tren usa la longitud de pata en pulgadas, $N_l$ igual a 1,5 por el factor de carga del tren\etiqE{} y la reducción por tren fijo. $N_z$ es el factor último del apartado de cargas. Cada grupo se multiplica por su factor de compuesto avanzado, 0,875 en el ala, 0,855 en las colas, 0,925 en la góndola y 0,975 en el tren\etiqE{}, los centros de los intervalos de Raymer \citep[cap.~15, p.~580, tabla~15.4]{rc4adbe7a}. Los botalones son tubos de carbono\etiqE{} de masa $n\,\pi\,d\,e\,\rho\,l$, porque Raymer solo dice que son más pesados \citep[cap.~4, p.~101]{rc4adbe7a}. Motor, controlador, hélice, aviónica y paracaídas son componentes de masa conocida que no escalan con la geometría.
+
+\subsubsection*{Calibración con el Penguin BE}
+
+Raymer advierte que en las aeronaves no tripuladas las ecuaciones estadísticas requieren comprobación \citep[cap.~15, p.~581]{rc4adbe7a}, y la resistencia por componentes de un avión pequeño tampoco está garantizada. Por eso el modelo se calibra con el Penguin BE, el único análogo eléctrico con masa en vacío, energía, autonomía y geometría publicadas \citep{rf718fef8}, evaluado con el mismo modelo y su geometría:
+\begin{align}
+k_{CD} &= \frac{C_{D0,\mathit{obj}}}{C_{D0,\mathit{mod}}}, \qquad C_{D0,\mathit{obj}} = \frac{C_L\,\eta}{\left[(L/D)\,\eta\right]_{P}} - K\,C_L^2, \label{eq:anx_calibracion_cd}\\
+k_m &= \frac{\phi_{\mathit{estr}}\,\left(m_{e,P} - E_{P}/E_{sb,P}\right)}{m_{\mathit{estr,mod}}}, \label{eq:anx_calibracion_m}
+\end{align}
+donde $[(L/D)\,\eta]_P$ = \vPenguinProducto\etiqD{} es su producto de finura por rendimiento, deducido de su autonomía de \vPenguinAutonomia\etiqC\,min a \vPenguinVelocidad\etiqC\,m/s con \vPenguinEnergia\etiqC\,Wh; $m_{e,P}$ = \vPenguinMasaVacio\etiqC\,kg es su masa en vacío con batería; $E_{sb,P}$ es la energía específica de su pack; y $\phi_{\mathit{estr}}$ la fracción estructural del presupuesto de masas de partida. Resultan $k_{CD}$ = \vOptFactorResistenciaElegido\etiqD{} y $k_m$ = \vOptFactorMasaElegido\etiqD. Raymer ajusta también sus estimaciones con factores empíricos \citep[cap.~15, p.~580, tabla~15.4]{rc4adbe7a}; aquí el factor de resistencia es grande y se trata como un límite del estudio (sección~\ref{sec:anexo_limites}).
+
+\subsubsection*{De energía}
+
+La potencia eléctrica de cada segmento sale de la \cref{eq:dis_potencia} \citep[cap.~20, p.~756, ec.~(20.2)]{rc4adbe7a} con la finura de la polar a la velocidad de medida y la masa de vuelo:
+\begin{align}
+P_{\mathit{cru}} &= \frac{m\,g\,V}{(L/D)\,\eta} + P_{\mathit{fija}}, \qquad
+P_{\mathit{asc}} = P_{\mathit{cru}} + \frac{m\,g\,V_v}{\eta}, \qquad
+P_{\mathit{vir}} = \frac{m\,g\,V}{(L/D)\,\eta}\,\frac{1 + n_v^2}{2} + P_{\mathit{fija}}, \notag\\
+\eta &= \eta_{\mathit{ctrl}}\,\eta_{\mathit{mot}}\,\eta_p\,(1 - \delta_{\mathit{prop}}), \qquad
+E_{\mathit{nec}} = \sum_i P_i\,t_i, \label{eq:anx_energia}
+\end{align}
+con $\eta_{\mathit{ctrl}}$ = 0,98, $\eta_{\mathit{mot}}$ = 0,95 y $\eta_p$ = 0,80 \citep[cap.~20, p.~756]{rc4adbe7a}, la pérdida de la hélice propulsora $\delta_{\mathit{prop}}$ = 3,5\,\%\etiqE{} dentro del 2-5\,\% de Raymer \citep[cap.~13, p.~487, ec.~(13.21)]{rc4adbe7a}, $P_{\mathit{fija}}$ = \vCargaFija\etiqE\,W, $V_v$ = \vVelocidadVertical\etiqE\,m/s y $n_v$ el factor de carga del viraje con \vAnguloAlabeo\etiqE\textdegree{} de alabeo. En el descenso se resta el término de subida y la potencia no baja de la carga fija. Las duraciones salen de la misión tipo de la sección~\ref{sec:mision_conops}. La suma de segmentos es la forma de Raymer para la batería \citep[cap.~20, p.~758-759, ec.~(20.6) a (20.10)]{rc4adbe7a}, y la autonomía en crucero se contrasta con su ecuación de autonomía eléctrica \citep[cap.~20, p.~756, ec.~(20.3)]{rc4adbe7a}. El margen de energía es $M_E = 100\,(1 - E_{\mathit{nec}}/E_{\mathit{util}})$, con $E_{\mathit{util}} = m_b\,E_{sb}\,p_d$.
+
+\subsubsection*{De cargas}
+
+El factor de maniobra límite es el de CS-LUAS.337 \citep{r90350443}, y el de ráfaga el de las ec.~(\ref{eq:rafaga}) y (\ref{eq:alivio}) del AMC de ráfagas, con la ráfaga de diseño de \vRafagaVc\etiqC\,m/s a $V_C$ \citep{r78f67b98}; Raymer deduce la misma expresión desde la variación del ángulo de ataque que produce la ráfaga \citep[cap.~14, p.~498, ec.~(14.4) a (14.8)]{rc4adbe7a}. La pendiente de sustentación es la de la ec.~(\ref{eq:anx_pendiente}), y $V_C$ es la velocidad de medida del candidato. El factor último y el momento flector en la raíz son
+\begin{equation}
+N_z = 1{,}5\,\max(n_1;\ 1 + \Delta n), \qquad M_{\mathit{raíz}} = \frac{N_z\,W\,b}{3\pi}, \qquad M_{\mathit{adm}} = F_{cu}\,e_c\,(a_c\,c_r)(t/c\,c_r),
+\label{eq:anx_flector}
+\end{equation}
+donde el momento es el de una semiala con sustentación elíptica y el admisible el de los dos cordones de un larguero cajón de espesor $e_c$\etiqE{} y ancho $a_c c_r$\etiqE, separados por el espesor del perfil en la raíz, con la resistencia a compresión $F_{cu}$ = 180\,ksi del grafito y epoxi de alta resistencia a 0\textdegree{} \citep[cap.~14, p.~531, tabla~14.5]{rc4adbe7a}. Los factores típicos de Raymer por categoría \citep[cap.~14, p.~495, tabla~14.2]{rc4adbe7a} y su diagrama V-n \citep[cap.~14, p.~496, fig.~14.3]{rc4adbe7a} sirven de contraste.
+
+\subsubsection*{De estabilidad y centrado}
+
+Las áreas de cola salen de la ec.~(\ref{eq:dis_volumen}) \citep[cap.~6, p.~159, ec.~(6.28) y (6.29)]{rc4adbe7a}. El punto neutro, medido desde el centro aerodinámico del ala y positivo hacia atrás, es
+\begin{equation}
+x_{np} = \frac{a_t'\,l_t - C_{m\alpha,g}\,\bar{c}}{C_{L\alpha} + a_t'}, \qquad
+a_t' = \eta_h\,\frac{S_{HT}}{S}\,C_{L\alpha,h}\left(1 - \frac{\partial\varepsilon}{\partial\alpha}\right), \qquad
+\frac{\partial\varepsilon}{\partial\alpha} = \frac{2\,C_{L\alpha}}{\pi A}
+\label{eq:anx_neutro}
+\end{equation}
+\citep[cap.~16, p.~592, ec.~(16.9)]{rc4adbe7a}, con $\eta_h$ = 0,9\etiqE, el gradiente de flujo descendente del ala elíptica\etiqE{} como estimación del que da Raymer \citep[cap.~16, p.~601-602, ec.~(16.24) y fig.~16.12]{rc4adbe7a}, y el momento de la góndola $C_{m\alpha,g}\,\bar{c} = (180/\pi)\,K_{\mathit{fus}}\,d^2\,L_g/S$, por radián, con $K_{\mathit{fus}}$ = 0,015 por grado\etiqE{} \citep[cap.~16, p.~603, ec.~(16.25)]{rc4adbe7a}. La cola en V entra con su área horizontal equivalente. El término de la hélice se omite, porque detrás del CG estabiliza \citep[cap.~16, p.~605, ec.~(16.29)]{rc4adbe7a}. El CG se calcula con el ala al 40\,\% de la cuerda media aerodinámica, la estructura de la góndola al 45\,\%\etiqE{} de su longitud \citep[cap.~15, p.~568, tabla~15.2]{rc4adbe7a}, la cola y los botalones en su posición, el motor en el cierre de la góndola y la aviónica, la carga útil y el paracaídas en sus bodegas. La posición del cartucho de batería se elige para que la media de los márgenes con y sin carga útil quede en el centro de la banda admitida, y el margen estático, ec.~(\ref{eq:dis_margen}) \citep[cap.~16, p.~593, ec.~(16.11)]{rc4adbe7a}, se evalúa en las cuatro esquinas: carga útil nula y de \vCargaUtil\etiqE\,kg, con el cartucho en los dos extremos de su tolerancia de colocación.
+
+\subsection{Algoritmo NSGA-II}
+\label{sec:anexo_nsga}
+
+El algoritmo es el genético de ordenación por no dominación de Deb, Pratap, Agarwal y Meyarivan (NSGA-II, \emph{Non-dominated Sorting Genetic Algorithm II}) \citep{r56eea420}. Raymer describe el fundamento de los algoritmos genéticos: una población inicial aleatoria, la selección de los más aptos, el cruce de sus genes y la convergencia de la población hacia el óptimo \citep[cap.~19, p.~729-730]{rc4adbe7a}. Frente a la búsqueda por gradiente con pasos que Raymer usa para seis variables \citep[cap.~19, p.~728]{rc4adbe7a}, el algoritmo genético no necesita derivadas y explora a la vez todo el espacio de variables, lo que reduce el riesgo de quedarse en un óptimo local. NSGA-II lo extiende a varios objetivos con cinco piezas:
+
+\begin{enumerate}
+  \item \textbf{Ordenación rápida por no dominación.} Un diseño domina a otro si no es peor en ningún objetivo y es mejor en alguno. La población se reparte en frentes: el primero reúne los diseños que nadie domina, el segundo los que solo domina el primero, y así sucesivamente. Cada diseño guarda cuántos lo dominan y a cuáles domina, de modo que la ordenación completa cuesta del orden de $M N^2$ comparaciones con $M$ objetivos y $N$ diseños \citep{r56eea420}.
+  \item \textbf{Distancia de agrupamiento.} Dentro de un frente, cada diseño recibe la suma, en cada objetivo, del hueco normalizado entre sus dos vecinos; los extremos reciben distancia infinita. Un diseño con más distancia está en una zona menos poblada del frente, y se prefiere para mantener la diversidad sin ningún parámetro que ajustar \citep{r56eea420}.
+  \item \textbf{Torneo binario por agrupamiento.} Se toman dos diseños al azar y gana el de mejor frente; si comparten frente, gana el de mayor distancia de agrupamiento \citep{r56eea420}.
+  \item \textbf{Cruce binario simulado (SBX, \emph{Simulated Binary Crossover}) y mutación polinomial.} El cruce genera dos hijos alrededor de los padres con una distribución cuya concentración fija el índice $\eta_c$, de modo que los hijos se parecen más a los padres cuanto mayor es el índice; se aplica con probabilidad $p_c$ por pareja y, en cada variable, con probabilidad 0,5, respetando las cotas $[0, 1]$. La mutación polinomial desplaza cada variable con probabilidad $1/n$ y una distribución de índice $\eta_m$ \citep{r56eea420}.
+  \item \textbf{Elitismo.} Padres e hijos se unen en una población de $2N$, se ordenan por frentes y se llenan los $N$ puestos de la generación siguiente frente a frente; el último frente que no cabe entero se recorta por distancia de agrupamiento \citep{r56eea420}. Ningún diseño no dominado se pierde salvo por exceso dentro de su propio frente.
+\end{enumerate}
+
+Las restricciones se tratan con la dominancia con factibilidad del mismo artículo: un diseño factible domina a uno que no lo es, y entre dos no factibles domina el de menor violación total \citep{r56eea420}. Así no hace falta ningún factor de penalización. Los parámetros son los de las pruebas del artículo original: población de 100, probabilidad de cruce de 0,9, índices de distribución del cruce y de la mutación de 20, y probabilidad de mutación de $1/n$ por variable \citep{r56eea420}. Sobre la aeronave cada ejecución dura 200 generaciones\etiqE, con 20\,100 evaluaciones contando la población inicial, y se repite con 11 semillas fijas\etiqE, de la 0 a la 10, que suman \vOptEvaluaciones\etiqD{} evaluaciones. Cada ejecución tiene su propio generador de números aleatorios iniciado con su semilla, sin estado compartido entre ejecuciones.
+
+\subsection{Validación}
+\label{sec:anexo_validacion}
+
+El algoritmo se valida en un problema con frente de Pareto conocido antes de aplicarlo a la aeronave. Se usa ZDT1, de la familia de problemas de prueba de Zitzler, Deb y Thiele (ZDT, Zitzler-Deb-Thiele) \citep{r1e4a93c1}:
+\begin{equation}
+f_1 = x_1, \qquad g = 1 + \frac{9}{n - 1}\sum_{i=2}^{n} x_i, \qquad f_2 = g\left(1 - \sqrt{f_1/g}\right), \qquad x_i \in [0, 1],\ n = 30,
+\label{eq:anx_zdt}
+\end{equation}
+cuyo frente óptimo es $g = 1$, es decir, $f_2 = 1 - \sqrt{f_1}$. La calidad de un frente se mide con el hipervolumen, el área del espacio de objetivos que el frente domina hasta un punto de referencia \citep{r9757651e}; en dos objetivos se calcula exacto por barrido ordenado. Con referencia $(1; 1)$ el hipervolumen del frente analítico es la integral de $\sqrt{f_1}$ entre 0 y 1, \vOptZdtHipervolumenExacto\etiqD. La segunda medida es la distancia generacional: la media de la distancia de cada punto obtenido al frente analítico, muestreado finamente.
+
+El criterio de aceptación\etiqE{} es que la mediana de las 11 semillas alcance al menos el 0,99 del hipervolumen exacto y quede a menos de 0,001 de distancia generacional media. Con los mismos operadores, población y semillas que en la aeronave, y 1000 generaciones\etiqE{} en lugar de 200, la mediana alcanza un hipervolumen de \vOptZdtHipervolumenMediana\etiqD, el \vOptZdtRelacionMediana\etiqD{} del exacto, y una distancia generacional de \vOptZdtDistanciaMediana\etiqD: el criterio se cumple en las 11 semillas (\cref{tab:opt_zdt} y \cref{fig:opt_zdt_frente}). Con 250 generaciones la mediana no llegaba al criterio; se decidió alargar la validación y no relajar el criterio. Una versión reducida de esta comprobación es una prueba automática del código, que falla si el algoritmo se rompe.
+
+Validar el algoritmo no valida el modelo de la aeronave. Raymer recuerda que ningún avión vuela exactamente su misión de diseño y que el optimizador solo sabe lo que se le ha programado, por ejemplo si el tren o la carga caben todavía en el avión modificado \citep[cap.~19, p.~727]{rc4adbe7a}. En BRISA la validación del modelo es la calibración con el Penguin BE, el contraste de cada submodelo con su fuente y las restricciones de bodega, que comprueban que el cartucho de batería sigue cabiendo en la góndola.
+
+\input{tablas/opt_zdt}
+\input{figuras/opt_zdt_frente}
+
+Sobre la aeronave, la convergencia se sigue con el hipervolumen de los diseños factibles de cada generación, con los objetivos divididos entre los del diseño actual y el punto de referencia en 1,1\etiqE{} veces cada uno (\cref{fig:opt_convergencia}). La mediana de las semillas crece deprisa en las primeras decenas de generaciones y después solo despacio, hasta un valor final de \vOptHipervolumenFinal\etiqD. La banda entre la peor y la mejor semilla se estrecha sin cerrarse: cada semilla encuentra una parte del frente, y por eso el frente final se forma con la unión de todas.
+
+\input{figuras/opt_convergencia}
+
+\subsection{Resultados}
+\label{sec:anexo_resultados}
+
+La \cref{fig:opt_generaciones} muestra la población de la semilla 0 en varias generaciones: en la primera menos de una cuarta parte de los diseños aleatorios es factible, y están dispersos; hacia la generación 10 toda la población es factible, y en la 50 ya dibuja el frente, que en la 200 queda definido. La unión de las poblaciones finales de las 11 semillas da el frente conjunto de \vOptPuntosFrente\etiqD{} diseños de la \cref{fig:opt_pareto}.
+
+\input{figuras/opt_generaciones}
+
+El diseño elegido es el extremo de mínima energía del frente conjunto\etiqE. Comparado con el diseño actual (\cref{tab:opt_comparacion}), baja la carga alar de \vOptCargaAlarActual\etiqD{} a \vOptCargaAlarElegido\etiqD\,kg/m\textsuperscript{2} y sube la envergadura de \vOptEnvergaduraActual\etiqD{} a \vOptEnvergaduraElegido\etiqD\,m; su finura en la medida pasa de \vOptFinuraActual\etiqD{} a \vOptFinuraElegido\etiqD{}, y la energía de la misión con reserva de \vOptEnergiaNecesariaActual\etiqD{} a \vOptEnergiaNecesariaElegido\etiqD\,Wh. Todos los segmentos gastan menos salvo los descensos (\cref{fig:opt_energia}), y los tramos de medida y la reserva siguen siendo los mayores consumos; la reserva baja más que los tramos, porque dura lo mismo con menos potencia, mientras que los tramos, volados más despacio, duran más. Como la batería se ajusta al margen mínimo, el ahorro de energía se convierte en masa: la batería pasa de \vOptMasaBateriaActual\etiqD{} a \vOptMasaBateriaElegido\etiqD\,kg, mientras el ala, más grande, pasa de \vOptMasaAlaRaymerActual\etiqD{} a \vOptMasaAlaRaymerElegido\etiqD\,kg (\cref{fig:opt_masas}). La masa de vuelo baja a \vOptMasaVueloElegido\etiqD\,kg y la holgura hasta la MTOM sube a \vOptHolguraMasaElegido\etiqD\,kg.
+
+\input{figuras/opt_energia}
+\input{figuras/opt_masas}
+
+La polar calibrada (\cref{fig:opt_polar}) muestra por qué baja la energía: el ala mayor y menos cargada alcanza su finura máxima a menor velocidad, de modo que su curva queda por encima de la del diseño actual a velocidades bajas y por debajo a las altas. El elegido aprovecha esa zona y mide a \vOptVelocidadCruceroElegido\etiqD\,m/s, frente a \vOptVelocidadCruceroActual\etiqD\,m/s del actual, con más finura y menos potencia. Ninguno de los dos vuela en su máximo, porque la velocidad de medida queda acotada por la pérdida.
+
+\input{figuras/opt_polar}
+
+La \cref{fig:opt_restricciones} da la holgura de cada restricción en el diseño elegido. Tres son activas: el margen de energía mínimo, que se cumple por construcción al ajustar la batería; la velocidad de medida mínima frente a la pérdida limpia al techo; y la envergadura máxima, que con la carga alar en su cota fija el alargamiento por la ec.~(\ref{eq:dis_envergadura}). La pérdida con flaps, los márgenes estáticos, la bodega de batería, la holgura de masa y el flector en la raíz tienen holgura.
+
+\input{figuras/opt_restricciones}
+
+La sensibilidad se estudia cambiando cada variable un 10\,\%\etiqE{} hacia arriba y hacia abajo alrededor del diseño elegido (\cref{fig:opt_tornado}), a la manera de los barridos de una variable con que Raymer comprueba un óptimo en su carpeta \citep[cap.~19, p.~718-719, fig.~19.1]{rc4adbe7a} y de su método de diferencias finitas, que cambia una variable cada vez y mide la pendiente de la respuesta \citep[cap.~19, p.~728]{rc4adbe7a}. La velocidad de medida domina: la energía crece algo más deprisa que ella, porque la potencia de avance sube con la velocidad y la finura baja por encima de la de máxima finura. Le siguen la carga alar y el alargamiento, y el resto de variables apenas mueve la energía. Algunos de esos cambios sacan al diseño de sus cotas o lo vuelven no factible; la figura da el efecto sobre la energía de todos ellos para mostrar la forma del óptimo.
+
+\input{figuras/opt_tornado}
+
+Las coordenadas paralelas de la \cref{fig:opt_paralelas} muestran todo el frente a la vez. Las variables que quedan en una cota en todos los diseños del frente, como el espesor y los coeficientes de volumen de cola, aparecen como líneas que se juntan en un extremo, y las que cambian a lo largo del frente, como la carga alar, el alargamiento y la velocidad de medida, se abren en abanico y se cruzan con los dos objetivos: es la forma gráfica del conflicto entre energía y ráfaga.
+
+\input{figuras/opt_paralelas}
+
+\subsection{Reproducibilidad}
+\label{sec:anexo_reproducibilidad}
+
+El estudio es determinista: cada ejecución crea su propio generador de números aleatorios con su semilla, de la 0 a la 10, y no usa ningún estado global, de modo que la misma semilla con las mismas entradas da el mismo frente; una prueba automática lo comprueba en ZDT1. Las entradas se leen por nombre de dos archivos de parámetros, el de la aeronave y el de la optimización, en los que cada valor lleva su unidad, su etiqueta y su fuente; los resultados se escriben en un archivo de resultados del que salen, sin pasar por la mano, las macros con las cifras de este documento, las tablas y las figuras. Para reproducirlo basta con ejecutar la orden de optimización de la interfaz de línea de órdenes del proyecto con el intérprete de su entorno, que tarda unos minutos y deja el archivo de resultados, y después la orden general de salidas, que regenera macros, tablas y figuras. El código usa solo la biblioteca estándar de Python, y sus pruebas incluyen la validación en ZDT1 y la repetibilidad por semilla. Que todo el estudio se repita con dos órdenes permite usarlo como propone Raymer: con el diseñador en el bucle y como una de las entradas de la siguiente iteración del diseño \citep[cap.~19, p.~727]{rc4adbe7a}, \citep[cap.~2, p.~19, fig.~2.4]{rc4adbe7a}.
+
+\subsection{Límites del estudio}
+\label{sec:anexo_limites}
+
+\begin{itemize}
+  \item \textbf{Calibración con un solo análogo.} Los factores de resistencia y de masa salen del Penguin BE, el único análogo eléctrico con masa en vacío, energía, autonomía y geometría publicadas \citep{rf718fef8}. El factor de resistencia, \vOptFactorResistenciaElegido\etiqD, indica que la resistencia real de un UAS de esta clase duplica la que da la suma de componentes; sin un segundo análogo no puede separarse qué parte se debe a la instalación de sensores, antenas y tren y qué parte al propio método. El contraste por fricción equivalente de Raymer \citep[cap.~12, p.~416-417, ec.~(12.23) y tabla~12.3]{rc4adbe7a} y un segundo análogo completo quedan para la siguiente iteración.
+  \item \textbf{Extrapolación de las ecuaciones de masas.} Las ecuaciones de aviación general \citep[cap.~15, p.~575-576, ec.~(15.46) a (15.51)]{rc4adbe7a} se usan a 50\,kg, muy por debajo de su base estadística, y Raymer advierte que las aeronaves no tripuladas no se ajustan a una ecuación única \citep[cap.~15, p.~581]{rc4adbe7a}. El tren resulta el grupo más pesado después del ala, lo que apunta a que su ecuación es la que peor extrapola. La calibración corrige el conjunto, no cada grupo.
+  \item \textbf{Variables en cota por falta de controlabilidad.} El espesor relativo, el estrechamiento y los dos coeficientes de volumen de cola quedan en su cota inferior. El modelo no incluye controlabilidad ni compensación, que fijan el tamaño mínimo de la cola, ni la pérdida de punta ni el efecto del espesor sobre el $c_{l,\max}$, que castigarían el estrechamiento y el espesor bajos. Esos valores deben revisarse con BRISA.2135 y BRISA.2140 antes de congelar la geometría, y las cotas inferiores son, de hecho, decisiones del diseño\etiqE.
+  \item \textbf{Fricción turbulenta.} La ec.~(12.27) de Raymer \citep[cap.~12, p.~420, ec.~(12.27)]{rc4adbe7a} no es legible en la copia consultada y se sustituye por la fórmula de Prandtl y Schlichting sin corrección de compresibilidad\etiqE, de efecto despreciable a Mach 0,07; debe cotejarse con el libro impreso.
+  \item \textbf{Momento de la góndola.} El factor $K_{\mathit{fus}}$ de 0,015 por grado\etiqE{} está pendiente de cotejo con la figura de Raymer de la que se lee \citep[cap.~16, p.~604, fig.~16.14]{rc4adbe7a}; afecta al punto neutro y, a través de él, a la posición del cartucho de batería.
+  \item \textbf{Validez del factor de Oswald.} El método de Nita y Scholz se apoya en alargamientos de avión de transporte y de aviación general \citep{r5469a710}; por encima de un alargamiento de 15 se trata como extrapolación. El diseño elegido queda por debajo.
+  \item \textbf{Energía de ascenso.} El modelo usa en los ascensos la finura de la velocidad de medida, mayor que la de subida de Raymer, 0,866 veces la máxima \citep[cap.~20, p.~759]{rc4adbe7a}, de modo que subestima algo esa energía; el margen de energía la cubre.
+  \item \textbf{Alcance del estudio.} No se optimizan el perfil, el tren ni la planta propulsora, y la curva de carga útil frente a autonomía del temario del curso queda para la siguiente iteración. La elección de la configuración (sección~\ref{sec:diseno_configuracion}) depende del peso del criterio de calidad de la medida, con el umbral de empate en 15 sobre 100.
+\end{itemize}
