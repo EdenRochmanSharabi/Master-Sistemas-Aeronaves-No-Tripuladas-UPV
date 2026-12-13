@@ -15,6 +15,8 @@ sid = rd('SID-NANDO3R.xlsx');  lle = rd('LLEGADA-ERREZ1A.xlsx');
 ils = rd('APR-ILS21.xlsx');    rnp = rd('APR-RNPY21.xlsx');
 fru = rd('FRUSTRADA-ILS21.xlsx');
 ruta = @(T, nombres, estilo) struct('estilo', estilo, 'nombres', {nombres}, 'll', coords(T, nombres));
+% tramo entre dos filas de la tabla, con todas las intermedias (puntos auxiliares de virajes y arco RF)
+entre = @(T, a, b, estilo) ruta(T, T.Nombre(find(strcmp(T.Nombre, a)):find(strcmp(T.Nombre, b))), estilo);
 
 C = {};
 % ---------- SID NANDO3R (LEMD SID 7, p.1; A3 apaisada 1191 x 842) ----------
@@ -26,7 +28,8 @@ c.grid = grid_manual([-6 223.3 204.5; -5 459.8 448.8; -4 696.1 693.1; -3 932.5 9
                      [41 277.3 286.0; 40 592.6 601.0], [107 800], [78 1150]);
 c.clip   = [78 107 1150 800];
 c.tramos = {ruta(sid, sid.Nombre, 'solid')};
-c.circ   = sid.Nombre;
+c.circ   = fijos(sid);
+c.carta  = fijos_carta(sid);
 c.etiq   = {{'CA2500', 'CA 2500 ft', 'west', 6, 8}};
 c.leyenda = {735, 83, 'west'};
 C{end+1} = c;
@@ -35,7 +38,8 @@ C{end+1} = c;
 c = struct('id', 'LLBG_TRANS_ERREZ1A', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_TRANS-21-26-1.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
 c.tramos = {ruta(lle, lle.Nombre, 'solid')};
-c.circ   = lle.Nombre;
+c.circ   = fijos(lle);
+c.carta  = fijos_carta(lle);
 c.etiq   = {};
 c.leyenda = {95, 822, 'west'};
 C{end+1} = c;
@@ -43,8 +47,9 @@ C{end+1} = c;
 % ---------- STAR (solo ZUKKO-KONFO, tramo comun) ----------
 c = struct('id', 'LLBG_STAR_ZUKKO-KONFO', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-c.tramos = {ruta(lle, {'ZUKKO'; 'KONFO'}, 'solid')};
+c.tramos = {entre(lle, 'ZUKKO', 'KONFO+7', 'solid')};
 c.circ   = {'ZUKKO'; 'KONFO'};
+c.carta  = fijos_carta(lle);
 c.etiq   = {};
 c.leyenda = {95, 809, 'west'};
 C{end+1} = c;
@@ -55,6 +60,7 @@ c = struct('id', 'LLBG_IAC_ILS21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_
 c.tramos = {ruta(ils, {'TOPPU'; 'GALGA'}, 'dashed'), ruta(ils, {'GALGA'; 'BG074'; 'THR21'}, 'solid'), ...
             ruta(fru, fru.Nombre, 'solid')};
 c.circ   = [ils.Nombre; {'CA1000'; 'GEMDA'}];
+c.carta  = containers.Map();
 c.etiq   = {{'TOPPU-GALGA', 'enlace asumido (fallo com., carta TRANS)', 'east', -4, 0}, ...
             {'CA1000', 'CA 1000 ft', 'west', 10, 14}};
 c.leyenda = {95, 814, 'west'};
@@ -63,12 +69,9 @@ C{end+1} = c;
 % ---------- RNP Y 21 (IAC RNPY21, p.1; A4 vertical) ----------
 c = struct('id', 'LLBG_IAC_RNPY21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-arc = arco_rf(rnp, 'BG217', 'BG216', dms(32,05,04.6), dms(34,53,10.0), 2.55);   % centro BG999, r = 2,55 NM
-c.tramos = {ruta(rnp, {'TOPPU'; 'GINTU'}, 'dashed'), ...
-            ruta(rnp, {'GINTU'; 'RABIN'; 'OFFIK'; 'VATAT'; 'NAMIM'; 'BG217'}, 'solid'), ...
-            struct('estilo', 'solid', 'nombres', {{}}, 'll', arc), ...
-            ruta(rnp, {'BG216'; 'THR21'}, 'solid')};
-c.circ   = setdiff(rnp.Nombre, {'ARC1'; 'ARC2'}, 'stable');
+c.tramos = {ruta(rnp, {'TOPPU'; 'GINTU'}, 'dashed'), entre(rnp, 'GINTU', 'THR21', 'solid')};
+c.circ   = fijos(rnp);
+c.carta  = fijos_carta(rnp);
 c.etiq   = {{'TOPPU-GINTU', 'enlace asumido (ATC)', 'west', 4, 0}};
 c.leyenda = {95, 821, 'west'};
 c.sin_lineas = true;   % esta carta solo dibuja las lineas de 32N y 35E; el resto son marcas del borde
@@ -279,19 +282,20 @@ assert(all(tf), 'fijo no encontrado: %s', strjoin(nombres(~tf), ','));
 ll = [T.('Latitud (°)')(i), T.('Longitud (°)')(i)];
 end
 
-function ll = arco_rf(T, nIni, nFin, latC, lonC, rNM)
-% Puntos del arco RF (giro a derechas) entre dos fijos, por marcaciones desde el centro.
-R = 3440.065;  d = rNM/R;
-b = @(ll) mod(atan2d(sind(ll(2)-lonC)*cosd(ll(1)), cosd(latC)*sind(ll(1)) - sind(latC)*cosd(ll(1))*cosd(ll(2)-lonC)), 360);
-b0 = b(coords(T, {nIni}));  b1 = b(coords(T, {nFin}));
-if b1 < b0, b1 = b1 + 360; end
-brg = linspace(b0, b1, 16)';
-lat = asind(sind(latC)*cos(d) + cosd(latC)*sin(d)*cosd(brg));
-lon = lonC + atan2d(sind(brg)*sin(d)*cosd(latC), cos(d) - sind(latC)*sind(lat));
-ll = [lat lon];
+function n = fijos(T)
+% Fijos de la tabla sin los puntos auxiliares de viraje y arco (descripcion 'Aux.').
+n = T.Nombre(~startsWith(T.('Descripción'), 'Aux.'));
 end
 
-function v = dms(d, m, s), v = d + m/60 + s/3600; end
+function m = fijos_carta(T)
+% En los virajes de paso la tabla lleva el punto medio del arco; la posicion del fijo
+% publicado va en la descripcion ('fijo de carta: lat X, lon Y'): el circulo va ahi.
+m = containers.Map();
+for i = 1:height(T)
+    t = regexp(T.('Descripción'){i}, 'fijo de carta: lat ([-\d.]+), lon ([-\d.]+)', 'tokens', 'once');
+    if ~isempty(t), m(T.Nombre{i}) = str2double(t); end
+end
+end
 
 % ======================= TikZ =======================
 function escribir_tex(file, c, M)
@@ -313,6 +317,7 @@ for t = c.tramos
 end
 for n = c.circ'
     p = todos(strcmp({todos.nombre}, n{1})); p = p(1);
+    if isKey(c.carta, n{1}), q = proyectar(M, c.carta(n{1})); p.xy = [q(1), c.H - q(2)]; end
     fprintf(f, '\\draw[red,line width=0.8pt] (%.2f,%.2f) circle (3bp);\n', p.xy);
 end
 for e = c.etiq

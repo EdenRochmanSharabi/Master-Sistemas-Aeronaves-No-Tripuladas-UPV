@@ -1,0 +1,74 @@
+# Cartas AIP con la ruta marcada (LEMD 36R -> LLBG 21, B738)
+
+Copias en PDF de la página 1 de cada carta oficial (vector, sin alterar) con la ruta
+calculada por el código de `matlab/` dibujada encima en rojo (línea 1,2 pt, un círculo
+por fijo). Las coordenadas se leen directamente de `matlab/out/*.xlsx`: la línea pasa por
+todas las filas de la tabla, incluidos los puntos auxiliares de los virajes de paso
+(`FIJO-k`/`FIJO+k`, cada 5°: SID MD048, MD049, MD922; llegada KONFO, LEGOH; RNP Y VATAT),
+el arco RF (ARC1-ARC5) y el viraje de la frustrada (MAT1-MATEND). Los círculos solo van en
+los fijos (no en los auxiliares); en un viraje de paso el círculo se dibuja en la posición
+del fijo publicado (`fijo de carta` de la descripción), no en el punto medio del arco, por
+lo que la línea roja corta la esquina junto al símbolo de la carta.
+
+| PDF | Carta original | Qué se marca |
+|---|---|---|
+| `SID_7_NANDO3R_marcada.pdf` | `cartas/LEMD/SID_7.pdf` | SID NANDO3R: DER 36R, CA2500 (punto calculado, etiqueta "CA 2500 ft"), MD047, MD048, MD049, MD824, MD922, NANDO |
+| `LLBG_TRANS_ERREZ1A_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_TRANS-21-26-1.pdf` | Transición ERREZ1A: ZUKKO, KONFO, ERREZ, IVONA, RAPIV, ALIQA, LEGOH, ANOZA, TOPPU |
+| `LLBG_STAR_ZUKKO-KONFO_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf` | Solo el tramo común ZUKKO-KONFO (referencia) |
+| `LLBG_IAC_ILS21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf` | ILS 21: TOPPU -> GALGA (discontinua, "enlace asumido": fallo de comunicaciones de la carta TRANS) -> BG074 -> THR21; frustrada (`FRUSTRADA-ILS21.xlsx`): THR21 -> CA1000 ("CA 1000 ft", cae sobre la marca "1 000" de la carta) -> viraje izq. -> GEMDA. La carta dibuja el viraje más abierto (esquemático) |
+| `LLBG_IAC_RNPY21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf` | RNP Y 21: TOPPU -> GINTU (discontinua, "enlace asumido (ATC)") -> RABIN -> OFFIK -> VATAT -> NAMIM -> BG217 -> arco RF (centro BG999, r = 2,55 NM; puntos ARC1-ARC5 cada 5° de `APR-RNPY21.xlsx`) -> BG216 -> THR21 |
+
+## Método de calibración (las cartas no tienen georreferencia)
+
+1. `pdftoppm` renderiza la página a 200 dpi y `pdftotext -bbox-layout` da la posición de
+   las etiquetas de la retícula (dd°mm'). En la SID el texto de las etiquetas sale
+   corrupto, así que sus posiciones están medidas a mano en `calibrar_marcar.m`.
+2. MATLAB detecta cada línea de la retícula en la imagen (perfil transversal promediado por
+   segmentos de 20 bp, filtro de línea fina, ajuste polinómico robusto) y calcula las
+   intersecciones meridiano x paralelo.
+3. Con esas intersecciones se ajusta por mínimos cuadrados un polinomio de 2.º orden
+   lat/lon -> (x, y) de página (recoge la convergencia de meridianos y la curvatura de los
+   paralelos de la proyección cónica; en la SID, A3 a 1:1 000 000, un afín simple se
+   desviaría ~2 mm).
+4. TikZ dibuja la ruta sobre la carta incluida como PDF vectorial (`pdflatex`).
+
+RMS del ajuste en las intersecciones de la retícula (1 bp = 0,353 mm); `calibracion.txt`
+tiene el detalle por línea:
+
+| Carta | Líneas usadas | Intersecciones | RMS ajuste | RMS leave-one-out |
+|---|---|---|---|---|
+| SID 7 | 8 meridianos x 5 paralelos (incluye las de 30' sin etiqueta) | 40 | 0,01 mm (máx 0,02) | 0,01 mm |
+| TRANS 21-26 | 9 x 15 | 135 | 0,22 mm (máx 1,56) | 0,24 mm |
+| STAR 21-26 | 2 x 4 | 8 | 0,02 mm | 0,06 mm |
+| IAC ILS 21 | 5 x 3 | 15 | 0,16 mm (máx 0,49) | 0,28 mm |
+| IAC RNP Y 21 | 6 x 5 (solo 2 líneas dibujadas, ver abajo) | 30 | 0,16 mm (máx 0,33) | 0,23 mm |
+
+Verificación visual (renders a 200-300 dpi): en las cinco cartas los círculos rojos caen
+sobre los símbolos de los fijos y la línea roja se superpone a la traza publicada del
+procedimiento.
+
+## Limitaciones
+
+- **RNP Y 21:** la carta solo dibuja las líneas de 32°00'N y 35°00'E; las demás posiciones
+  de 5' son marcas del borde. Para ellas se usa la recta entre las dos etiquetas del marco.
+  En las otras cartas la diferencia entre la línea detectada y el centro de su etiqueta es
+  de 1-1,7 bp (std), así que la precisión real de esta carta es ~0,5 mm, no los 0,16 mm del
+  RMS de ajuste. Visualmente los fijos coinciden.
+- **STAR 21-26:** el relieve y la textura del mar ocultan la mayoría de líneas; solo se
+  detectaron con fiabilidad 2 paralelos y 4 meridianos, todos alrededor del tramo
+  ZUKKO-KONFO, que es el único marcado.
+- TOPPU queda en el borde superior del plano de las dos cartas IAC: el enlace discontinuo
+  arranca en el marco.
+- En la SID no se marca el recuadro ampliado "NANDO3R, PINAR4R, RBO4R, VTB2R" (solo el
+  plano principal).
+- Los enlaces TOPPU-GALGA y TOPPU-GINTU no son tramos publicados (suposiciones 4 y 5 de
+  `BITACORA.md`); se dibujan discontinuos y etiquetados.
+- Cartas en ruta: no marcadas (no están descargadas; pendiente).
+- Las etiquetas de los fijos no se repiten (ya están en la carta); solo se añaden las de
+  los puntos que la carta no tiene (CA2500, enlaces asumidos) y la leyenda.
+
+## Regenerar
+
+`./build.sh` (necesita poppler, MATLAB R2026b y pdflatex con tikz). Crea `build/` con los
+renders, el `.tex` de cada carta y `calibracion.txt`, y deja los PDF finales aquí. No
+modifica `cartas/` ni `matlab/`.
