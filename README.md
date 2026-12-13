@@ -6,6 +6,13 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-13 · [CS_BRISA_borrador.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/Configuration%20of%20Unmanned%20Aircraft%20Systems%20%28UAS%29/cs/CS_BRISA_borrador.html) (se abre en el navegador) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-13 · [03_diseno.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/03_diseno.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-13 · [00_simbolos.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/00_simbolos.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-13 · [preambulo.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/preambulo.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-13 · [CS_BRISA_borrador.pdf](<Configuration of Unmanned Aircraft Systems (UAS)/cs/CS_BRISA_borrador.pdf>) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-13 · [CS_BRISA.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/CS_BRISA.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-13 · [BITACORA.md](<Configuration of Unmanned Aircraft Systems (UAS)/BITACORA.md>) · Configuration of Unmanned Aircraft Systems (UAS)
 - 2026-12-13 · [AD2.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LLBG/AD2.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LLBG
 - 2026-12-13 · [AD2_LEMD_en.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LEMD/AD2_LEMD_en.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/cartas/LEMD
 - 2026-12-13 · [state.md](<Configuration of Unmanned Aircraft Systems (UAS)/state.md>) · Configuration of Unmanned Aircraft Systems (UAS)
@@ -14,13 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-13 · [opt_zdt.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_zdt.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
 - 2026-12-13 · [opt_formulacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_formulacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
 - 2026-12-13 · [opt_comparacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_comparacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-13 · [resultado.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/resultado.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
-- 2026-12-13 · [optimizacion_tex.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/optimizacion_tex.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
-- 2026-12-13 · [optimizacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/optimizacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [nsga2.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/nsga2.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [frente.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/frente.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [estudio.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estudio.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
-- 2026-12-13 · [estructura.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core/estructura.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/core
 
 ## Asignaturas
 
