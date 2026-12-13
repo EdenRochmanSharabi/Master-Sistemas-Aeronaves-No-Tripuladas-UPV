@@ -1,0 +1,43 @@
+\begin{table}[tbp]
+\centering
+\caption{Geometría completa del ala fija: ala trapecial, fuselaje, cola horizontal y vertical por coeficientes de volumen, y pendiente de sustentación}
+\label{tab:geometria}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r l >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Cota & Valor & Unidad & Fórmula o respaldo \\
+\midrule
+Envergadura, $b$ & \mbox{4{,}44\textsuperscript{(D)}} & m & $\sqrt{A\,S}$ \\
+Superficie alar, $S$ & \mbox{1{,}515\textsuperscript{(D)}} & m\textsuperscript{2} & masa entre carga alar \\
+Alargamiento, $A$ & \mbox{13\textsuperscript{(E)}} &  & análogo Penguin BE \\
+Cuerda media geométrica, $\bar{c}$ & \mbox{0{,}341\textsuperscript{(D)}} & m & $S/b$ \\
+Estrechamiento, $\lambda = c_t/c_r$ & \mbox{0{,}5\textsuperscript{(E)}} &  & ala trapecial de escenario \\
+Cuerda de raíz, $c_r$ & \mbox{0{,}455\textsuperscript{(D)}} & m & $2S/(b\,(1+\lambda))$ \\
+Cuerda de punta, $c_t$ & \mbox{0{,}228\textsuperscript{(D)}} & m & $\lambda\,c_r$ \\
+Cuerda media aerodinámica, $c_{MAC}$ & \mbox{0{,}354\textsuperscript{(D)}} & m & $\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$ \\
+\midrule
+Longitud total entre envergadura & \mbox{0{,}60\textsuperscript{(E)}} &  & análogo Velis Electro, hélice delantera \\
+Longitud total, $L$ & \mbox{2{,}66\textsuperscript{(D)}} & m & relación por $b$ \\
+Brazo de cola entre longitud total & \mbox{0{,}60\textsuperscript{(C)}} &  & Raymer, hélice delante del fuselaje \\
+Brazo de cola, $l_H = l_V$ & \mbox{1{,}60\textsuperscript{(D)}} & m & fracción por $L$ \\
+\midrule
+Coeficiente de volumen horizontal, $C_H$ & \mbox{0{,}50\textsuperscript{(C)}} &  & Raymer, velero y construcción amateur \\
+Superficie horizontal, $S_H$ & \mbox{0{,}168\textsuperscript{(D)}} & m\textsuperscript{2} & $C_H\,S\,c_{MAC}/l_H$ \\
+Alargamiento horizontal, $A_H$ & \mbox{5\textsuperscript{(E)}} &  & Roskam, aviación general monomotor \\
+Envergadura horizontal, $b_H$ & \mbox{0{,}92\textsuperscript{(D)}} & m & $\sqrt{A_H\,S_H}$ \\
+Cuerda media horizontal, $c_H$ & \mbox{0{,}183\textsuperscript{(D)}} & m & $S_H/b_H$ \\
+\midrule
+Coeficiente de volumen vertical, $C_V$ & \mbox{0{,}040\textsuperscript{(C)}} &  & Raymer, construcción amateur y monomotor \\
+Superficie vertical, $S_V$ & \mbox{0{,}168\textsuperscript{(D)}} & m\textsuperscript{2} & $C_V\,S\,b/l_V$ \\
+Alargamiento vertical, $A_V$ & \mbox{1{,}5\textsuperscript{(E)}} &  & Raymer, velero; Roskam, monomotor \\
+Altura vertical, $h_V$ & \mbox{0{,}50\textsuperscript{(D)}} & m & $\sqrt{A_V\,S_V}$ \\
+Cuerda media vertical, $c_V$ & \mbox{0{,}335\textsuperscript{(D)}} & m & $S_V/h_V$ \\
+\midrule
+Eficiencia de envergadura, $e$ & \mbox{0{,}95\textsuperscript{(E)}} &  & ejemplo de Bijl y Timmer, $A = 10$ \\
+Pendiente de sustentación, $a$ & \mbox{5{,}41\textsuperscript{(D)}} & rad$^{-1}$ & $a_0/(1 + a_0/(\pi A e))$, $a_0 = 2\pi$ \\
+Pendiente de sustentación por grado & \mbox{0{,}0944\textsuperscript{(D)}} & grado$^{-1}$ & $a\,\pi/180$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Coeficientes de volumen de cola, fracción del brazo de cola y alargamientos de cola tomados de las tablas de Raymer y Roskam recopiladas por Barua, Sousa y Scholz; pendiente de sustentación del ala finita de Prandtl con $a_0 = 2\pi$ de la teoría del perfil delgado (Bijl y Timmer). Los brazos de cola se miden entre los centros aerodinámicos del ala y de cada superficie de cola. El subíndice de $c_{MAC}$ corresponde a mean aerodynamic chord (MAC), la cuerda media aerodinámica. Fuente: elaboración propia a partir de \citep{rf718fef8,r4e05b08d,r2eb86712,r46fd347e,r01b5f93e}.\par}
+\end{table}

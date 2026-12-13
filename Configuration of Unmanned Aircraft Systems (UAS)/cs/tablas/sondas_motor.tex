@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering
+\caption{Sondas meteorológicas en botalones de punta de ala y motor eléctrico con ojiva y entrada de refrigeración del dron BRISA}
+\label{tab:sondas_motor}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
+\midrule
+Adelanto de la sonda en cuerdas de punta & $l_s/c_t$ & \mbox{\vAdelantoSonda} &  & \mbox{(E)} & botalón en cada punta del ala \\
+Longitud del botalón & $l_s$ & \mbox{\vLongitudBotalon} & m & \mbox{(D)} & $(l_s/c_t)\,c_t$ \\
+Diámetro del botalón & $d_s$ & \mbox{\vDiametroBotalon} & m & \mbox{(E)} & tubo que aloja los conductos \\
+Posición de la punta de la sonda desde el morro & $x_s$ & \mbox{\vAbscisaPuntaSonda} & m & \mbox{(D)} & $x_{CA} - (x_{CA}/c)\,c_t - l_s$ \\
+Separación lateral al borde del disco de la hélice & $\Delta y_s$ & \mbox{\vDistanciaSondaDisco} & m & \mbox{(D)} & $b/2 - D_h/2$, fuera del disco \\
+Separación al eje en radios de hélice & $(b/2)/R_h$ & \mbox{\vRadiosHeliceSonda} &  & \mbox{(D)} & separación en radios de hélice \\
+Ángulo inducido por el ala en la sonda & $\varepsilon_s$ & \mbox{\vAnguloInducidoSonda} & \textdegree & \mbox{(D)} & $C_L/(4\pi\,(l_s/c_t + x_{CA}/c))$, cota alta \\
+\midrule
+Potencia pico entre potencia de ascenso & $k_P$ & \mbox{\vFactorPotenciaPico} &  & \mbox{(E)} & margen sobre el ascenso \\
+Potencia eléctrica pico del motor & $P_m$ & \mbox{\vPotenciaPicoMotor} & W & \mbox{(D)} & $k_P\,P_{asc}$ \\
+Potencia específica del motor & $p_m$ & \mbox{\vPotenciaEspecificaMotor} & kW/kg & \mbox{(D)} & T-MOTOR AT7215, 180 s \\
+Masa del motor & $m_m$ & \mbox{\vMasaMotor} & kg & \mbox{(D)} & $P_m/p_m$ \\
+Diámetro del motor & $d_m$ & \mbox{\vDiametroMotor} & m & \mbox{(D)} & $d_{ref}\,(m_m/m_{ref})^{1/3}$ \\
+Longitud del motor & $l_m$ & \mbox{\vLongitudMotor} & m & \mbox{(D)} & $l_{ref}\,(m_m/m_{ref})^{1/3}$ \\
+Holgura radial del motor & $\Delta r_m$ & \mbox{\vHolguraRadialMotor} & m & \mbox{(E)} & pared del carenado \\
+Cara delantera del motor desde el morro & $x_m$ & \mbox{\vAbscisaMotor} & m & \mbox{(D)} & morro con radio $d_m/2 + \Delta r_m$ \\
+Diámetro de la ojiva & $d_o$ & \mbox{\vDiametroOjiva} & m & \mbox{(D)} & $2\,(r_m/R)\,R$ \\
+Longitud de la ojiva & $l_o$ & \mbox{\vLongitudOjiva} & m & \mbox{(D)} & $(l_o/d_o)\,d_o$ \\
+Área de la entrada de refrigeración & $A_e$ & \mbox{\vAreaEntradaRefrigeracion} & cm\textsuperscript{2} & \mbox{(D)} & $(A_e/A_m)\,\pi d_m^2/4$ \\
+Ancho de la entrada & $a_e$ & \mbox{\vAnchoEntradaRefrigeracion} & m & \mbox{(D)} & $(a_e/h_e)\,h_e$ \\
+Alto de la entrada & $h_e$ & \mbox{\vAltoEntradaRefrigeracion} & m & \mbox{(D)} & $\sqrt{A_e/(a_e/h_e)}$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. BRISA es un avión tractor: la estela de la hélice baña el morro y el fuselaje, así que las sondas van en botalones en las puntas del ala, a \vRadiosHeliceSonda{} radios de hélice del eje (BRISA.2376): la de cinco orificios (viento) en la punta izquierda y la de temperatura y humedad relativa, con protección de radiación, en la derecha, con botalones iguales para no desequilibrar el ala. MASC-3 resuelve lo mismo con hélice propulsora y la sonda en el morro. $\varepsilon_s$ es una cota alta del ángulo inducido por el ala en la punta de la sonda (vórtice ligado bidimensional en el centro aerodinámico (CA) con $C_L$ = \vClCrucero{} de crucero); se corrige en la calibración en servicio. Motor escalado por potencia específica desde el T-MOTOR AT7215 KV200 (\vMotorReferenciaPotencia\,W durante 180\,s con \vMotorReferenciaMasa\,g), con $P_{asc}$ = \vPotenciaAscenso\,W; la ojiva cierra el morro truncado y la entrada de refrigeración va bajo él. Fuente: elaboración propia a partir de \citep{r5173a161,rf718fef8,r4e05b08d,r46fd347e,r2eb86712,rbaae7d7b,ra7a56d45,r4abe1fae,r58cc99a9}.\par}
+\end{table}

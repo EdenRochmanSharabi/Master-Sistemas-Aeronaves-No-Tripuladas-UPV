@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering
+\caption{Presupuesto de masas del dron BRISA por subsistema, con la suma igual a la masa máxima de despegue}
+\label{tab:masas}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r r c >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Subsistema & Masa (kg) & Fracción (\%) & Etiqueta & Fórmula u origen \\
+\midrule
+Batería & \mbox{\vMasaBateria} & \mbox{\vPorcentajeMasaBateria} & \mbox{(D)} & $(m_b/m)\,m$ \\
+Carga útil (sondas y registrador) & \mbox{\vCargaUtil} & \mbox{\vPorcentajeCargaUtil} & \mbox{(E)} & requisito de la misión \\
+\midrule
+Estructura del ala con mandos & \mbox{\vMasaAla} & \mbox{\vPorcentajeMasaAla} & \mbox{(D)} & \vFraccionMasaAla{} $m_v$ (E) \\
+Estructura del fuselaje con compuertas & \mbox{\vMasaFuselaje} & \mbox{\vPorcentajeMasaFuselaje} & \mbox{(D)} & \vFraccionMasaFuselaje{} $m_v$ (E) \\
+Colas con timones & \mbox{\vMasaColas} & \mbox{\vPorcentajeMasaColas} & \mbox{(D)} & \vFraccionMasaColas{} $m_v$ (E) \\
+Tren triciclo con carenados & \mbox{\vMasaTren} & \mbox{\vPorcentajeMasaTren} & \mbox{(D)} & \vFraccionMasaTren{} $m_v$ (E) \\
+Motor eléctrico & \mbox{\vMasaMotor} & \mbox{\vPorcentajeMasaMotor} & \mbox{(D)} & $P_m/p_m$ (T-MOTOR AT7215) \\
+Controlador del motor & \mbox{\vMasaControlador} & \mbox{\vPorcentajeMasaControlador} & \mbox{(D)} & \vFraccionMasaControlador{} $m_v$ (E) \\
+Hélice y ojiva & \mbox{\vMasaHelice} & \mbox{\vPorcentajeMasaHelice} & \mbox{(D)} & \vFraccionMasaHelice{} $m_v$ (E) \\
+Aviónica, enlace C2, DAA, ADS-B, antenas y luces & \mbox{\vMasaAvionica} & \mbox{\vPorcentajeMasaAvionica} & \mbox{(D)} & \vFraccionMasaAvionica{} $m_v$ (E) \\
+Paracaídas de terminación de vuelo & \mbox{\vMasaParacaidas} & \mbox{\vPorcentajeMasaParacaidas} & \mbox{(D)} & $k_p\,m''_p\,S_p$ (Fruity Chutes) \\
+Cableado, uniones y varios & \mbox{\vMasaCableado} & \mbox{\vPorcentajeMasaCableado} & \mbox{(D)} & $m_v$ menos el resto del vacío \\
+\midrule
+Suma de subsistemas & \mbox{\vSumaMasas} & \mbox{\vPorcentajeSumaMasas} & \mbox{(D)} & igual a $m$ = \vMasaDespegue\,kg \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (E) decisión de escenario; (D) derivado por cálculo. $m$ es la masa máxima de despegue y $m_v$ = \vMasaVacio\,kg la masa en vacío. El vacío se reparte con fracciones de escenario que el modelo de Autodesk Fusion contrastará; el motor y el paracaídas se calculan (\cref{tab:sondas_motor,tab:bodegas}) y el cableado cierra la suma. Posiciones objetivo para el centro de masas, desde el morro: batería a \vAbscisaBateria\,m (\vPosicionBateria{} $L$), carga útil a \vAbscisaCargaUtil\,m (\vPosicionCargaUtil{} $L$), aviónica a \vAbscisaAvionica\,m (\vPosicionAvionica{} $L$) y paracaídas a \vAbscisaParacaidas\,m (\vPosicionParacaidas{} $L$). Enlace de mando y control (C2); detección y evitación (DAA); vigilancia dependiente automática por radiodifusión (ADS-B). Fuente: elaboración propia a partir de \citep{red278c69,r4e05b08d,rf718fef8,rbaae7d7b,ra7a56d45,r4abe1fae,r2eb86712,r58cc99a9,r986e6954,rdba85215}.\par}
+\end{table}

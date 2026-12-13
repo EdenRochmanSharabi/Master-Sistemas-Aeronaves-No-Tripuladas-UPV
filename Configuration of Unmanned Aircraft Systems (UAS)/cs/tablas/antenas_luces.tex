@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering
+\caption{Antenas del enlace de mando y control (C2), de la vigilancia dependiente automática por radiodifusión (ADS-B) y del sistema global de navegación por satélite (GNSS), luces exteriores y carenados de rueda del dron BRISA}
+\label{tab:antenas_luces}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
+\midrule
+Frecuencia del enlace C2 & $f_{C2}$ & \mbox{\vFrecuenciaEnlace} & MHz & \mbox{(D)} & centro de la banda C del enlace \\
+Antenas del enlace C2 & $\lambda_{C2}/4$ & \mbox{\vLongitudAntenaEnlace} & m & \mbox{(D)} & $c/(4f)$, arriba y abajo \\
+Posición de las antenas del enlace C2 & $x_{C2}$ & \mbox{\vAbscisaAntenaEnlace} & m & \mbox{(D)} & $(x_{C2}/L)\,L$ \\
+Frecuencia del ADS-B Out & $f_A$ & \mbox{\vFrecuenciaAdsb} & MHz & \mbox{(C)} & 14 CFR 91.225, squitter ampliado \\
+Antena del ADS-B & $\lambda_A/4$ & \mbox{\vLongitudAntenaAdsb} & m & \mbox{(D)} & $c/(4f)$, abajo \\
+Posición de la antena del ADS-B & $x_A$ & \mbox{\vAbscisaAntenaAdsb} & m & \mbox{(D)} & $(x_A/L)\,L$ \\
+Diámetro de la antena GNSS & $d_G$ & \mbox{\vAntenaGnssDiametro} & mm & \mbox{(C)} & Tallysman HC871E \\
+Altura de la antena GNSS & $h_G$ & \mbox{\vAntenaGnssAltura} & mm & \mbox{(C)} & Tallysman HC871E \\
+Posición de la antena GNSS & $x_G$ & \mbox{\vAbscisaAntenaGnss} & m & \mbox{(D)} & $(x_G/L)\,L$, arriba \\
+\midrule
+Luces de navegación en la cuerda de punta & $\xi_n$ & \mbox{\vFraccionCuerdaLucesNavegacion} &  & \mbox{(E)} & roja izquierda y verde derecha, en $c_t$ \\
+Luz anticolisión en la cuerda de la deriva & $\xi_e$ & \mbox{\vFraccionCuerdaLuzAnticolision} &  & \mbox{(E)} & estroboscópica en la punta de la deriva \\
+\midrule
+Longitud de los carenados de rueda & $l_w$ & \mbox{\vLongitudCarenado} & m & \mbox{(D)} & $(l_w/2r_w)\,2r_w$ \\
+Ancho de los carenados de rueda & $a_w$ & \mbox{\vAnchoCarenado} & m & \mbox{(D)} & $(a_w/2r_w)\,2r_w$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Enlace de mando y control (C2) en la banda C de \vFrecuenciaEnlaceInferior{} a \vFrecuenciaEnlaceSuperior\,MHz, con dos antenas de cuarto de onda, una sobre el fuselaje y otra debajo, para los dos canales independientes de BRISA.2710; vigilancia dependiente automática por radiodifusión (ADS-B) de salida, subíndice $A$, con antena inferior y la frecuencia del título 14 del Code of Federal Regulations (CFR) de Estados Unidos; antena helicoidal del sistema global de navegación por satélite (GNSS) sobre el fuselaje. $c$ es la velocidad de la luz y $x$ se mide desde el morro. Luces de BRISA.2530: de navegación roja en la punta izquierda y verde en la derecha, blanca en el extremo del cono de cola y anticolisión estroboscópica en la punta de la deriva. Tres ruedas con carenado. Fuente: elaboración propia a partir de \citep{rffd460e7,rf718fef8,r2eb86712,r4e05b08d,r61a4d416,rf8578c5a}.\par}
+\end{table}

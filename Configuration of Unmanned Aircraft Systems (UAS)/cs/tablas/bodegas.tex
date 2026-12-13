@@ -1,0 +1,46 @@
+\begin{table}[tbp]
+\centering
+\caption{Bodegas y compuertas del dron BRISA: batería de cambio automático, carga útil y paracaídas de terminación de vuelo, con su cabida en el fuselaje}
+\label{tab:bodegas}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
+\midrule
+Densidad másica del pack & $\rho_{pack}$ & \mbox{\vDensidadMasicaPack} & kg/L & \mbox{(D)} & masa entre volumen del pack de referencia \\
+Densidad de energía del pack de referencia & $e_{V,ref}$ & \mbox{\vDensidadVolumetricaReferencia} & Wh/L & \mbox{(D)} & pack de referencia (Grepow) \\
+Densidad de energía del pack de diseño & $e_V$ & \mbox{\vDensidadVolumetricaPack} & Wh/L & \mbox{(D)} & $e\,\rho_{pack}$ \\
+Volumen de la batería & $V_b$ & \mbox{\vVolumenBateria} & L & \mbox{(D)} & $E_b/e_V$ \\
+Holgura de la bodega de batería & $\Delta V_b$ & \mbox{\vHolguraBodegaBateria} &  & \mbox{(E)} & guías y conector del cambio \\
+Volumen de la bodega de batería & $V_{bb}$ & \mbox{\vVolumenBodegaBateria} & L & \mbox{(D)} & $V_b\,(1+\Delta V_b)$ \\
+Lado de la sección de las bodegas & $a$ & \mbox{\vLadoBodega} & m & \mbox{(D)} & $(a/d_f)\,d_f$, sección cuadrada \\
+Longitud de la bodega y compuerta de batería & $l_b$ & \mbox{\vLongitudBodegaBateria} & m & \mbox{(D)} & $V_{bb}/a^2$, compuerta inferior \\
+Centro de la bodega de batería & $x_b$ & \mbox{\vAbscisaBateria} & m & \mbox{(D)} & $(x_b/L)\,L$ \\
+Margen de cabida de la bodega de batería & $\delta_b$ & \mbox{\vMargenBodegaBateria} & m & \mbox{(D)} & $\min d(x) - a\sqrt{2} > 0$ \\
+\midrule
+Longitud de la bodega y compuerta de carga útil & $l_c$ & \mbox{\vLongitudBodegaCarga} & m & \mbox{(D)} & $(l_c/L)\,L$, compuerta superior \\
+Volumen de la bodega de carga útil & $V_c$ & \mbox{\vVolumenBodegaCarga} & L & \mbox{(D)} & $a^2\,l_c$ \\
+Densidad media de la carga útil & $\rho_c$ & \mbox{\vDensidadCargaUtil} & kg/L & \mbox{(D)} & $m_u/V_c$ \\
+Centro de la bodega de carga útil & $x_c$ & \mbox{\vAbscisaCargaUtil} & m & \mbox{(D)} & $(x_c/L)\,L$ \\
+Margen de cabida de la bodega de carga útil & $\delta_c$ & \mbox{\vMargenBodegaCarga} & m & \mbox{(D)} & $\min d(x) - a\sqrt{2} > 0$ \\
+Centro de la aviónica & $x_{av}$ & \mbox{\vAbscisaAvionica} & m & \mbox{(D)} & $(x_{av}/L)\,L$, sin compuerta \\
+\midrule
+Velocidad de descenso bajo paracaídas & $v_d$ & \mbox{\vVelocidadDescensoMs} & m/s & \mbox{(D)} & 15 ft/s (Fruity Chutes) \\
+Coeficiente de resistencia del paracaídas & $C_D$ & \mbox{\vCoeficienteResistenciaParacaidas} &  & \mbox{(C)} & paracaídas anular \\
+Superficie del paracaídas & $S_p$ & \mbox{\vSuperficieParacaidas} & m\textsuperscript{2} & \mbox{(D)} & $2mg/(\rho_0\,C_D\,v_d^2)$ \\
+Diámetro del paracaídas & $D_p$ & \mbox{\vDiametroParacaidas} & m & \mbox{(D)} & $\sqrt{4S_p/\pi}$ \\
+Masa por superficie del dosel & $m''_p$ & \mbox{\vMasaSuperficialParacaidas} & kg/m\textsuperscript{2} & \mbox{(D)} & IFC-120-S: 22 oz, 120 in \\
+Masa del dosel & $m_d$ & \mbox{\vMasaDosel} & kg & \mbox{(D)} & $m''_p\,S_p$ \\
+Masa del sistema entre la del dosel & $k_p$ & \mbox{\vFactorSistemaParacaidas} &  & \mbox{(E)} & bolsa, eyector y liberador \\
+Masa del sistema de terminación de vuelo & $m_p$ & \mbox{\vMasaParacaidas} & kg & \mbox{(D)} & $k_p\,m_d$ \\
+Densidad del paracaídas empaquetado & $\rho_p$ & \mbox{\vDensidadParacaidas} & kg/m\textsuperscript{3} & \mbox{(D)} & 0,18 oz/in\textsuperscript{3}, bolsa de despliegue \\
+Volumen del paracaídas empaquetado & $V_p$ & \mbox{\vVolumenParacaidas} & L & \mbox{(D)} & $m_d/\rho_p$ \\
+Diámetro del contenedor & $d_c$ & \mbox{\vDiametroContenedor} & m & \mbox{(D)} & $(d_c/d_f)\,d_f$ \\
+Longitud del contenedor y su compuerta & $l_p$ & \mbox{\vLongitudContenedor} & m & \mbox{(D)} & $V_p/(\pi d_c^2/4)$, compuerta superior \\
+Centro del contenedor & $x_p$ & \mbox{\vAbscisaParacaidas} & m & \mbox{(D)} & $(x_p/L)\,L$ \\
+Margen de cabida del contenedor & $\delta_p$ & \mbox{\vMargenContenedor} & m & \mbox{(D)} & $\min d(x) - d_c > 0$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Volumen de la batería por su energía, $E_b$ = \vEnergiaBateria\,Wh, y la densidad de energía volumétrica del pack de diseño, que combina su energía específica $e$ = \vEnergiaEspecifica\,Wh/kg con la densidad másica del pack de referencia (Tattu G-Tech de Grepow, de mayor energía específica). Bodegas de sección cuadrada de lado $a$; cada margen $\delta$ es el menor diámetro $d(x)$ del fuselaje a lo largo de la bodega menos la diagonal de la sección o el diámetro del contenedor: si es positivo, la bodega cabe en el fuselaje de \vDiametroFuselaje\,m. Compuerta inferior de batería para el cambio automático en la base (BRISA.2445); compuertas superiores de la carga útil y del paracaídas, este tras el borde de salida del ala. Paracaídas anular de BRISA.2512 dimensionado para bajar la masa máxima a \vVelocidadDescensoParacaidas\,ft/s a nivel del mar; $m_u$ es la carga útil y $x$ se mide desde el morro. Fuente: elaboración propia a partir de \citep{r6cc95918,red278c69,r4e05b08d,rf718fef8,r2eb86712,rdba85215,r986e6954}.\par}
+\end{table}
