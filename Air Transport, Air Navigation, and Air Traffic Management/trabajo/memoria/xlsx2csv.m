@@ -1,5 +1,6 @@
 % XLSX2CSV  Vuelca matlab/out/*.xlsx a memoria/csv/*.csv para gen_tablas.py.
-% Anade enroute-viento-extra.csv (rumbo, desviacion, t = d/GS: mismas
+% Anade enroute-viento-extra.csv (rumbo, desviacion, t = d/GS, distancia
+% planificada de fijo a fijo, sin viraje de paso: mismas
 % funciones que main_enroute) y simbrief.csv (datos del plan LIDO).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..');
 mat = fullfile(root, 'matlab'); lib = fullfile(root, 'Bada-matlab-Fatzip');
@@ -19,10 +20,10 @@ xml = fullfile(root, 'simbrief', 'LEMDLLBG_XML_1793965869.xml');
 TAS = 450;   % kt, as main_enroute
 wp = build_enroute(xml, 'NANDO', 'ZUKKO', fullfile(mat, 'data', 'enroute_limits.csv'), NaN);   % wind case: no fly-by
 w1 = route_time_wind(wp, TAS);
-c = {'Nombre','Rumbo','Derrota_real','GS','WCA_equiv','Lat_real','Lon_real','Desv_NM','t_dTAS_s','t_dGS_s'};
+c = {'Nombre','Rumbo','Derrota_real','GS','WCA_equiv','Lat_real','Lon_real','Desv_NM','t_dTAS_s','t_dGS_s','D_plan_NM'};
 for i = 1:numel(w1)
     c(end+1,:) = {w1(i).name, w1(i).head, w1(i).track, w1(i).GS, w1(i).track - w1(i).head, ...
-                  w1(i).lat_real, w1(i).lon_real, w1(i).dev_m/1852, w1(i).time, w1(i).time_gs}; %#ok<SAGROW>
+                  w1(i).lat_real, w1(i).lon_real, w1(i).dev_m/1852, w1(i).time, w1(i).time_gs, wp(i).Total_dist/1852}; %#ok<SAGROW>
 end
 writecell(c, fullfile(o, 'enroute-viento-extra.csv'), 'QuoteStrings', true);
 

@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
 \begin{longtable}{rlrrrrrrrr>{\raggedright\arraybackslash}p{4.5cm}}
-\caption{Transición ERREZ1A de ZUKKO a TOPPU (\texttt{LLEGADA-ERREZ1A.xlsx}; carta~\cite[\cTRANS]{aip_il}). $D_{\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\,000» en la carta se codifica como mínimo = máximo = 9\,000~ft; -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt); FIJO$-k$ / FIJO$+k$: puntos auxiliares del viraje de paso, cada 5° desde el punto medio del arco, que lleva el nombre y los límites del fijo (sección~\ref{sec:flyby}).}\label{tab:llegada}\\
+\caption{Transición ERREZ1A de ZUKKO a TOPPU (\texttt{LLEGADA-ERREZ1A.xlsx}; carta~\cite[\cTRANS]{aip_il}). $D_{\mathrm{rest}}$: distancia restante hasta THR 21 por la ILS 21. «@9\,000» en la carta se codifica como mínimo = máximo = 9\,000~ft; -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt); de cada viraje de paso se muestran su inicio FIJO$-n$ y su fin FIJO$+n$ (puntos de tangencia) y el punto medio del arco, que lleva el nombre y los límites del fijo; los puntos auxiliares intermedios, cada 5°, solo figuran en el Excel, y la $d$ de las filas que siguen a los omitidos suma la longitud del arco (sección~\ref{sec:flyby}); el ángulo que acompaña a los puntos de tangencia en la descripción es su marcación desde el centro del viraje.}\label{tab:llegada}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D_{\mathrm{rest}}$\\(NM)} & Descripción (carta)\\
 \midrule
@@ -16,50 +16,16 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 \bottomrule
 \endlastfoot
 1 & ZUKKO & 32,5617 & 33,9492 & -- & 13\,000 & -- & 0,0 & 0,00 & 105,38 & IF, inicio de la ERREZ1A (máx. 13\,000)\\
-2 & KONFO-7 & 32,4508 & 34,0875 & -- & -- & -- & 133,5 & 9,66 & 95,72 & Aux. viraje de paso KONFO, 224°\\
-3 & KONFO-6 & 32,4502 & 34,0884 & -- & -- & -- & 133,0 & 0,06 & 95,66 & Aux. viraje de paso KONFO, 223°\\
-4 & KONFO-5 & 32,4471 & 34,0927 & -- & -- & -- & 130,0 & 0,28 & 95,38 & Aux. viraje de paso KONFO, 218°\\
-5 & KONFO-4 & 32,4444 & 34,0973 & -- & -- & -- & 125,0 & 0,28 & 95,09 & Aux. viraje de paso KONFO, 213°\\
-6 & KONFO-3 & 32,4420 & 34,1021 & -- & -- & -- & 120,0 & 0,28 & 94,81 & Aux. viraje de paso KONFO, 208°\\
-7 & KONFO-2 & 32,4400 & 34,1072 & -- & -- & -- & 115,0 & 0,28 & 94,53 & Aux. viraje de paso KONFO, 203°\\
-8 & KONFO-1 & 32,4384 & 34,1125 & -- & -- & -- & 110,0 & 0,28 & 94,24 & Aux. viraje de paso KONFO, 198°\\
-9 & KONFO & 32,4372 & 34,1179 & 10\,000 & 11\,000 & -- & 105,0 & 0,28 & 93,96 & TF 133,4T (10\,000--11\,000); viraje de paso de 62° (r = 3,26~NM), punto medio del arco; fijo de carta: lat 32,428333, lon 34,115556\\
-10 & KONFO+1 & 32,4364 & 34,1234 & -- & -- & -- & 100,0 & 0,28 & 93,67 & Aux. viraje de paso KONFO, 188°\\
-11 & KONFO+2 & 32,4359 & 34,1290 & -- & -- & -- & 95,0 & 0,28 & 93,39 & Aux. viraje de paso KONFO, 183°\\
-12 & KONFO+3 & 32,4359 & 34,1346 & -- & -- & -- & 90,0 & 0,28 & 93,11 & Aux. viraje de paso KONFO, 178°\\
-13 & KONFO+4 & 32,4364 & 34,1402 & -- & -- & -- & 85,0 & 0,28 & 92,82 & Aux. viraje de paso KONFO, 173°\\
-14 & KONFO+5 & 32,4372 & 34,1457 & -- & -- & -- & 80,0 & 0,28 & 92,54 & Aux. viraje de paso KONFO, 168°\\
-15 & KONFO+6 & 32,4384 & 34,1511 & -- & -- & -- & 75,0 & 0,28 & 92,25 & Aux. viraje de paso KONFO, 163°\\
-16 & KONFO+7 & 32,4387 & 34,1522 & -- & -- & -- & 72,0 & 0,06 & 92,19 & Aux. viraje de paso KONFO, 161°\\
+2 & KONFO-7 & 32,4508 & 34,0875 & -- & -- & -- & 133,5 & 9,66 & 95,72 & Inicio del viraje de paso de KONFO (r = 3,26~NM; omitidos 12 aux. intermedios, KONFO$-$6 a KONFO$+$6); marcación desde el centro 224°\\
+9 & KONFO & 32,4372 & 34,1179 & 10\,000 & 11\,000 & -- & 105,0 & 1,74 & 93,96 & TF 133,4T (10\,000--11\,000); viraje de paso de 62° (r = 3,26~NM), punto medio del arco; fijo de carta: lat 32,428333, lon 34,115556\\
+16 & KONFO+7 & 32,4387 & 34,1522 & -- & -- & -- & 72,0 & 1,74 & 92,19 & Fin del viraje de paso de KONFO; marcación desde el centro 161°\\
 17 & ERREZ & 32,5503 & 34,5500 & 9\,000 & 9\,000 & 250 & 71,5 & 21,23 & 70,97 & TF 071,5T, viraje izq. (@9\,000)\\
 18 & IVONA & 32,6012 & 34,7333 & 9\,000 & 9\,000 & 250 & 71,7 & 9,77 & 61,20 & TF 071,8T (@9\,000)\\
 19 & RAPIV & 32,5867 & 34,9317 & 9\,000 & 9\,000 & 250 & 94,9 & 10,07 & 51,13 & TF 094,9T, viraje der. (@9\,000)\\
 20 & ALIQA & 32,5805 & 35,0300 & 9\,000 & 9\,000 & 250 & 94,2 & 4,99 & 46,14 & TF 094,9T (@9\,000, máx. 250)\\
-21 & LEGOH-12 & 32,5702 & 35,1788 & -- & -- & 250 & 94,7 & 7,55 & 38,58 & Aux. viraje de paso LEGOH, 5°\\
-22 & LEGOH-11 & 32,5700 & 35,1806 & -- & -- & 250 & 95,8 & 0,09 & 38,49 & Aux. viraje de paso LEGOH, 7°\\
-23 & LEGOH-10 & 32,5694 & 35,1849 & -- & -- & 250 & 99,3 & 0,22 & 38,27 & Aux. viraje de paso LEGOH, 12°\\
-24 & LEGOH-9 & 32,5685 & 35,1891 & -- & -- & 250 & 104,3 & 0,22 & 38,05 & Aux. viraje de paso LEGOH, 17°\\
-25 & LEGOH-8 & 32,5673 & 35,1933 & -- & -- & 250 & 109,3 & 0,22 & 37,83 & Aux. viraje de paso LEGOH, 22°\\
-26 & LEGOH-7 & 32,5658 & 35,1972 & -- & -- & 250 & 114,3 & 0,22 & 37,61 & Aux. viraje de paso LEGOH, 27°\\
-27 & LEGOH-6 & 32,5640 & 35,2010 & -- & -- & 250 & 119,3 & 0,22 & 37,39 & Aux. viraje de paso LEGOH, 32°\\
-28 & LEGOH-5 & 32,5619 & 35,2046 & -- & -- & 250 & 124,3 & 0,22 & 37,17 & Aux. viraje de paso LEGOH, 37°\\
-29 & LEGOH-4 & 32,5596 & 35,2080 & -- & -- & 250 & 129,3 & 0,22 & 36,95 & Aux. viraje de paso LEGOH, 42°\\
-30 & LEGOH-3 & 32,5570 & 35,2111 & -- & -- & 250 & 134,3 & 0,22 & 36,73 & Aux. viraje de paso LEGOH, 47°\\
-31 & LEGOH-2 & 32,5542 & 35,2140 & -- & -- & 250 & 139,3 & 0,22 & 36,51 & Aux. viraje de paso LEGOH, 52°\\
-32 & LEGOH-1 & 32,5512 & 35,2165 & -- & -- & 250 & 144,3 & 0,22 & 36,29 & Aux. viraje de paso LEGOH, 57°\\
-33 & LEGOH & 32,5481 & 35,2187 & 9\,000 & 9\,000 & 250 & 149,3 & 0,22 & 36,07 & TF 094,9T (@9\,000, máx. 250); viraje de paso de 114° (r = 2,53~NM), punto medio del arco; fijo de carta: lat 32,564750, lon 35,255694\\
-34 & LEGOH+1 & 32,5448 & 35,2206 & -- & -- & 250 & 154,3 & 0,22 & 35,85 & Aux. viraje de paso LEGOH, 67°\\
-35 & LEGOH+2 & 32,5413 & 35,2222 & -- & -- & 250 & 159,3 & 0,22 & 35,63 & Aux. viraje de paso LEGOH, 72°\\
-36 & LEGOH+3 & 32,5378 & 35,2233 & -- & -- & 250 & 164,3 & 0,22 & 35,40 & Aux. viraje de paso LEGOH, 77°\\
-37 & LEGOH+4 & 32,5342 & 35,2241 & -- & -- & 250 & 169,3 & 0,22 & 35,18 & Aux. viraje de paso LEGOH, 82°\\
-38 & LEGOH+5 & 32,5305 & 35,2246 & -- & -- & 250 & 174,3 & 0,22 & 34,96 & Aux. viraje de paso LEGOH, 87°\\
-39 & LEGOH+6 & 32,5268 & 35,2246 & -- & -- & 250 & 179,3 & 0,22 & 34,74 & Aux. viraje de paso LEGOH, 92°\\
-40 & LEGOH+7 & 32,5232 & 35,2243 & -- & -- & 250 & 184,3 & 0,22 & 34,52 & Aux. viraje de paso LEGOH, 97°\\
-41 & LEGOH+8 & 32,5196 & 35,2236 & -- & -- & 250 & 189,3 & 0,22 & 34,30 & Aux. viraje de paso LEGOH, 102°\\
-42 & LEGOH+9 & 32,5160 & 35,2225 & -- & -- & 250 & 194,3 & 0,22 & 34,08 & Aux. viraje de paso LEGOH, 107°\\
-43 & LEGOH+10 & 32,5125 & 35,2211 & -- & -- & 250 & 199,3 & 0,22 & 33,86 & Aux. viraje de paso LEGOH, 112°\\
-44 & LEGOH+11 & 32,5092 & 35,2193 & -- & -- & 250 & 204,3 & 0,22 & 33,64 & Aux. viraje de paso LEGOH, 117°\\
-45 & LEGOH+12 & 32,5078 & 35,2184 & -- & -- & 250 & 207,9 & 0,09 & 33,55 & Aux. viraje de paso LEGOH, 119°\\
+21 & LEGOH-12 & 32,5702 & 35,1788 & -- & -- & 250 & 94,7 & 7,55 & 38,58 & Inicio del viraje de paso de LEGOH (r = 2,53~NM; omitidos 22 aux. intermedios, LEGOH$-$11 a LEGOH$+$11); marcación desde el centro 5°\\
+33 & LEGOH & 32,5481 & 35,2187 & 9\,000 & 9\,000 & 250 & 149,3 & 2,51 & 36,07 & TF 094,9T (@9\,000, máx. 250); viraje de paso de 114° (r = 2,53~NM), punto medio del arco; fijo de carta: lat 32,564750, lon 35,255694\\
+45 & LEGOH+12 & 32,5078 & 35,2184 & -- & -- & 250 & 207,9 & 2,51 & 33,55 & Fin del viraje de paso de LEGOH; marcación desde el centro 119°\\
 46 & ANOZA & 32,2975 & 35,0812 & 5\,000 & -- & 250 & 208,9 & 14,42 & 19,13 & TF 209,0T, viraje der. (mín. 5\,000)\\
 47 & TOPPU & 32,2522 & 35,0518 & 4\,000 & -- & 250 & 208,7 & 3,10 & 16,03 & TF 209,0T (mín. 4\,000); luego ATC (fallo com.: DCT GALGA)\\
 \end{longtable}

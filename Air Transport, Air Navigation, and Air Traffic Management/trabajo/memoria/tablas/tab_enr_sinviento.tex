@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{longtable}{rlrrrrrrrrr}
-\caption{Fase en-ruta NANDO--ZUKKO sin viento (\texttt{enroute-sinviento.xlsx}). Alt mín: límite inferior del tramo que termina en el fijo (\texttt{matlab/data/enroute\_limits.csv}); el máximo es 66\,000~ft (FL660) en todos los tramos; -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\ref{tab:sid}); fuentes AIP de cada límite en la sección~\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo~\cite{simbrief} (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450~kt (4:06:56 en ZUKKO); FIJO$-k$ / FIJO$+k$: puntos auxiliares del viraje de paso, cada 5° desde el punto medio del arco, que lleva el nombre y los límites del fijo (sección~\ref{sec:flyby}); un punto auxiliar lleva el límite del tramo en que está.}\label{tab:enr0}\\
+\caption{Fase en-ruta NANDO--ZUKKO sin viento (\texttt{enroute-sinviento.xlsx}). Alt mín: límite inferior del tramo que termina en el fijo (\texttt{matlab/data/enroute\_limits.csv}); el máximo es 66\,000~ft (FL660) en todos los tramos; -- en NANDO: sin límite en-ruta, porque no termina ningún tramo en-ruta (sus límites son los de la SID, tabla~\ref{tab:sid}); fuentes AIP de cada límite en la sección~\ref{sec:enr-pendiente}; $d$: distancia desde el fijo anterior; $D$: acumulada; viento: previsión LIDO en el fijo~\cite{simbrief} (dirección de procedencia/intensidad); $t$: tiempo acumulado a TAS 450~kt (4:06:56 en ZUKKO); de cada viraje de paso se muestran su inicio FIJO$-n$ y su fin FIJO$+n$ (puntos de tangencia) y el punto medio del arco, que lleva el nombre y los límites del fijo; los puntos auxiliares intermedios, cada 5°, solo figuran en el Excel, y la $d$ de las filas que siguen a los omitidos suma la longitud del arco (sección~\ref{sec:flyby}); un punto auxiliar lleva el límite del tramo en que está.}\label{tab:enr0}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D$\\(NM)} & \makecell{Viento\\(°/kt)} & \makecell{GS\\(kt)} & \makecell{$t$\\(s)}\\
 \midrule
@@ -21,14 +21,8 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Derrot
 4 & RETBA & 39,4436 & $-$0,9089 & 14\,500 & 119,5 & 12,83 & 67,00 & 283/34 & 450 & 536\\
 5 & MOPIR & 39,4125 & $-$0,8378 & 14\,500 & 119,5 & 3,79 & 70,79 & 283/34 & 450 & 566\\
 6 & LASPO-4 & 39,2985 & $-$0,5805 & 14\,500 & 119,7 & 13,77 & 84,55 & 283/34 & 450 & 676\\
-7 & LASPO-3 & 39,2968 & $-$0,5764 & 14\,500 & 118,9 & 0,22 & 84,77 & 283/34 & 450 & 678\\
-8 & LASPO-2 & 39,2928 & $-$0,5656 & 14\,500 & 115,4 & 0,55 & 85,32 & 283/34 & 450 & 683\\
-9 & LASPO-1 & 39,2896 & $-$0,5545 & 14\,500 & 110,4 & 0,55 & 85,87 & 283/34 & 450 & 687\\
-10 & LASPO & 39,2872 & $-$0,5431 & 14\,500 & 105,4 & 0,55 & 86,43 & 283/34 & 450 & 691\\
-11 & LASPO+1 & 39,2855 & $-$0,5314 & 24\,500 & 100,4 & 0,55 & 86,98 & 283/34 & 450 & 696\\
-12 & LASPO+2 & 39,2846 & $-$0,5195 & 24\,500 & 95,4 & 0,55 & 87,53 & 283/34 & 450 & 700\\
-13 & LASPO+3 & 39,2846 & $-$0,5077 & 24\,500 & 90,5 & 0,55 & 88,08 & 283/34 & 450 & 705\\
-14 & LASPO+4 & 39,2848 & $-$0,5030 & 24\,500 & 87,0 & 0,22 & 88,30 & 283/34 & 450 & 706\\
+10 & LASPO & 39,2872 & $-$0,5431 & 14\,500 & 105,4 & 1,87 & 86,43 & 283/34 & 450 & 691\\
+14 & LASPO+4 & 39,2848 & $-$0,5030 & 24\,500 & 87,0 & 1,87 & 88,30 & 283/34 & 450 & 706\\
 15 & ORVUS & 39,3316 & 0,4313 & 24\,500 & 86,0 & 43,49 & 131,79 & 282/34 & 450 & 1\,054\\
 16 & GODOX & 39,3726 & 1,4107 & 24\,500 & 86,6 & 45,54 & 177,33 & 279/38 & 450 & 1\,419\\
 17 & EDULI & 39,4061 & 2,4174 & 24\,500 & 87,2 & 46,75 & 224,09 & 275/41 & 450 & 1\,793\\

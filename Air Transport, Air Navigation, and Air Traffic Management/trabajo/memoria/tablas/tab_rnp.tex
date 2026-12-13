@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
 \begin{longtable}{rlrrrrrrrr>{\raggedright\arraybackslash}p{4.5cm}}
-\caption{Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\texttt{APR-RNPY21.xlsx}; carta~\cite[\cRNP]{aip_il}). ARC1--ARC5 son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55~NM, paso 5°); FIJO$-k$ / FIJO$+k$: puntos auxiliares del viraje de paso, cada 5° desde el punto medio del arco, que lleva el nombre y los límites del fijo (sección~\ref{sec:flyby}). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:rnp}\\
+\caption{Aproximación de no precisión RNP Y RWY 21 desde TOPPU (\texttt{APR-RNPY21.xlsx}; carta~\cite[\cRNP]{aip_il}). ARC1--ARC5 son puntos auxiliares del arco RF BG217--BG216 (centro BG999, radio 2,55~NM, paso 5°; se muestran todos, con su marcación desde BG999); de cada viraje de paso se muestran su inicio FIJO$-n$ y su fin FIJO$+n$ (puntos de tangencia) y el punto medio del arco, que lleva el nombre y los límites del fijo; los puntos auxiliares intermedios, cada 5°, solo figuran en el Excel, y la $d$ de las filas que siguen a los omitidos suma la longitud del arco (sección~\ref{sec:flyby}); el ángulo que acompaña a los puntos de tangencia en la descripción es su marcación desde el centro del viraje. -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:rnp}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D_{\mathrm{rest}}$\\(NM)} & Descripción (carta)\\
 \midrule
@@ -15,41 +15,23 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 \endfoot
 \bottomrule
 \endlastfoot
-1 & TOPPU & 32,2522 & 35,0518 & 4\,000 & -- & 250 & 0,0 & 0,00 & 37,31 & TF 209,0T (mín. 4\,000); luego ATC (fallo com.: DCT GALGA)\\
-2 & GINTU & 32,0800 & 35,1661 & 6\,000 & -- & 250 & 150,6 & 11,86 & 25,45 & IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)\\
-3 & RABIN & 32,1256 & 35,1225 & 4\,000 & -- & 250 & 321,0 & 3,52 & 21,93 & TF 320,8T\\
-4 & OFFIK & 32,1921 & 35,0134 & 3\,500 & -- & 250 & 305,8 & 6,83 & 15,09 & TF 305,7T\\
-5 & VATAT-11 & 32,2038 & 34,9769 & -- & -- & 210 & 290,8 & 1,98 & 13,11 & Aux. viraje de paso VATAT, 21°\\
-6 & VATAT-10 & 32,2045 & 34,9745 & -- & -- & 210 & 288,3 & 0,13 & 12,98 & Aux. viraje de paso VATAT, 16°\\
-7 & VATAT-9 & 32,2050 & 34,9719 & -- & -- & 210 & 283,3 & 0,13 & 12,85 & Aux. viraje de paso VATAT, 11°\\
-8 & VATAT-8 & 32,2053 & 34,9693 & -- & -- & 210 & 278,3 & 0,13 & 12,72 & Aux. viraje de paso VATAT, 6°\\
-9 & VATAT-7 & 32,2055 & 34,9667 & -- & -- & 210 & 273,3 & 0,13 & 12,58 & Aux. viraje de paso VATAT, 1°\\
-10 & VATAT-6 & 32,2054 & 34,9641 & -- & -- & 210 & 268,3 & 0,13 & 12,45 & Aux. viraje de paso VATAT, 356°\\
-11 & VATAT-5 & 32,2051 & 34,9615 & -- & -- & 210 & 263,3 & 0,13 & 12,32 & Aux. viraje de paso VATAT, 351°\\
-12 & VATAT-4 & 32,2047 & 34,9589 & -- & -- & 210 & 258,3 & 0,13 & 12,18 & Aux. viraje de paso VATAT, 346°\\
-13 & VATAT-3 & 32,2041 & 34,9564 & -- & -- & 210 & 253,3 & 0,13 & 12,05 & Aux. viraje de paso VATAT, 341°\\
-14 & VATAT-2 & 32,2032 & 34,9540 & -- & -- & 210 & 248,3 & 0,13 & 11,92 & Aux. viraje de paso VATAT, 336°\\
-15 & VATAT-1 & 32,2023 & 34,9517 & -- & -- & 210 & 243,3 & 0,13 & 11,78 & Aux. viraje de paso VATAT, 331°\\
-16 & VATAT & 32,2011 & 34,9494 & 3\,500 & -- & 210 & 238,3 & 0,13 & 11,65 & TF 290,7T; viraje de paso de 110° (r = 1,52~NM), punto medio del arco; fijo de carta: lat 32,216667, lon 34,936944\\
-17 & VATAT+1 & 32,1998 & 34,9473 & -- & -- & 210 & 233,3 & 0,13 & 11,52 & Aux. viraje de paso VATAT, 321°\\
-18 & VATAT+2 & 32,1983 & 34,9454 & -- & -- & 210 & 228,3 & 0,13 & 11,39 & Aux. viraje de paso VATAT, 316°\\
-19 & VATAT+3 & 32,1967 & 34,9436 & -- & -- & 210 & 223,3 & 0,13 & 11,25 & Aux. viraje de paso VATAT, 311°\\
-20 & VATAT+4 & 32,1950 & 34,9420 & -- & -- & 210 & 218,3 & 0,13 & 11,12 & Aux. viraje de paso VATAT, 306°\\
-21 & VATAT+5 & 32,1931 & 34,9405 & -- & -- & 210 & 213,3 & 0,13 & 10,99 & Aux. viraje de paso VATAT, 301°\\
-22 & VATAT+6 & 32,1912 & 34,9393 & -- & -- & 210 & 208,3 & 0,13 & 10,85 & Aux. viraje de paso VATAT, 296°\\
-23 & VATAT+7 & 32,1891 & 34,9383 & -- & -- & 210 & 203,3 & 0,13 & 10,72 & Aux. viraje de paso VATAT, 291°\\
-24 & VATAT+8 & 32,1870 & 34,9374 & -- & -- & 210 & 198,3 & 0,13 & 10,59 & Aux. viraje de paso VATAT, 286°\\
-25 & VATAT+9 & 32,1849 & 34,9368 & -- & -- & 210 & 193,3 & 0,13 & 10,46 & Aux. viraje de paso VATAT, 281°\\
-26 & VATAT+10 & 32,1827 & 34,9365 & -- & -- & 210 & 188,3 & 0,13 & 10,32 & Aux. viraje de paso VATAT, 276°\\
-27 & VATAT+11 & 32,1805 & 34,9363 & -- & -- & 210 & 183,3 & 0,13 & 10,19 & Aux. viraje de paso VATAT, 271°\\
-28 & NAMIM & 32,1542 & 34,9358 & 2\,500 & -- & 185 & 180,9 & 1,58 & 8,61 & IF, TF 180,9T\\
-29 & BG217 & 32,0844 & 34,9361 & 1\,200 & -- & 185 & 179,8 & 4,19 & 4,42 & TF 179,5T\\
-30 & ARC1 & 32,0807 & 34,9360 & 1\,200 & -- & 185 & 181,2 & 0,22 & 4,20 & Aux. arco RF, 95°\\
-31 & ARC2 & 32,0770 & 34,9354 & 1\,200 & -- & 185 & 187,8 & 0,22 & 3,98 & Aux. arco RF, 100°\\
-32 & ARC3 & 32,0734 & 34,9345 & 1\,200 & -- & 185 & 192,8 & 0,22 & 3,75 & Aux. arco RF, 105°\\
-33 & ARC4 & 32,0699 & 34,9331 & 1\,200 & -- & 185 & 197,8 & 0,22 & 3,53 & Aux. arco RF, 110°\\
-34 & ARC5 & 32,0665 & 34,9314 & 1\,200 & -- & 185 & 202,8 & 0,22 & 3,31 & Aux. arco RF, 115°\\
-35 & BG216 & 32,0641 & 34,9299 & 1\,200 & -- & 185 & 208,3 & 0,16 & 3,15 & FAF, arco RF der., r = 2,55~NM\\
-36 & THR21 & 32,0181 & 34,9002 & 183 & -- & 190 & 208,7 & 3,15 & 0,00 & MAPt, TF 208,8T\\
+1 & TOPPU-6 & 32,2699 & 35,0633 & -- & -- & 250 & 0,0 & 0,00 & 38,31 & Inicio del viraje de paso de TOPPU (r = 2,19~NM; omitidos 10 aux. intermedios, TOPPU$-$5 a TOPPU$+$5); marcación desde el centro 299°\\
+7 & TOPPU & 32,2522 & 35,0580 & 4\,000 & -- & 250 & 182,2 & 1,10 & 37,20 & TF 209,0T (mín. 4\,000); enlace supuesto DCT GINTU; viraje de paso de 58° (r = 2,19~NM), punto medio del arco; fijo de carta: lat 32,252167, lon 35,051806\\
+13 & TOPPU+6 & 32,2345 & 35,0635 & -- & -- & 250 & 152,7 & 1,10 & 36,09 & Fin del viraje de paso de TOPPU; marcación desde el centro 241°\\
+14 & GINTU & 32,0800 & 35,1661 & 6\,000 & -- & 250 & 150,6 & 10,64 & 25,45 & IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)\\
+15 & RABIN & 32,1256 & 35,1225 & 4\,000 & -- & 250 & 321,0 & 3,52 & 21,93 & TF 320,8T\\
+16 & OFFIK & 32,1921 & 35,0134 & 3\,500 & -- & 250 & 305,8 & 6,83 & 15,09 & TF 305,7T\\
+17 & VATAT-11 & 32,2038 & 34,9769 & -- & -- & 210 & 290,8 & 1,98 & 13,11 & Inicio del viraje de paso de VATAT (r = 1,52~NM; omitidos 20 aux. intermedios, VATAT$-$10 a VATAT$+$10); marcación desde el centro 21°\\
+28 & VATAT & 32,2011 & 34,9494 & 3\,500 & -- & 210 & 238,3 & 1,43 & 11,65 & TF 290,7T; viraje de paso de 110° (r = 1,52~NM), punto medio del arco; fijo de carta: lat 32,216667, lon 34,936944\\
+39 & VATAT+11 & 32,1805 & 34,9363 & -- & -- & 210 & 183,3 & 1,43 & 10,19 & Fin del viraje de paso de VATAT; marcación desde el centro 271°\\
+40 & NAMIM & 32,1542 & 34,9358 & 2\,500 & -- & 185 & 180,9 & 1,58 & 8,61 & IF, TF 180,9T\\
+41 & BG217 & 32,0844 & 34,9361 & 1\,200 & -- & 185 & 179,8 & 4,19 & 4,42 & TF 179,5T\\
+42 & ARC1 & 32,0807 & 34,9360 & 1\,200 & -- & 185 & 181,2 & 0,22 & 4,20 & Aux. arco RF, 95°\\
+43 & ARC2 & 32,0770 & 34,9354 & 1\,200 & -- & 185 & 187,8 & 0,22 & 3,98 & Aux. arco RF, 100°\\
+44 & ARC3 & 32,0734 & 34,9345 & 1\,200 & -- & 185 & 192,8 & 0,22 & 3,75 & Aux. arco RF, 105°\\
+45 & ARC4 & 32,0699 & 34,9331 & 1\,200 & -- & 185 & 197,8 & 0,22 & 3,53 & Aux. arco RF, 110°\\
+46 & ARC5 & 32,0665 & 34,9314 & 1\,200 & -- & 185 & 202,8 & 0,22 & 3,31 & Aux. arco RF, 115°\\
+47 & BG216 & 32,0641 & 34,9299 & 1\,200 & -- & 185 & 208,3 & 0,16 & 3,15 & FAF, arco RF der., r = 2,55~NM\\
+48 & THR21 & 32,0181 & 34,9002 & 183 & -- & 190 & 208,7 & 3,15 & 0,00 & MAPt, TF 208,8T\\
 \end{longtable}
 \endgroup
