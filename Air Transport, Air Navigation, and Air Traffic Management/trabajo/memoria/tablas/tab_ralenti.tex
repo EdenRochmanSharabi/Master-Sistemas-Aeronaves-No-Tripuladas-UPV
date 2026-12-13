@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,ld}$ con flap 30; \texttt{VERTICAL-tramos.xlsx}, tabla~\ref{tab:vnum}).}\label{tab:ralenti}
+\begin{tabular}{llrr>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Tramo & Config. & \makecell{$T_r$ req.\\(\%)} & \makecell{Ralentí\\(\%)} & Medida y justificación\\
+\midrule
+D4.3 & descenso & 8,1 & 8,7 & Aerofrenos. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.\\
+D2.4 & descenso & 5,1 & 7,6 & Aerofrenos. ANOZA (+5\,000) y TOPPU (+4\,000) son mínimos de la carta; cruzar TOPPU más alto haría más empinado TOPPU--GALGA, donde además se deceleran 65~kt.\\
+D2.5a & flap 5 & 4,9 & 7,6 & Aerofrenos, por la misma razón; el flap 15 no puede adelantarse (VFE 200~kt) y bajar el tren a 250~kt no es la práctica normal.\\
+D1 & aterrizaje & 29,5 & 30,6 & Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí físico; la diferencia está dentro de ese calibrado.\\
+\bottomrule
+\end{tabular}
+\end{table}

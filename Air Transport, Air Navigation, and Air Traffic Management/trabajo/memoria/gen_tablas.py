@@ -283,6 +283,14 @@ N.update(sidDist=f(sid[-1]['Distancia total (NM)'], 1), sidN=sum(not aux(r) for 
          ilsFapLeg=f(by(ils, 'BG074')['Distancia (NM)'], 2), ilsFinal=f(by(ils, 'THR21')['Distancia (NM)'], 2), rnpFinal=f(rnp[-1]['Distancia (NM)'], 2),
          ilsGPdeg=f(math.degrees(math.atan((num(by(ils, 'BG074')['Altitud mínima (ft)']) - num(by(ils, 'THR21')['Altitud mínima (ft)'])) * FT_M
                                            / (num(by(ils, 'THR21')['Distancia (NM)']) * NM_M))), 2))
+def ll(r): return math.radians(num(r['Latitud (°)'])), math.radians(num(r['Longitud (°)']))
+gemda = mis['GEMDA']; nm_gemda = lambda r: sep_m(ll(gemda), ll(r)) / NM_M
+names = [r['Nombre'] for r in rnp]
+gintu_rabin = rnp[names.index('GINTU'):names.index('RABIN') + 1]
+N.update(rnpGemdaMin=f(min(map(nm_gemda, gintu_rabin)), 1), rnpGemdaRabin=f(nm_gemda(by(rnp, 'RABIN')), 1),
+         rnpGemdaVatat=f(nm_gemda(by(rnp, 'VATAT')), 1), gemdaMax=i0(gemda['Altitud máxima (ft)']),
+         rnpGintuMin=i0(by(rnp, 'GINTU')['Altitud mínima (ft)']), rnpRabinMin=i0(by(rnp, 'RABIN')['Altitud mínima (ft)']),
+         rnpGintuSep=i0(num(by(rnp, 'GINTU')['Altitud mínima (ft)']) - num(gemda['Altitud máxima (ft)'])))
 route = sid + e0[1:] + arr[1:] + ils[1:]   # los fijos de enlace (NANDO, ZUKKO, TOPPU) una sola vez
 N.update(routeFixes=sum(not aux(r) for r in route), routeAux=sum(aux(r) for r in route), routePts=len(route))
 
@@ -335,7 +343,7 @@ N.update(vTOC=f(toc, 1), vTOD=f(tod, 1), vNlegs=len(tr), vNclb=len(clb), vNcru=l
          vFPADI=f(leg('D1')['Ángulo de trayectoria (°)'], 2), vFPADIII=f(leg('D3')['Ángulo de trayectoria (°)'], 2), vFPADIIIII=f(leg('D2.3')['Ángulo de trayectoria (°)'], 2), vFPADIVIII=f(leg('D4.3')['Ángulo de trayectoria (°)'], 2), vDIVIIIlen=f(leg('D4.3')['Distancia (NM)'], 1),
          vMDVIIIIIIVh=i0(leg('C3.4')['Altitud final (ft)']), vMDOIVVIIIh=i0(leg('C3.2')['Altitud final (ft)']), vCruiseLen=f(num(leg('K2')['Distancia (NM)']), 1),
          vDIVIlen=f(leg('D4.1')['Distancia (NM)'], 1), vDIVIIlen=f(leg('D4.2')['Distancia (NM)'], 1), vKIlen=f(leg('K1')['Distancia (NM)'], 1), vKIIIlen=f(leg('K3')['Distancia (NM)'], 1),
-         vCItop=i0(leg('C1')['Altitud final (ft)']), vCIItop=i0(leg('C2')['Altitud final (ft)']), vCIIIVh=i0(leg('C3.5')['Altitud final (ft)']),
+         vCIbot=i0(leg('C1')['Altitud inicial (ft)']), vCItop=i0(leg('C1')['Altitud final (ft)']), vCIItop=i0(leg('C2')['Altitud final (ft)']), vCIIIVh=i0(leg('C3.5')['Altitud final (ft)']),
          vDIIIlen=f(leg('D3')['Distancia (NM)'], 1), vDIIIIlen=f(leg('D2.2')['Distancia (NM)'], 1),
          vSlopeDIIIII=f(100*math.tan(math.radians(-num(leg('D2.3')['Ángulo de trayectoria (°)']))), 1),
          vTotalD=f(tr[-1]['Distancia final (NM)'], 1),vDesLen=f(num(tr[-1]['Distancia final (NM)']) - tod, 1))
@@ -343,6 +351,17 @@ N.update(vIdleLow=f(leg('D2.4')[IDLE], 2), vIdleApp=f(leg('D2.6')[IDLE], 2), vId
          vTrDIIVI=f(leg('D2.6')['Tr medio (%)'], 1), vTrDI=f(leg('D1')['Tr medio (%)'], 1),
          vDIdef=f(num(leg('D1')[IDLE]) - num(leg('D1')['Tr medio (%)']), 1),
          vNbelow=sum(1 for r in tr if r['Nota'].strip()), vBelow=', '.join(r['Tramo'] for r in tr if r['Nota'].strip()))
+BELOW_IDLE_MEASURE = {   # KeyError if a new leg falls below idle: it needs its own measure
+    'D4.3': r'Aerofrenos. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.',
+    'D2.4': r'Aerofrenos. ANOZA (+5\,000) y TOPPU (+4\,000) son mínimos de la carta; cruzar TOPPU más alto haría más empinado TOPPU--GALGA, donde además se deceleran 65~kt.',
+    'D2.5a': r'Aerofrenos, por la misma razón; el flap 15 no puede adelantarse (VFE 200~kt) y bajar el tren a 250~kt no es la práctica normal.',
+    'D1': r'Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí físico; la diferencia está dentro de ese calibrado.'}
+rows = [[tex(r['Tramo']), tex(es(r['Configuración'])), f(r['Tr medio (%)'], 1), f(r[IDLE], 1), BELOW_IDLE_MEASURE[r['Tramo']]]
+        for r in tr if r['Nota'].strip()]
+write('tab_ralenti', tabular(['Tramo', 'Config.', r'\makecell{$T_r$ req.\\(\%)}', r'\makecell{Ralentí\\(\%)}', 'Medida y justificación'],
+    r'llrr>{\raggedright\arraybackslash}p{9.6cm}', rows,
+    'Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,ld}$ con flap 30; \\texttt{VERTICAL-tramos.xlsx}, tabla~\\ref{tab:vnum}).',
+    'tab:ralenti', pos='!htbp'))
 fa, fb = leg('D2.5a'), leg('D2.5b')
 N.update(vFlapIAS=i0(fa['IAS final (kt)']), vFlapH=i0(fa['Altitud final (ft)']), vFlapDa=f(fa['Distancia (NM)'], 1),
          vFlapDb=f(fb['Distancia (NM)'], 1), vTrDIIVa=f(fa['Tr medio (%)'], 1), vTrDIIVb=f(fb['Tr medio (%)'], 1),
