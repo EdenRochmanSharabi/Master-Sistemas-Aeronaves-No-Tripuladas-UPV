@@ -7,6 +7,7 @@ from core.equipos import Equipos
 from core.geometria import PerfilNaca
 from output.figuras import EscritorFigura, FiguraImagen, FiguraVn
 from output.latex import EscritorTabla, EscritorValores, LectorCeldas
+from output.modelo3d import DimensionesFusion
 from output.tres_vistas import FiguraTresVistas
 
 
@@ -59,6 +60,10 @@ class Generador:
         print(f"{time.strftime('%H:%M:%S')} [devlog] salidas.Generador.figuras figuras={len(escritos)}", file=sys.stderr)
         return escritos
 
+    def modelo3d(self):
+        texto = DimensionesFusion(self._diseno, self._fuente, self._config["modelo3d"]).texto()
+        return self._escribir(self._config["rutas"]["modelo3d"], texto, filas=texto.count("\n") - 1)
+
     def ejecutar(self):
-        archivos = [self.valores(), *self.tablas(), *self.figuras()]
+        archivos = [self.valores(), *self.tablas(), *self.figuras(), self.modelo3d()]
         return {"archivos": archivos, "total": len(archivos), "macros": archivos[0]["macros"]}

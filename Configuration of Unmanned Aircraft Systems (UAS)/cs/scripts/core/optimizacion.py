@@ -27,6 +27,7 @@ ESCALADOS_PENGUIN = ("longitud_gondola", "diametro_gondola", "diametro_rueda", "
 SISTEMAS_ACTUALES = ("masa_controlador", "masa_helice", "masa_avionica")
 GRUPOS_FRACCION = ("ala", "fuselaje", "colas", "tren")
 FACTORES_CALIBRACION = ("factor_resistencia", "factor_masa")
+MAGNITUDES_DE_CALCULO = ("potencia_pico_motor", "masa_gondola_bruta")
 
 
 def derivado(ident, unidad, numero, formula):
@@ -47,7 +48,9 @@ class Modelo:
             print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.Modelo.__init__ repetidas={sorted(repetidas)}", file=sys.stderr)
             raise ValueError(f"parametros de optimizacion repetidos en el CSV del avion: {sorted(repetidas)}")
         base = {k: v for k, v in entradas_actuales.items() if k not in SUSTITUIDOS}
-        sistemas = {f"{s}_actual": derivado(f"{s}_actual", "kg", actual.numero(s), f"{s} del presupuesto actual") for s in SISTEMAS_ACTUALES}
+        vacio = actual.numero("masa_despegue") - actual.numero("carga_util") - actual.numero("fraccion_bateria") * actual.numero("masa_despegue")
+        sistemas = {f"{s}_actual": derivado(f"{s}_actual", "kg", actual.numero(f"fraccion_{s}") * vacio, f"fraccion_{s} * vacio del diseno de referencia")
+                    for s in SISTEMAS_ACTUALES}
         sin_calibrar = {k: derivado(k, "", 1, "sin calibrar") for k in FACTORES_CALIBRACION}
         self._entradas = {**base, **entradas_optimizacion, **sistemas, **sin_calibrar}
         self._sustituidas = {k: v for k, v in entradas_actuales.items() if k in SUSTITUIDOS}
@@ -55,13 +58,21 @@ class Modelo:
         self._entradas.update(self._calibrar())
         print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.Modelo.__init__ entradas={len(self._entradas)} sustituidas={len(entradas_actuales) - len(base)}", file=sys.stderr)
 
-    def diseno(self, cambios):
-        """Diseno resuelto por nombre con los numeros cambiados; un cambio de algo que el modelo calcula lo fija (diseno actual)."""
+    def diseno(self, cambios, fijos=()):
+        """Diseno resuelto por nombre con los numeros cambiados y los valores fijos tal cual; un cambio de algo que el modelo calcula lo fija."""
         entradas = dict(self._entradas)
         for ident, numero in cambios.items():
             previa = entradas.get(ident) or self._sustituidas.get(ident) or derivado(ident, "", numero, "fijado por la evaluacion")
             entradas[ident] = Valor(ident, numero, previa.unidad, previa.etiqueta, previa.decimales, previa.explicacion, previa.respaldos)
+        entradas.update((valor.ident, valor) for valor in fijos)
         return Diseno(entradas, DERIVADOS_OPTIMIZACION)
+
+    def salida(self, valores, fijos, de_calculo, de_vuelo):
+        """Diseno elegido con los valores fijos del optimizador, lo dimensionado a MTOM (de_calculo) y la mision a la masa de vuelo."""
+        calculo, vuelo = self.evaluar(valores)
+        tomados = [calculo.valor(m) for m in de_calculo] + [vuelo.valor(m) for m in de_vuelo]
+        print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.Modelo.salida fijos={len(fijos)} tomados={len(tomados)}", file=sys.stderr)
+        return self.diseno({}, [*fijos, *tomados])
 
     def evaluar(self, valores):
         """(calculo a MTOM, mision a la masa de vuelo): vacio + bateria justa + carga, por punto fijo (Raymer ec. 20.11)."""

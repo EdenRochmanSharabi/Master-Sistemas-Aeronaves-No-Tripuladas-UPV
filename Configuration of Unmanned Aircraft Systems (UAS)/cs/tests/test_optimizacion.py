@@ -7,7 +7,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from cli import CONFIG_POR_DEFECTO, cargar, cargar_optimizacion  # noqa: E402
+from cli import CONFIG_POR_DEFECTO, cargar, cargar_optimizacion, cargar_referencia  # noqa: E402
+from core.parametros import ETIQUETA_DERIVADO, Valor, con_referencia  # noqa: E402
+from output.resultado import leer_resultado  # noqa: E402
 from core.estabilidad import margenes_esquinas  # noqa: E402
 from core.frente import Zdt1, hipervolumen  # noqa: E402
 from core.nsga2 import Ajustes, Individuo, Nsga2, domina, mutacion_polinomial, sbx  # noqa: E402
@@ -52,7 +54,7 @@ class Algoritmo(unittest.TestCase):
 class ModeloBibiga(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        config, raiz, _, cls.actual = cargar(CONFIG_POR_DEFECTO)
+        config, raiz, _, cls.actual = cargar_referencia(CONFIG_POR_DEFECTO)
         _, cls.entradas, cls.problema = cargar_optimizacion(config, raiz, cls.actual)
         cls.modelo = cls.problema.modelo
         cls.valores = {v: cls.actual.numero(v) for v in cls.problema.variables}
@@ -87,6 +89,41 @@ class ModeloBibiga(unittest.TestCase):
         esperada = sum(max(0.0, -datos[r]) for r in self.problema.restricciones)
         self.assertTrue(math.isclose(violacion, esperada))
         self.assertLess(datos["restriccion_velocidad"], 0)
+
+
+class ResultadoDelOptimizador(unittest.TestCase):
+    """El codigo reproduce el resultado guardado y el diseno de las salidas es el elegido (R6: leido, no copiado)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.config, raiz, _, referencia = cargar_referencia(CONFIG_POR_DEFECTO)
+        _, _, cls.problema = cargar_optimizacion(cls.config, raiz, referencia)
+        cls.bloques = leer_resultado(raiz / cls.config["rutas"]["resultado_optimizacion"])
+        cls.diseno = cargar(CONFIG_POR_DEFECTO)[3]
+        cls.opt = cls.config["optimizacion"]
+
+    def test_informes_actual_y_elegido_iguales_al_csv(self):
+        for caso, extra in (("actual", self.opt["fijos_actual"]), ("elegido", [])):
+            guardado = self.bloques[caso][caso]
+            valores = {v: guardado[v] for v in [*self.problema.variables, *extra]}
+            informe = self.problema.informe(valores, list(self.opt["magnitudes"]))
+            for magnitud, numero in informe.items():
+                with self.subTest(caso=caso, magnitud=magnitud):
+                    self.assertTrue(math.isclose(numero, guardado[magnitud], rel_tol=TOLERANCIA, abs_tol=TOLERANCIA))
+
+    def test_diseno_de_salida_igual_al_elegido(self):
+        elegido = self.bloques["elegido"]["elegido"]
+        for magnitud in self.opt["magnitudes"]:
+            with self.subTest(magnitud=magnitud):
+                self.assertTrue(math.isclose(self.diseno.numero(magnitud), elegido[magnitud], rel_tol=TOLERANCIA, abs_tol=TOLERANCIA))
+        for variable in [*self.opt["variables"], *self.opt["fijos_actual"]]:
+            with self.subTest(variable=variable):
+                self.assertEqual(self.diseno.valor(variable).etiqueta, ETIQUETA_DERIVADO)
+
+    def test_referencia_por_prefijo(self):
+        entradas = {"referencia_alargamiento": Valor("referencia_alargamiento", 13, "", "E", 0, "", frozenset())}
+        copia = con_referencia(entradas, self.opt["prefijo_referencia"])["alargamiento"]
+        self.assertEqual((copia.ident, copia.numero, copia.etiqueta), ("alargamiento", 13, "E"))
 
 
 if __name__ == "__main__":

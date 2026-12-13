@@ -10,26 +10,26 @@ def abscisa_gondola(v, fraccion):
     return (fraccion - v("posicion_ala_gondola")) * v("longitud_gondola")
 
 
-def _resto(v):
-    """(masa, abscisa) de todo salvo bateria y carga util."""
+def componentes(v):
+    """(nombre, masa, abscisa) de todo salvo bateria y carga util; motor, controlador y helice juntos al final de la gondola."""
     cuerda = v("cuerda_media_aerodinamica")
     cuarto = v("posicion_centro_aerodinamico")
     trasera = abscisa_gondola(v, 1)
     return [
-        (v("masa_ala_raymer"), (v("posicion_masa_ala") / PORCENTAJE - cuarto) * cuerda),
-        (v("masa_colas_raymer"), v("brazo_cola")),
-        (v("masa_botalones_raymer"), v("brazo_cola") / 2),
-        (v("masa_gondola_raymer"), abscisa_gondola(v, v("posicion_masa_gondola") / PORCENTAJE)),
-        (v("masa_tren_raymer"), (v("posicion_tren_cma") / PORCENTAJE - cuarto) * cuerda),
-        (v("masa_motor") + v("masa_controlador_actual") + v("masa_helice_actual"), trasera),
-        (v("masa_avionica_actual"), abscisa_gondola(v, v("posicion_avionica_gondola"))),
-        (v("masa_paracaidas"), abscisa_gondola(v, v("posicion_paracaidas_gondola"))),
+        ("ala", v("masa_ala_raymer"), (v("posicion_masa_ala") / PORCENTAJE - cuarto) * cuerda),
+        ("colas", v("masa_colas_raymer"), v("brazo_cola")),
+        ("botalones", v("masa_botalones_raymer"), v("brazo_cola") / 2),
+        ("fuselaje", v("masa_gondola_raymer"), abscisa_gondola(v, v("posicion_masa_gondola") / PORCENTAJE)),
+        ("tren", v("masa_tren_raymer"), (v("posicion_tren_cma") / PORCENTAJE - cuarto) * cuerda),
+        ("planta", v("masa_motor") + v("masa_controlador_actual") + v("masa_helice_actual"), trasera),
+        ("avionica", v("masa_avionica_actual"), abscisa_gondola(v, v("posicion_avionica_gondola"))),
+        ("paracaidas", v("masa_paracaidas"), abscisa_gondola(v, v("posicion_paracaidas_gondola"))),
     ]
 
 
 def _momentos(v, carga):
     """Masa y momento sin bateria con una carga util dada."""
-    resto = _resto(v) + [(carga, abscisa_gondola(v, v("posicion_carga_gondola")))]
+    resto = [(m, x) for _, m, x in componentes(v)] + [(carga, abscisa_gondola(v, v("posicion_carga_gondola")))]
     return sum(m for m, _ in resto), sum(m * x for m, x in resto)
 
 
@@ -42,16 +42,19 @@ def _cartucho(v):
     return (2 * objetivo - suma) / sum(bateria / (masa + bateria) for masa, _ in casos)
 
 
-def margenes_esquinas(v):
-    """Margen estatico (%) con carga util 0 y maxima y el cartucho en los dos extremos de su tolerancia."""
-    bateria, cuerda = v("masa_bateria"), v("cuerda_media_aerodinamica")
-    margenes = []
+def centros_esquinas(v):
+    """Abscisa del centro de masas con carga util 0 y maxima y el cartucho en los dos extremos de su tolerancia."""
+    bateria, centros = v("masa_bateria"), []
     for carga in (0, v("carga_util")):
         masa, momento = _momentos(v, carga)
         for desvio in (-v("tolerancia_bateria"), v("tolerancia_bateria")):
-            centro = (momento + bateria * (v("abscisa_cartucho") + desvio)) / (masa + bateria)
-            margenes.append(PORCENTAJE * (v("punto_neutro") - centro) / cuerda)
-    return margenes
+            centros.append((momento + bateria * (v("abscisa_cartucho") + desvio)) / (masa + bateria))
+    return centros
+
+
+def margenes_esquinas(v):
+    """Margen estatico (%) en las cuatro esquinas de carga."""
+    return [PORCENTAJE * (v("punto_neutro") - centro) / v("cuerda_media_aerodinamica") for centro in centros_esquinas(v)]
 
 
 def _punto_neutro(v):

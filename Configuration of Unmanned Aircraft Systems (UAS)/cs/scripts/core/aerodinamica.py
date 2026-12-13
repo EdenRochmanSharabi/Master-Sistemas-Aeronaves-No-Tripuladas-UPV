@@ -3,7 +3,7 @@ import math
 
 from core.dimensionado import PORCENTAJE
 from core.detalles import superficie_mando
-from core.geometria import radio_fuselaje
+from core.geometria import contorno_gondola
 from core.parametros import Derivado as D
 
 MUESTRAS_GONDOLA = 40
@@ -40,16 +40,9 @@ def pendiente_raymer(v, alargamiento, factor):
     return 2 * math.pi * alargamiento / (2 + raiz) * factor
 
 
-def _contorno_gondola(v):
-    """Radio de la gondola reutilizando el contorno del fuselaje con las cotas de la gondola."""
-    cotas = {"diametro_fuselaje": v("diametro_gondola"), "longitud_total": v("longitud_gondola"), "radio_morro_relativo": v("radio_morro_gondola"),
-             "radio_cola_relativo": v("radio_cierre_gondola"), "abscisa_diametro_maximo": v("posicion_diametro_maximo_gondola") * v("longitud_gondola")}
-    return lambda x: radio_fuselaje(cotas.__getitem__, x)
-
-
 def _mojada_gondola(v):
     """Superficie de revolucion por troncos de cono entre secciones."""
-    radio, paso = _contorno_gondola(v), v("longitud_gondola") / MUESTRAS_GONDOLA
+    radio, paso = contorno_gondola(v), v("longitud_gondola") / MUESTRAS_GONDOLA
     radios = [radio(i * paso) for i in range(MUESTRAS_GONDOLA + 1)]
     return sum(math.pi * (a + b) * math.hypot(paso, b - a) for a, b in zip(radios, radios[1:]))
 
@@ -84,7 +77,6 @@ def _tren(v):
 COMPONENTES = ("ala", "cola", "gondola", "botalones", "tren")
 
 DERIVADOS_AERODINAMICA = (
-    D("longitud_total", "m", 2, "relacion_longitud_bibiga * envergadura (bibiga)", lambda v: v("relacion_longitud_bibiga") * v("envergadura")),
     D("mach_crucero", "", 3, "V / raiz(gamma R T0)", lambda v: v("velocidad_crucero") / math.sqrt(v("gamma_aire") * v("constante_aire") * v("temperatura_nivel_mar"))),
     D("superficie_expuesta_ala", "m2", 3, "S - d_gondola c_raiz", lambda v: v("superficie_alar") - v("diametro_gondola") * v("cuerda_raiz")),
     D("area_mojada_ala", "m2", 2, "S_exp (1.977 + 0.52 t/c) (ec. 7.12)", lambda v: mojada_superficie(v, v("superficie_expuesta_ala"), v("espesor_perfil"))),

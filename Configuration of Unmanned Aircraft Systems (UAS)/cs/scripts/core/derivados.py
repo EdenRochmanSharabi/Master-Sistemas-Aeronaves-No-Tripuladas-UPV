@@ -1,10 +1,12 @@
-"""Tabla de derivados (D) del ala fija: identificador, unidad, decimales, formula legible y calculo."""
+"""Tabla de derivados (D) de la bibiga: identificador, unidad, decimales, formula legible y calculo; magnitudes de la mision."""
 import math
 
 from core.dimensionado import (METROS_POR_MILLA_NAUTICA, MINUTOS_POR_HORA, PORCENTAJE, SEGUNDOS_POR_HORA, W_POR_KW,
                                WH_POR_KWH, Ala, Atmosfera, Hepperle, Mision, Planta)
+from core.bodegas import DERIVADOS_BODEGAS
 from core.cargas import DERIVADOS_CARGAS
 from core.detalles import DERIVADOS_DETALLES
+from core.disposicion import DERIVADOS_DISPOSICION
 from core.geometria import DERIVADOS_GEOMETRIA
 from core.masas import DERIVADOS_MASAS
 from core.parametros import Derivado as D
@@ -79,7 +81,6 @@ DERIVADOS = (
     D("masa_bateria", "kg", 1, "fraccion_bateria * masa_despegue", lambda v: v("fraccion_bateria") * v("masa_despegue")),
     D("energia_bateria", "Wh", 0, "masa_bateria * energia_especifica", lambda v: v("masa_bateria") * v("energia_especifica")),
     D("energia_utilizable", "Wh", 0, "energia_bateria * profundidad_descarga / 100", lambda v: v("energia_bateria") * v("profundidad_descarga") / PORCENTAJE),
-    D("masa_vacio", "kg", 1, "masa_despegue - carga_util - masa_bateria", lambda v: v("masa_despegue") - v("carga_util") - v("masa_bateria")),
     D("producto_efectivo", "", 1, "finura * eficiencia_total", lambda v: v("finura") * v("eficiencia_total")),
     D("potencia_propulsiva_crucero", "W", 0, "Hepperle ec. 6: m g V / (finura * eficiencia_total)",
       lambda v: _hepperle(v).potencia(v("masa_despegue"), v("velocidad_crucero"), v("producto_efectivo"))),
@@ -118,5 +119,10 @@ DERIVADOS = (
     *DERIVADOS_GEOMETRIA,
     *DERIVADOS_CARGAS,
     *DERIVADOS_DETALLES,
+    *DERIVADOS_BODEGAS,
+    *DERIVADOS_DISPOSICION,
     *DERIVADOS_MASAS,
 )
+MAGNITUDES_DE_VUELO = ("finura", "cl_crucero", "energia_vuelo", "energia_necesaria", "potencia_propulsiva_crucero",
+                       *(f"{m}_{s}" for m in ("potencia", "energia") for s in SEGMENTOS),
+                       *(f"sens_{m}_{c}" for m in ("potencia", "energia") for c in CASOS_SENSIBILIDAD))

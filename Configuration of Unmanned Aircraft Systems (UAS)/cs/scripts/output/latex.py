@@ -13,6 +13,7 @@ DECIMALES_KMH = 1
 DECIMALES_GRAMOS_A_KG = 3
 PREFIJO_MACRO = "v"
 PATRON_MACRO = re.compile(r"[A-Za-z]+")
+PATRON_IDENT = re.compile(r"[a-z_]+")
 PATRON_PARENTESIS = re.compile(r"\s*\([^)]*\)")
 PATRON_PUNTO_DECIMAL = re.compile(r"(\d)\.(\d)")
 SIMBOLOS = (("<=", r"$\leq$"), (">=", r"$\geq$"), ("+-", r"$\pm$"), ("<", r"$<$"), (">", r"$>$"),
@@ -71,6 +72,9 @@ class EscritorValores:
     def texto(self):
         lineas = []
         for valor in self._diseno.todos():
+            if not PATRON_IDENT.fullmatch(valor.ident):
+                print(f"{time.strftime('%H:%M:%S')} [devlog] latex.EscritorValores.texto sin_macro ident={valor.ident}", file=sys.stderr)
+                continue
             origen = valor.explicacion if valor.etiqueta == "D" else "; ".join(sorted(valor.respaldos)) or valor.explicacion
             lineas.append(f"\\newcommand{{\\{nombre_macro(valor.ident)}}}{{{numero_tex(valor.numero, valor.decimales)}}}% {valor.unidad} ({valor.etiqueta}) {origen}")
         print(f"{time.strftime('%H:%M:%S')} [devlog] latex.EscritorValores.texto macros={len(lineas)}", file=sys.stderr)

@@ -3,7 +3,7 @@ import csv
 import math
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from core.fuentes import SEPARADOR_RESPALDO
 
@@ -52,6 +52,13 @@ def comprobar_respaldo(fuente, valor):
         if not any(math.isclose(valor.numero, n, rel_tol=TOLERANCIA_RELATIVA) for n in presentes):
             print(f"{time.strftime('%H:%M:%S')} [devlog] parametros.comprobar_respaldo discrepancia ident={valor.ident} respaldo={respaldo!r}", file=sys.stderr)
             raise ValueError(f"{valor.ident}={valor.numero} no aparece en la celda {respaldo} (numeros: {presentes})")
+
+
+def con_referencia(entradas, prefijo):
+    """Entradas mas una copia sin el prefijo de cada valor de referencia (el diseno de referencia del optimizador)."""
+    copias = {k[len(prefijo):]: replace(v, ident=k[len(prefijo):]) for k, v in entradas.items() if k.startswith(prefijo)}
+    print(f"{time.strftime('%H:%M:%S')} [devlog] parametros.con_referencia prefijo={prefijo} copias={len(copias)}", file=sys.stderr)
+    return {**entradas, **copias}
 
 
 class Diseno:

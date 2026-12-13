@@ -8,14 +8,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from cli import CONFIG_POR_DEFECTO, cargar  # noqa: E402
+from core.aerodinamica import pendiente_raymer  # noqa: E402
 from core.cargas import CASOS_VC, Envolvente  # noqa: E402
+from output.resultado import leer_resultado  # noqa: E402
 from core.fuentes import PATRON_URL  # noqa: E402
 from output.figuras import FiguraVn  # noqa: E402
 from test_dimensionado import diseno_sencillo  # noqa: E402
 
-GEOMETRIA_SENCILLA = {"estrechamiento": 0.5, "relacion_longitud_envergadura": 0.6, "fraccion_brazo_cola": 0.6,
+GEOMETRIA_SENCILLA = {"estrechamiento": 0.5, "relacion_longitud_bibiga": 0.6, "fraccion_brazo_cola": 0.6,
                       "coeficiente_volumen_horizontal": 0.5, "coeficiente_volumen_vertical": 0.04,
-                      "alargamiento_cola_horizontal": 5, "alargamiento_cola_vertical": 1.5, "eficiencia_envergadura": 1}
+                      "alargamiento_cola_horizontal": 5, "alargamiento_cola_vertical": 1.5, "pendiente_sustentacion": 5}
+PLANA_INCOMPRESIBLE = {"mach_crucero": 0, "flecha_ala": 0, "eta_perfil": 1}
 MANIOBRA_JARUS = {"maniobra_base": 2.1, "maniobra_coeficiente": 10900, "maniobra_masa_referencia": 4536,
                   "maniobra_maximo": 3.8, "maniobra_fraccion_negativa": 0.4}
 CONSTANTE_FAR_23_341_IMPERIAL = 498
@@ -38,7 +41,7 @@ class GeometriaYPendiente(unittest.TestCase):
         self.assertAlmostEqual(self.d.numero("cuerda_media_aerodinamica"), 2 / 3 * 2 / 3 * 1.75 / 1.5)
 
     def test_cola_por_coeficientes_de_volumen(self):
-        self.assertAlmostEqual(self.d.numero("longitud_total"), 2.4)
+        self.assertAlmostEqual(self.d.numero("longitud_referencia"), 2.4)
         self.assertAlmostEqual(self.d.numero("brazo_cola"), 1.44)
         mac = self.d.numero("cuerda_media_aerodinamica")
         self.assertAlmostEqual(self.d.numero("superficie_cola_horizontal"), 0.5 * 2 * mac / 1.44)
@@ -46,9 +49,10 @@ class GeometriaYPendiente(unittest.TestCase):
         s_h = self.d.numero("superficie_cola_horizontal")
         self.assertAlmostEqual(self.d.numero("envergadura_cola_horizontal") * self.d.numero("cuerda_cola_horizontal"), s_h)
 
-    def test_pendiente_prandtl(self):
-        self.assertAlmostEqual(self.d.numero("pendiente_sustentacion"), 2 * math.pi * 0.8)
-        self.assertAlmostEqual(self.d.numero("pendiente_sustentacion_grado"), 2 * math.pi * 0.8 * math.pi / 180)
+    def test_pendiente_raymer_y_por_grado(self):
+        v = {**GEOMETRIA_SENCILLA, **PLANA_INCOMPRESIBLE}.get
+        self.assertAlmostEqual(pendiente_raymer(v, 8, 1), 2 * math.pi * 8 / (2 + math.sqrt(4 + 64)))
+        self.assertAlmostEqual(self.d.numero("pendiente_sustentacion_grado"), 5 * math.pi / 180)
 
 
 class Maniobra(unittest.TestCase):
@@ -91,10 +95,12 @@ class RafagaReal(unittest.TestCase):
     def test_densidad_de_referencia_en_unidades_inglesas(self):
         self.assertAlmostEqual(self.n("densidad_nivel_mar") * SLUG_FT3_POR_KG_M3, RHO0_SLUG_FT3, places=6)
 
-    def test_vc_minima_de_cs23(self):
-        self.assertAlmostEqual(self.n("carga_alar_libras"), 33 * 0.3048 ** 2 / 0.45359237, places=6)
-        self.assertAlmostEqual(self.n("vc_minima_normativa_kt"), 33 * math.sqrt(self.n("carga_alar_libras")))
-        self.assertAlmostEqual(self.n("vc_minima_normativa"), 44.1, delta=0.05)
+    def test_vc_minima_de_cs23_con_la_carga_alar_del_optimizador(self):
+        elegido = leer_resultado(self.raiz / self.config["rutas"]["resultado_optimizacion"])["elegido"]["elegido"]
+        libras = elegido["carga_alar"] * 0.3048 ** 2 / 0.45359237
+        self.assertAlmostEqual(self.n("carga_alar_libras"), libras, places=6)
+        self.assertAlmostEqual(self.n("vc_minima_normativa_kt"), 33 * math.sqrt(libras))
+        self.assertAlmostEqual(self.n("vc_minima_normativa"), 33 * math.sqrt(libras) * 1852 / 3600)
 
     def test_signos_rangos_y_orden(self):
         self.assertTrue(0 < self.n("alivio_rafaga") < 0.88)

@@ -1,11 +1,15 @@
 tabla,fila,columna,sistema,parametro,formato,requerido
 ficha_diseno,mision,descripcion,,"perfilador autónomo de viento, cizalladura y turbulencia bajo \vTecho\,m en la senda de aproximación de un aeropuerto\textsuperscript{(R)}",literal,si
-ficha_diseno,tipo,descripcion,,"ala fija eléctrica convencional de categoría certificada, con despegue y aterrizaje en franja o pista\textsuperscript{(R)}",literal,si
+ficha_diseno,tipo,descripcion,,"ala fija eléctrica de categoría certificada, con despegue y aterrizaje en franja o pista\textsuperscript{(R)}; bibiga propulsora de ala alta con góndola, dos botalones, cola en V invertida, mástil de sondas en el morro y tren triciclo fijo carenado\textsuperscript{(E)}",literal,si
 ficha_diseno,masas,mtom,diseno,masa_despegue,num,si
 ficha_diseno,masas,carga_util,diseno,carga_util,num,si
 ficha_diseno,masas,bateria,diseno,masa_bateria,num,si
 ficha_diseno,masas,vacio,diseno,masa_vacio,num,si
+ficha_diseno,masas,vuelo,diseno,masa_vuelo,num,si
+ficha_diseno,masas,holgura,diseno,holgura_masa,num,si
 ficha_diseno,geometria,envergadura,diseno,envergadura,num,si
+ficha_diseno,geometria,longitud,diseno,longitud_total,num,si
+ficha_diseno,geometria,altura,diseno,altura_total,num,si
 ficha_diseno,geometria,superficie,diseno,superficie_alar,num,si
 ficha_diseno,geometria,alargamiento,diseno,alargamiento,num,si
 ficha_diseno,geometria,cuerda,diseno,cuerda_media,num,si
@@ -14,9 +18,10 @@ ficha_diseno,velocidades,crucero,diseno,velocidad_crucero,num,si
 ficha_diseno,velocidades,perdida_limpia,diseno,perdida_limpia_mar,num,si
 ficha_diseno,velocidades,perdida_flaps,diseno,perdida_flaps_mar,num,si
 ficha_diseno,velocidades,vertical,diseno,velocidad_vertical,num,si
-ficha_diseno,propulsion,descripcion,,eléctrica con motor sin escobillas y hélice\textsuperscript{(E)},literal,si
+ficha_diseno,propulsion,descripcion,,eléctrica con motor sin escobillas y hélice propulsora tras el ala\textsuperscript{(E)},literal,si
 ficha_diseno,propulsion,potencia_crucero,diseno,potencia_tramos,num,si
 ficha_diseno,propulsion,potencia_ascenso,diseno,potencia_ascenso,num,si
+ficha_diseno,propulsion,helice,diseno,diametro_helice,num,si
 ficha_diseno,propulsion,finura,diseno,finura,num,si
 ficha_diseno,propulsion,eficiencia,diseno,eficiencia_total,num,si
 ficha_diseno,bateria,descripcion,,pack de ion de litio cualificado\textsuperscript{(E)},literal,si
@@ -105,81 +110,6 @@ sensibilidad,penguinmtom,autonomia,diseno,sens_autonomia_penguinmtom,num,si
 sensibilidad,penguinmtom,energia,diseno,sens_energia_penguinmtom,num,si
 sensibilidad,penguinmtom,margen,diseno,sens_margen_penguinmtom,num,si
 sensibilidad,penguinmtom,alcance,diseno,sens_alcance_penguinmtom,num,si
-geometria,envergadura,valor,diseno,envergadura,num,si
-geometria,envergadura,unidad,,m,literal,si
-geometria,envergadura,origen,,"$\sqrt{A\,S}$",literal,si
-geometria,superficie,valor,diseno,superficie_alar,num,si
-geometria,superficie,unidad,,m\textsuperscript{2},literal,si
-geometria,superficie,origen,,masa entre carga alar,literal,si
-geometria,alargamiento,valor,diseno,alargamiento,num,si
-geometria,alargamiento,unidad,,,literal,si
-geometria,alargamiento,origen,,análogo Penguin BE,literal,si
-geometria,cuerda_media,valor,diseno,cuerda_media,num,si
-geometria,cuerda_media,unidad,,m,literal,si
-geometria,cuerda_media,origen,,$S/b$,literal,si
-geometria,estrechamiento,valor,diseno,estrechamiento,num,si
-geometria,estrechamiento,unidad,,,literal,si
-geometria,estrechamiento,origen,,ala trapecial de escenario,literal,si
-geometria,cuerda_raiz,valor,diseno,cuerda_raiz,num,si
-geometria,cuerda_raiz,unidad,,m,literal,si
-geometria,cuerda_raiz,origen,,"$2S/(b\,(1+\lambda))$",literal,si
-geometria,cuerda_punta,valor,diseno,cuerda_punta,num,si
-geometria,cuerda_punta,unidad,,m,literal,si
-geometria,cuerda_punta,origen,,"$\lambda\,c_r$",literal,si
-geometria,cuerda_mac,valor,diseno,cuerda_media_aerodinamica,num,si
-geometria,cuerda_mac,unidad,,m,literal,si
-geometria,cuerda_mac,origen,,"$\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$",literal,si
-geometria,relacion_longitud,valor,diseno,relacion_longitud_envergadura,num,si
-geometria,relacion_longitud,unidad,,,literal,si
-geometria,relacion_longitud,origen,,"análogo Velis Electro, hélice delantera",literal,si
-geometria,longitud,valor,diseno,longitud_total,num,si
-geometria,longitud,unidad,,m,literal,si
-geometria,longitud,origen,,relación por $b$,literal,si
-geometria,fraccion_brazo,valor,diseno,fraccion_brazo_cola,num,si
-geometria,fraccion_brazo,unidad,,,literal,si
-geometria,fraccion_brazo,origen,,"Raymer, hélice delante del fuselaje",literal,si
-geometria,brazo,valor,diseno,brazo_cola,num,si
-geometria,brazo,unidad,,m,literal,si
-geometria,brazo,origen,,fracción por $L$,literal,si
-geometria,volumen_h,valor,diseno,coeficiente_volumen_horizontal,num,si
-geometria,volumen_h,unidad,,,literal,si
-geometria,volumen_h,origen,,"Raymer, velero y construcción amateur",literal,si
-geometria,superficie_h,valor,diseno,superficie_cola_horizontal,num,si
-geometria,superficie_h,unidad,,m\textsuperscript{2},literal,si
-geometria,superficie_h,origen,,"$C_H\,S\,c_{MAC}/l_H$",literal,si
-geometria,alargamiento_h,valor,diseno,alargamiento_cola_horizontal,num,si
-geometria,alargamiento_h,unidad,,,literal,si
-geometria,alargamiento_h,origen,,"Roskam, aviación general monomotor",literal,si
-geometria,envergadura_h,valor,diseno,envergadura_cola_horizontal,num,si
-geometria,envergadura_h,unidad,,m,literal,si
-geometria,envergadura_h,origen,,"$\sqrt{A_H\,S_H}$",literal,si
-geometria,cuerda_h,valor,diseno,cuerda_cola_horizontal,num,si
-geometria,cuerda_h,unidad,,m,literal,si
-geometria,cuerda_h,origen,,$S_H/b_H$,literal,si
-geometria,volumen_v,valor,diseno,coeficiente_volumen_vertical,num,si
-geometria,volumen_v,unidad,,,literal,si
-geometria,volumen_v,origen,,"Raymer, construcción amateur y monomotor",literal,si
-geometria,superficie_v,valor,diseno,superficie_cola_vertical,num,si
-geometria,superficie_v,unidad,,m\textsuperscript{2},literal,si
-geometria,superficie_v,origen,,"$C_V\,S\,b/l_V$",literal,si
-geometria,alargamiento_v,valor,diseno,alargamiento_cola_vertical,num,si
-geometria,alargamiento_v,unidad,,,literal,si
-geometria,alargamiento_v,origen,,"Raymer, velero; Roskam, monomotor",literal,si
-geometria,altura_v,valor,diseno,altura_cola_vertical,num,si
-geometria,altura_v,unidad,,m,literal,si
-geometria,altura_v,origen,,"$\sqrt{A_V\,S_V}$",literal,si
-geometria,cuerda_v,valor,diseno,cuerda_cola_vertical,num,si
-geometria,cuerda_v,unidad,,m,literal,si
-geometria,cuerda_v,origen,,$S_V/h_V$,literal,si
-geometria,eficiencia,valor,diseno,eficiencia_envergadura,num,si
-geometria,eficiencia,unidad,,,literal,si
-geometria,eficiencia,origen,,"ejemplo de Bijl y Timmer, $A = 10$",literal,si
-geometria,pendiente,valor,diseno,pendiente_sustentacion,num,si
-geometria,pendiente,unidad,,rad$^{-1}$,literal,si
-geometria,pendiente,origen,,"$a_0/(1 + a_0/(\pi A e))$, $a_0 = 2\pi$",literal,si
-geometria,pendiente_grado,valor,diseno,pendiente_sustentacion_grado,num,si
-geometria,pendiente_grado,unidad,,grado$^{-1}$,literal,si
-geometria,pendiente_grado,origen,,"$a\,\pi/180$",literal,si
 rafaga,vc,operativa,diseno,vc_operativa,num,si
 rafaga,vc,normativa,diseno,vc_normativa,num,si
 rafaga,vc,criterio,,CS-LUAS.335; CS 23.335(a),literal,si
@@ -228,221 +158,216 @@ rafaga,carga_limite,criterio,,"$n\,m\,g$ con el límite positivo",literal,si
 rafaga,carga_ultima,operativa,diseno,carga_ultima_operativa,num,si
 rafaga,carga_ultima,normativa,diseno,carga_ultima_normativa,num,si
 rafaga,carga_ultima,criterio,,\vFactorSeguridad{} veces la carga límite,literal,si
-cotas,envergadura,simbolo,,$b$,literal,si
-cotas,envergadura,valor,diseno,envergadura,macro,si
-cotas,envergadura,unidad,,m,literal,si
-cotas,envergadura,etiqueta,diseno,envergadura,etiqueta,si
-cotas,envergadura,origen,,"$\sqrt{A\,S}$",literal,si
-cotas,cuerda_raiz,simbolo,,$c_r$,literal,si
-cotas,cuerda_raiz,valor,diseno,cuerda_raiz,macro,si
-cotas,cuerda_raiz,unidad,,m,literal,si
-cotas,cuerda_raiz,etiqueta,diseno,cuerda_raiz,etiqueta,si
-cotas,cuerda_raiz,origen,,"$2S/(b\,(1+\lambda))$",literal,si
-cotas,cuerda_punta,simbolo,,$c_t$,literal,si
-cotas,cuerda_punta,valor,diseno,cuerda_punta,macro,si
-cotas,cuerda_punta,unidad,,m,literal,si
-cotas,cuerda_punta,etiqueta,diseno,cuerda_punta,etiqueta,si
-cotas,cuerda_punta,origen,,"$\lambda\,c_r$",literal,si
-cotas,cuerda_media,simbolo,,$\bar{c}$,literal,si
-cotas,cuerda_media,valor,diseno,cuerda_media,macro,si
-cotas,cuerda_media,unidad,,m,literal,si
-cotas,cuerda_media,etiqueta,diseno,cuerda_media,etiqueta,si
-cotas,cuerda_media,origen,,$S/b$,literal,si
-cotas,estacion_media,simbolo,,$y_{\bar{c}}$,literal,si
-cotas,estacion_media,valor,diseno,estacion_cuerda_media,macro,si
-cotas,estacion_media,unidad,,m,literal,si
-cotas,estacion_media,etiqueta,diseno,estacion_cuerda_media,etiqueta,si
-cotas,estacion_media,origen,,"$\tfrac{b}{2}\,(c_r-\bar{c})/(c_r-c_t)$",literal,si
-cotas,espesor,simbolo,,$t/c$,literal,si
-cotas,espesor,valor,diseno,espesor_perfil,macro,si
-cotas,espesor,unidad,,,literal,si
-cotas,espesor,etiqueta,diseno,espesor_perfil,etiqueta,si
-cotas,espesor,origen,,NACA 2412 en el ala y NACA 0012 en la cola,literal,si
-cotas,curvatura,simbolo,,$f/c$,literal,si
-cotas,curvatura,valor,diseno,curvatura_perfil_ala,macro,si
-cotas,curvatura,unidad,,,literal,si
-cotas,curvatura,etiqueta,diseno,curvatura_perfil_ala,etiqueta,si
-cotas,curvatura,origen,,NACA 2412,literal,si
-cotas,posicion_curvatura,simbolo,,$x_f/c$,literal,si
-cotas,posicion_curvatura,valor,diseno,posicion_curvatura_perfil_ala,macro,si
-cotas,posicion_curvatura,unidad,,,literal,si
-cotas,posicion_curvatura,etiqueta,diseno,posicion_curvatura_perfil_ala,etiqueta,si
-cotas,posicion_curvatura,origen,,NACA 2412,literal,si
-cotas,espesor_raiz,simbolo,,$t_r$,literal,si
-cotas,espesor_raiz,valor,diseno,espesor_raiz,macro,si
-cotas,espesor_raiz,unidad,,m,literal,si
-cotas,espesor_raiz,etiqueta,diseno,espesor_raiz,etiqueta,si
-cotas,espesor_raiz,origen,,"$(t/c)\,c_r$",literal,si
-cotas,ca_relativo,simbolo,,$x_{CA}/c$,literal,si
-cotas,ca_relativo,valor,diseno,posicion_centro_aerodinamico,macro,si
-cotas,ca_relativo,unidad,,,literal,si
-cotas,ca_relativo,etiqueta,diseno,posicion_centro_aerodinamico,etiqueta,si
-cotas,ca_relativo,origen,,"cuarto de cuerda, ala y colas",literal,si
-cotas,ca_ala,simbolo,,$x_{CA}$,literal,si
-cotas,ca_ala,valor,diseno,posicion_centro_aerodinamico_ala,macro,si
-cotas,ca_ala,unidad,,m,literal,si
-cotas,ca_ala,etiqueta,diseno,posicion_centro_aerodinamico_ala,etiqueta,si
-cotas,ca_ala,origen,,"$L - l_H - (1 - x_{CA}/c)\,c_V$",literal,si
-cotas,ala_alta_relativa,simbolo,,$z_a/R$,literal,si
-cotas,ala_alta_relativa,valor,diseno,altura_ala_relativa,macro,si
-cotas,ala_alta_relativa,unidad,,,literal,si
-cotas,ala_alta_relativa,etiqueta,diseno,altura_ala_relativa,etiqueta,si
-cotas,ala_alta_relativa,origen,,línea de cuerdas sobre el eje,literal,si
-cotas,ala_alta,simbolo,,$z_a$,literal,si
-cotas,ala_alta,valor,diseno,altura_ala,macro,si
-cotas,ala_alta,unidad,,m,literal,si
-cotas,ala_alta,etiqueta,diseno,altura_ala,etiqueta,si
-cotas,ala_alta,origen,,"$(z_a/R)\,R$",literal,si
-cotas,longitud,simbolo,,$L$,literal,si
-cotas,longitud,valor,diseno,longitud_total,macro,si
-cotas,longitud,unidad,,m,literal,si
-cotas,longitud,etiqueta,diseno,longitud_total,etiqueta,si
-cotas,longitud,origen,,relación por $b$,literal,si
-cotas,diametro_relativo,simbolo,,$d_f/L$,literal,si
-cotas,diametro_relativo,valor,diseno,relacion_diametro_longitud,macro,si
-cotas,diametro_relativo,unidad,,,literal,si
-cotas,diametro_relativo,etiqueta,diseno,relacion_diametro_longitud,etiqueta,si
-cotas,diametro_relativo,origen,,"fuselaje esbelto, fineza 10",literal,si
-cotas,diametro,simbolo,,$d_f$,literal,si
-cotas,diametro,valor,diseno,diametro_fuselaje,macro,si
-cotas,diametro,unidad,,m,literal,si
-cotas,diametro,etiqueta,diseno,diametro_fuselaje,etiqueta,si
-cotas,diametro,origen,,"$(d_f/L)\,L$",literal,si
-cotas,posicion_diametro_relativa,simbolo,,$x_d/L$,literal,si
-cotas,posicion_diametro_relativa,valor,diseno,posicion_diametro_maximo,macro,si
-cotas,posicion_diametro_relativa,unidad,,,literal,si
-cotas,posicion_diametro_relativa,etiqueta,diseno,posicion_diametro_maximo,etiqueta,si
-cotas,posicion_diametro_relativa,origen,,desde el morro,literal,si
-cotas,posicion_diametro,simbolo,,$x_d$,literal,si
-cotas,posicion_diametro,valor,diseno,abscisa_diametro_maximo,macro,si
-cotas,posicion_diametro,unidad,,m,literal,si
-cotas,posicion_diametro,etiqueta,diseno,abscisa_diametro_maximo,etiqueta,si
-cotas,posicion_diametro,origen,,"$(x_d/L)\,L$",literal,si
-cotas,morro,simbolo,,$r_m/R$,literal,si
-cotas,morro,valor,diseno,radio_morro_relativo,macro,si
-cotas,morro,unidad,,,literal,si
-cotas,morro,etiqueta,diseno,radio_morro_relativo,etiqueta,si
-cotas,morro,origen,,"morro elíptico, asiento de la hélice",literal,si
-cotas,cono,simbolo,,$r_c/R$,literal,si
-cotas,cono,valor,diseno,radio_cola_relativo,macro,si
-cotas,cono,unidad,,,literal,si
-cotas,cono,etiqueta,diseno,radio_cola_relativo,etiqueta,si
-cotas,cono,origen,,cono de cola cosenoidal,literal,si
-cotas,brazo,simbolo,,$l_H$,literal,si
-cotas,brazo,valor,diseno,brazo_cola,macro,si
-cotas,brazo,unidad,,m,literal,si
-cotas,brazo,etiqueta,diseno,brazo_cola,etiqueta,si
-cotas,brazo,origen,,fracción por $L$,literal,si
-cotas,envergadura_h,simbolo,,$b_H$,literal,si
-cotas,envergadura_h,valor,diseno,envergadura_cola_horizontal,macro,si
-cotas,envergadura_h,unidad,,m,literal,si
-cotas,envergadura_h,etiqueta,diseno,envergadura_cola_horizontal,etiqueta,si
-cotas,envergadura_h,origen,,"$\sqrt{A_H\,S_H}$",literal,si
-cotas,cuerda_h,simbolo,,$c_H$,literal,si
-cotas,cuerda_h,valor,diseno,cuerda_cola_horizontal,macro,si
-cotas,cuerda_h,unidad,,m,literal,si
-cotas,cuerda_h,etiqueta,diseno,cuerda_cola_horizontal,etiqueta,si
-cotas,cuerda_h,origen,,"$S_H/b_H$, rectangular",literal,si
-cotas,altura_v,simbolo,,$h_V$,literal,si
-cotas,altura_v,valor,diseno,altura_cola_vertical,macro,si
-cotas,altura_v,unidad,,m,literal,si
-cotas,altura_v,etiqueta,diseno,altura_cola_vertical,etiqueta,si
-cotas,altura_v,origen,,"$\sqrt{A_V\,S_V}$",literal,si
-cotas,cuerda_v,simbolo,,$c_V$,literal,si
-cotas,cuerda_v,valor,diseno,cuerda_cola_vertical,macro,si
-cotas,cuerda_v,unidad,,m,literal,si
-cotas,cuerda_v,etiqueta,diseno,cuerda_cola_vertical,etiqueta,si
-cotas,cuerda_v,origen,,"$S_V/h_V$, rectangular",literal,si
-cotas,helice_relativa,simbolo,,$D_h/b$,literal,si
-cotas,helice_relativa,valor,diseno,relacion_helice_envergadura,macro,si
-cotas,helice_relativa,unidad,,,literal,si
-cotas,helice_relativa,etiqueta,diseno,relacion_helice_envergadura,etiqueta,si
-cotas,helice_relativa,origen,,hélice bipala tractora,literal,si
-cotas,helice,simbolo,,$D_h$,literal,si
-cotas,helice,valor,diseno,diametro_helice,macro,si
-cotas,helice,unidad,,m,literal,si
-cotas,helice,etiqueta,diseno,diametro_helice,etiqueta,si
-cotas,helice,origen,,"$(D_h/b)\,b$",literal,si
-cotas,pala,simbolo,,$s_p/R_h$,literal,si
-cotas,pala,valor,diseno,semicuerda_pala_relativa,macro,si
-cotas,pala,unidad,,,literal,si
-cotas,pala,etiqueta,diseno,semicuerda_pala_relativa,etiqueta,si
-cotas,pala,origen,,pala elíptica,literal,si
-cotas,via_relativa,simbolo,,$v/L$,literal,si
-cotas,via_relativa,valor,diseno,relacion_via_longitud,macro,si
-cotas,via_relativa,unidad,,,literal,si
-cotas,via_relativa,etiqueta,diseno,relacion_via_longitud,etiqueta,si
-cotas,via_relativa,origen,,tren triciclo fijo,literal,si
-cotas,via,simbolo,,$v$,literal,si
-cotas,via,valor,diseno,via_tren,macro,si
-cotas,via,unidad,,m,literal,si
-cotas,via,etiqueta,diseno,via_tren,etiqueta,si
-cotas,via,origen,,"$(v/L)\,L$",literal,si
-cotas,rueda_relativa,simbolo,,$r_w/L$,literal,si
-cotas,rueda_relativa,valor,diseno,relacion_rueda_longitud,macro,si
-cotas,rueda_relativa,unidad,,,literal,si
-cotas,rueda_relativa,etiqueta,diseno,relacion_rueda_longitud,etiqueta,si
-cotas,rueda_relativa,origen,,tres ruedas iguales,literal,si
-cotas,rueda,simbolo,,$r_w$,literal,si
-cotas,rueda,valor,diseno,radio_rueda,macro,si
-cotas,rueda,unidad,,m,literal,si
-cotas,rueda,etiqueta,diseno,radio_rueda,etiqueta,si
-cotas,rueda,origen,,"$(r_w/L)\,L$",literal,si
-cotas,delantera_relativa,simbolo,,$x_{rd}/L$,literal,si
-cotas,delantera_relativa,valor,diseno,posicion_rueda_delantera,macro,si
-cotas,delantera_relativa,unidad,,,literal,si
-cotas,delantera_relativa,etiqueta,diseno,posicion_rueda_delantera,etiqueta,si
-cotas,delantera_relativa,origen,,desde el morro,literal,si
-cotas,delantera,simbolo,,$x_{rd}$,literal,si
-cotas,delantera,valor,diseno,abscisa_rueda_delantera,macro,si
-cotas,delantera,unidad,,m,literal,si
-cotas,delantera,etiqueta,diseno,abscisa_rueda_delantera,etiqueta,si
-cotas,delantera,origen,,"$(x_{rd}/L)\,L$",literal,si
-cotas,principal_relativa,simbolo,,$\Delta x_{tp}/c_r$,literal,si
-cotas,principal_relativa,valor,diseno,fraccion_tren_principal,macro,si
-cotas,principal_relativa,unidad,,,literal,si
-cotas,principal_relativa,etiqueta,diseno,fraccion_tren_principal,etiqueta,si
-cotas,principal_relativa,origen,,detrás del CA del ala,literal,si
-cotas,principal,simbolo,,$x_{tp}$,literal,si
-cotas,principal,valor,diseno,abscisa_tren_principal,macro,si
-cotas,principal,unidad,,m,literal,si
-cotas,principal,etiqueta,diseno,abscisa_tren_principal,etiqueta,si
-cotas,principal,origen,,"$x_{CA} + (\Delta x_{tp}/c_r)\,c_r$",literal,si
-cotas,holgura,simbolo,,$h_s$,literal,si
-cotas,holgura,valor,diseno,holgura_suelo_helice,macro,si
-cotas,holgura,unidad,,m,literal,si
-cotas,holgura,etiqueta,diseno,holgura_suelo_helice,etiqueta,si
-cotas,holgura,origen,,punta inferior de la hélice,literal,si
-cotas,altura_total,simbolo,,$H$,literal,si
-cotas,altura_total,valor,diseno,altura_total,macro,si
-cotas,altura_total,unidad,,m,literal,si
-cotas,altura_total,etiqueta,diseno,altura_total,etiqueta,si
-cotas,altura_total,origen,,$h_V + D_h/2 + h_s$,literal,si
-cotas,flap,simbolo,,$b_f$,literal,si
-cotas,flap,valor,diseno,envergadura_flap,macro,si
-cotas,flap,unidad,,m,literal,si
-cotas,flap,etiqueta,diseno,envergadura_flap,etiqueta,si
-cotas,flap,origen,,"$(\eta_{f,e}-\eta_{f,i})\,b/2$, cada flap",literal,si
-cotas,aleron,simbolo,,$b_a$,literal,si
-cotas,aleron,valor,diseno,envergadura_aleron,macro,si
-cotas,aleron,unidad,,m,literal,si
-cotas,aleron,etiqueta,diseno,envergadura_aleron,etiqueta,si
-cotas,aleron,origen,,"$(\eta_{a,e}-\eta_{a,i})\,b/2$, cada alerón",literal,si
-cotas,botalon,simbolo,,$l_s$,literal,si
-cotas,botalon,valor,diseno,longitud_botalon,macro,si
-cotas,botalon,unidad,,m,literal,si
-cotas,botalon,etiqueta,diseno,longitud_botalon,etiqueta,si
-cotas,botalon,origen,,"$(l_s/c_t)\,c_t$, ante el borde de ataque",literal,si
-cotas,bodega_carga,simbolo,,$l_c$,literal,si
-cotas,bodega_carga,valor,diseno,longitud_bodega_carga,macro,si
-cotas,bodega_carga,unidad,,m,literal,si
-cotas,bodega_carga,etiqueta,diseno,longitud_bodega_carga,etiqueta,si
-cotas,bodega_carga,origen,,"$(l_c/L)\,L$, compuerta superior",literal,si
-cotas,contenedor,simbolo,,$l_p$,literal,si
-cotas,contenedor,valor,diseno,longitud_contenedor,macro,si
-cotas,contenedor,unidad,,m,literal,si
-cotas,contenedor,etiqueta,diseno,longitud_contenedor,etiqueta,si
-cotas,contenedor,origen,,"$V_p/(\pi d_c^2/4)$, compuerta superior",literal,si
+cotas,b,simbolo,,$b$,literal,si
+cotas,b,valor,diseno,envergadura,macro,si
+cotas,b,unidad,,m,literal,si
+cotas,b,etiqueta,diseno,envergadura,etiqueta,si
+cotas,b,origen,,"$\sqrt{A\,S}$",literal,si
+cotas,cr,simbolo,,$c_r$,literal,si
+cotas,cr,valor,diseno,cuerda_raiz,macro,si
+cotas,cr,unidad,,m,literal,si
+cotas,cr,etiqueta,diseno,cuerda_raiz,etiqueta,si
+cotas,cr,origen,,"$2S/(b\,(1+\lambda))$",literal,si
+cotas,ct,simbolo,,$c_t$,literal,si
+cotas,ct,valor,diseno,cuerda_punta,macro,si
+cotas,ct,unidad,,m,literal,si
+cotas,ct,etiqueta,diseno,cuerda_punta,etiqueta,si
+cotas,ct,origen,,"$\lambda\,c_r$",literal,si
+cotas,cm,simbolo,,$\bar{c}$,literal,si
+cotas,cm,valor,diseno,cuerda_media,macro,si
+cotas,cm,unidad,,m,literal,si
+cotas,cm,etiqueta,diseno,cuerda_media,etiqueta,si
+cotas,cm,origen,,$S/b$,literal,si
+cotas,ym,simbolo,,$y_{\bar{c}}$,literal,si
+cotas,ym,valor,diseno,estacion_cuerda_media,macro,si
+cotas,ym,unidad,,m,literal,si
+cotas,ym,etiqueta,diseno,estacion_cuerda_media,etiqueta,si
+cotas,ym,origen,,"$\tfrac{b}{2}\,(c_r-\bar{c})/(c_r-c_t)$",literal,si
+cotas,lba,simbolo,,$\Lambda_{BA}$,literal,si
+cotas,lba,valor,diseno,flecha_borde_ataque,macro,si
+cotas,lba,unidad,,\textdegree,literal,si
+cotas,lba,etiqueta,diseno,flecha_borde_ataque,etiqueta,si
+cotas,lba,origen,,cuarto de cuerda sin flecha,literal,si
+cotas,da,simbolo,,$\Gamma_a$,literal,si
+cotas,da,valor,diseno,diedro_ala,macro,si
+cotas,da,unidad,,\textdegree,literal,si
+cotas,da,etiqueta,diseno,diedro_ala,etiqueta,si
+cotas,da,origen,,"Raymer, tabla 4.2",literal,si
+cotas,tc,simbolo,,$t/c$,literal,si
+cotas,tc,valor,diseno,espesor_perfil,macro,si
+cotas,tc,unidad,,,literal,si
+cotas,tc,etiqueta,diseno,espesor_perfil,etiqueta,si
+cotas,tc,origen,,optimizador; NACA de 4 cifras,literal,si
+cotas,f,simbolo,,$f/c$,literal,si
+cotas,f,valor,diseno,curvatura_perfil_ala,macro,si
+cotas,f,unidad,,,literal,si
+cotas,f,etiqueta,diseno,curvatura_perfil_ala,etiqueta,si
+cotas,f,origen,,NACA 24xx,literal,si
+cotas,xf,simbolo,,$x_f/c$,literal,si
+cotas,xf,valor,diseno,posicion_curvatura_perfil_ala,macro,si
+cotas,xf,unidad,,,literal,si
+cotas,xf,etiqueta,diseno,posicion_curvatura_perfil_ala,etiqueta,si
+cotas,xf,origen,,NACA 24xx,literal,si
+cotas,tr,simbolo,,$t_r$,literal,si
+cotas,tr,valor,diseno,espesor_raiz,macro,si
+cotas,tr,unidad,,m,literal,si
+cotas,tr,etiqueta,diseno,espesor_raiz,etiqueta,si
+cotas,tr,origen,,"$(t/c)\,c_r$",literal,si
+cotas,xca,simbolo,,$x_{CA}$,literal,si
+cotas,xca,valor,diseno,posicion_centro_aerodinamico_ala,macro,si
+cotas,xca,unidad,,m,literal,si
+cotas,xca,etiqueta,diseno,posicion_centro_aerodinamico_ala,etiqueta,si
+cotas,xca,origen,,fracción de la góndola,literal,si
+cotas,za,simbolo,,$z_a$,literal,si
+cotas,za,valor,diseno,altura_ala,macro,si
+cotas,za,unidad,,m,literal,si
+cotas,za,etiqueta,diseno,altura_ala,etiqueta,si
+cotas,za,origen,,"$d_g/2 + t_r/2$, ala alta",literal,si
+cotas,lg,simbolo,,$L_g$,literal,si
+cotas,lg,valor,diseno,longitud_gondola,macro,si
+cotas,lg,unidad,,m,literal,si
+cotas,lg,etiqueta,diseno,longitud_gondola,etiqueta,si
+cotas,lg,origen,,bodegas en línea,literal,si
+cotas,dg,simbolo,,$d_g$,literal,si
+cotas,dg,valor,diseno,diametro_fuselaje,macro,si
+cotas,dg,unidad,,m,literal,si
+cotas,dg,etiqueta,diseno,diametro_fuselaje,etiqueta,si
+cotas,dg,origen,,cartucho de batería,literal,si
+cotas,xd,simbolo,,$x_d$,literal,si
+cotas,xd,valor,diseno,abscisa_diametro_maximo,macro,si
+cotas,xd,unidad,,m,literal,si
+cotas,xd,etiqueta,diseno,abscisa_diametro_maximo,etiqueta,si
+cotas,xd,origen,,"$(x_d/L_g)\,L_g$",literal,si
+cotas,dm,simbolo,,$d_0$,literal,si
+cotas,dm,valor,diseno,diametro_morro,macro,si
+cotas,dm,unidad,,m,literal,si
+cotas,dm,etiqueta,diseno,diametro_morro,etiqueta,si
+cotas,dm,origen,,"$(r_0/R)\,d_g$, asiento del mástil",literal,si
+cotas,lm,simbolo,,$l_m$,literal,si
+cotas,lm,valor,diseno,longitud_mastil,macro,si
+cotas,lm,unidad,,m,literal,si
+cotas,lm,etiqueta,diseno,longitud_mastil,etiqueta,si
+cotas,lm,origen,,\vAdelantoSondaCincoOrificios{} $d_g$,literal,si
+cotas,xthr,simbolo,,$x_{THR}$,literal,si
+cotas,xthr,valor,diseno,distancia_sonda_thr,macro,si
+cotas,xthr,unidad,,m,literal,si
+cotas,xthr,etiqueta,diseno,distancia_sonda_thr,etiqueta,si
+cotas,xthr,origen,,\vAdelantoSondaThr{} $d_g$,literal,si
+cotas,s,simbolo,,$s$,literal,si
+cotas,s,valor,diseno,separacion_botalones,macro,si
+cotas,s,unidad,,m,literal,si
+cotas,s,etiqueta,diseno,separacion_botalones,etiqueta,si
+cotas,s,origen,,"$\sqrt{A_H\,S_H}$",literal,si
+cotas,db,simbolo,,$d_b$,literal,si
+cotas,db,valor,diseno,diametro_botalon_cola,macro,si
+cotas,db,unidad,,m,literal,si
+cotas,db,etiqueta,diseno,diametro_botalon_cola,etiqueta,si
+cotas,db,origen,,tubo de carbono,literal,si
+cotas,zb,simbolo,,$z_b$,literal,si
+cotas,zb,valor,diseno,altura_botalones,macro,si
+cotas,zb,unidad,,m,literal,si
+cotas,zb,etiqueta,diseno,altura_botalones,etiqueta,si
+cotas,zb,origen,,bajo el intradós del ala,literal,si
+cotas,lh,simbolo,,$l_H$,literal,si
+cotas,lh,valor,diseno,brazo_cola,macro,si
+cotas,lh,unidad,,m,literal,si
+cotas,lh,etiqueta,diseno,brazo_cola,etiqueta,si
+cotas,lh,origen,,"$(l_H/L_{ref})\,L_{ref}$",literal,si
+cotas,gv,simbolo,,$\Gamma$,literal,si
+cotas,gv,valor,diseno,diedro_cola,macro,si
+cotas,gv,unidad,,\textdegree,literal,si
+cotas,gv,etiqueta,diseno,diedro_cola,etiqueta,si
+cotas,gv,origen,,$\arctan\sqrt{S_V/S_H}$,literal,si
+cotas,bp,simbolo,,$b_p$,literal,si
+cotas,bp,valor,diseno,envergadura_panel_cola,macro,si
+cotas,bp,unidad,,m,literal,si
+cotas,bp,etiqueta,diseno,envergadura_panel_cola,etiqueta,si
+cotas,bp,origen,,$(s/2)/\cos\Gamma$,literal,si
+cotas,crv,simbolo,,$c_{rV}$,literal,si
+cotas,crv,valor,diseno,cuerda_raiz_cola,macro,si
+cotas,crv,unidad,,m,literal,si
+cotas,crv,etiqueta,diseno,cuerda_raiz_cola,etiqueta,si
+cotas,crv,origen,,"$S_{cola}/(b_p\,(1+\lambda_V))$",literal,si
+cotas,ctv,simbolo,,$c_{tV}$,literal,si
+cotas,ctv,valor,diseno,cuerda_punta_cola,macro,si
+cotas,ctv,unidad,,m,literal,si
+cotas,ctv,etiqueta,diseno,cuerda_punta_cola,etiqueta,si
+cotas,ctv,origen,,"$\lambda_V\,c_{rV}$",literal,si
+cotas,zv,simbolo,,$z_v$,literal,si
+cotas,zv,valor,diseno,altura_vertice_cola,macro,si
+cotas,zv,unidad,,m,literal,si
+cotas,zv,etiqueta,diseno,altura_vertice_cola,etiqueta,si
+cotas,zv,origen,,$z_b + b_p\sin\Gamma$,literal,si
+cotas,xte,simbolo,,$x_{BS}$,literal,si
+cotas,xte,valor,diseno,borde_salida_cola,macro,si
+cotas,xte,unidad,,m,literal,si
+cotas,xte,etiqueta,diseno,borde_salida_cola,etiqueta,si
+cotas,xte,origen,,"$x_{CA,V} + \tfrac{3}{4}\,c_{rV}$",literal,si
+cotas,dh,simbolo,,$D_h$,literal,si
+cotas,dh,valor,diseno,diametro_helice,macro,si
+cotas,dh,unidad,,m,literal,si
+cotas,dh,etiqueta,diseno,diametro_helice,etiqueta,si
+cotas,dh,origen,,"máximo con la holgura, en pulgadas enteras",literal,si
+cotas,zh,simbolo,,$z_h$,literal,si
+cotas,zh,valor,diseno,altura_eje_helice,macro,si
+cotas,zh,unidad,,m,literal,si
+cotas,zh,etiqueta,diseno,altura_eje_helice,etiqueta,si
+cotas,zh,origen,,en la línea de cuerdas,literal,si
+cotas,xh,simbolo,,$x_h$,literal,si
+cotas,xh,valor,diseno,abscisa_helice,macro,si
+cotas,xh,unidad,,m,literal,si
+cotas,xh,etiqueta,diseno,abscisa_helice,etiqueta,si
+cotas,xh,origen,,cierre de la góndola,literal,si
+cotas,hh,simbolo,,$h_h$,literal,si
+cotas,hh,valor,diseno,holgura_suelo_helice,macro,si
+cotas,hh,unidad,,m,literal,si
+cotas,hh,etiqueta,diseno,holgura_suelo_helice,etiqueta,si
+cotas,hh,origen,,sobre las tres ruedas,literal,si
+cotas,hht,simbolo,,"$h_{h,\theta}$",literal,si
+cotas,hht,valor,diseno,holgura_helice_toque_cola,macro,si
+cotas,hht,unidad,,m,literal,si
+cotas,hht,etiqueta,diseno,holgura_helice_toque_cola,etiqueta,si
+cotas,hht,origen,,"$\geq$ \vHolguraMinimaHelice\,m (Raymer)",literal,si
+cotas,zs,simbolo,,$z_s$,literal,si
+cotas,zs,valor,diseno,cota_suelo,macro,si
+cotas,zs,unidad,,m,literal,si
+cotas,zs,etiqueta,diseno,cota_suelo,etiqueta,si
+cotas,zs,origen,,$-(d_g/2 + l_p + r_w)$,literal,si
+cotas,xn,simbolo,,$x_n$,literal,si
+cotas,xn,valor,diseno,abscisa_rueda_delantera,macro,si
+cotas,xn,unidad,,m,literal,si
+cotas,xn,etiqueta,diseno,abscisa_rueda_delantera,etiqueta,si
+cotas,xn,origen,,"$(x_n/L_g)\,L_g$",literal,si
+cotas,xmg,simbolo,,$x_{tp}$,literal,si
+cotas,xmg,valor,diseno,abscisa_tren_principal,macro,si
+cotas,xmg,unidad,,m,literal,si
+cotas,xmg,etiqueta,diseno,abscisa_tren_principal,etiqueta,si
+cotas,xmg,origen,,15\textdegree{} tras el CG más retrasado,literal,si
+cotas,bt,simbolo,,$B$,literal,si
+cotas,bt,valor,diseno,batalla,macro,si
+cotas,bt,unidad,,m,literal,si
+cotas,bt,etiqueta,diseno,batalla,etiqueta,si
+cotas,bt,origen,,$x_{tp} - x_n$,literal,si
+cotas,v,simbolo,,$v$,literal,si
+cotas,v,valor,diseno,via_tren,macro,si
+cotas,v,unidad,,m,literal,si
+cotas,v,etiqueta,diseno,via_tren,etiqueta,si
+cotas,v,origen,,vuelco lateral de \vAnguloVuelcoLateralDiseno\textdegree,literal,si
+cotas,th,simbolo,,$\theta$,literal,si
+cotas,th,valor,diseno,angulo_toque_cola,macro,si
+cotas,th,unidad,,\textdegree,literal,si
+cotas,th,etiqueta,diseno,angulo_toque_cola,etiqueta,si
+cotas,th,origen,,$\geq$ \vAnguloColaAbajoMinimo\textdegree{} (Raymer),literal,si
+cotas,lt,simbolo,,$L$,literal,si
+cotas,lt,valor,diseno,longitud_total,macro,si
+cotas,lt,unidad,,m,literal,si
+cotas,lt,etiqueta,diseno,longitud_total,etiqueta,si
+cotas,lt,origen,,punta de la sonda a borde de salida,literal,si
+cotas,ht,simbolo,,$H$,literal,si
+cotas,ht,valor,diseno,altura_total,macro,si
+cotas,ht,unidad,,m,literal,si
+cotas,ht,etiqueta,diseno,altura_total,etiqueta,si
+cotas,ht,origen,,suelo al vértice de la V,literal,si
 mandos,cf,simbolo,,$c_f/c$,literal,si
 mandos,cf,valor,diseno,fraccion_cuerda_flap,macro,si
 mandos,cf,unidad,,,literal,si
@@ -452,32 +377,57 @@ mandos,fi,simbolo,,"$\eta_{f,i}$",literal,si
 mandos,fi,valor,diseno,inicio_flap,macro,si
 mandos,fi,unidad,,,literal,si
 mandos,fi,etiqueta,diseno,inicio_flap,etiqueta,si
-mandos,fi,origen,,"$(d_f/2)/(b/2)$, costado del fuselaje",literal,si
+mandos,fi,origen,,"$(d_g/2)/(b/2)$, costado de la góndola",literal,si
+mandos,eb,simbolo,,$\eta_b$,literal,si
+mandos,eb,valor,diseno,estacion_botalon,macro,si
+mandos,eb,unidad,,,literal,si
+mandos,eb,etiqueta,diseno,estacion_botalon,etiqueta,si
+mandos,eb,origen,,$(s/2)/(b/2)$,literal,si
+mandos,ffi,simbolo,,"$\eta_{fi,e}$",literal,si
+mandos,ffi,valor,diseno,fin_flap_interior,macro,si
+mandos,ffi,unidad,,,literal,si
+mandos,ffi,etiqueta,diseno,fin_flap_interior,etiqueta,si
+mandos,ffi,origen,,"$\eta_b - d_b/b$, corte en el botalón",literal,si
+mandos,ife,simbolo,,"$\eta_{fe,i}$",literal,si
+mandos,ife,valor,diseno,inicio_flap_exterior,macro,si
+mandos,ife,unidad,,,literal,si
+mandos,ife,etiqueta,diseno,inicio_flap_exterior,etiqueta,si
+mandos,ife,origen,,$\eta_b + d_b/b$,literal,si
 mandos,fe,simbolo,,"$\eta_{f,e}$",literal,si
 mandos,fe,valor,diseno,fin_flap,macro,si
 mandos,fe,unidad,,,literal,si
 mandos,fe,etiqueta,diseno,fin_flap,etiqueta,si
 mandos,fe,origen,,ejemplo de Sadraey,literal,si
+mandos,bfi,simbolo,,$b_{fi}$,literal,si
+mandos,bfi,valor,diseno,envergadura_flap_interior,macro,si
+mandos,bfi,unidad,,m,literal,si
+mandos,bfi,etiqueta,diseno,envergadura_flap_interior,etiqueta,si
+mandos,bfi,origen,,"$(\eta_{fi,e}-\eta_{f,i})\,b/2$",literal,si
+mandos,bfe,simbolo,,$b_{fe}$,literal,si
+mandos,bfe,valor,diseno,envergadura_flap_exterior,macro,si
+mandos,bfe,unidad,,m,literal,si
+mandos,bfe,etiqueta,diseno,envergadura_flap_exterior,etiqueta,si
+mandos,bfe,origen,,"$(\eta_{f,e}-\eta_{fe,i})\,b/2$",literal,si
 mandos,bf,simbolo,,$b_f$,literal,si
 mandos,bf,valor,diseno,envergadura_flap,macro,si
 mandos,bf,unidad,,m,literal,si
 mandos,bf,etiqueta,diseno,envergadura_flap,etiqueta,si
-mandos,bf,origen,,"$(\eta_{f,e}-\eta_{f,i})\,b/2$",literal,si
+mandos,bf,origen,,$b_{fi} + b_{fe}$,literal,si
 mandos,sf,simbolo,,$S_f$,literal,si
 mandos,sf,valor,diseno,superficie_flaps,macro,si
 mandos,sf,unidad,,m\textsuperscript{2},literal,si
 mandos,sf,etiqueta,diseno,superficie_flaps,etiqueta,si
-mandos,sf,origen,,"$2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$",literal,si
+mandos,sf,origen,,"$2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ por tramo",literal,si
 mandos,ca,simbolo,,$c_a/c$,literal,si
 mandos,ca,valor,diseno,fraccion_cuerda_aleron,macro,si
 mandos,ca,unidad,,,literal,si
 mandos,ca,etiqueta,diseno,fraccion_cuerda_aleron,etiqueta,si
-mandos,ca,origen,,"Sadraey: 0,15-0,25",literal,si
+mandos,ca,origen,,"Sadraey: 0,15 a 0,25",literal,si
 mandos,ai,simbolo,,"$\eta_{a,i}$",literal,si
 mandos,ai,valor,diseno,inicio_aleron,macro,si
 mandos,ai,unidad,,,literal,si
 mandos,ai,etiqueta,diseno,inicio_aleron,etiqueta,si
-mandos,ai,origen,,"Sadraey: 0,6-0,8",literal,si
+mandos,ai,origen,,"Sadraey: 0,6 a 0,8",literal,si
 mandos,ae,simbolo,,"$\eta_{a,e}$",literal,si
 mandos,ae,valor,diseno,fin_aleron,macro,si
 mandos,ae,unidad,,,literal,si
@@ -497,222 +447,227 @@ mandos,sas,simbolo,,$S_a/S$,literal,si
 mandos,sas,valor,diseno,fraccion_superficie_alerones,macro,si
 mandos,sas,unidad,,\%,literal,si
 mandos,sas,etiqueta,diseno,fraccion_superficie_alerones,etiqueta,si
-mandos,sas,origen,,"Sadraey: 5-10\,\%",literal,si
-mandos,rc,simbolo,,$r_c$,literal,si
-mandos,rc,valor,diseno,radio_fuselaje_cola,macro,si
-mandos,rc,unidad,,m,literal,si
-mandos,rc,etiqueta,diseno,radio_fuselaje_cola,etiqueta,si
-mandos,rc,origen,,radio del fuselaje en el CA de la cola,literal,si
-mandos,ceh,simbolo,,$c_E/c_H$,literal,si
-mandos,ceh,valor,diseno,fraccion_cuerda_timon_profundidad,macro,si
-mandos,ceh,unidad,,,literal,si
-mandos,ceh,etiqueta,diseno,fraccion_cuerda_timon_profundidad,etiqueta,si
-mandos,ceh,origen,,Roskam (Barua et al.),literal,si
-mandos,ce,simbolo,,$c_E$,literal,si
-mandos,ce,valor,diseno,cuerda_timon_profundidad,macro,si
-mandos,ce,unidad,,m,literal,si
-mandos,ce,etiqueta,diseno,cuerda_timon_profundidad,etiqueta,si
-mandos,ce,origen,,"$(c_E/c_H)\,c_H$",literal,si
-mandos,be,simbolo,,$b_E$,literal,si
-mandos,be,valor,diseno,envergadura_timon_profundidad,macro,si
-mandos,be,unidad,,m,literal,si
-mandos,be,etiqueta,diseno,envergadura_timon_profundidad,etiqueta,si
-mandos,be,origen,,"$b_H - 2r_c$, del fuselaje a las puntas",literal,si
-mandos,se,simbolo,,$S_E$,literal,si
-mandos,se,valor,diseno,superficie_timon_profundidad,macro,si
-mandos,se,unidad,,m\textsuperscript{2},literal,si
-mandos,se,etiqueta,diseno,superficie_timon_profundidad,etiqueta,si
-mandos,se,origen,,"$c_E\,b_E$",literal,si
-mandos,crv,simbolo,,$c_R/c_V$,literal,si
-mandos,crv,valor,diseno,fraccion_cuerda_timon_direccion,macro,si
-mandos,crv,unidad,,,literal,si
-mandos,crv,etiqueta,diseno,fraccion_cuerda_timon_direccion,etiqueta,si
-mandos,crv,origen,,Roskam (Barua et al.),literal,si
-mandos,cr,simbolo,,$c_R$,literal,si
-mandos,cr,valor,diseno,cuerda_timon_direccion,macro,si
-mandos,cr,unidad,,m,literal,si
-mandos,cr,etiqueta,diseno,cuerda_timon_direccion,etiqueta,si
-mandos,cr,origen,,"$(c_R/c_V)\,c_V$",literal,si
-mandos,hr,simbolo,,$h_R$,literal,si
-mandos,hr,valor,diseno,altura_timon_direccion,macro,si
-mandos,hr,unidad,,m,literal,si
-mandos,hr,etiqueta,diseno,altura_timon_direccion,etiqueta,si
-mandos,hr,origen,,"$h_V - r_c$, del lomo a la punta",literal,si
-mandos,sr,simbolo,,$S_R$,literal,si
-mandos,sr,valor,diseno,superficie_timon_direccion,macro,si
-mandos,sr,unidad,,m\textsuperscript{2},literal,si
-mandos,sr,etiqueta,diseno,superficie_timon_direccion,etiqueta,si
-mandos,sr,origen,,"$c_R\,h_R$",literal,si
-sondas_motor,adelanto,simbolo,,$l_s/c_t$,literal,si
-sondas_motor,adelanto,valor,diseno,adelanto_sonda,macro,si
-sondas_motor,adelanto,unidad,,,literal,si
-sondas_motor,adelanto,etiqueta,diseno,adelanto_sonda,etiqueta,si
-sondas_motor,adelanto,origen,,botalón en cada punta del ala,literal,si
-sondas_motor,botalon,simbolo,,$l_s$,literal,si
-sondas_motor,botalon,valor,diseno,longitud_botalon,macro,si
-sondas_motor,botalon,unidad,,m,literal,si
-sondas_motor,botalon,etiqueta,diseno,longitud_botalon,etiqueta,si
-sondas_motor,botalon,origen,,"$(l_s/c_t)\,c_t$",literal,si
-sondas_motor,diametro_botalon,simbolo,,$d_s$,literal,si
-sondas_motor,diametro_botalon,valor,diseno,diametro_botalon,macro,si
-sondas_motor,diametro_botalon,unidad,,m,literal,si
-sondas_motor,diametro_botalon,etiqueta,diseno,diametro_botalon,etiqueta,si
-sondas_motor,diametro_botalon,origen,,tubo que aloja los conductos,literal,si
-sondas_motor,punta,simbolo,,$x_s$,literal,si
-sondas_motor,punta,valor,diseno,abscisa_punta_sonda,macro,si
-sondas_motor,punta,unidad,,m,literal,si
-sondas_motor,punta,etiqueta,diseno,abscisa_punta_sonda,etiqueta,si
-sondas_motor,punta,origen,,"$x_{CA} - (x_{CA}/c)\,c_t - l_s$",literal,si
-sondas_motor,disco,simbolo,,$\Delta y_s$,literal,si
-sondas_motor,disco,valor,diseno,distancia_sonda_disco,macro,si
-sondas_motor,disco,unidad,,m,literal,si
-sondas_motor,disco,etiqueta,diseno,distancia_sonda_disco,etiqueta,si
-sondas_motor,disco,origen,,"$b/2 - D_h/2$, fuera del disco",literal,si
-sondas_motor,radios,simbolo,,$(b/2)/R_h$,literal,si
-sondas_motor,radios,valor,diseno,radios_helice_sonda,macro,si
-sondas_motor,radios,unidad,,,literal,si
-sondas_motor,radios,etiqueta,diseno,radios_helice_sonda,etiqueta,si
-sondas_motor,radios,origen,,separación en radios de hélice,literal,si
-sondas_motor,angulo,simbolo,,$\varepsilon_s$,literal,si
-sondas_motor,angulo,valor,diseno,angulo_inducido_sonda,macro,si
-sondas_motor,angulo,unidad,,\textdegree,literal,si
-sondas_motor,angulo,etiqueta,diseno,angulo_inducido_sonda,etiqueta,si
-sondas_motor,angulo,origen,,"$C_L/(4\pi\,(l_s/c_t + x_{CA}/c))$, cota alta",literal,si
-sondas_motor,factor,simbolo,,$k_P$,literal,si
-sondas_motor,factor,valor,diseno,factor_potencia_pico,macro,si
-sondas_motor,factor,unidad,,,literal,si
-sondas_motor,factor,etiqueta,diseno,factor_potencia_pico,etiqueta,si
-sondas_motor,factor,origen,,margen sobre el ascenso,literal,si
-sondas_motor,pico,simbolo,,$P_m$,literal,si
-sondas_motor,pico,valor,diseno,potencia_pico_motor,macro,si
-sondas_motor,pico,unidad,,W,literal,si
-sondas_motor,pico,etiqueta,diseno,potencia_pico_motor,etiqueta,si
-sondas_motor,pico,origen,,"$k_P\,P_{asc}$",literal,si
-sondas_motor,especifica,simbolo,,$p_m$,literal,si
-sondas_motor,especifica,valor,diseno,potencia_especifica_motor,macro,si
-sondas_motor,especifica,unidad,,kW/kg,literal,si
-sondas_motor,especifica,etiqueta,diseno,potencia_especifica_motor,etiqueta,si
-sondas_motor,especifica,origen,,"T-MOTOR AT7215, 180 s",literal,si
-sondas_motor,masa,simbolo,,$m_m$,literal,si
-sondas_motor,masa,valor,diseno,masa_motor,macro,si
-sondas_motor,masa,unidad,,kg,literal,si
-sondas_motor,masa,etiqueta,diseno,masa_motor,etiqueta,si
-sondas_motor,masa,origen,,$P_m/p_m$,literal,si
-sondas_motor,diametro,simbolo,,$d_m$,literal,si
-sondas_motor,diametro,valor,diseno,diametro_motor,macro,si
-sondas_motor,diametro,unidad,,m,literal,si
-sondas_motor,diametro,etiqueta,diseno,diametro_motor,etiqueta,si
-sondas_motor,diametro,origen,,"$d_{ref}\,(m_m/m_{ref})^{1/3}$",literal,si
-sondas_motor,longitud,simbolo,,$l_m$,literal,si
-sondas_motor,longitud,valor,diseno,longitud_motor,macro,si
-sondas_motor,longitud,unidad,,m,literal,si
-sondas_motor,longitud,etiqueta,diseno,longitud_motor,etiqueta,si
-sondas_motor,longitud,origen,,"$l_{ref}\,(m_m/m_{ref})^{1/3}$",literal,si
-sondas_motor,holgura,simbolo,,$\Delta r_m$,literal,si
-sondas_motor,holgura,valor,diseno,holgura_radial_motor,macro,si
-sondas_motor,holgura,unidad,,m,literal,si
-sondas_motor,holgura,etiqueta,diseno,holgura_radial_motor,etiqueta,si
-sondas_motor,holgura,origen,,pared del carenado,literal,si
-sondas_motor,abscisa,simbolo,,$x_m$,literal,si
-sondas_motor,abscisa,valor,diseno,abscisa_motor,macro,si
-sondas_motor,abscisa,unidad,,m,literal,si
-sondas_motor,abscisa,etiqueta,diseno,abscisa_motor,etiqueta,si
-sondas_motor,abscisa,origen,,morro con radio $d_m/2 + \Delta r_m$,literal,si
-sondas_motor,ojiva_d,simbolo,,$d_o$,literal,si
-sondas_motor,ojiva_d,valor,diseno,diametro_ojiva,macro,si
-sondas_motor,ojiva_d,unidad,,m,literal,si
-sondas_motor,ojiva_d,etiqueta,diseno,diametro_ojiva,etiqueta,si
-sondas_motor,ojiva_d,origen,,"$2\,(r_m/R)\,R$",literal,si
-sondas_motor,ojiva_l,simbolo,,$l_o$,literal,si
-sondas_motor,ojiva_l,valor,diseno,longitud_ojiva,macro,si
-sondas_motor,ojiva_l,unidad,,m,literal,si
-sondas_motor,ojiva_l,etiqueta,diseno,longitud_ojiva,etiqueta,si
-sondas_motor,ojiva_l,origen,,"$(l_o/d_o)\,d_o$",literal,si
-sondas_motor,entrada,simbolo,,$A_e$,literal,si
-sondas_motor,entrada,valor,diseno,area_entrada_refrigeracion,macro,si
-sondas_motor,entrada,unidad,,cm\textsuperscript{2},literal,si
-sondas_motor,entrada,etiqueta,diseno,area_entrada_refrigeracion,etiqueta,si
-sondas_motor,entrada,origen,,"$(A_e/A_m)\,\pi d_m^2/4$",literal,si
-sondas_motor,entrada_ancho,simbolo,,$a_e$,literal,si
-sondas_motor,entrada_ancho,valor,diseno,ancho_entrada_refrigeracion,macro,si
-sondas_motor,entrada_ancho,unidad,,m,literal,si
-sondas_motor,entrada_ancho,etiqueta,diseno,ancho_entrada_refrigeracion,etiqueta,si
-sondas_motor,entrada_ancho,origen,,"$(a_e/h_e)\,h_e$",literal,si
-sondas_motor,entrada_alto,simbolo,,$h_e$,literal,si
-sondas_motor,entrada_alto,valor,diseno,alto_entrada_refrigeracion,macro,si
-sondas_motor,entrada_alto,unidad,,m,literal,si
-sondas_motor,entrada_alto,etiqueta,diseno,alto_entrada_refrigeracion,etiqueta,si
-sondas_motor,entrada_alto,origen,,$\sqrt{A_e/(a_e/h_e)}$,literal,si
-antenas_luces,f_enlace,simbolo,,$f_{C2}$,literal,si
-antenas_luces,f_enlace,valor,diseno,frecuencia_enlace,macro,si
-antenas_luces,f_enlace,unidad,,MHz,literal,si
-antenas_luces,f_enlace,etiqueta,diseno,frecuencia_enlace,etiqueta,si
-antenas_luces,f_enlace,origen,,centro de la banda C del enlace,literal,si
-antenas_luces,l_enlace,simbolo,,$\lambda_{C2}/4$,literal,si
-antenas_luces,l_enlace,valor,diseno,longitud_antena_enlace,macro,si
-antenas_luces,l_enlace,unidad,,m,literal,si
-antenas_luces,l_enlace,etiqueta,diseno,longitud_antena_enlace,etiqueta,si
-antenas_luces,l_enlace,origen,,"$c/(4f)$, arriba y abajo",literal,si
-antenas_luces,x_enlace,simbolo,,$x_{C2}$,literal,si
-antenas_luces,x_enlace,valor,diseno,abscisa_antena_enlace,macro,si
-antenas_luces,x_enlace,unidad,,m,literal,si
-antenas_luces,x_enlace,etiqueta,diseno,abscisa_antena_enlace,etiqueta,si
-antenas_luces,x_enlace,origen,,"$(x_{C2}/L)\,L$",literal,si
-antenas_luces,f_adsb,simbolo,,$f_A$,literal,si
-antenas_luces,f_adsb,valor,diseno,frecuencia_adsb,macro,si
-antenas_luces,f_adsb,unidad,,MHz,literal,si
-antenas_luces,f_adsb,etiqueta,diseno,frecuencia_adsb,etiqueta,si
-antenas_luces,f_adsb,origen,,"14 CFR 91.225, squitter ampliado",literal,si
-antenas_luces,l_adsb,simbolo,,$\lambda_A/4$,literal,si
-antenas_luces,l_adsb,valor,diseno,longitud_antena_adsb,macro,si
-antenas_luces,l_adsb,unidad,,m,literal,si
-antenas_luces,l_adsb,etiqueta,diseno,longitud_antena_adsb,etiqueta,si
-antenas_luces,l_adsb,origen,,"$c/(4f)$, abajo",literal,si
-antenas_luces,x_adsb,simbolo,,$x_A$,literal,si
-antenas_luces,x_adsb,valor,diseno,abscisa_antena_adsb,macro,si
-antenas_luces,x_adsb,unidad,,m,literal,si
-antenas_luces,x_adsb,etiqueta,diseno,abscisa_antena_adsb,etiqueta,si
-antenas_luces,x_adsb,origen,,"$(x_A/L)\,L$",literal,si
-antenas_luces,d_gnss,simbolo,,$d_G$,literal,si
-antenas_luces,d_gnss,valor,diseno,antena_gnss_diametro,macro,si
-antenas_luces,d_gnss,unidad,,mm,literal,si
-antenas_luces,d_gnss,etiqueta,diseno,antena_gnss_diametro,etiqueta,si
-antenas_luces,d_gnss,origen,,Tallysman HC871E,literal,si
-antenas_luces,h_gnss,simbolo,,$h_G$,literal,si
-antenas_luces,h_gnss,valor,diseno,antena_gnss_altura,macro,si
-antenas_luces,h_gnss,unidad,,mm,literal,si
-antenas_luces,h_gnss,etiqueta,diseno,antena_gnss_altura,etiqueta,si
-antenas_luces,h_gnss,origen,,Tallysman HC871E,literal,si
-antenas_luces,x_gnss,simbolo,,$x_G$,literal,si
-antenas_luces,x_gnss,valor,diseno,abscisa_antena_gnss,macro,si
-antenas_luces,x_gnss,unidad,,m,literal,si
-antenas_luces,x_gnss,etiqueta,diseno,abscisa_antena_gnss,etiqueta,si
-antenas_luces,x_gnss,origen,,"$(x_G/L)\,L$, arriba",literal,si
-antenas_luces,navegacion,simbolo,,$\xi_n$,literal,si
-antenas_luces,navegacion,valor,diseno,fraccion_cuerda_luces_navegacion,macro,si
-antenas_luces,navegacion,unidad,,,literal,si
-antenas_luces,navegacion,etiqueta,diseno,fraccion_cuerda_luces_navegacion,etiqueta,si
-antenas_luces,navegacion,origen,,"roja izquierda y verde derecha, en $c_t$",literal,si
-antenas_luces,anticolision,simbolo,,$\xi_e$,literal,si
-antenas_luces,anticolision,valor,diseno,fraccion_cuerda_luz_anticolision,macro,si
-antenas_luces,anticolision,unidad,,,literal,si
-antenas_luces,anticolision,etiqueta,diseno,fraccion_cuerda_luz_anticolision,etiqueta,si
-antenas_luces,anticolision,origen,,estroboscópica en la punta de la deriva,literal,si
-antenas_luces,carenado_l,simbolo,,$l_w$,literal,si
-antenas_luces,carenado_l,valor,diseno,longitud_carenado,macro,si
-antenas_luces,carenado_l,unidad,,m,literal,si
-antenas_luces,carenado_l,etiqueta,diseno,longitud_carenado,etiqueta,si
-antenas_luces,carenado_l,origen,,"$(l_w/2r_w)\,2r_w$",literal,si
-antenas_luces,carenado_a,simbolo,,$a_w$,literal,si
-antenas_luces,carenado_a,valor,diseno,ancho_carenado,macro,si
-antenas_luces,carenado_a,unidad,,m,literal,si
-antenas_luces,carenado_a,etiqueta,diseno,ancho_carenado,etiqueta,si
-antenas_luces,carenado_a,origen,,"$(a_w/2r_w)\,2r_w$",literal,si
+mandos,sas,origen,,Sadraey: 5 a 10,literal,si
+mandos,rc,simbolo,,$c_m/c$,literal,si
+mandos,rc,valor,diseno,fraccion_cuerda_timon_cola,macro,si
+mandos,rc,unidad,,,literal,si
+mandos,rc,etiqueta,diseno,fraccion_cuerda_timon_cola,etiqueta,si
+mandos,rc,origen,,"Raymer, tabla 6.5: 0,25 a 0,50",literal,si
+mandos,re,simbolo,,$b_m/b_p$,literal,si
+mandos,re,valor,diseno,fraccion_envergadura_timon_cola,macro,si
+mandos,re,unidad,,,literal,si
+mandos,re,etiqueta,diseno,fraccion_envergadura_timon_cola,etiqueta,si
+mandos,re,origen,,vértice fijo,literal,si
+mandos,bm,simbolo,,$b_m$,literal,si
+mandos,bm,valor,diseno,envergadura_timon_cola,macro,si
+mandos,bm,unidad,,m,literal,si
+mandos,bm,etiqueta,diseno,envergadura_timon_cola,etiqueta,si
+mandos,bm,origen,,"$(b_m/b_p)\,b_p$",literal,si
+mandos,cmr,simbolo,,"$c_{m,r}$",literal,si
+mandos,cmr,valor,diseno,cuerda_timon_cola_raiz,macro,si
+mandos,cmr,unidad,,m,literal,si
+mandos,cmr,etiqueta,diseno,cuerda_timon_cola_raiz,etiqueta,si
+mandos,cmr,origen,,"$(c_m/c)\,c_{rV}$",literal,si
+mandos,cmp,simbolo,,"$c_{m,e}$",literal,si
+mandos,cmp,valor,diseno,cuerda_timon_cola_punta,macro,si
+mandos,cmp,unidad,,m,literal,si
+mandos,cmp,etiqueta,diseno,cuerda_timon_cola_punta,etiqueta,si
+mandos,cmp,origen,,"$(c_m/c)\,c(b_m)$",literal,si
+mandos,sm,simbolo,,$S_m$,literal,si
+mandos,sm,valor,diseno,superficie_timones_cola,macro,si
+mandos,sm,unidad,,m\textsuperscript{2},literal,si
+mandos,sm,etiqueta,diseno,superficie_timones_cola,etiqueta,si
+mandos,sm,origen,,"$2\,b_m\,(c_{m,r}+c_{m,e})/2$",literal,si
+mandos,smf,simbolo,,$S_m/S_{cola}$,literal,si
+mandos,smf,valor,diseno,fraccion_superficie_timones_cola,macro,si
+mandos,smf,unidad,,\%,literal,si
+mandos,smf,etiqueta,diseno,fraccion_superficie_timones_cola,etiqueta,si
+mandos,smf,origen,,un timón por panel,literal,si
+sondas_motor,a5,simbolo,,$l_m/d_g$,literal,si
+sondas_motor,a5,valor,diseno,adelanto_sonda_cinco_orificios,macro,si
+sondas_motor,a5,unidad,,,literal,si
+sondas_motor,a5,etiqueta,diseno,adelanto_sonda_cinco_orificios,etiqueta,si
+sondas_motor,a5,origen,,análogos con sonda de morro,literal,si
+sondas_motor,lm,simbolo,,$l_m$,literal,si
+sondas_motor,lm,valor,diseno,longitud_mastil,macro,si
+sondas_motor,lm,unidad,,m,literal,si
+sondas_motor,lm,etiqueta,diseno,longitud_mastil,etiqueta,si
+sondas_motor,lm,origen,,"$(l_m/d_g)\,d_g$",literal,si
+sondas_motor,dm,simbolo,,$d_{ma}$,literal,si
+sondas_motor,dm,valor,diseno,diametro_mastil,macro,si
+sondas_motor,dm,unidad,,m,literal,si
+sondas_motor,dm,etiqueta,diseno,diametro_mastil,etiqueta,si
+sondas_motor,dm,origen,,conductos de presión,literal,si
+sondas_motor,x5,simbolo,,$x_5$,literal,si
+sondas_motor,x5,valor,diseno,abscisa_sonda_cinco_orificios,macro,si
+sondas_motor,x5,unidad,,m,literal,si
+sondas_motor,x5,etiqueta,diseno,abscisa_sonda_cinco_orificios,etiqueta,si
+sondas_motor,x5,origen,,$-l_m$,literal,si
+sondas_motor,at,simbolo,,$x_{THR}/d_g$,literal,si
+sondas_motor,at,valor,diseno,adelanto_sonda_thr,macro,si
+sondas_motor,at,unidad,,,literal,si
+sondas_motor,at,etiqueta,diseno,adelanto_sonda_thr,etiqueta,si
+sondas_motor,at,origen,,en el mismo mástil,literal,si
+sondas_motor,xt,simbolo,,$x_{THR}$,literal,si
+sondas_motor,xt,valor,diseno,distancia_sonda_thr,macro,si
+sondas_motor,xt,unidad,,m,literal,si
+sondas_motor,xt,etiqueta,diseno,distancia_sonda_thr,etiqueta,si
+sondas_motor,xt,origen,,"$(x_{THR}/d_g)\,d_g$",literal,si
+sondas_motor,amin,simbolo,,$k_{min}$,literal,si
+sondas_motor,amin,valor,diseno,adelanto_minimo_sondas,macro,si
+sondas_motor,amin,unidad,,,literal,si
+sondas_motor,amin,etiqueta,diseno,adelanto_minimo_sondas,etiqueta,si
+sondas_motor,amin,origen,,"criterio del autor, en $d_g$",literal,si
+sondas_motor,ang,simbolo,,$\varepsilon_s$,literal,si
+sondas_motor,ang,valor,diseno,angulo_inducido_sonda,macro,si
+sondas_motor,ang,unidad,,\textdegree,literal,si
+sondas_motor,ang,etiqueta,diseno,angulo_inducido_sonda,etiqueta,si
+sondas_motor,ang,origen,,"$C_L\,c_{MAC}/(4\pi\,(x_{CA} - x_5))$, cota alta",literal,si
+sondas_motor,dd,simbolo,,$\Delta x_s$,literal,si
+sondas_motor,dd,valor,diseno,distancia_sonda_disco,macro,si
+sondas_motor,dd,unidad,,m,literal,si
+sondas_motor,dd,etiqueta,diseno,distancia_sonda_disco,etiqueta,si
+sondas_motor,dd,origen,,"$x_h - x_5$, aguas arriba",literal,si
+sondas_motor,rr,simbolo,,$\Delta x_s/R_h$,literal,si
+sondas_motor,rr,valor,diseno,radios_helice_sonda,macro,si
+sondas_motor,rr,unidad,,,literal,si
+sondas_motor,rr,etiqueta,diseno,radios_helice_sonda,etiqueta,si
+sondas_motor,rr,origen,,separación del disco,literal,si
+sondas_motor,ind,simbolo,,$w_s/w_h$,literal,si
+sondas_motor,ind,valor,diseno,induccion_helice_sonda,macro,si
+sondas_motor,ind,unidad,,\%,literal,si
+sondas_motor,ind,etiqueta,diseno,induccion_helice_sonda,etiqueta,si
+sondas_motor,ind,origen,,$1 - \Delta x_s/\sqrt{\Delta x_s^2 + R_h^2}$,literal,si
+sondas_motor,kp,simbolo,,$k_P$,literal,si
+sondas_motor,kp,valor,diseno,factor_potencia_pico,macro,si
+sondas_motor,kp,unidad,,,literal,si
+sondas_motor,kp,etiqueta,diseno,factor_potencia_pico,etiqueta,si
+sondas_motor,kp,origen,,margen sobre el ascenso,literal,si
+sondas_motor,pm,simbolo,,$P_m$,literal,si
+sondas_motor,pm,valor,diseno,potencia_pico_motor,macro,si
+sondas_motor,pm,unidad,,W,literal,si
+sondas_motor,pm,etiqueta,diseno,potencia_pico_motor,etiqueta,si
+sondas_motor,pm,origen,,"$k_P\,P_{asc}$ a MTOM",literal,si
+sondas_motor,esp,simbolo,,$p_m$,literal,si
+sondas_motor,esp,valor,diseno,potencia_especifica_motor,macro,si
+sondas_motor,esp,unidad,,kW/kg,literal,si
+sondas_motor,esp,etiqueta,diseno,potencia_especifica_motor,etiqueta,si
+sondas_motor,esp,origen,,"T-MOTOR AT7215, 180 s",literal,si
+sondas_motor,mm,simbolo,,$m_m$,literal,si
+sondas_motor,mm,valor,diseno,masa_motor,macro,si
+sondas_motor,mm,unidad,,kg,literal,si
+sondas_motor,mm,etiqueta,diseno,masa_motor,etiqueta,si
+sondas_motor,mm,origen,,$P_m/p_m$,literal,si
+sondas_motor,dmo,simbolo,,$d_{mo}$,literal,si
+sondas_motor,dmo,valor,diseno,diametro_motor,macro,si
+sondas_motor,dmo,unidad,,m,literal,si
+sondas_motor,dmo,etiqueta,diseno,diametro_motor,etiqueta,si
+sondas_motor,dmo,origen,,"$d_{ref}\,(m_m/m_{ref})^{1/3}$",literal,si
+sondas_motor,lmo,simbolo,,$l_{mo}$,literal,si
+sondas_motor,lmo,valor,diseno,longitud_motor,macro,si
+sondas_motor,lmo,unidad,,m,literal,si
+sondas_motor,lmo,etiqueta,diseno,longitud_motor,etiqueta,si
+sondas_motor,lmo,origen,,"$l_{ref}\,(m_m/m_{ref})^{1/3}$",literal,si
+sondas_motor,hr,simbolo,,$\Delta r_m$,literal,si
+sondas_motor,hr,valor,diseno,holgura_radial_motor,macro,si
+sondas_motor,hr,unidad,,m,literal,si
+sondas_motor,hr,etiqueta,diseno,holgura_radial_motor,etiqueta,si
+sondas_motor,hr,origen,,pared y aire de refrigeración,literal,si
+sondas_motor,dc,simbolo,,$d_{cm}$,literal,si
+sondas_motor,dc,valor,diseno,diametro_carenado_motor,macro,si
+sondas_motor,dc,unidad,,m,literal,si
+sondas_motor,dc,etiqueta,diseno,diametro_carenado_motor,etiqueta,si
+sondas_motor,dc,origen,,"$d_{mo} + 2\,\Delta r_m$",literal,si
+sondas_motor,xc,simbolo,,$x_{cm}$,literal,si
+sondas_motor,xc,valor,diseno,abscisa_carenado_motor,macro,si
+sondas_motor,xc,unidad,,m,literal,si
+sondas_motor,xc,etiqueta,diseno,abscisa_carenado_motor,etiqueta,si
+sondas_motor,xc,origen,,borde de salida de la raíz,literal,si
+sondas_motor,lc,simbolo,,$l_{cm}$,literal,si
+sondas_motor,lc,valor,diseno,longitud_carenado_motor,macro,si
+sondas_motor,lc,unidad,,m,literal,si
+sondas_motor,lc,etiqueta,diseno,longitud_carenado_motor,etiqueta,si
+sondas_motor,lc,origen,,$x_h - x_{cm}$,literal,si
+sondas_motor,xm,simbolo,,$x_{mo}$,literal,si
+sondas_motor,xm,valor,diseno,abscisa_motor,macro,si
+sondas_motor,xm,unidad,,m,literal,si
+sondas_motor,xm,etiqueta,diseno,abscisa_motor,etiqueta,si
+sondas_motor,xm,origen,,$x_h - l_{mo}/2$,literal,si
+sondas_motor,xh,simbolo,,$x_h$,literal,si
+sondas_motor,xh,valor,diseno,abscisa_helice,macro,si
+sondas_motor,xh,unidad,,m,literal,si
+sondas_motor,xh,etiqueta,diseno,abscisa_helice,etiqueta,si
+sondas_motor,xh,origen,,"$L_g$, cierre de la góndola",literal,si
+sondas_motor,zh,simbolo,,$z_h$,literal,si
+sondas_motor,zh,valor,diseno,altura_eje_helice,macro,si
+sondas_motor,zh,unidad,,m,literal,si
+sondas_motor,zh,etiqueta,diseno,altura_eje_helice,etiqueta,si
+sondas_motor,zh,origen,,"$z_a$, sobre el cierre",literal,si
+sondas_motor,dmax,simbolo,,$D_{max}$,literal,si
+sondas_motor,dmax,valor,diseno,diametro_helice_maximo,macro,si
+sondas_motor,dmax,unidad,,m,literal,si
+sondas_motor,dmax,etiqueta,diseno,diametro_helice_maximo,etiqueta,si
+sondas_motor,dmax,origen,,holgura mínima con la cola en el suelo,literal,si
+sondas_motor,dh,simbolo,,$D_h$,literal,si
+sondas_motor,dh,valor,diseno,diametro_helice,macro,si
+sondas_motor,dh,unidad,,m,literal,si
+sondas_motor,dh,etiqueta,diseno,diametro_helice,etiqueta,si
+sondas_motor,dh,origen,,pulgadas enteras bajo $D_{max}$,literal,si
+sondas_motor,dpul,simbolo,,$D_h$,literal,si
+sondas_motor,dpul,valor,diseno,diametro_helice_pulgadas,macro,si
+sondas_motor,dpul,unidad,,in,literal,si
+sondas_motor,dpul,etiqueta,diseno,diametro_helice_pulgadas,etiqueta,si
+sondas_motor,dpul,origen,,hélice comercial,literal,si
+sondas_motor,draymer,simbolo,,$D_R$,literal,si
+sondas_motor,draymer,valor,diseno,diametro_helice_raymer,macro,si
+sondas_motor,draymer,unidad,,m,literal,si
+sondas_motor,draymer,etiqueta,diseno,diametro_helice_raymer,etiqueta,si
+sondas_motor,draymer,origen,,"$K_p\,P_m^{1/4}$ (Raymer ec. 10.23)",literal,si
+sondas_motor,np,simbolo,,$n_p$,literal,si
+sondas_motor,np,valor,diseno,palas_helice,macro,si
+sondas_motor,np,unidad,,,literal,si
+sondas_motor,np,etiqueta,diseno,palas_helice,etiqueta,si
+sondas_motor,np,origen,,bipala,literal,si
+sondas_motor,giro,simbolo,,,literal,si
+sondas_motor,giro,valor,diseno,sentido_giro_helice,macro,si
+sondas_motor,giro,unidad,,,literal,si
+sondas_motor,giro,etiqueta,diseno,sentido_giro_helice,etiqueta,si
+sondas_motor,giro,origen,,"1: horario, paso invertido",literal,si
+sondas_motor,hs,simbolo,,$h_h$,literal,si
+sondas_motor,hs,valor,diseno,holgura_suelo_helice,macro,si
+sondas_motor,hs,unidad,,m,literal,si
+sondas_motor,hs,etiqueta,diseno,holgura_suelo_helice,etiqueta,si
+sondas_motor,hs,origen,,$z_h - D_h/2 - z_s$,literal,si
+sondas_motor,ht,simbolo,,"$h_{h,\theta}$",literal,si
+sondas_motor,ht,valor,diseno,holgura_helice_toque_cola,macro,si
+sondas_motor,ht,unidad,,m,literal,si
+sondas_motor,ht,etiqueta,diseno,holgura_helice_toque_cola,etiqueta,si
+sondas_motor,ht,origen,,"$\geq$ \vHolguraMinimaHelice\,m (Raymer)",literal,si
+sondas_motor,hb,simbolo,,$h_b$,literal,si
+sondas_motor,hb,valor,diseno,holgura_helice_botalon,macro,si
+sondas_motor,hb,unidad,,m,literal,si
+sondas_motor,hb,etiqueta,diseno,holgura_helice_botalon,etiqueta,si
+sondas_motor,hb,origen,,$(s - d_b - D_h)/2$,literal,si
+sondas_motor,dov,simbolo,,$d_o$,literal,si
+sondas_motor,dov,valor,diseno,diametro_ojiva,macro,si
+sondas_motor,dov,unidad,,m,literal,si
+sondas_motor,dov,etiqueta,diseno,diametro_ojiva,etiqueta,si
+sondas_motor,dov,origen,,cierra el carenado del motor,literal,si
+sondas_motor,lov,simbolo,,$l_o$,literal,si
+sondas_motor,lov,valor,diseno,longitud_ojiva,macro,si
+sondas_motor,lov,unidad,,m,literal,si
+sondas_motor,lov,etiqueta,diseno,longitud_ojiva,etiqueta,si
+sondas_motor,lov,origen,,"$(l_o/d_o)\,d_o$",literal,si
+sondas_motor,ae,simbolo,,$A_e$,literal,si
+sondas_motor,ae,valor,diseno,area_entrada_refrigeracion,macro,si
+sondas_motor,ae,unidad,,cm\textsuperscript{2},literal,si
+sondas_motor,ae,etiqueta,diseno,area_entrada_refrigeracion,etiqueta,si
+sondas_motor,ae,origen,,"$(A_e/A_m)\,\pi d_{mo}^2/4$",literal,si
 bodegas,rho_pack,simbolo,,$\rho_{pack}$,literal,si
 bodegas,rho_pack,valor,diseno,densidad_masica_pack,macro,si
 bodegas,rho_pack,unidad,,kg/L,literal,si
 bodegas,rho_pack,etiqueta,diseno,densidad_masica_pack,etiqueta,si
-bodegas,rho_pack,origen,,masa entre volumen del pack de referencia,literal,si
+bodegas,rho_pack,origen,,pack de referencia (Grepow),literal,si
 bodegas,e_ref,simbolo,,"$e_{V,ref}$",literal,si
 bodegas,e_ref,valor,diseno,densidad_volumetrica_referencia,macro,si
 bodegas,e_ref,unidad,,Wh/L,literal,si
@@ -742,7 +697,7 @@ bodegas,lado,simbolo,,$a$,literal,si
 bodegas,lado,valor,diseno,lado_bodega,macro,si
 bodegas,lado,unidad,,m,literal,si
 bodegas,lado,etiqueta,diseno,lado_bodega,etiqueta,si
-bodegas,lado,origen,,"$(a/d_f)\,d_f$, sección cuadrada",literal,si
+bodegas,lado,origen,,"$(a/d_g)\,d_g$",literal,si
 bodegas,l_bat,simbolo,,$l_b$,literal,si
 bodegas,l_bat,valor,diseno,longitud_bodega_bateria,macro,si
 bodegas,l_bat,unidad,,m,literal,si
@@ -752,22 +707,32 @@ bodegas,x_bat,simbolo,,$x_b$,literal,si
 bodegas,x_bat,valor,diseno,abscisa_bateria,macro,si
 bodegas,x_bat,unidad,,m,literal,si
 bodegas,x_bat,etiqueta,diseno,abscisa_bateria,etiqueta,si
-bodegas,x_bat,origen,,"$(x_b/L)\,L$",literal,si
+bodegas,x_bat,origen,,centra el margen estático,literal,si
+bodegas,base_bat,simbolo,,"$z_{b,0}$",literal,si
+bodegas,base_bat,valor,diseno,base_bodega_bateria,macro,si
+bodegas,base_bat,unidad,,m,literal,si
+bodegas,base_bat,etiqueta,diseno,base_bodega_bateria,etiqueta,si
+bodegas,base_bat,origen,,$-\sqrt{r_{min}^2 - a^2/4} + \delta$,literal,si
 bodegas,margen_bat,simbolo,,$\delta_b$,literal,si
 bodegas,margen_bat,valor,diseno,margen_bodega_bateria,macro,si
 bodegas,margen_bat,unidad,,m,literal,si
 bodegas,margen_bat,etiqueta,diseno,margen_bodega_bateria,etiqueta,si
-bodegas,margen_bat,origen,,$\min d(x) - a\sqrt{2} > 0$,literal,si
+bodegas,margen_bat,origen,,$r_{min} - $ esquina $> 0$,literal,si
 bodegas,l_carga,simbolo,,$l_c$,literal,si
 bodegas,l_carga,valor,diseno,longitud_bodega_carga,macro,si
 bodegas,l_carga,unidad,,m,literal,si
 bodegas,l_carga,etiqueta,diseno,longitud_bodega_carga,etiqueta,si
-bodegas,l_carga,origen,,"$(l_c/L)\,L$, compuerta superior",literal,si
+bodegas,l_carga,origen,,"$(l_c/L_g)\,L_g$, compuerta inferior",literal,si
+bodegas,h_carga,simbolo,,$h_c$,literal,si
+bodegas,h_carga,valor,diseno,alto_bodega_carga,macro,si
+bodegas,h_carga,unidad,,m,literal,si
+bodegas,h_carga,etiqueta,diseno,alto_bodega_carga,etiqueta,si
+bodegas,h_carga,origen,,"$(h_c/d_g)\,d_g$",literal,si
 bodegas,v_carga,simbolo,,$V_c$,literal,si
 bodegas,v_carga,valor,diseno,volumen_bodega_carga,macro,si
 bodegas,v_carga,unidad,,L,literal,si
 bodegas,v_carga,etiqueta,diseno,volumen_bodega_carga,etiqueta,si
-bodegas,v_carga,origen,,"$a^2\,l_c$",literal,si
+bodegas,v_carga,origen,,"$a\,h_c\,l_c$",literal,si
 bodegas,rho_carga,simbolo,,$\rho_c$,literal,si
 bodegas,rho_carga,valor,diseno,densidad_carga_util,macro,si
 bodegas,rho_carga,unidad,,kg/L,literal,si
@@ -777,17 +742,37 @@ bodegas,x_carga,simbolo,,$x_c$,literal,si
 bodegas,x_carga,valor,diseno,abscisa_carga_util,macro,si
 bodegas,x_carga,unidad,,m,literal,si
 bodegas,x_carga,etiqueta,diseno,abscisa_carga_util,etiqueta,si
-bodegas,x_carga,origen,,"$(x_c/L)\,L$",literal,si
+bodegas,x_carga,origen,,"$(x_c/L_g)\,L_g$",literal,si
 bodegas,margen_carga,simbolo,,$\delta_c$,literal,si
 bodegas,margen_carga,valor,diseno,margen_bodega_carga,macro,si
 bodegas,margen_carga,unidad,,m,literal,si
 bodegas,margen_carga,etiqueta,diseno,margen_bodega_carga,etiqueta,si
-bodegas,margen_carga,origen,,$\min d(x) - a\sqrt{2} > 0$,literal,si
-bodegas,x_avionica,simbolo,,$x_{av}$,literal,si
-bodegas,x_avionica,valor,diseno,abscisa_avionica,macro,si
-bodegas,x_avionica,unidad,,m,literal,si
-bodegas,x_avionica,etiqueta,diseno,abscisa_avionica,etiqueta,si
-bodegas,x_avionica,origen,,"$(x_{av}/L)\,L$, sin compuerta",literal,si
+bodegas,margen_carga,origen,,$r_{min} - $ esquina $> 0$,literal,si
+bodegas,sep,simbolo,,$\Delta x_{bc}$,literal,si
+bodegas,sep,valor,diseno,separacion_bodegas,macro,si
+bodegas,sep,unidad,,m,literal,si
+bodegas,sep,etiqueta,diseno,separacion_bodegas,etiqueta,si
+bodegas,sep,origen,,sin solape si es positiva,literal,si
+bodegas,x_av,simbolo,,$x_{av}$,literal,si
+bodegas,x_av,valor,diseno,abscisa_avionica,macro,si
+bodegas,x_av,unidad,,m,literal,si
+bodegas,x_av,etiqueta,diseno,abscisa_avionica,etiqueta,si
+bodegas,x_av,origen,,"$(x_{av}/L_g)\,L_g$",literal,si
+bodegas,l_av,simbolo,,$l_{av}$,literal,si
+bodegas,l_av,valor,diseno,longitud_compuerta_avionica,macro,si
+bodegas,l_av,unidad,,m,literal,si
+bodegas,l_av,etiqueta,diseno,longitud_compuerta_avionica,etiqueta,si
+bodegas,l_av,origen,,compuerta superior,literal,si
+bodegas,h_av,simbolo,,$h_{av}$,literal,si
+bodegas,h_av,valor,diseno,alto_avionica,macro,si
+bodegas,h_av,unidad,,m,literal,si
+bodegas,h_av,etiqueta,diseno,alto_avionica,etiqueta,si
+bodegas,h_av,origen,,sobre la carga útil,literal,si
+bodegas,v_av,simbolo,,$V_{av}$,literal,si
+bodegas,v_av,valor,diseno,volumen_avionica,macro,si
+bodegas,v_av,unidad,,L,literal,si
+bodegas,v_av,etiqueta,diseno,volumen_avionica,etiqueta,si
+bodegas,v_av,origen,,"$a\,h_{av}\,l_{av}$",literal,si
 bodegas,v_desc,simbolo,,$v_d$,literal,si
 bodegas,v_desc,valor,diseno,velocidad_descenso_ms,macro,si
 bodegas,v_desc,unidad,,m/s,literal,si
@@ -832,7 +817,7 @@ bodegas,rho_par,simbolo,,$\rho_p$,literal,si
 bodegas,rho_par,valor,diseno,densidad_paracaidas,macro,si
 bodegas,rho_par,unidad,,kg/m\textsuperscript{3},literal,si
 bodegas,rho_par,etiqueta,diseno,densidad_paracaidas,etiqueta,si
-bodegas,rho_par,origen,,"0,18 oz/in\textsuperscript{3}, bolsa de despliegue",literal,si
+bodegas,rho_par,origen,,"0,18 oz/in\textsuperscript{3}",literal,si
 bodegas,v_par,simbolo,,$V_p$,literal,si
 bodegas,v_par,valor,diseno,volumen_paracaidas,macro,si
 bodegas,v_par,unidad,,L,literal,si
@@ -842,7 +827,7 @@ bodegas,d_cont,simbolo,,$d_c$,literal,si
 bodegas,d_cont,valor,diseno,diametro_contenedor,macro,si
 bodegas,d_cont,unidad,,m,literal,si
 bodegas,d_cont,etiqueta,diseno,diametro_contenedor,etiqueta,si
-bodegas,d_cont,origen,,"$(d_c/d_f)\,d_f$",literal,si
+bodegas,d_cont,origen,,"$(d_c/d_g)\,d_g$",literal,si
 bodegas,l_cont,simbolo,,$l_p$,literal,si
 bodegas,l_cont,valor,diseno,longitud_contenedor,macro,si
 bodegas,l_cont,unidad,,m,literal,si
@@ -852,16 +837,206 @@ bodegas,x_par,simbolo,,$x_p$,literal,si
 bodegas,x_par,valor,diseno,abscisa_paracaidas,macro,si
 bodegas,x_par,unidad,,m,literal,si
 bodegas,x_par,etiqueta,diseno,abscisa_paracaidas,etiqueta,si
-bodegas,x_par,origen,,"$(x_p/L)\,L$",literal,si
-bodegas,margen_par,simbolo,,$\delta_p$,literal,si
-bodegas,margen_par,valor,diseno,margen_contenedor,macro,si
-bodegas,margen_par,unidad,,m,literal,si
-bodegas,margen_par,etiqueta,diseno,margen_contenedor,etiqueta,si
-bodegas,margen_par,origen,,$\min d(x) - d_c > 0$,literal,si
+bodegas,x_par,origen,,"$(x_p/L_g)\,L_g$",literal,si
+bodegas,z_par,simbolo,,$z_p$,literal,si
+bodegas,z_par,valor,diseno,altura_contenedor,macro,si
+bodegas,z_par,unidad,,m,literal,si
+bodegas,z_par,etiqueta,diseno,altura_contenedor,etiqueta,si
+bodegas,z_par,origen,,carenado dorsal sobre la góndola,literal,si
+bodegas,fin_par,simbolo,,"$x_{p,f}$",literal,si
+bodegas,fin_par,valor,diseno,fin_compuerta_paracaidas,macro,si
+bodegas,fin_par,unidad,,m,literal,si
+bodegas,fin_par,etiqueta,diseno,fin_compuerta_paracaidas,etiqueta,si
+bodegas,fin_par,origen,,delante del plano de la hélice,literal,si
+antenas_luces,f_enlace,simbolo,,$f_{C2}$,literal,si
+antenas_luces,f_enlace,valor,diseno,frecuencia_enlace,macro,si
+antenas_luces,f_enlace,unidad,,MHz,literal,si
+antenas_luces,f_enlace,etiqueta,diseno,frecuencia_enlace,etiqueta,si
+antenas_luces,f_enlace,origen,,centro de la banda C,literal,si
+antenas_luces,l_enlace,simbolo,,$\lambda_{C2}/4$,literal,si
+antenas_luces,l_enlace,valor,diseno,longitud_antena_enlace,macro,si
+antenas_luces,l_enlace,unidad,,m,literal,si
+antenas_luces,l_enlace,etiqueta,diseno,longitud_antena_enlace,etiqueta,si
+antenas_luces,l_enlace,origen,,"$c/(4f)$, arriba y abajo",literal,si
+antenas_luces,x_es,simbolo,,"$x_{C2,s}$",literal,si
+antenas_luces,x_es,valor,diseno,abscisa_antena_enlace_superior,macro,si
+antenas_luces,x_es,unidad,,m,literal,si
+antenas_luces,x_es,etiqueta,diseno,abscisa_antena_enlace_superior,etiqueta,si
+antenas_luces,x_es,origen,,lomo de la góndola,literal,si
+antenas_luces,x_ei,simbolo,,"$x_{C2,i}$",literal,si
+antenas_luces,x_ei,valor,diseno,abscisa_antena_enlace_inferior,macro,si
+antenas_luces,x_ei,unidad,,m,literal,si
+antenas_luces,x_ei,etiqueta,diseno,abscisa_antena_enlace_inferior,etiqueta,si
+antenas_luces,x_ei,origen,,"vientre, tras el tren",literal,si
+antenas_luces,f_adsb,simbolo,,$f_A$,literal,si
+antenas_luces,f_adsb,valor,diseno,frecuencia_adsb,macro,si
+antenas_luces,f_adsb,unidad,,MHz,literal,si
+antenas_luces,f_adsb,etiqueta,diseno,frecuencia_adsb,etiqueta,si
+antenas_luces,f_adsb,origen,,14 CFR 91.225,literal,si
+antenas_luces,l_adsb,simbolo,,$\lambda_A/4$,literal,si
+antenas_luces,l_adsb,valor,diseno,longitud_antena_adsb,macro,si
+antenas_luces,l_adsb,unidad,,m,literal,si
+antenas_luces,l_adsb,etiqueta,diseno,longitud_antena_adsb,etiqueta,si
+antenas_luces,l_adsb,origen,,"$c/(4f)$, abajo",literal,si
+antenas_luces,x_adsb,simbolo,,$x_A$,literal,si
+antenas_luces,x_adsb,valor,diseno,abscisa_antena_adsb,macro,si
+antenas_luces,x_adsb,unidad,,m,literal,si
+antenas_luces,x_adsb,etiqueta,diseno,abscisa_antena_adsb,etiqueta,si
+antenas_luces,x_adsb,origen,,"$(x_A/L_g)\,L_g$",literal,si
+antenas_luces,sep,simbolo,,$\Delta x_{i}$,literal,si
+antenas_luces,sep,valor,diseno,separacion_antenas_inferiores,macro,si
+antenas_luces,sep,unidad,,m,literal,si
+antenas_luces,sep,etiqueta,diseno,separacion_antenas_inferiores,etiqueta,si
+antenas_luces,sep,origen,,"$|x_{C2,i} - x_A|$",literal,si
+antenas_luces,d_gnss,simbolo,,$d_G$,literal,si
+antenas_luces,d_gnss,valor,diseno,antena_gnss_diametro,macro,si
+antenas_luces,d_gnss,unidad,,mm,literal,si
+antenas_luces,d_gnss,etiqueta,diseno,antena_gnss_diametro,etiqueta,si
+antenas_luces,d_gnss,origen,,Tallysman HC871E,literal,si
+antenas_luces,h_gnss,simbolo,,$h_G$,literal,si
+antenas_luces,h_gnss,valor,diseno,antena_gnss_altura,macro,si
+antenas_luces,h_gnss,unidad,,mm,literal,si
+antenas_luces,h_gnss,etiqueta,diseno,antena_gnss_altura,etiqueta,si
+antenas_luces,h_gnss,origen,,Tallysman HC871E,literal,si
+antenas_luces,x_gnss,simbolo,,$x_G$,literal,si
+antenas_luces,x_gnss,valor,diseno,abscisa_antena_gnss,macro,si
+antenas_luces,x_gnss,unidad,,m,literal,si
+antenas_luces,x_gnss,etiqueta,diseno,abscisa_antena_gnss,etiqueta,si
+antenas_luces,x_gnss,origen,,sobre la sección central,literal,si
+antenas_luces,z_gnss,simbolo,,$z_G$,literal,si
+antenas_luces,z_gnss,valor,diseno,altura_antena_gnss,macro,si
+antenas_luces,z_gnss,unidad,,m,literal,si
+antenas_luces,z_gnss,etiqueta,diseno,altura_antena_gnss,etiqueta,si
+antenas_luces,z_gnss,origen,,$z_a + t_r/2$,literal,si
+antenas_luces,navegacion,simbolo,,$\xi_n$,literal,si
+antenas_luces,navegacion,valor,diseno,fraccion_cuerda_luces_navegacion,macro,si
+antenas_luces,navegacion,unidad,,,literal,si
+antenas_luces,navegacion,etiqueta,diseno,fraccion_cuerda_luces_navegacion,etiqueta,si
+antenas_luces,navegacion,origen,,roja izquierda y verde derecha,literal,si
+antenas_luces,x_nav,simbolo,,$x_n$,literal,si
+antenas_luces,x_nav,valor,diseno,abscisa_luces_navegacion,macro,si
+antenas_luces,x_nav,unidad,,m,literal,si
+antenas_luces,x_nav,etiqueta,diseno,abscisa_luces_navegacion,etiqueta,si
+antenas_luces,x_nav,origen,,punta del ala,literal,si
+antenas_luces,z_nav,simbolo,,$z_n$,literal,si
+antenas_luces,z_nav,valor,diseno,altura_luces_navegacion,macro,si
+antenas_luces,z_nav,unidad,,m,literal,si
+antenas_luces,z_nav,etiqueta,diseno,altura_luces_navegacion,etiqueta,si
+antenas_luces,z_nav,origen,,$z_a + \tfrac{b}{2}\tan\Gamma_a$,literal,si
+antenas_luces,x_cola,simbolo,,$x_{bl}$,literal,si
+antenas_luces,x_cola,valor,diseno,abscisa_luz_cola,macro,si
+antenas_luces,x_cola,unidad,,m,literal,si
+antenas_luces,x_cola,etiqueta,diseno,abscisa_luz_cola,etiqueta,si
+antenas_luces,x_cola,origen,,borde de salida del vértice,literal,si
+antenas_luces,anticolision,simbolo,,$\xi_e$,literal,si
+antenas_luces,anticolision,valor,diseno,fraccion_cuerda_luz_anticolision,macro,si
+antenas_luces,anticolision,unidad,,,literal,si
+antenas_luces,anticolision,etiqueta,diseno,fraccion_cuerda_luz_anticolision,etiqueta,si
+antenas_luces,anticolision,origen,,estroboscópica,literal,si
+antenas_luces,x_anti,simbolo,,$x_e$,literal,si
+antenas_luces,x_anti,valor,diseno,abscisa_luz_anticolision,macro,si
+antenas_luces,x_anti,unidad,,m,literal,si
+antenas_luces,x_anti,etiqueta,diseno,abscisa_luz_anticolision,etiqueta,si
+antenas_luces,x_anti,origen,,sobre el vértice de la V,literal,si
+antenas_luces,z_v,simbolo,,$z_v$,literal,si
+antenas_luces,z_v,valor,diseno,altura_vertice_cola,macro,si
+antenas_luces,z_v,unidad,,m,literal,si
+antenas_luces,z_v,etiqueta,diseno,altura_vertice_cola,etiqueta,si
+antenas_luces,z_v,origen,,$z_b + b_p\sin\Gamma$,literal,si
+antenas_luces,carenado_l,simbolo,,$l_w$,literal,si
+antenas_luces,carenado_l,valor,diseno,longitud_carenado,macro,si
+antenas_luces,carenado_l,unidad,,m,literal,si
+antenas_luces,carenado_l,etiqueta,diseno,longitud_carenado,etiqueta,si
+antenas_luces,carenado_l,origen,,"$(l_w/2r_w)\,2r_w$",literal,si
+antenas_luces,carenado_a,simbolo,,$a_w$,literal,si
+antenas_luces,carenado_a,valor,diseno,ancho_carenado,macro,si
+antenas_luces,carenado_a,unidad,,m,literal,si
+antenas_luces,carenado_a,etiqueta,diseno,ancho_carenado,etiqueta,si
+antenas_luces,carenado_a,origen,,"$(a_w/2r_w)\,2r_w$",literal,si
+centrado,np,simbolo,,$x_{PN}$,literal,si
+centrado,np,valor,diseno,punto_neutro_morro,macro,si
+centrado,np,unidad,,m,literal,si
+centrado,np,etiqueta,diseno,punto_neutro_morro,etiqueta,si
+centrado,np,origen,,Raymer ec. 16.9,literal,si
+centrado,x1,simbolo,,"$x_{CG,1}$",literal,si
+centrado,x1,valor,diseno,centro_masas_sin_carga_delante,macro,si
+centrado,x1,unidad,,m,literal,si
+centrado,x1,etiqueta,diseno,centro_masas_sin_carga_delante,etiqueta,si
+centrado,x1,origen,,cartucho a $-\Delta x_b$,literal,si
+centrado,m1,simbolo,,$SM_1$,literal,si
+centrado,m1,valor,diseno,margen_estatico_sin_carga_delante,macro,si
+centrado,m1,unidad,,\%,literal,si
+centrado,m1,etiqueta,diseno,margen_estatico_sin_carga_delante,etiqueta,si
+centrado,m1,origen,,$(x_{PN}-x_{CG})/c_{MAC}$,literal,si
+centrado,x2,simbolo,,"$x_{CG,2}$",literal,si
+centrado,x2,valor,diseno,centro_masas_sin_carga_detras,macro,si
+centrado,x2,unidad,,m,literal,si
+centrado,x2,etiqueta,diseno,centro_masas_sin_carga_detras,etiqueta,si
+centrado,x2,origen,,cartucho a $+\Delta x_b$,literal,si
+centrado,m2,simbolo,,$SM_2$,literal,si
+centrado,m2,valor,diseno,margen_estatico_sin_carga_detras,macro,si
+centrado,m2,unidad,,\%,literal,si
+centrado,m2,etiqueta,diseno,margen_estatico_sin_carga_detras,etiqueta,si
+centrado,m2,origen,,$(x_{PN}-x_{CG})/c_{MAC}$,literal,si
+centrado,x3,simbolo,,"$x_{CG,3}$",literal,si
+centrado,x3,valor,diseno,centro_masas_con_carga_delante,macro,si
+centrado,x3,unidad,,m,literal,si
+centrado,x3,etiqueta,diseno,centro_masas_con_carga_delante,etiqueta,si
+centrado,x3,origen,,cartucho a $-\Delta x_b$,literal,si
+centrado,m3,simbolo,,$SM_3$,literal,si
+centrado,m3,valor,diseno,margen_estatico_con_carga_delante,macro,si
+centrado,m3,unidad,,\%,literal,si
+centrado,m3,etiqueta,diseno,margen_estatico_con_carga_delante,etiqueta,si
+centrado,m3,origen,,$(x_{PN}-x_{CG})/c_{MAC}$,literal,si
+centrado,x4,simbolo,,"$x_{CG,4}$",literal,si
+centrado,x4,valor,diseno,centro_masas_con_carga_detras,macro,si
+centrado,x4,unidad,,m,literal,si
+centrado,x4,etiqueta,diseno,centro_masas_con_carga_detras,etiqueta,si
+centrado,x4,origen,,cartucho a $+\Delta x_b$,literal,si
+centrado,m4,simbolo,,$SM_4$,literal,si
+centrado,m4,valor,diseno,margen_estatico_con_carga_detras,macro,si
+centrado,m4,unidad,,\%,literal,si
+centrado,m4,etiqueta,diseno,margen_estatico_con_carga_detras,etiqueta,si
+centrado,m4,origen,,$(x_{PN}-x_{CG})/c_{MAC}$,literal,si
+centrado,z0,simbolo,,"$z_{CG,0}$",literal,si
+centrado,z0,valor,diseno,altura_centro_masas_sin_carga,macro,si
+centrado,z0,unidad,,m,literal,si
+centrado,z0,etiqueta,diseno,altura_centro_masas_sin_carga,etiqueta,si
+centrado,z0,origen,,$\sum m z/\sum m$,literal,si
+centrado,z6,simbolo,,"$z_{CG,u}$",literal,si
+centrado,z6,valor,diseno,altura_centro_masas_con_carga,macro,si
+centrado,z6,unidad,,m,literal,si
+centrado,z6,etiqueta,diseno,altura_centro_masas_con_carga,etiqueta,si
+centrado,z6,origen,,$\sum m z/\sum m$,literal,si
+centrado,vt,simbolo,,$\psi_t$,literal,si
+centrado,vt,valor,diseno,angulo_vuelco_atras,macro,si
+centrado,vt,unidad,,\textdegree,literal,si
+centrado,vt,etiqueta,diseno,angulo_vuelco_atras,etiqueta,si
+centrado,vt,origen,,$\geq$ \vAnguloVuelcoAtrasMinimo\textdegree{} (Raymer),literal,si
+centrado,tc,simbolo,,$\theta$,literal,si
+centrado,tc,valor,diseno,angulo_toque_cola,macro,si
+centrado,tc,unidad,,\textdegree,literal,si
+centrado,tc,etiqueta,diseno,angulo_toque_cola,etiqueta,si
+centrado,tc,origen,,$\geq$ \vAnguloColaAbajoMinimo\textdegree{} (Raymer),literal,si
+centrado,rd,simbolo,,$W_n/W$,literal,si
+centrado,rd,valor,diseno,reparto_rueda_morro_delantero,macro,si
+centrado,rd,unidad,,\%,literal,si
+centrado,rd,etiqueta,diseno,reparto_rueda_morro_delantero,etiqueta,si
+centrado,rd,origen,,Raymer: \vRepartoRuedaMorroMinimo{} a \vRepartoRuedaMorroMaximo,literal,si
+centrado,rt,simbolo,,$W_n/W$,literal,si
+centrado,rt,valor,diseno,reparto_rueda_morro_trasero,macro,si
+centrado,rt,unidad,,\%,literal,si
+centrado,rt,etiqueta,diseno,reparto_rueda_morro_trasero,etiqueta,si
+centrado,rt,origen,,Raymer: \vRepartoRuedaMorroMinimo{} a \vRepartoRuedaMorroMaximo,literal,si
+centrado,vl,simbolo,,$\psi_l$,literal,si
+centrado,vl,valor,diseno,angulo_vuelco_lateral,macro,si
+centrado,vl,unidad,,\textdegree,literal,si
+centrado,vl,etiqueta,diseno,angulo_vuelco_lateral,etiqueta,si
+centrado,vl,origen,,$\leq$ \vAnguloVuelcoLateralMaximo\textdegree{} (Raymer),literal,si
 masas,bateria,masa,diseno,masa_bateria,macro,si
 masas,bateria,porcentaje,diseno,porcentaje_masa_bateria,macro,si
 masas,bateria,etiqueta,diseno,masa_bateria,etiqueta,si
-masas,bateria,origen,,"$(m_b/m)\,m$",literal,si
+masas,bateria,origen,,batería justa del optimizador,literal,si
 masas,carga,masa,diseno,carga_util,macro,si
 masas,carga,porcentaje,diseno,porcentaje_carga_util,macro,si
 masas,carga,etiqueta,diseno,carga_util,etiqueta,si
@@ -869,19 +1044,23 @@ masas,carga,origen,,requisito de la misión,literal,si
 masas,ala,masa,diseno,masa_ala,macro,si
 masas,ala,porcentaje,diseno,porcentaje_masa_ala,macro,si
 masas,ala,etiqueta,diseno,masa_ala,etiqueta,si
-masas,ala,origen,,\vFraccionMasaAla{} $m_v$ (E),literal,si
+masas,ala,origen,,"Raymer ec. 15.46, compuesto y calibración",literal,si
 masas,fuselaje,masa,diseno,masa_fuselaje,macro,si
 masas,fuselaje,porcentaje,diseno,porcentaje_masa_fuselaje,macro,si
 masas,fuselaje,etiqueta,diseno,masa_fuselaje,etiqueta,si
-masas,fuselaje,origen,,\vFraccionMasaFuselaje{} $m_v$ (E),literal,si
+masas,fuselaje,origen,,Raymer ec. 15.49 con su área mojada,literal,si
+masas,botalones,masa,diseno,masa_botalones,macro,si
+masas,botalones,porcentaje,diseno,porcentaje_masa_botalones,macro,si
+masas,botalones,etiqueta,diseno,masa_botalones,etiqueta,si
+masas,botalones,origen,,"$n\,\pi\,d_b\,e\,\rho\,l_H$",literal,si
 masas,colas,masa,diseno,masa_colas,macro,si
 masas,colas,porcentaje,diseno,porcentaje_masa_colas,macro,si
 masas,colas,etiqueta,diseno,masa_colas,etiqueta,si
-masas,colas,origen,,\vFraccionMasaColas{} $m_v$ (E),literal,si
+masas,colas,origen,,Raymer ec. 15.47 y 15.48 con las dos áreas,literal,si
 masas,tren,masa,diseno,masa_tren,macro,si
 masas,tren,porcentaje,diseno,porcentaje_masa_tren,macro,si
 masas,tren,etiqueta,diseno,masa_tren,etiqueta,si
-masas,tren,origen,,\vFraccionMasaTren{} $m_v$ (E),literal,si
+masas,tren,origen,,"Raymer ec. 15.50 y 15.51, tren fijo",literal,si
 masas,motor,masa,diseno,masa_motor,macro,si
 masas,motor,porcentaje,diseno,porcentaje_masa_motor,macro,si
 masas,motor,etiqueta,diseno,masa_motor,etiqueta,si
@@ -889,24 +1068,138 @@ masas,motor,origen,,$P_m/p_m$ (T-MOTOR AT7215),literal,si
 masas,controlador,masa,diseno,masa_controlador,macro,si
 masas,controlador,porcentaje,diseno,porcentaje_masa_controlador,macro,si
 masas,controlador,etiqueta,diseno,masa_controlador,etiqueta,si
-masas,controlador,origen,,\vFraccionMasaControlador{} $m_v$ (E),literal,si
+masas,controlador,origen,,\vFraccionMasaControlador{} del vacío de referencia,literal,si
 masas,helice,masa,diseno,masa_helice,macro,si
 masas,helice,porcentaje,diseno,porcentaje_masa_helice,macro,si
 masas,helice,etiqueta,diseno,masa_helice,etiqueta,si
-masas,helice,origen,,\vFraccionMasaHelice{} $m_v$ (E),literal,si
+masas,helice,origen,,\vFraccionMasaHelice{} del vacío de referencia,literal,si
 masas,avionica,masa,diseno,masa_avionica,macro,si
 masas,avionica,porcentaje,diseno,porcentaje_masa_avionica,macro,si
 masas,avionica,etiqueta,diseno,masa_avionica,etiqueta,si
-masas,avionica,origen,,\vFraccionMasaAvionica{} $m_v$ (E),literal,si
+masas,avionica,origen,,\vFraccionMasaAvionica{} del vacío de referencia,literal,si
 masas,paracaidas,masa,diseno,masa_paracaidas,macro,si
 masas,paracaidas,porcentaje,diseno,porcentaje_masa_paracaidas,macro,si
 masas,paracaidas,etiqueta,diseno,masa_paracaidas,etiqueta,si
 masas,paracaidas,origen,,"$k_p\,m''_p\,S_p$ (Fruity Chutes)",literal,si
-masas,cableado,masa,diseno,masa_cableado,macro,si
-masas,cableado,porcentaje,diseno,porcentaje_masa_cableado,macro,si
-masas,cableado,etiqueta,diseno,masa_cableado,etiqueta,si
-masas,cableado,origen,,$m_v$ menos el resto del vacío,literal,si
+masas,holgura,masa,diseno,holgura_masa,macro,si
+masas,holgura,porcentaje,diseno,porcentaje_holgura_masa,macro,si
+masas,holgura,etiqueta,diseno,holgura_masa,etiqueta,si
+masas,holgura,origen,,$m - m_v - m_b - m_u$,literal,si
 masas,suma,masa,diseno,suma_masas,macro,si
 masas,suma,porcentaje,diseno,porcentaje_suma_masas,macro,si
 masas,suma,etiqueta,diseno,suma_masas,etiqueta,si
 masas,suma,origen,,"igual a $m$ = \vMasaDespegue\,kg",literal,si
+geometria,envergadura,valor,diseno,envergadura,num,si
+geometria,envergadura,unidad,,m,literal,si
+geometria,envergadura,origen,,"$\sqrt{A\,S}$",literal,si
+geometria,superficie,valor,diseno,superficie_alar,num,si
+geometria,superficie,unidad,,m\textsuperscript{2},literal,si
+geometria,superficie,origen,,$m/(W/S)$,literal,si
+geometria,carga_alar,valor,diseno,carga_alar,num,si
+geometria,carga_alar,unidad,,kg/m\textsuperscript{2},literal,si
+geometria,carga_alar,origen,,"optimizador, diseño elegido",literal,si
+geometria,alargamiento,valor,diseno,alargamiento,num,si
+geometria,alargamiento,unidad,,,literal,si
+geometria,alargamiento,origen,,"optimizador, diseño elegido",literal,si
+geometria,estrechamiento,valor,diseno,estrechamiento,num,si
+geometria,estrechamiento,unidad,,,literal,si
+geometria,estrechamiento,origen,,"optimizador, diseño elegido",literal,si
+geometria,espesor,valor,diseno,espesor_perfil,num,si
+geometria,espesor,unidad,,,literal,si
+geometria,espesor,origen,,"optimizador, diseño elegido",literal,si
+geometria,cuerda_media,valor,diseno,cuerda_media,num,si
+geometria,cuerda_media,unidad,,m,literal,si
+geometria,cuerda_media,origen,,$S/b$,literal,si
+geometria,cuerda_raiz,valor,diseno,cuerda_raiz,num,si
+geometria,cuerda_raiz,unidad,,m,literal,si
+geometria,cuerda_raiz,origen,,"$2S/(b\,(1+\lambda))$",literal,si
+geometria,cuerda_punta,valor,diseno,cuerda_punta,num,si
+geometria,cuerda_punta,unidad,,m,literal,si
+geometria,cuerda_punta,origen,,"$\lambda\,c_r$",literal,si
+geometria,cuerda_mac,valor,diseno,cuerda_media_aerodinamica,num,si
+geometria,cuerda_mac,unidad,,m,literal,si
+geometria,cuerda_mac,origen,,"$\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$",literal,si
+geometria,flecha,valor,diseno,flecha_borde_ataque,num,si
+geometria,flecha,unidad,,\textdegree,literal,si
+geometria,flecha,origen,,cuarto de cuerda sin flecha,literal,si
+geometria,diedro,valor,diseno,diedro_ala,num,si
+geometria,diedro,unidad,,\textdegree,literal,si
+geometria,diedro,origen,,"Raymer, tabla 4.2: ala alta de 0 a 2",literal,si
+geometria,longitud_ref,valor,diseno,longitud_referencia,num,si
+geometria,longitud_ref,unidad,,m,literal,si
+geometria,longitud_ref,origen,,relación del Penguin BE por $b$,literal,si
+geometria,fraccion_brazo,valor,diseno,fraccion_brazo_cola,num,si
+geometria,fraccion_brazo,unidad,,,literal,si
+geometria,fraccion_brazo,origen,,"optimizador, diseño elegido",literal,si
+geometria,brazo,valor,diseno,brazo_cola,num,si
+geometria,brazo,unidad,,m,literal,si
+geometria,brazo,origen,,fracción por $L_{ref}$,literal,si
+geometria,xca,valor,diseno,posicion_centro_aerodinamico_ala,num,si
+geometria,xca,unidad,,m,literal,si
+geometria,xca,origen,,posición del ala en la góndola,literal,si
+geometria,longitud_g,valor,diseno,longitud_gondola,num,si
+geometria,longitud_g,unidad,,m,literal,si
+geometria,longitud_g,origen,,bodegas en línea,literal,si
+geometria,diametro_g,valor,diseno,diametro_gondola,num,si
+geometria,diametro_g,unidad,,m,literal,si
+geometria,diametro_g,origen,,cartucho de batería y carga útil,literal,si
+geometria,longitud,valor,diseno,longitud_total,num,si
+geometria,longitud,unidad,,m,literal,si
+geometria,longitud,origen,,mástil más borde de salida de la cola,literal,si
+geometria,volumen_h,valor,diseno,coeficiente_volumen_horizontal,num,si
+geometria,volumen_h,unidad,,,literal,si
+geometria,volumen_h,origen,,"optimizador, diseño elegido",literal,si
+geometria,superficie_h,valor,diseno,superficie_cola_horizontal,num,si
+geometria,superficie_h,unidad,,m\textsuperscript{2},literal,si
+geometria,superficie_h,origen,,"$C_H\,S\,c_{MAC}/l_H$ (Raymer ec. 6.28)",literal,si
+geometria,volumen_v,valor,diseno,coeficiente_volumen_vertical,num,si
+geometria,volumen_v,unidad,,,literal,si
+geometria,volumen_v,origen,,"optimizador, diseño elegido",literal,si
+geometria,superficie_v,valor,diseno,superficie_cola_vertical,num,si
+geometria,superficie_v,unidad,,m\textsuperscript{2},literal,si
+geometria,superficie_v,origen,,"$C_V\,S\,b/l_V$ (Raymer ec. 6.29)",literal,si
+geometria,superficie_cola,valor,diseno,superficie_cola_v,num,si
+geometria,superficie_cola,unidad,,m\textsuperscript{2},literal,si
+geometria,superficie_cola,origen,,"$S_H + S_V$ (Raymer cap. 6, p. 160)",literal,si
+geometria,diedro_cola,valor,diseno,diedro_cola,num,si
+geometria,diedro_cola,unidad,,\textdegree,literal,si
+geometria,diedro_cola,origen,,$\arctan\sqrt{S_V/S_H}$,literal,si
+geometria,proyectada_h,valor,diseno,superficie_proyectada_horizontal,num,si
+geometria,proyectada_h,unidad,,m\textsuperscript{2},literal,si
+geometria,proyectada_h,origen,,$S_{cola}\cos\Gamma \geq S_H$,literal,si
+geometria,proyectada_v,valor,diseno,superficie_proyectada_vertical,num,si
+geometria,proyectada_v,unidad,,m\textsuperscript{2},literal,si
+geometria,proyectada_v,origen,,$S_{cola}\sin\Gamma \geq S_V$,literal,si
+geometria,alargamiento_h,valor,diseno,alargamiento_cola_horizontal,num,si
+geometria,alargamiento_h,unidad,,,literal,si
+geometria,alargamiento_h,origen,,Roskam (Barua et al.),literal,si
+geometria,separacion,valor,diseno,separacion_botalones,num,si
+geometria,separacion,unidad,,m,literal,si
+geometria,separacion,origen,,"$\sqrt{A_H\,S_H}$",literal,si
+geometria,panel,valor,diseno,envergadura_panel_cola,num,si
+geometria,panel,unidad,,m,literal,si
+geometria,panel,origen,,$(s/2)/\cos\Gamma$,literal,si
+geometria,cuerda_raiz_cola,valor,diseno,cuerda_raiz_cola,num,si
+geometria,cuerda_raiz_cola,unidad,,m,literal,si
+geometria,cuerda_raiz_cola,origen,,"$S_{cola}/(b_p\,(1+\lambda_V))$",literal,si
+geometria,cuerda_punta_cola,valor,diseno,cuerda_punta_cola,num,si
+geometria,cuerda_punta_cola,unidad,,m,literal,si
+geometria,cuerda_punta_cola,origen,,"$\lambda_V\,c_{rV}$",literal,si
+geometria,estrechamiento_cola,valor,diseno,estrechamiento_cola,num,si
+geometria,estrechamiento_cola,unidad,,,literal,si
+geometria,estrechamiento_cola,origen,,"Raymer, tabla 4.3",literal,si
+geometria,alargamiento_cola,valor,diseno,alargamiento_cola_v,num,si
+geometria,alargamiento_cola,unidad,,,literal,si
+geometria,alargamiento_cola,origen,,"$(2\,b_p)^2/S_{cola}$",literal,si
+geometria,altura_panel,valor,diseno,altura_panel_cola,num,si
+geometria,altura_panel,unidad,,m,literal,si
+geometria,altura_panel,origen,,$b_p\sin\Gamma$,literal,si
+geometria,pendiente,valor,diseno,pendiente_sustentacion,num,si
+geometria,pendiente,unidad,,rad$^{-1}$,literal,si
+geometria,pendiente,origen,,Raymer ec. 12.6 con el factor de fuselaje,literal,si
+geometria,pendiente_grado,valor,diseno,pendiente_sustentacion_grado,num,si
+geometria,pendiente_grado,unidad,,grado$^{-1}$,literal,si
+geometria,pendiente_grado,origen,,"$a\,\pi/180$",literal,si
+geometria,oswald,valor,diseno,oswald,num,si
+geometria,oswald,unidad,,,literal,si
+geometria,oswald,origen,,Nita y Scholz,literal,si

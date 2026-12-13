@@ -5,12 +5,12 @@ import sys
 import time
 from pathlib import Path
 
-from core.derivados import DERIVADOS
+from core.derivados import DERIVADOS, MAGNITUDES_DE_VUELO
 from core.fuentes import FuentePrincipal
 from core.estudio import Estudio
 from core.nsga2 import Ajustes
-from core.optimizacion import Modelo, ProblemaAeronave, entradas_de
-from core.parametros import Diseno, leer_filas
+from core.optimizacion import MAGNITUDES_DE_CALCULO, Modelo, ProblemaAeronave, entradas_de
+from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor, con_referencia, leer_filas
 from output.latex import leer_spec
 from output.optimizacion_tex import SalidasOptimizacion
 from output.resultado import escribir_animacion, escribir_resultado, filas_resultado, leer_resultado
@@ -20,14 +20,40 @@ from output.siglas import Siglas
 CONFIG_POR_DEFECTO = Path(__file__).with_name("config.json")
 
 
-def cargar(ruta_config):
-    """Configuracion, raiz, fuente combinada de similares y diseno resuelto por nombre."""
+def _fuente(config, raiz):
+    """Similares y diseno conceptual (Raymer) en una sola fuente por (sistema, parametro)."""
+    rutas = [*config["rutas"]["csv_similares"], *config["optimizacion"]["csv_respaldo"]]
+    return FuentePrincipal([f for relativa in rutas for f in leer_filas(raiz / relativa)], config["fuentes_retiradas"])
+
+
+def _entradas_referencia(config, raiz, fuente):
+    return con_referencia(entradas_de(raiz / config["rutas"]["parametros"], fuente), config["optimizacion"]["prefijo_referencia"])
+
+
+def cargar_referencia(ruta_config):
+    """Configuracion, raiz, fuente y diseno de referencia del optimizador (la tractora con la que se compara)."""
     config = json.loads(ruta_config.read_text(encoding="utf-8"))
     raiz = (ruta_config.parent / config["rutas"]["raiz"]).resolve()
-    filas = [fila for relativa in config["rutas"]["csv_similares"] for fila in leer_filas(raiz / relativa)]
-    fuente = FuentePrincipal(filas, config["fuentes_retiradas"])
-    diseno = Diseno.desde_archivo(raiz / config["rutas"]["parametros"], fuente, DERIVADOS)
-    print(f"{time.strftime('%H:%M:%S')} [devlog] cli.cargar raiz={raiz.name} filas_similares={len(filas)}", file=sys.stderr)
+    fuente = _fuente(config, raiz)
+    referencia = Diseno(_entradas_referencia(config, raiz, fuente), DERIVADOS)
+    print(f"{time.strftime('%H:%M:%S')} [devlog] cli.cargar_referencia raiz={raiz.name}", file=sys.stderr)
+    return config, raiz, fuente, referencia
+
+
+def _fijos_elegidos(opt, elegido):
+    """Variables del diseno elegido y batería justa leidas del resultado del optimizador, como valores derivados (D)."""
+    return [Valor(m, float(elegido[m]), opt["magnitudes"][m].get("unidad", ""), ETIQUETA_DERIVADO, opt["magnitudes"][m]["decimales"],
+                  f"{m} del diseno elegido por NSGA-II (resultado_optimizacion.csv)", frozenset()) for m in [*opt["variables"], *opt["fijos_actual"]]]
+
+
+def cargar(ruta_config):
+    """Configuracion, raiz, fuente y diseno de la bibiga elegida: el modelo del optimizador con las variables de su resultado."""
+    config, raiz, fuente, referencia = cargar_referencia(ruta_config)
+    _, _, problema = cargar_optimizacion(config, raiz, referencia)
+    elegido = leer_resultado(raiz / config["rutas"]["resultado_optimizacion"])["elegido"]["elegido"]
+    valores = {m: float(elegido[m]) for m in problema.variables}
+    diseno = problema.modelo.salida(valores, _fijos_elegidos(config["optimizacion"], elegido), MAGNITUDES_DE_CALCULO, MAGNITUDES_DE_VUELO)
+    print(f"{time.strftime('%H:%M:%S')} [devlog] cli.cargar variables={len(valores)}", file=sys.stderr)
     return config, raiz, fuente, diseno
 
 
@@ -38,14 +64,13 @@ def construir(ruta_config):
     return Generador(raiz, config, fuente, diseno, spec, siglas)
 
 
-def cargar_optimizacion(config, raiz, diseno):
+def cargar_optimizacion(config, raiz, referencia):
     """Fuente con el CSV de diseno conceptual, entradas por nombre, modelo calibrado y problema de la bibiga."""
     opt = config["optimizacion"]
-    filas = [f for relativa in [*config["rutas"]["csv_similares"], *opt["csv_respaldo"]] for f in leer_filas(raiz / relativa)]
-    fuente = FuentePrincipal(filas, config["fuentes_retiradas"])
-    actuales = entradas_de(raiz / config["rutas"]["parametros"], fuente)
+    fuente = _fuente(config, raiz)
+    actuales = _entradas_referencia(config, raiz, fuente)
     propias = entradas_de(raiz / config["rutas"]["parametros_optimizacion"], fuente)
-    problema = ProblemaAeronave(Modelo(diseno, actuales, propias), opt["variables"], opt["objetivos"], opt["restricciones"], opt["magnitudes_vuelo"])
+    problema = ProblemaAeronave(Modelo(referencia, actuales, propias), opt["variables"], opt["objetivos"], opt["restricciones"], opt["magnitudes_vuelo"])
     return fuente, {**actuales, **propias}, problema
 
 
@@ -56,7 +81,7 @@ def _ajustes(n, generaciones):
 def optimizar(ruta_config):
     """Estudio completo (ZDT1 y aeronave con todas las semillas); escribe resultado_optimizacion.csv y devuelve el resumen."""
     inicio = time.perf_counter()
-    config, raiz, _, diseno = cargar(ruta_config)
+    config, raiz, _, diseno = cargar_referencia(ruta_config)
     opt = config["optimizacion"]
     _, entradas, problema = cargar_optimizacion(config, raiz, diseno)
     n = lambda ident: entradas[ident].numero
@@ -89,7 +114,7 @@ def optimizar(ruta_config):
 
 def salidas_optimizacion(ruta_config):
     """Macros, tablas y figuras de la optimizacion si existe el CSV de resultado."""
-    config, raiz, _, diseno = cargar(ruta_config)
+    config, raiz, _, diseno = cargar_referencia(ruta_config)
     ruta = raiz / config["rutas"]["resultado_optimizacion"]
     if not ruta.exists():
         print(f"{time.strftime('%H:%M:%S')} [devlog] cli.salidas_optimizacion sin_resultado=True", file=sys.stderr)
