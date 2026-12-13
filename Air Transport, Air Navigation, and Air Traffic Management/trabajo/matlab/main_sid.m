@@ -2,7 +2,7 @@
 clear; clc;
 here = fileparts(mfilename('fullpath'));
 lib  = fullfile(here, '..', 'Bada-matlab-Fatzip');
-addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'));
+addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), fullfile(lib,'kgbx-lib','bada'));
 out = fullfile(here,'out');
 
 % --- Procedure data, read from the official chart ---------------------------
@@ -23,8 +23,18 @@ wp = build_procedure(P);
 dCA = (2500 - ELEV) / GRAD * 0.3048;               % metres from DER
 [wp(2).lat, wp(2).lon] = orto_reckon(wp(1).lat, wp(1).lon, dCA, 360);
 
+% --- Fly-by turns, at the IAS/altitude limits of the vertex table ----------
+ALT_MAX_DEFAULT = 40000; IAS_MAX_DEFAULT = 350;   % ft, kt: "no limit"
+apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
+IAS_CLIMB = apd.ias_kt(apd.fase == "climb_fl150");   % kt, where the chart sets none above FL100
+w0 = apply_restrictions(route_distances(wp), ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+tas = flyby_tas(w0, IAS_CLIMB, IAS_MAX_DEFAULT);
+tas(ismember({wp.name}, {'CA2500', 'NANDO'})) = NaN;   % end of the CA leg; NANDO is fly-over
+[wp, turns] = add_flyby_turns(wp, tas, [w0.ias_max]);
+writetable(turns, fullfile(out,'VIRAJES-SID.xlsx'), 'WriteMode', 'replacefile');
+
 wp = route_distances(wp);
-wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', 40000, 350);
+wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 
 % --- Outputs ---------------------------------------------------------------
 KML_COLOR_SID = 'ffff8000';   % aabbggrr, opaque azure

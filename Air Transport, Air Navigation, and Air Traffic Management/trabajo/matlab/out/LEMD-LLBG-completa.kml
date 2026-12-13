@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>8.109822,39.694544,0.000000</coordinates>
+			<coordinates>7.163433,39.731767,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -46,16 +46,58 @@
 			-3.559381,40.532622,0.000000 
 			-3.559381,40.557641,0.000000 
 			-3.538222,40.593639,0.000000 
-			-3.359250,40.753667,0.000000 
-			-3.272194,40.703444,0.000000 
+			-3.384579,40.731082,0.000000 
+			-3.382916,40.732479,0.000000 
+			-3.380311,40.734365,0.000000 
+			-3.377500,40.736072,0.000000 
+			-3.374503,40.737586,0.000000 
+			-3.371343,40.738897,0.000000 
+			-3.368044,40.739995,0.000000 
+			-3.364631,40.740870,0.000000 
+			-3.361131,40.741516,0.000000 
+			-3.357569,40.741928,0.000000 
+			-3.353974,40.742104,0.000000 
+			-3.350372,40.742042,0.000000 
+			-3.346791,40.741741,0.000000 
+			-3.343258,40.741206,0.000000 
+			-3.339800,40.740439,0.000000 
+			-3.336444,40.739446,0.000000 
+			-3.333215,40.738235,0.000000 
+			-3.330137,40.736816,0.000000 
+			-3.328118,40.735723,0.000000 
+			-3.284428,40.710511,0.000000 
+			-3.284118,40.710330,0.000000 
+			-3.280398,40.707947,0.000000 
+			-3.276966,40.705327,0.000000 
+			-3.273849,40.702489,0.000000 
+			-3.271070,40.699457,0.000000 
+			-3.268650,40.696252,0.000000 
+			-3.266609,40.692900,0.000000 
+			-3.266462,40.692626,0.000000 
 			-3.113722,40.402972,0.000000 
-			-2.807028,40.132917,0.000000 
+			-2.824297,40.148202,0.000000 
+			-2.822833,40.146938,0.000000 
+			-2.817325,40.142688,0.000000 
+			-2.811354,40.138820,0.000000 
+			-2.804966,40.135365,0.000000 
+			-2.798208,40.132348,0.000000 
+			-2.791133,40.129793,0.000000 
+			-2.783793,40.127718,0.000000 
+			-2.781684,40.127222,0.000000 
 			-2.174556,39.988861,0.000000 
 			-1.548889,39.722222,0.000000 
 			-1.149750,39.549194,0.000000 
 			-0.908889,39.443611,0.000000 
 			-0.837778,39.412500,0.000000 
-			-0.544444,39.282500,0.000000 
+			-0.580470,39.298532,0.000000 
+			-0.576371,39.296780,0.000000 
+			-0.565640,39.292833,0.000000 
+			-0.554507,39.289624,0.000000 
+			-0.543056,39.287176,0.000000 
+			-0.531373,39.285510,0.000000 
+			-0.519548,39.284636,0.000000 
+			-0.507669,39.284562,0.000000 
+			-0.502993,39.284753,0.000000 
 			0.431306,39.331611,0.000000 
 			1.410750,39.372611,0.000000 
 			2.417417,39.406083,0.000000 
@@ -76,12 +118,50 @@
 			30.000000,34.757778,0.000000 
 			33.624722,32.825278,0.000000 
 			33.949167,32.561667,0.000000 
-			34.115556,32.428333,0.000000 
+			34.087528,32.450835,0.000000 
+			34.088392,32.450155,0.000000 
+			34.092685,32.447114,0.000000 
+			34.097275,32.444400,0.000000 
+			34.102128,32.442034,0.000000 
+			34.107207,32.440033,0.000000 
+			34.112473,32.438414,0.000000 
+			34.117886,32.437188,0.000000 
+			34.123405,32.436364,0.000000 
+			34.128988,32.435949,0.000000 
+			34.134593,32.435946,0.000000 
+			34.140176,32.436356,0.000000 
+			34.145696,32.437174,0.000000 
+			34.151111,32.438394,0.000000 
+			34.152234,32.438702,0.000000 
 			34.549972,32.550306,0.000000 
 			34.733333,32.601194,0.000000 
 			34.931667,32.586667,0.000000 
 			35.030028,32.580500,0.000000 
-			35.255694,32.564750,0.000000 
+			35.178838,32.570160,0.000000 
+			35.180621,32.570008,0.000000 
+			35.184924,32.569413,0.000000 
+			35.189149,32.568505,0.000000 
+			35.193264,32.567289,0.000000 
+			35.197237,32.565776,0.000000 
+			35.201039,32.563977,0.000000 
+			35.204639,32.561905,0.000000 
+			35.208012,32.559576,0.000000 
+			35.211131,32.557009,0.000000 
+			35.213972,32.554222,0.000000 
+			35.216515,32.551237,0.000000 
+			35.218738,32.548076,0.000000 
+			35.220626,32.544764,0.000000 
+			35.222165,32.541326,0.000000 
+			35.223342,32.537788,0.000000 
+			35.224149,32.534177,0.000000 
+			35.224579,32.530520,0.000000 
+			35.224630,32.526846,0.000000 
+			35.224301,32.523182,0.000000 
+			35.223594,32.519556,0.000000 
+			35.222515,32.515996,0.000000 
+			35.221073,32.512529,0.000000 
+			35.219277,32.509180,0.000000 
+			35.218440,32.507845,0.000000 
 			35.081194,32.297486,0.000000 
 			35.051806,32.252167,0.000000 
 			34.990000,32.156944,0.000000 
@@ -119,21 +199,255 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MD048</name>
-	<description>TF 040.4</description>
+	<name>MD048-9</name>
+	<description>Aux. viraje de paso MD048, 310°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.359250,40.753667,0.000000 </coordinates>
+		<coordinates>-3.384579,40.731082,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-8</name>
+	<description>Aux. viraje de paso MD048, 314°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.382916,40.732479,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-7</name>
+	<description>Aux. viraje de paso MD048, 319°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.380311,40.734365,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-6</name>
+	<description>Aux. viraje de paso MD048, 324°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.377500,40.736072,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-5</name>
+	<description>Aux. viraje de paso MD048, 329°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.374503,40.737586,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-4</name>
+	<description>Aux. viraje de paso MD048, 334°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.371343,40.738897,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-3</name>
+	<description>Aux. viraje de paso MD048, 339°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.368044,40.739995,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-2</name>
+	<description>Aux. viraje de paso MD048, 344°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.364631,40.740870,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048-1</name>
+	<description>Aux. viraje de paso MD048, 349°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.361131,40.741516,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048</name>
+	<description>TF 040.4; viraje de paso de 87° (r = 1.88 NM), punto medio del arco; fijo de carta: lat 40.753667, lon -3.359250</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.357569,40.741928,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+1</name>
+	<description>Aux. viraje de paso MD048, 359°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.353974,40.742104,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+2</name>
+	<description>Aux. viraje de paso MD048, 4°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.350372,40.742042,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+3</name>
+	<description>Aux. viraje de paso MD048, 9°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.346791,40.741741,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+4</name>
+	<description>Aux. viraje de paso MD048, 14°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.343258,40.741206,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+5</name>
+	<description>Aux. viraje de paso MD048, 19°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.339800,40.740439,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+6</name>
+	<description>Aux. viraje de paso MD048, 24°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.336444,40.739446,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+7</name>
+	<description>Aux. viraje de paso MD048, 29°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.333215,40.738235,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+8</name>
+	<description>Aux. viraje de paso MD048, 34°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.330137,40.736816,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD048+9</name>
+	<description>Aux. viraje de paso MD048, 37°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.328118,40.735723,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049-4</name>
+	<description>Aux. viraje de paso MD049, 37°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.284428,40.710511,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049-3</name>
+	<description>Aux. viraje de paso MD049, 38°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.284118,40.710330,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049-2</name>
+	<description>Aux. viraje de paso MD049, 43°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.280398,40.707947,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049-1</name>
+	<description>Aux. viraje de paso MD049, 48°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.276966,40.705327,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>MD049</name>
-	<description>TF 127.1</description>
+	<description>TF 127.1; viraje de paso de 31° (r = 2.54 NM), punto medio del arco; fijo de carta: lat 40.703444, lon -3.272194</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.272194,40.703444,0.000000 </coordinates>
+		<coordinates>-3.273849,40.702489,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049+1</name>
+	<description>Aux. viraje de paso MD049, 58°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.271070,40.699457,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049+2</name>
+	<description>Aux. viraje de paso MD049, 63°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.268650,40.696252,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049+3</name>
+	<description>Aux. viraje de paso MD049, 68°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.266609,40.692900,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD049+4</name>
+	<description>Aux. viraje de paso MD049, 68°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.266462,40.692626,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -146,12 +460,84 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MD922</name>
-	<description>TF 138.9</description>
+	<name>MD922-4</name>
+	<description>Aux. viraje de paso MD922, 229°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.807028,40.132917,0.000000 </coordinates>
+		<coordinates>-2.824297,40.148202,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922-3</name>
+	<description>Aux. viraje de paso MD922, 228°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.822833,40.146938,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922-2</name>
+	<description>Aux. viraje de paso MD922, 223°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.817325,40.142688,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922-1</name>
+	<description>Aux. viraje de paso MD922, 218°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.811354,40.138820,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922</name>
+	<description>TF 138.9; viraje de paso de 33° (r = 4.12 NM), punto medio del arco; fijo de carta: lat 40.132917, lon -2.807028</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.804966,40.135365,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922+1</name>
+	<description>Aux. viraje de paso MD922, 208°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.798208,40.132348,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922+2</name>
+	<description>Aux. viraje de paso MD922, 203°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.791133,40.129793,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922+3</name>
+	<description>Aux. viraje de paso MD922, 198°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.783793,40.127718,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MD922+4</name>
+	<description>Aux. viraje de paso MD922, 196°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-2.781684,40.127222,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -196,11 +582,75 @@
 	</Point>
 </Placemark>
 <Placemark>
+	<name>LASPO-4</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.580470,39.298532,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-3</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.576371,39.296780,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-2</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.565640,39.292833,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-1</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.554507,39.289624,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
 	<name>LASPO</name>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-0.544444,39.282500,0.000000 </coordinates>
+		<coordinates>-0.543056,39.287176,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+1</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.531373,39.285510,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+2</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.519548,39.284636,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+3</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.507669,39.284562,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+4</name>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.502993,39.284753,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -364,12 +814,138 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>KONFO</name>
-	<description>TF 133.4T (10000-11000)</description>
+	<name>KONFO-7</name>
+	<description>Aux. viraje de paso KONFO, 224°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.115556,32.428333,0.000000 </coordinates>
+		<coordinates>34.087528,32.450835,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-6</name>
+	<description>Aux. viraje de paso KONFO, 223°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.088392,32.450155,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-5</name>
+	<description>Aux. viraje de paso KONFO, 218°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.092685,32.447114,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-4</name>
+	<description>Aux. viraje de paso KONFO, 213°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.097275,32.444400,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-3</name>
+	<description>Aux. viraje de paso KONFO, 208°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.102128,32.442034,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-2</name>
+	<description>Aux. viraje de paso KONFO, 203°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.107207,32.440033,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO-1</name>
+	<description>Aux. viraje de paso KONFO, 198°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.112473,32.438414,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO</name>
+	<description>TF 133.4T (10000-11000); viraje de paso de 62° (r = 3.26 NM), punto medio del arco; fijo de carta: lat 32.428333, lon 34.115556</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.117886,32.437188,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+1</name>
+	<description>Aux. viraje de paso KONFO, 188°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.123405,32.436364,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+2</name>
+	<description>Aux. viraje de paso KONFO, 183°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.128988,32.435949,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+3</name>
+	<description>Aux. viraje de paso KONFO, 178°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.134593,32.435946,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+4</name>
+	<description>Aux. viraje de paso KONFO, 173°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.140176,32.436356,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+5</name>
+	<description>Aux. viraje de paso KONFO, 168°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.145696,32.437174,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+6</name>
+	<description>Aux. viraje de paso KONFO, 163°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.151111,32.438394,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>KONFO+7</name>
+	<description>Aux. viraje de paso KONFO, 161°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.152234,32.438702,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -409,12 +985,228 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>LEGOH</name>
-	<description>TF 094.9T (@9000, máx. 250)</description>
+	<name>LEGOH-12</name>
+	<description>Aux. viraje de paso LEGOH, 5°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.255694,32.564750,0.000000 </coordinates>
+		<coordinates>35.178838,32.570160,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-11</name>
+	<description>Aux. viraje de paso LEGOH, 7°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.180621,32.570008,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-10</name>
+	<description>Aux. viraje de paso LEGOH, 12°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.184924,32.569413,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-9</name>
+	<description>Aux. viraje de paso LEGOH, 17°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.189149,32.568505,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-8</name>
+	<description>Aux. viraje de paso LEGOH, 22°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.193264,32.567289,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-7</name>
+	<description>Aux. viraje de paso LEGOH, 27°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.197237,32.565776,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-6</name>
+	<description>Aux. viraje de paso LEGOH, 32°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.201039,32.563977,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-5</name>
+	<description>Aux. viraje de paso LEGOH, 37°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.204639,32.561905,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-4</name>
+	<description>Aux. viraje de paso LEGOH, 42°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.208012,32.559576,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-3</name>
+	<description>Aux. viraje de paso LEGOH, 47°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.211131,32.557009,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-2</name>
+	<description>Aux. viraje de paso LEGOH, 52°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.213972,32.554222,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH-1</name>
+	<description>Aux. viraje de paso LEGOH, 57°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.216515,32.551237,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH</name>
+	<description>TF 094.9T (@9000, máx. 250); viraje de paso de 114° (r = 2.53 NM), punto medio del arco; fijo de carta: lat 32.564750, lon 35.255694</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.218738,32.548076,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+1</name>
+	<description>Aux. viraje de paso LEGOH, 67°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.220626,32.544764,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+2</name>
+	<description>Aux. viraje de paso LEGOH, 72°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.222165,32.541326,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+3</name>
+	<description>Aux. viraje de paso LEGOH, 77°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.223342,32.537788,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+4</name>
+	<description>Aux. viraje de paso LEGOH, 82°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.224149,32.534177,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+5</name>
+	<description>Aux. viraje de paso LEGOH, 87°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.224579,32.530520,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+6</name>
+	<description>Aux. viraje de paso LEGOH, 92°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.224630,32.526846,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+7</name>
+	<description>Aux. viraje de paso LEGOH, 97°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.224301,32.523182,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+8</name>
+	<description>Aux. viraje de paso LEGOH, 102°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.223594,32.519556,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+9</name>
+	<description>Aux. viraje de paso LEGOH, 107°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.222515,32.515996,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+10</name>
+	<description>Aux. viraje de paso LEGOH, 112°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.221073,32.512529,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+11</name>
+	<description>Aux. viraje de paso LEGOH, 117°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.219277,32.509180,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LEGOH+12</name>
+	<description>Aux. viraje de paso LEGOH, 119°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.218440,32.507845,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

@@ -3,7 +3,10 @@
 clear; clc;
 here = fileparts(mfilename('fullpath'));
 lib  = fullfile(here, '..', 'Bada-matlab-Fatzip');
-addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'));
+addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), fullfile(lib,'kgbx-lib','bada'));
+ALT_MAX_DEFAULT = 40000; IAS_MAX_DEFAULT = 350;   % ft, kt: "no limit"
+apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
+IAS_DESCENT = apd.ias_kt(apd.fase == "descent");   % kt, fly-by turns where the chart sets none above FL100
 out = fullfile(here,'out');
 
 % name, lat, lon, "at or above" alt (ft), max IAS (kt), description, max alt (ft)
@@ -22,10 +25,13 @@ P = { ...
  'BG074', '320736.81N','0345813.95E',2600,  NaN, 'FAP ILS 21 (7.4 DME BN)',      NaN; ...
  'THR21', '320105.25N','0345400.81E',183,   NaN, 'Umbral de la pista 21',        NaN};
 wp = build_procedure(P);
+w0 = apply_chart_limits(wp, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+[wp, turns] = add_flyby_turns(wp, flyby_tas(w0, IAS_DESCENT, IAS_MAX_DEFAULT), [w0.ias_max]);
+writetable(turns, fullfile(out,'VIRAJES-LLEGADA.xlsx'), 'WriteMode', 'replacefile');
 wp = route_distances(wp);                 % distance flown along the whole path
 wpCum = wp;                               % keep "flown" distance for the plots
 wp = to_remaining_dist(wp);               % tables: distance remaining to THR21
-wp = apply_chart_limits(wp, 40000, 350);
+wp = apply_chart_limits(wp, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 
 iT = find(strcmp({wp.name},'TOPPU')); iG = find(strcmp({wp.name},'GALGA'));
 wp_llegada = wp(1:iT);                    % STAR/transition phase
@@ -36,7 +42,7 @@ cum = wpCum; for i=1:numel(cum), cum(i).alt_min = wp(i).alt_min; cum(i).alt_max 
 % (max 190 KIAS) to GEMDA 5000 and hold. 204M (VAR 5E) = final approach track.
 % The 4.5 % climb goes on through the turn up to GEMDA; 5000 ft is the hold
 % altitude (a ceiling, may be reached in the hold), not a crossing minimum.
-MA_GRAD = 0.045; MA_TURN_ALT = 1000; MA_HOLD_ALT = 5000; MA_IAS = 190; MA_BANK = 25; MA_STEP = 10;
+MA_GRAD = 0.045; MA_TURN_ALT = 1000; MA_HOLD_ALT = 5000; MA_IAS = 190; MA_BANK = 25; MA_STEP = 5;
 G = 9.80665; KTS2MPS = 1852/3600; FT2M = 0.3048;
 thr = P(strcmp(P(:,1),'THR21'),:);
 gem = {'GEMDA','320326N','0345948E',NaN,MA_IAS,'DF, aprox. frustrada, espera a 5000 ft',MA_HOLD_ALT};
@@ -54,7 +60,7 @@ M = [ thr(1:5), {'MAPt', NaN}; ...
       {'CA1000', aLat, aLon, MA_TURN_ALT, NaN, 'CA 204°M hasta 1000 ft (4.5 %), viraje izq.', NaN}; ...
       [TURN, repmat({NaN}, size(TURN,1), 1)]; ...
       {'MATEND', tLat, tLon, NaN, MA_IAS, 'Fin del viraje izq., DF a GEMDA', NaN}; gem ];
-wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr{4}, MA_GRAD, 'GEMDA', 40000, 350);
+wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr{4}, MA_GRAD, 'GEMDA', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 for i = 1:numel(wp_missed), wp_missed(i).alt_min = min(wp_missed(i).alt_min, MA_HOLD_ALT); end
 
 % --- Outputs ------------------------------------------------------------------
@@ -103,9 +109,10 @@ for i=1:numel(wp_missed), fprintf('%-6s trk %6.1f  d %5.2f NM  tot %5.2f  alt %5
 % Link TOPPU -> GINTU (IAF) is NOT published: ATC instructions are assumed.
 % Source: IAC 21RNPY-3 (AIRAC AMDT 001/2026). BG217 -> BG216 is an RF arc.
 cLat = dms2deg('320504.6N'); cLon = dms2deg('0345310.0E'); rArc = 2.55;   % centre BG999
+RF_STEP = 5;   % deg between aux points of the RF arc
 [~, bA] = orto_distazi(cLat, cLon, dms2deg('320503.8N'), dms2deg('0345610.0E'));   % centre -> BG217
 [~, bB] = orto_distazi(cLat, cLon, dms2deg('320350.7N'), dms2deg('0345547.7E'));   % centre -> BG216
-ARC = add_arc_points(cLat, cLon, rArc, bA, bB, true, 10, 'ARC', 1200, 185);
+ARC = add_arc_points(cLat, cLon, rArc, bA, bB, true, RF_STEP, 'ARC', 1200, 185);
 PR = [ P(strcmp(P(:,1),'TOPPU'),:); ...
  {'GINTU', '320448N',   '0350958E',   6000, NaN, 'IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)', NaN; ...
   'RABIN', '320732N',   '0350721E',   4000, NaN, 'TF 320.8T',                 NaN; ...
@@ -117,9 +124,14 @@ PR = [ P(strcmp(P(:,1),'TOPPU'),:); ...
  {'BG216', '320350.7N', '0345547.7E', 1200, 185, 'FAF, arco RF der., r = 2.55 NM', NaN; ...
   'THR21', '320105.2N', '0345400.8E', 183,  190, 'MAPt, TF 208.8T',             NaN}];
 wpR = build_procedure(PR);
+w0 = apply_chart_limits(wpR, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+tas = flyby_tas(w0, IAS_DESCENT, IAS_MAX_DEFAULT);
+tas(strcmp({wpR.name}, 'GINTU')) = NaN;   % 170° reversal after the assumed ATC direct: no coded fly-by
+[wpR, turns] = add_flyby_turns(wpR, tas, [w0.ias_max]);
+writetable(turns, fullfile(out,'VIRAJES-RNPY21.xlsx'), 'WriteMode', 'replacefile');
 wpR = route_distances(wpR); cumR = wpR;
 wpR = to_remaining_dist(wpR);
-wpR = apply_chart_limits(wpR, 40000, 350);
+wpR = apply_chart_limits(wpR, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 for i=1:numel(cumR), cumR(i).alt_min = wpR(i).alt_min; cumR(i).alt_max = wpR(i).alt_max; end
 
 attr = create_attr(); attr.label = 'LLBG RNP Y 21 aproximacion'; attr.edgecolor = KML_COLOR_RNP;

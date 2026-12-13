@@ -18,6 +18,7 @@ for i = 1:n
     if ~isempty(iTot), F(i).d = d0 + c{i,iTot};
     else,              F(i).d = d0 + c{1,iRem} - c{i,iRem}; end   % remaining -> flown
 end
+F = F(~is_aux_point({F.name}));   % fly-by aux points carry no limit of a fix
 end
 
 function b = ismissing_(v), b = ~isnumeric(v) || isempty(v) || any(ismissing(v)); end

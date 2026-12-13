@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>7.163433,39.731767,0.000000</coordinates>
+			<coordinates>2.417517,39.406183,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -48,7 +48,15 @@
 			-1.149750,39.549194,0.000000 
 			-0.908889,39.443611,0.000000 
 			-0.837778,39.412500,0.000000 
-			-0.544444,39.282500,0.000000 
+			-0.580470,39.298532,0.000000 
+			-0.576371,39.296780,0.000000 
+			-0.565640,39.292833,0.000000 
+			-0.554507,39.289624,0.000000 
+			-0.543056,39.287176,0.000000 
+			-0.531373,39.285510,0.000000 
+			-0.519548,39.284636,0.000000 
+			-0.507669,39.284562,0.000000 
+			-0.502993,39.284753,0.000000 
 			0.431306,39.331611,0.000000 
 			1.410750,39.372611,0.000000 
 			2.417417,39.406083,0.000000 
@@ -119,12 +127,84 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>LASPO</name>
-	<description>LASPO</description>
+	<name>LASPO-4</name>
+	<description>Aux. viraje de paso LASPO, 210°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-0.544444,39.282500,0.000000 </coordinates>
+		<coordinates>-0.580470,39.298532,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-3</name>
+	<description>Aux. viraje de paso LASPO, 208°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.576371,39.296780,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-2</name>
+	<description>Aux. viraje de paso LASPO, 203°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.565640,39.292833,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO-1</name>
+	<description>Aux. viraje de paso LASPO, 198°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.554507,39.289624,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO</name>
+	<description>LASPO; viraje de paso de 34° (r = 6.33 NM), punto medio del arco; fijo de carta: lat 39.282500, lon -0.544444</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.543056,39.287176,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+1</name>
+	<description>Aux. viraje de paso LASPO, 188°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.531373,39.285510,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+2</name>
+	<description>Aux. viraje de paso LASPO, 183°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.519548,39.284636,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+3</name>
+	<description>Aux. viraje de paso LASPO, 178°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.507669,39.284562,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>LASPO+4</name>
+	<description>Aux. viraje de paso LASPO, 176°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-0.502993,39.284753,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

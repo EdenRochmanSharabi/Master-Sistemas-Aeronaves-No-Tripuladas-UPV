@@ -6,6 +6,7 @@ f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 
            'DefaultAxesFontSize', FONT_PT, 'DefaultTextFontSize', FONT_PT);
 hold on; grid on;
 xlabel('Distancia (NM)'); ylabel('Altitud (ft)'); title(ttl);
+wp = wp(~is_aux_point({wp.name}));   % fly-by aux points have no limit of a fix
 plot_fix_limits([wp.Total_dist] / 1852, [wp.alt_min], [wp.alt_max], {wp.name}, @add_legend);
 plot_comma_ticks(f); exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 end

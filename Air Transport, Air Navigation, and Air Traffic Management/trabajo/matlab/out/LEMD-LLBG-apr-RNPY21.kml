@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>34.935933,32.154267,0.000000</coordinates>
+			<coordinates>34.945488,32.198398,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -47,11 +47,36 @@
 			35.166111,32.080000,0.000000 
 			35.122500,32.125556,0.000000 
 			35.013389,32.192083,0.000000 
-			34.936944,32.216667,0.000000 
+			34.976930,32.203815,0.000000 
+			34.974465,32.204506,0.000000 
+			34.971920,32.205017,0.000000 
+			34.969331,32.205338,0.000000 
+			34.966719,32.205467,0.000000 
+			34.964104,32.205403,0.000000 
+			34.961505,32.205147,0.000000 
+			34.958943,32.204699,0.000000 
+			34.956437,32.204064,0.000000 
+			34.954005,32.203247,0.000000 
+			34.951668,32.202254,0.000000 
+			34.949441,32.201091,0.000000 
+			34.947342,32.199769,0.000000 
+			34.945388,32.198298,0.000000 
+			34.943593,32.196687,0.000000 
+			34.941971,32.194951,0.000000 
+			34.940534,32.193101,0.000000 
+			34.939292,32.191153,0.000000 
+			34.938256,32.189120,0.000000 
+			34.937434,32.187018,0.000000 
+			34.936831,32.184864,0.000000 
+			34.936452,32.182674,0.000000 
+			34.936301,32.180480,0.000000 
 			34.935833,32.154167,0.000000 
 			34.936111,32.084389,0.000000 
+			34.936023,32.080688,0.000000 
 			34.935429,32.077017,0.000000 
+			34.934459,32.073404,0.000000 
 			34.933122,32.069876,0.000000 
+			34.931426,32.066461,0.000000 
 			34.929917,32.064083,0.000000 
 			34.900222,32.018111,0.000000 
 			</coordinates>
@@ -95,12 +120,210 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>VATAT</name>
-	<description>TF 290.7T</description>
+	<name>VATAT-11</name>
+	<description>Aux. viraje de paso VATAT, 21°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.936944,32.216667,0.000000 </coordinates>
+		<coordinates>34.976930,32.203815,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-10</name>
+	<description>Aux. viraje de paso VATAT, 16°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.974465,32.204506,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-9</name>
+	<description>Aux. viraje de paso VATAT, 11°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.971920,32.205017,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-8</name>
+	<description>Aux. viraje de paso VATAT, 6°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.969331,32.205338,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-7</name>
+	<description>Aux. viraje de paso VATAT, 1°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.966719,32.205467,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-6</name>
+	<description>Aux. viraje de paso VATAT, 356°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.964104,32.205403,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-5</name>
+	<description>Aux. viraje de paso VATAT, 351°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.961505,32.205147,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-4</name>
+	<description>Aux. viraje de paso VATAT, 346°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.958943,32.204699,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-3</name>
+	<description>Aux. viraje de paso VATAT, 341°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.956437,32.204064,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-2</name>
+	<description>Aux. viraje de paso VATAT, 336°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.954005,32.203247,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT-1</name>
+	<description>Aux. viraje de paso VATAT, 331°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.951668,32.202254,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT</name>
+	<description>TF 290.7T; viraje de paso de 110° (r = 1.52 NM), punto medio del arco; fijo de carta: lat 32.216667, lon 34.936944</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.949441,32.201091,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+1</name>
+	<description>Aux. viraje de paso VATAT, 321°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.947342,32.199769,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+2</name>
+	<description>Aux. viraje de paso VATAT, 316°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.945388,32.198298,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+3</name>
+	<description>Aux. viraje de paso VATAT, 311°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.943593,32.196687,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+4</name>
+	<description>Aux. viraje de paso VATAT, 306°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.941971,32.194951,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+5</name>
+	<description>Aux. viraje de paso VATAT, 301°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.940534,32.193101,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+6</name>
+	<description>Aux. viraje de paso VATAT, 296°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.939292,32.191153,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+7</name>
+	<description>Aux. viraje de paso VATAT, 291°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.938256,32.189120,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+8</name>
+	<description>Aux. viraje de paso VATAT, 286°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.937434,32.187018,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+9</name>
+	<description>Aux. viraje de paso VATAT, 281°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.936831,32.184864,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+10</name>
+	<description>Aux. viraje de paso VATAT, 276°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.936452,32.182674,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>VATAT+11</name>
+	<description>Aux. viraje de paso VATAT, 271°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.936301,32.180480,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -123,6 +346,15 @@
 </Placemark>
 <Placemark>
 	<name>ARC1</name>
+	<description>Aux. arco RF, 95°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.936023,32.080688,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>ARC2</name>
 	<description>Aux. arco RF, 100°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -131,12 +363,30 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>ARC2</name>
+	<name>ARC3</name>
+	<description>Aux. arco RF, 105°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.934459,32.073404,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>ARC4</name>
 	<description>Aux. arco RF, 110°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
 		<coordinates>34.933122,32.069876,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>ARC5</name>
+	<description>Aux. arco RF, 115°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.931426,32.066461,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

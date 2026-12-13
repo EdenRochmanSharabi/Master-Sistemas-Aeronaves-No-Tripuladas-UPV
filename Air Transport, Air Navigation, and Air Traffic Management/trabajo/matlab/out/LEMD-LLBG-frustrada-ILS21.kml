@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>34.880896,31.949073,0.000000</coordinates>
+			<coordinates>34.879245,31.949923,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -45,22 +45,39 @@
 			<coordinates>
 			34.900225,32.018125,0.000000 
 			34.872021,31.974483,0.000000 
+			34.871166,31.973010,0.000000 
 			34.870466,31.971482,0.000000 
+			34.869926,31.969908,0.000000 
 			34.869550,31.968300,0.000000 
+			34.869341,31.966671,0.000000 
 			34.869300,31.965032,0.000000 
+			34.869427,31.963396,0.000000 
 			34.869722,31.961776,0.000000 
+			34.870182,31.960184,0.000000 
 			34.870804,31.958632,0.000000 
+			34.871583,31.957132,0.000000 
 			34.872513,31.955696,0.000000 
+			34.873587,31.954333,0.000000 
 			34.874797,31.953055,0.000000 
+			34.876133,31.951872,0.000000 
 			34.877586,31.950792,0.000000 
+			34.879145,31.949823,0.000000 
 			34.880796,31.948973,0.000000 
+			34.882529,31.948249,0.000000 
 			34.884330,31.947655,0.000000 
+			34.886185,31.947197,0.000000 
 			34.888079,31.946878,0.000000 
+			34.890000,31.946700,0.000000 
 			34.891931,31.946665,0.000000 
+			34.893859,31.946772,0.000000 
 			34.895768,31.947022,0.000000 
+			34.897644,31.947412,0.000000 
 			34.899473,31.947939,0.000000 
+			34.901241,31.948600,0.000000 
 			34.902934,31.949388,0.000000 
+			34.904540,31.950299,0.000000 
 			34.906047,31.951325,0.000000 
+			34.907442,31.952459,0.000000 
 			34.908716,31.953692,0.000000 
 			34.909419,31.954477,0.000000 
 			34.996667,32.057222,0.000000 
@@ -88,6 +105,15 @@
 </Placemark>
 <Placemark>
 	<name>MAT1</name>
+	<description>Aux. viraje, 294°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.871166,31.973010,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT2</name>
 	<description>Aux. viraje, 289°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -96,7 +122,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT2</name>
+	<name>MAT3</name>
+	<description>Aux. viraje, 284°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.869926,31.969908,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT4</name>
 	<description>Aux. viraje, 279°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -105,7 +140,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT3</name>
+	<name>MAT5</name>
+	<description>Aux. viraje, 274°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.869341,31.966671,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT6</name>
 	<description>Aux. viraje, 269°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -114,7 +158,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT4</name>
+	<name>MAT7</name>
+	<description>Aux. viraje, 264°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.869427,31.963396,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT8</name>
 	<description>Aux. viraje, 259°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -123,7 +176,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT5</name>
+	<name>MAT9</name>
+	<description>Aux. viraje, 254°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.870182,31.960184,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT10</name>
 	<description>Aux. viraje, 249°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -132,7 +194,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT6</name>
+	<name>MAT11</name>
+	<description>Aux. viraje, 244°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.871583,31.957132,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT12</name>
 	<description>Aux. viraje, 239°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -141,7 +212,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT7</name>
+	<name>MAT13</name>
+	<description>Aux. viraje, 234°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.873587,31.954333,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT14</name>
 	<description>Aux. viraje, 229°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -150,7 +230,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT8</name>
+	<name>MAT15</name>
+	<description>Aux. viraje, 224°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.876133,31.951872,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT16</name>
 	<description>Aux. viraje, 219°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -159,7 +248,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT9</name>
+	<name>MAT17</name>
+	<description>Aux. viraje, 214°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.879145,31.949823,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT18</name>
 	<description>Aux. viraje, 209°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -168,7 +266,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT10</name>
+	<name>MAT19</name>
+	<description>Aux. viraje, 204°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.882529,31.948249,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT20</name>
 	<description>Aux. viraje, 199°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -177,7 +284,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT11</name>
+	<name>MAT21</name>
+	<description>Aux. viraje, 194°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.886185,31.947197,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT22</name>
 	<description>Aux. viraje, 189°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -186,7 +302,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT12</name>
+	<name>MAT23</name>
+	<description>Aux. viraje, 184°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.890000,31.946700,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT24</name>
 	<description>Aux. viraje, 179°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -195,7 +320,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT13</name>
+	<name>MAT25</name>
+	<description>Aux. viraje, 174°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.893859,31.946772,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT26</name>
 	<description>Aux. viraje, 169°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -204,7 +338,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT14</name>
+	<name>MAT27</name>
+	<description>Aux. viraje, 164°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.897644,31.947412,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT28</name>
 	<description>Aux. viraje, 159°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -213,7 +356,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT15</name>
+	<name>MAT29</name>
+	<description>Aux. viraje, 154°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.901241,31.948600,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT30</name>
 	<description>Aux. viraje, 149°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -222,7 +374,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT16</name>
+	<name>MAT31</name>
+	<description>Aux. viraje, 144°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.904540,31.950299,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT32</name>
 	<description>Aux. viraje, 139°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -231,7 +392,16 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MAT17</name>
+	<name>MAT33</name>
+	<description>Aux. viraje, 134°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.907442,31.952459,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>MAT34</name>
 	<description>Aux. viraje, 129°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>

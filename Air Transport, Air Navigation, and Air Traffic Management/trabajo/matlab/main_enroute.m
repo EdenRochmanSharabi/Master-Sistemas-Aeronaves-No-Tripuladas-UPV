@@ -8,25 +8,18 @@ addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx
 out = fullfile(here,'out');
 TAS = 450;   % kt, cruise speed required by the assignment
 
-% --- Horizontal profile from the SimBrief LIDO plan -----------------------
-wp = read_enroute_wp(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO');
-% Limits of the leg that ends at each fix (same row as its track and distance)
-L = readtable(fullfile(here,'data','enroute_limits.csv'), 'TextType', 'string');
-[found, k] = ismember(string({wp.name}), L.fijo);
-assert(all(found), 'enroute_limits.csv lacks fixes: %s', strjoin({wp(~found).name}, ' '));
-fprintf(2, '%s [devlog] main_enroute.limits rows=%d fixes=%d with_min=%d\n', ...
-        char(datetime('now','Format','HH:mm:ss')), height(L), numel(wp), sum(~isnan(L.alt_min_ft(k))));
-for i = 1:numel(wp)
-    wp(i).alt_min = L.alt_min_ft(k(i));
-    wp(i).alt_max = L.alt_max_ft(k(i));
-    wp(i).time = 0; wp(i).GS = 0; wp(i).Total_dist = 0;
-end
-wp = route_distances(wp);
+% --- Horizontal profile from the SimBrief LIDO plan, fly-by turns at TAS ----
+[wp, turns] = build_enroute(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO', ...
+                            fullfile(here,'data','enroute_limits.csv'), TAS);
+writetable(turns, fullfile(out,'VIRAJES-ENRUTA.xlsx'), 'WriteMode', 'replacefile');
 
 % --- Case 1: no wind -------------------------------------------------------
 w0 = route_time_nowind(wp, TAS);
 % --- Case 2: wind (constant heading per leg, computeWT) --------------------
-w1 = route_time_wind(wp, TAS);
+% Fix to fix with no fly-by: off track, the aircraft would pass aux points 0.3 NM apart.
+wv = build_enroute(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO', ...
+                   fullfile(here,'data','enroute_limits.csv'), NaN);
+w1 = route_time_wind(wv, TAS);
 
 % --- Outputs ----------------------------------------------------------------
 KML_COLOR_NOWIND = 'ff0000ff';   % aabbggrr, opaque red
