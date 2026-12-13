@@ -17,13 +17,14 @@ for i = 1:numel(f)
 end
 
 xml = fullfile(root, 'simbrief', 'LEMDLLBG_XML_1793965869.xml');
-TAS = 450;   % kt, as main_enroute
+O = ops_limits(); K = constants();
 wp = build_enroute(xml, 'NANDO', 'ZUKKO', fullfile(mat, 'data', 'enroute_limits.csv'), NaN);   % wind case: no fly-by
-w1 = route_time_wind(wp, TAS);
+wp_viento = route_time_wind(wp, O.enroute_tas_kt);
 c = {'Nombre','Rumbo','Derrota_real','GS','WCA_equiv','Lat_real','Lon_real','Desv_NM','t_dTAS_s','t_dGS_s','D_plan_NM'};
-for i = 1:numel(w1)
-    c(end+1,:) = {w1(i).name, w1(i).head, w1(i).track, w1(i).GS, w1(i).track - w1(i).head, ...
-                  w1(i).lat_real, w1(i).lon_real, w1(i).dev_m/1852, w1(i).time, w1(i).time_gs, wp(i).Total_dist/1852}; %#ok<SAGROW>
+for i = 1:numel(wp_viento)
+    v = wp_viento(i);
+    c(end+1,:) = {v.name, v.head, v.track, v.GS, v.track - v.head, v.lat_real, v.lon_real, ...
+                  v.dev_m/K.NM2M, v.time, v.time_gs, wp(i).Total_dist/K.NM2M}; %#ok<SAGROW>
 end
 writecell(c, fullfile(o, 'enroute-viento-extra.csv'), 'QuoteStrings', true);
 

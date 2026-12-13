@@ -83,19 +83,23 @@ def turn_desc(fix, sign, n, desc):
 
 def group_turns(tab, drop=None):
     """Filas de la memoria: de cada viraje de paso quedan el inicio (FIJO-n), el punto medio y el fin (FIJO+n);
-    se omiten también las filas cuyo nombre casa con drop. La d de cada fila que queda suma la de las omitidas."""
+    se omiten también las filas cuyo nombre casa con drop. Tras filas omitidas, la d de la fila que queda es la
+    diferencia de las D acumuladas de las dos filas que quedan (no la suma de las d redondeadas)."""
     last = {}
     for r in tab:
         m = TURN_AUX.match(r['Nombre'])
         if m: last[m.group(1, 2)] = max(last.get(m.group(1, 2), 0), int(m.group(3)))
-    out, d, dropped = [], 0.0, []
+    dcol = next(k for k in tab[0] if k.startswith(('Distancia total', 'Distancia restante')))
+    out, dropped, skipped, prev = [], [], False, None
     for r in tab:
-        m = TURN_AUX.match(r['Nombre']); d += num(r['Distancia (NM)'])
+        m = TURN_AUX.match(r['Nombre'])
         inner = m and int(m.group(3)) < last[m.group(1, 2)]
         if inner or (drop and drop.fullmatch(r['Nombre'])):
             if not inner: dropped.append(r['Nombre'])
+            skipped = True
             continue
-        r = dict(r, **{'Distancia (NM)': d}); d = 0.0
+        if skipped: r = dict(r, **{'Distancia (NM)': abs(num(r[dcol]) - num(prev[dcol]))})
+        prev, skipped = r, False
         if m and 'Descripción' in r: r['tex'] = turn_desc(m.group(1), m.group(2), last[m.group(1, 2)], r['Descripción'])
         if dropped:
             r['tex'] = tex(es(r['Descripción'])) + '; omitidos %d aux. %s a %s' % (len(dropped), dropped[0], dropped[-1])
@@ -327,7 +331,8 @@ N.update(vTOC=f(toc, 1), vTOD=f(tod, 1), vNlegs=len(tr), vNclb=len(clb), vNcru=l
 fa, fb = leg('D2.5a'), leg('D2.5b')
 N.update(vFlapIAS=i0(fa['IAS final (kt)']), vFlapH=i0(fa['Altitud final (ft)']), vFlapDa=f(fa['Distancia (NM)'], 1),
          vFlapDb=f(fb['Distancia (NM)'], 1), vTrDIIVa=f(fa['Tr medio (%)'], 1), vTrDIIVb=f(fb['Tr medio (%)'], 1),
-         vFPADIIV=f(fa['Ángulo de trayectoria (°)'], 2), vApBada=re.search(r'= (\d+) kt \(BADA\)', fa['Descripción']).group(1))
+         vFPADIIV=f(fa['Ángulo de trayectoria (°)'], 2), vApBada=re.search(r'= (\d+) kt \(BADA\)', fa['Descripción']).group(1),
+         vClean=next(m.group(1) for r in clb for m in [re.search(r'Vmin,CR \+ \d+ = (\d+) kt', r['Descripción'])] if m))
 
 tp = rd('VERTICAL-virajes')
 big = max(tp, key=lambda t: abs(num(t['Radio con el perfil (NM)']) - num(t['Radio de la tabla (NM)'])))
