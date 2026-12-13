@@ -15,12 +15,15 @@ def _normalizados(poblacion, escala):
 class Estudio:
     """Ejecuta el estudio con ajustes y criterios leidos por nombre; devuelve bloques de resultados planos."""
 
-    def __init__(self, numero, problema, ajustes, ajustes_zdt):
+    def __init__(self, numero, problema, ajustes, ajustes_zdt, semilla_registro):
         self._n = numero
         self._problema = problema
         self._ajustes = ajustes
         self._ajustes_zdt = ajustes_zdt
         self._semillas = range(int(numero("nsga_semillas")))
+        self._registro = semilla_registro
+        self.poblaciones = []
+        self.frente_zdt = []
 
     def validacion_zdt(self):
         """Hipervolumen y distancia generacional por semilla, con la relacion al hipervolumen exacto."""
@@ -30,6 +33,8 @@ class Estudio:
         filas = []
         for semilla in self._semillas:
             puntos = [ind.objetivos for ind in Nsga2(zdt, self._ajustes_zdt).ejecutar(semilla)]
+            if semilla == self._registro:
+                self.frente_zdt = puntos
             volumen = hipervolumen(puntos, (referencia, referencia))
             filas.append({"semilla": semilla, "hipervolumen": volumen, "relacion": volumen / exacto, "distancia": Zdt1.distancia_generacional(puntos)})
         resumen = {m: statistics.median(f[m] for f in filas) for m in ("hipervolumen", "relacion", "distancia")}
@@ -39,12 +44,16 @@ class Estudio:
         return {"semillas": filas, "mediana": resumen, "exacto": exacto, "aceptada": aceptada}
 
     def optimizacion(self, escala):
-        """Poblaciones finales y curva de hipervolumen normalizado por semilla (referencia relativa al diseno actual)."""
+        """Poblaciones finales y curva de hipervolumen normalizado por semilla; de la semilla de registro, la poblacion de cada generacion."""
         referencia = (self._n("hv_referencia_relativa"),) * len(escala)
         finales, curvas = [], []
         for semilla in self._semillas:
             curva = []
-            observador = lambda g, pob: curva.append(hipervolumen(_normalizados(pob, escala), referencia))
+
+            def observador(generacion, pob, curva=curva, semilla=semilla):
+                curva.append(hipervolumen(_normalizados(pob, escala), referencia))
+                if semilla == self._registro:
+                    self.poblaciones.append([(*ind.objetivos, ind.violacion == 0) for ind in pob])
             finales.append(Nsga2(self._problema, self._ajustes).ejecutar(semilla, observador))
             curvas.append(curva)
             print(f"{time.strftime('%H:%M:%S')} [devlog] estudio.Estudio.optimizacion semilla={semilla} hv_final={curva[-1]:.4f}", file=sys.stderr)
@@ -60,7 +69,7 @@ class Estudio:
 
     @staticmethod
     def elegir(frente):
-        """Minima energia entre los factibles (margen de energia y perdida ya exigidos como restricciones)."""
+        """Minima energia necesaria entre los factibles; margen y perdida ya son restricciones."""
         return min(frente, key=lambda ind: ind.objetivos[0])
 
     def sensibilidad(self, valores):

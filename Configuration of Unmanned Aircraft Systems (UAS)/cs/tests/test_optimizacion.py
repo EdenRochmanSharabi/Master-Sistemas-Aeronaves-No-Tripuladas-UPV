@@ -74,6 +74,13 @@ class ModeloBibiga(unittest.TestCase):
         self.assertAlmostEqual(sum(margenes_esquinas(d.numero)) / 4, centro, delta=1e-6)
         self.assertGreater(d.numero("punto_neutro"), 0)
 
+    def test_bateria_justa_y_masa_de_vuelo_cerrada(self):
+        informe = self.problema.informe(self.valores, ["margen_energia", "masa_vuelo", "masa_vacio_calculada", "masa_bateria", "carga_util"])
+        self.assertAlmostEqual(informe["margen_energia"], self.entradas["margen_energia_minimo"].numero, delta=0.05)
+        self.assertAlmostEqual(informe["masa_vuelo"], informe["masa_vacio_calculada"] + informe["masa_bateria"] + informe["carga_util"])
+        _, vuelo = self.modelo.evaluar(self.valores)
+        self.assertAlmostEqual(vuelo.numero("masa_despegue"), informe["masa_vuelo"], delta=1e-2)
+
     def test_restricciones_por_nombre(self):
         objetivos, violacion, datos = self.problema.evaluar_valores(self.valores)
         self.assertEqual(len(objetivos), 2)

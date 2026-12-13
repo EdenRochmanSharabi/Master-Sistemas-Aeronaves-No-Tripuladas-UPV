@@ -11,7 +11,8 @@
   "documento": "cs",
   "modelo_stl": "cs/modelo3d/ala_fija_BRISA.stl",
   "parametros_optimizacion": "cs/datos/parametros_optimizacion.csv",
-  "resultado_optimizacion": "cs/datos/resultado_optimizacion.csv"
+  "resultado_optimizacion": "cs/datos/resultado_optimizacion.csv",
+  "animacion_optimizacion": "cs/datos/animacion_nsga2.csv"
  },
  "perfil_naca": {
   "factor_espesor": 5,
@@ -503,13 +504,18 @@
  },
  "optimizacion": {
   "csv_respaldo": ["cs/datos/diseno_conceptual.csv"],
-  "variables": ["carga_alar", "alargamiento", "estrechamiento", "espesor_perfil", "velocidad_crucero", "fraccion_bateria",
-                "coeficiente_volumen_horizontal", "coeficiente_volumen_vertical", "fraccion_brazo_cola", "fin_flap"],
+  "variables": ["carga_alar", "alargamiento", "estrechamiento", "espesor_perfil", "velocidad_crucero",
+                "coeficiente_volumen_horizontal", "coeficiente_volumen_vertical", "fraccion_brazo_cola"],
   "objetivos": ["energia_necesaria", "incremento_rafaga"],
+  "fijos_actual": ["fraccion_bateria"],
   "restricciones": ["restriccion_perdida", "restriccion_energia", "restriccion_velocidad", "restriccion_margen_menor", "restriccion_margen_mayor",
-                    "restriccion_bodega_delantera", "restriccion_bodega_trasera", "restriccion_envergadura", "restriccion_masa", "restriccion_flap"],
+                    "restriccion_bodega_delantera", "restriccion_bodega_trasera", "restriccion_envergadura", "restriccion_masa", "restriccion_flector"],
+  "magnitudes_vuelo": ["finura", "cl_crucero", "potencia_tramos", "energia_despegue", "energia_ascenso", "energia_tramos", "energia_virajes",
+                       "energia_descenso", "energia_aproximacion", "energia_reserva"],
+  "semilla_registro": 0,
+  "generaciones_guardadas": [1, 10, 50, 100, 200],
   "umbral_activa": 0.01,
-  "criterio_eleccion": "mínima energía de la misión con reserva entre los diseños factibles del frente conjunto de las semillas (margen de energía no negativo y pérdida con flaps a la altura de techo no mayor que la objetivo)",
+  "criterio_eleccion": "mínima energía necesaria de la misión con reserva entre los diseños factibles del frente conjunto de las semillas (con la batería justa para el margen de energía mínimo y la pérdida con flaps a la altura de techo no mayor que la objetivo)",
   "magnitudes": {
    "carga_alar": {"unidad": "kg/m2", "decimales": 1},
    "alargamiento": {"decimales": 1},
@@ -520,7 +526,6 @@
    "coeficiente_volumen_horizontal": {"decimales": 2},
    "coeficiente_volumen_vertical": {"decimales": 3},
    "fraccion_brazo_cola": {"decimales": 2},
-   "fin_flap": {"decimales": 2},
    "envergadura": {"unidad": "m", "decimales": 2},
    "superficie_alar": {"unidad": "m2", "decimales": 2},
    "cuerda_media_aerodinamica": {"unidad": "m", "decimales": 3},
@@ -544,6 +549,20 @@
    "incremento_rafaga": {"decimales": 2},
    "factor_ultimo_operativa": {"decimales": 2},
    "momento_raiz": {"unidad": "N m", "decimales": 0},
+   "momento_admisible": {"unidad": "N m", "decimales": 0},
+   "cl_crucero": {"decimales": 3},
+   "potencia_tramos": {"unidad": "W", "decimales": 0},
+   "energia_despegue": {"unidad": "Wh", "decimales": 1},
+   "energia_ascenso": {"unidad": "Wh", "decimales": 1},
+   "energia_tramos": {"unidad": "Wh", "decimales": 1},
+   "energia_virajes": {"unidad": "Wh", "decimales": 1},
+   "energia_descenso": {"unidad": "Wh", "decimales": 1},
+   "energia_aproximacion": {"unidad": "Wh", "decimales": 1},
+   "energia_reserva": {"unidad": "Wh", "decimales": 1},
+   "masa_equipos": {"unidad": "kg", "decimales": 2},
+   "masa_paracaidas": {"unidad": "kg", "decimales": 2},
+   "carga_util": {"unidad": "kg", "decimales": 1},
+   "masa_vuelo": {"unidad": "kg", "decimales": 2},
    "masa_ala_raymer": {"unidad": "kg", "decimales": 2},
    "masa_colas_raymer": {"unidad": "kg", "decimales": 2},
    "masa_gondola_raymer": {"unidad": "kg", "decimales": 2},
@@ -586,7 +605,7 @@
     {"id": "criterio", "titulo": "Criterio de aceptación de la mediana (mínimo y máximo)", "celdas": {"hipervolumen": "", "relacion": "zdt_aceptacion_hipervolumen", "distancia": "zdt_aceptacion_distancia"}}
    ],
    "marcar_etiquetas": false,
-   "nota": "Mismos operadores, población y semillas que en la optimización de la aeronave, con las generaciones de la validación."
+   "nota": "Mismos operadores, población y semillas que en la optimización de la aeronave, con más generaciones que en ella."
   },
   "tablas": {
    "opt_formulacion": {
@@ -601,21 +620,19 @@
      {"id": "estrechamiento", "titulo": "Estrechamiento $\\lambda$", "celdas": {"minimo": "estrechamiento_minimo", "maximo": "estrechamiento_maximo", "actual": "opt_estrechamiento_actual"}},
      {"id": "espesor", "titulo": "Espesor relativo del ala $t/c$", "celdas": {"minimo": "espesor_perfil_minimo", "maximo": "espesor_perfil_maximo", "actual": "opt_espesor_perfil_actual"}},
      {"id": "velocidad", "titulo": "Velocidad de medida $V$ (m/s)", "celdas": {"minimo": "velocidad_crucero_minimo", "maximo": "velocidad_crucero_maximo", "actual": "opt_velocidad_crucero_actual"}},
-     {"id": "bateria", "titulo": "Fracción de batería $m_b/m_0$", "celdas": {"minimo": "fraccion_bateria_minimo", "maximo": "fraccion_bateria_maximo", "actual": "opt_fraccion_bateria_actual"}},
      {"id": "volumen_horizontal", "titulo": "Coeficiente de volumen horizontal $c_{HT}$", "celdas": {"minimo": "coeficiente_volumen_horizontal_minimo", "maximo": "coeficiente_volumen_horizontal_maximo", "actual": "opt_coeficiente_volumen_horizontal_actual"}},
      {"id": "volumen_vertical", "titulo": "Coeficiente de volumen vertical $c_{VT}$", "celdas": {"minimo": "coeficiente_volumen_vertical_minimo", "maximo": "coeficiente_volumen_vertical_maximo", "actual": "opt_coeficiente_volumen_vertical_actual"}},
      {"id": "brazo", "titulo": "Brazo de cola entre longitud de referencia", "celdas": {"minimo": "fraccion_brazo_cola_minimo", "maximo": "fraccion_brazo_cola_maximo", "actual": "opt_fraccion_brazo_cola_actual"}},
-     {"id": "flap", "titulo": "Fin del flap en fracción de la semienvergadura", "celdas": {"minimo": "fin_flap_minimo", "maximo": "fin_flap_maximo", "actual": "opt_fin_flap_actual"}},
      {"id": "perdida", "titulo": "Pérdida con flaps a la altura de techo (m/s)", "separador": true, "celdas": {"minimo": "", "maximo": "velocidad_perdida_objetivo", "actual": "opt_perdida_flaps_techo_actual"}},
      {"id": "relacion_velocidad", "titulo": "Velocidad de medida entre la de pérdida limpia a la altura de techo", "celdas": {"minimo": "factor_velocidad_minima", "maximo": "", "actual": "opt_relacion_velocidad_perdida_techo_actual"}},
      {"id": "energia", "titulo": "Margen de energía con la reserva (\\%)", "celdas": {"minimo": "margen_energia_minimo", "maximo": "", "actual": "opt_margen_energia_actual"}},
      {"id": "margen", "titulo": "Margen estático en las cuatro esquinas de carga (\\%)", "celdas": {"minimo": "margen_estatico_minimo", "maximo": "margen_estatico_maximo", "actual": ["opt_margen_estatico_menor_actual", "opt_margen_estatico_mayor_actual"]}},
      {"id": "envergadura", "titulo": "Envergadura (m)", "celdas": {"minimo": "", "maximo": "envergadura_maxima", "actual": "opt_envergadura_actual"}},
      {"id": "holgura", "titulo": "Holgura de masa sobre la masa en vacío (\\%)", "celdas": {"minimo": "fraccion_crecimiento_masa", "maximo": "", "actual": "opt_holgura_masa_relativa_actual"}},
-     {"id": "flap_aleron", "titulo": "Fin del flap ante el inicio del alerón", "celdas": {"minimo": "", "maximo": "inicio_aleron", "actual": "opt_fin_flap_actual"}}
+     {"id": "flector", "titulo": "Momento flector último en la raíz y admisible del larguero (N\\,m)", "celdas": {"minimo": "", "maximo": "resistencia_compresion_carbono", "actual": ["opt_momento_raiz_actual", "opt_momento_admisible_actual"]}}
     ],
     "marcar_etiquetas": true,
-    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola. Margen estático: menor y mayor de las cuatro esquinas."
+    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector se da como resistencia a compresión del carbono en ksi (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola. Margen estático: menor y mayor de las cuatro esquinas."
    },
    "opt_comparacion": {
     "titulo": "Diseño actual y diseño elegido en el frente de Pareto, evaluados con el mismo modelo de la bibiga propulsora: variables, geometría, polar, energía, cargas, estabilidad y masas",
@@ -629,10 +646,9 @@
      {"id": "estrechamiento", "titulo": "Estrechamiento $\\lambda$", "celdas": {"actual": "opt_estrechamiento_actual", "elegido": "opt_estrechamiento_elegido", "limite": ""}},
      {"id": "espesor", "titulo": "Espesor relativo $t/c$", "celdas": {"actual": "opt_espesor_perfil_actual", "elegido": "opt_espesor_perfil_elegido", "limite": ""}},
      {"id": "velocidad", "titulo": "Velocidad de medida $V$ (m/s)", "celdas": {"actual": "opt_velocidad_crucero_actual", "elegido": "opt_velocidad_crucero_elegido", "limite": ""}},
-     {"id": "bateria", "titulo": "Fracción de batería", "celdas": {"actual": "opt_fraccion_bateria_actual", "elegido": "opt_fraccion_bateria_elegido", "limite": ""}},
+     {"id": "bateria", "titulo": "Fracción de batería (la justa para el margen mínimo en el elegido)", "celdas": {"actual": "opt_fraccion_bateria_actual", "elegido": "opt_fraccion_bateria_elegido", "limite": ""}},
      {"id": "volumen_horizontal", "titulo": "$c_{HT}$ y $c_{VT}$", "celdas": {"actual": ["opt_coeficiente_volumen_horizontal_actual", "opt_coeficiente_volumen_vertical_actual"], "elegido": ["opt_coeficiente_volumen_horizontal_elegido", "opt_coeficiente_volumen_vertical_elegido"], "limite": ""}},
      {"id": "brazo", "titulo": "Brazo de cola (m)", "celdas": {"actual": "opt_brazo_cola_actual", "elegido": "opt_brazo_cola_elegido", "limite": ""}},
-     {"id": "flap", "titulo": "Fin del flap", "celdas": {"actual": "opt_fin_flap_actual", "elegido": "opt_fin_flap_elegido", "limite": "inicio_aleron"}},
      {"id": "envergadura", "titulo": "Envergadura (m)", "separador": true, "celdas": {"actual": "opt_envergadura_actual", "elegido": "opt_envergadura_elegido", "limite": "envergadura_maxima"}},
      {"id": "superficie", "titulo": "Superficie alar (m\\textsuperscript{2})", "celdas": {"actual": "opt_superficie_alar_actual", "elegido": "opt_superficie_alar_elegido", "limite": ""}},
      {"id": "oswald", "titulo": "Factor de Oswald $e$", "celdas": {"actual": "opt_oswald_actual", "elegido": "opt_oswald_elegido", "limite": ""}},
@@ -653,6 +669,8 @@
      {"id": "masa_sistemas", "titulo": "Masa de sistemas (kg)", "celdas": {"actual": "opt_masa_sistemas_actual", "elegido": "opt_masa_sistemas_elegido", "limite": ""}},
      {"id": "masa_vacio", "titulo": "Masa en vacío calculada (kg)", "celdas": {"actual": "opt_masa_vacio_calculada_actual", "elegido": "opt_masa_vacio_calculada_elegido", "limite": ""}},
      {"id": "masa_bateria", "titulo": "Masa de batería (kg)", "celdas": {"actual": "opt_masa_bateria_actual", "elegido": "opt_masa_bateria_elegido", "limite": ""}},
+     {"id": "masa_vuelo", "titulo": "Masa de vuelo (kg)", "celdas": {"actual": "opt_masa_vuelo_actual", "elegido": "opt_masa_vuelo_elegido", "limite": "masa_despegue"}},
+     {"id": "flector", "titulo": "Momento último en la raíz y admisible (N\\,m)", "celdas": {"actual": ["opt_momento_raiz_actual", "opt_momento_admisible_actual"], "elegido": ["opt_momento_raiz_elegido", "opt_momento_admisible_elegido"], "limite": ""}},
      {"id": "holgura", "titulo": "Holgura de masa sobre el vacío (\\%)", "celdas": {"actual": "opt_holgura_masa_relativa_actual", "elegido": "opt_holgura_masa_relativa_elegido", "limite": "fraccion_crecimiento_masa"}}
     ],
     "marcar_etiquetas": true,
@@ -683,6 +701,104 @@
      "maximo": {"estilo": "upvgrisosc, line width=0.6pt, dashed", "leyenda": "Máximo"}
     },
     "citas": ["nsga_poblacion", "hv_referencia_relativa"]
+   },
+   "opt_generaciones": {
+    "tipo": "generaciones",
+    "titulo": "Población de NSGA-II sobre la aeronave en varias generaciones de la semilla 0: diseños factibles en el plano de los dos objetivos",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, width=0.9\\linewidth, height=6.5cm, xlabel={Energía de la misión con reserva (Wh)}, ylabel={Incremento de ráfaga $\\Delta n$}, legend style={at={(0.98,0.98)}, anchor=north east}",
+    "series": {
+     "1": {"estilo": "only marks, mark=o, mark size=1.4pt, upvgrismed", "leyenda": "Generación 1 ({n} factibles)"},
+     "10": {"estilo": "only marks, mark=square, mark size=1.2pt, upvgris", "leyenda": "Generación 10 ({n} factibles)"},
+     "50": {"estilo": "only marks, mark=triangle, mark size=1.4pt, upvgrisosc", "leyenda": "Generación 50 ({n} factibles)"},
+     "200": {"estilo": "only marks, mark=*, mark size=1.2pt, brisaazul", "leyenda": "Generación 200 ({n} factibles)"}
+    },
+    "citas": ["nsga_poblacion"]
+   },
+   "opt_zdt_frente": {
+    "tipo": "zdt",
+    "titulo": "Validación de NSGA-II en ZDT1: población final de la semilla 0 sobre el frente de Pareto analítico $f_2 = 1 - \\sqrt{f_1}$",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, width=0.8\\linewidth, height=6cm, xlabel={$f_1$}, ylabel={$f_2$}, xmin=0, xmax=1, ymin=0, ymax=1.05, legend style={at={(0.98,0.98)}, anchor=north east}",
+    "exacto": {"estilo": "upvgrisosc, line width=1pt, domain=0:1, samples=200", "expresion": "1 - sqrt(x)", "leyenda": "Frente analítico"},
+    "obtenido": {"estilo": "only marks, mark=*, mark size=1.3pt, brisaazul", "leyenda": "NSGA-II"},
+    "citas": ["zdt_variables", "nsga_poblacion"]
+   },
+   "opt_tornado": {
+    "tipo": "tornado",
+    "titulo": "Sensibilidad de la energía de la misión a cada variable alrededor del diseño elegido: variación al cambiar cada una un 10 por ciento hacia abajo y hacia arriba",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, xbar, bar width=4pt, width=0.8\\linewidth, height=7cm, xlabel={Variación de la energía de la misión (\\%)}, legend style={at={(0.5,-0.16)}, anchor=north, legend columns=2}, ymajorgrids=false",
+    "magnitud": "variacion_energia_necesaria",
+    "series": {
+     "menos": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Variable un 10 por ciento menor"},
+     "mas": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Variable un 10 por ciento mayor"}
+    },
+    "etiquetas": {"carga_alar": "$W/S$", "alargamiento": "$A$", "estrechamiento": "$\\lambda$", "espesor_perfil": "$t/c$", "velocidad_crucero": "$V$",
+                  "coeficiente_volumen_horizontal": "$c_{HT}$", "coeficiente_volumen_vertical": "$c_{VT}$", "fraccion_brazo_cola": "$l_t/L$"},
+    "citas": ["raymer_ala_coeficiente", "cf_laminar_coeficiente"]
+   },
+   "opt_paralelas": {
+    "tipo": "paralelas",
+    "titulo": "Coordenadas paralelas del frente de Pareto: cada diseño es una línea entre las variables, normalizadas entre sus cotas, y los dos objetivos, normalizados entre su mínimo y su máximo en el frente; el diseño elegido en azul",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, width=0.95\\linewidth, height=6cm, ylabel={Valor normalizado}, ymin=-0.05, ymax=1.05, xmajorgrids=true, ymajorgrids=false, legend style={at={(0.5,1.03)}, anchor=south, legend columns=2}",
+    "frente": {"estilo": "upvgrismed, line width=0.4pt", "leyenda": "Diseños del frente"},
+    "elegido": {"estilo": "brisaazul, line width=1.6pt, mark=*, mark size=1.5pt", "leyenda": "Diseño elegido"},
+    "etiquetas": {"carga_alar": "$W/S$", "alargamiento": "$A$", "estrechamiento": "$\\lambda$", "espesor_perfil": "$t/c$", "velocidad_crucero": "$V$",
+                  "coeficiente_volumen_horizontal": "$c_{HT}$", "coeficiente_volumen_vertical": "$c_{VT}$", "fraccion_brazo_cola": "$l_t/L$",
+                  "energia_necesaria": "$E$", "incremento_rafaga": "$\\Delta n$"},
+    "citas": ["carga_alar_minimo", "nsga_poblacion"]
+   },
+   "opt_restricciones": {
+    "tipo": "restricciones",
+    "titulo": "Holgura de cada restricción en el diseño elegido, normalizada con su límite: cero es una restricción activa",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, xbar, bar width=6pt, width=0.75\\linewidth, height=7.5cm, xlabel={Holgura normalizada}, xmin=0, ymajorgrids=false",
+    "estilo": "fill=brisaazul, draw=none, area legend",
+    "etiquetas": {"restriccion_perdida": "Pérdida con flaps", "restriccion_energia": "Margen de energía", "restriccion_velocidad": "Velocidad mínima de medida",
+                  "restriccion_margen_menor": "Margen estático mínimo", "restriccion_margen_mayor": "Margen estático máximo",
+                  "restriccion_bodega_delantera": "Bodega de batería delante", "restriccion_bodega_trasera": "Bodega de batería detrás",
+                  "restriccion_envergadura": "Envergadura", "restriccion_masa": "Holgura de masa", "restriccion_flector": "Flector en la raíz"},
+    "citas": ["velocidad_perdida_objetivo", "margen_estatico_minimo", "fraccion_crecimiento_masa", "factor_velocidad_minima", "resistencia_compresion_carbono"]
+   },
+   "opt_polar": {
+    "tipo": "polar",
+    "titulo": "Finura frente a velocidad a nivel del mar con la masa de vuelo, de la polar parabólica calibrada: diseño actual y diseño elegido, con su velocidad de medida marcada",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, width=0.85\\linewidth, height=6cm, xlabel={Velocidad (m/s)}, ylabel={Finura $L/D$}, legend style={at={(0.98,0.02)}, anchor=south east}",
+    "series": {
+     "actual": {"estilo": "upvgrisosc, line width=1.1pt, dashed", "marca": "only marks, mark=diamond*, mark size=3pt, upvgrisosc", "leyenda": "Diseño actual"},
+     "elegido": {"estilo": "brisaazul, line width=1.4pt", "marca": "only marks, mark=*, mark size=2.6pt, brisaazul", "leyenda": "Diseño elegido"}
+    },
+    "citas": ["cf_laminar_coeficiente", "nita_ke_d0", "ff_cuerpo_base"]
+   },
+   "opt_masas": {
+    "tipo": "desglose",
+    "titulo": "Desglose de la masa máxima de despegue en el diseño actual y en el elegido: grupos de Raymer calibrados, sistemas, batería, carga útil y holgura",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, xbar, bar width=4pt, width=0.75\\linewidth, height=8cm, xlabel={Masa (kg)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}",
+    "series": {
+     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño actual"},
+     "elegido": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Diseño elegido"}
+    },
+    "etiquetas": {"masa_ala_raymer": "Ala", "masa_colas_raymer": "Cola en V", "masa_gondola_raymer": "Góndola", "masa_botalones_raymer": "Botalones",
+                  "masa_tren_raymer": "Tren", "masa_motor": "Motor", "masa_equipos": "Controlador, hélice y aviónica", "masa_paracaidas": "Paracaídas",
+                  "masa_bateria": "Batería", "carga_util": "Carga útil", "holgura_masa": "Holgura hasta la MTOM"},
+    "citas": ["raymer_ala_coeficiente", "raymer_vertical_coeficiente", "raymer_fuselaje_coeficiente", "raymer_tren_principal_coeficiente"]
+   },
+   "opt_energia": {
+    "tipo": "desglose",
+    "titulo": "Desglose de la energía de la misión con reserva por segmentos en el diseño actual y en el elegido, a su masa de vuelo",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, xbar, bar width=4pt, width=0.75\\linewidth, height=7cm, xlabel={Energía (Wh)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}",
+    "series": {
+     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño actual"},
+     "elegido": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Diseño elegido"}
+    },
+    "etiquetas": {"energia_despegue": "Despegue", "energia_ascenso": "Ascensos", "energia_tramos": "Tramos de medida", "energia_virajes": "Virajes",
+                  "energia_descenso": "Descensos", "energia_aproximacion": "Aproximación", "energia_reserva": "Reserva"},
+    "citas": ["rendimiento_motor", "rendimiento_helice"]
    }
   }
  }

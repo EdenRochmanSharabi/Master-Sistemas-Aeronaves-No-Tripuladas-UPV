@@ -13,10 +13,14 @@ from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor
 
 DERIVADOS_PROBLEMA = (
     D("incremento_rafaga", "", 2, "factor_rafaga_vc_positivo_operativa - 1: Delta n a VC", lambda v: v("factor_rafaga_vc_positivo_operativa") - 1),
+    D("masa_bateria_necesaria", "kg", 2, "energia_necesaria / ((1 - margen minimo) Esb DoD): la bateria justa para el margen",
+      lambda v: v("energia_necesaria") / ((1 - v("margen_energia_minimo") / PORCENTAJE) * v("energia_especifica") * v("profundidad_descarga") / PORCENTAJE)),
     D("restriccion_energia", "", 3, "(margen_energia - margen_energia_minimo) / 100", lambda v: (v("margen_energia") - v("margen_energia_minimo")) / PORCENTAJE),
     D("restriccion_envergadura", "", 3, "1 - envergadura / envergadura_maxima", lambda v: 1 - v("envergadura") / v("envergadura_maxima")),
-    D("restriccion_flap", "", 3, "inicio_aleron - fin_flap", lambda v: v("inicio_aleron") - v("fin_flap")),
 )
+ITERACIONES_MASA_MAXIMAS = 20
+TOLERANCIA_MASA = 1e-3
+MUESTRAS_POLAR = 30
 DERIVADOS_OPTIMIZACION = (*DERIVADOS, *DERIVADOS_AERODINAMICA, *DERIVADOS_ESTRUCTURA, *DERIVADOS_ESTABILIDAD, *DERIVADOS_PROBLEMA)
 SUSTITUIDOS = frozenset(d.ident for d in (*DERIVADOS_AERODINAMICA, *DERIVADOS_ESTRUCTURA, *DERIVADOS_ESTABILIDAD, *DERIVADOS_PROBLEMA))
 ESCALADOS_PENGUIN = ("longitud_gondola", "diametro_gondola", "diametro_rueda", "ancho_rueda", "longitud_pata", "cuerda_pata", "diametro_botalon_cola")
@@ -46,17 +50,44 @@ class Modelo:
         sistemas = {f"{s}_actual": derivado(f"{s}_actual", "kg", actual.numero(s), f"{s} del presupuesto actual") for s in SISTEMAS_ACTUALES}
         sin_calibrar = {k: derivado(k, "", 1, "sin calibrar") for k in FACTORES_CALIBRACION}
         self._entradas = {**base, **entradas_optimizacion, **sistemas, **sin_calibrar}
+        self._sustituidas = {k: v for k, v in entradas_actuales.items() if k in SUSTITUIDOS}
         self._actual = actual
         self._entradas.update(self._calibrar())
         print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.Modelo.__init__ entradas={len(self._entradas)} sustituidas={len(entradas_actuales) - len(base)}", file=sys.stderr)
 
     def diseno(self, cambios):
-        """Diseno resuelto por nombre con los numeros cambiados (variables u otras entradas)."""
+        """Diseno resuelto por nombre con los numeros cambiados; un cambio de algo que el modelo calcula lo fija (diseno actual)."""
         entradas = dict(self._entradas)
         for ident, numero in cambios.items():
-            previa = entradas[ident]
+            previa = entradas.get(ident) or self._sustituidas.get(ident) or derivado(ident, "", numero, "fijado por la evaluacion")
             entradas[ident] = Valor(ident, numero, previa.unidad, previa.etiqueta, previa.decimales, previa.explicacion, previa.respaldos)
         return Diseno(entradas, DERIVADOS_OPTIMIZACION)
+
+    def evaluar(self, valores):
+        """(calculo a MTOM, mision a la masa de vuelo): vacio + bateria justa + carga, por punto fijo (Raymer ec. 20.11)."""
+        calculo = self.diseno(valores)
+        vacio, carga, mtom = calculo.numero("masa_vacio_calculada"), self.numero("carga_util"), self.numero("masa_despegue")
+        fija = "fraccion_bateria" in valores
+
+        def residuo(bateria):
+            masa = vacio + bateria + carga
+            vuelo = self.diseno({**valores, "masa_despegue": masa, "carga_alar": valores["carga_alar"] * masa / mtom})
+            return (0.0 if fija else vuelo.numero("masa_bateria_necesaria") - bateria), vuelo
+
+        anterior = calculo.numero("masa_bateria")
+        r_anterior, vuelo = residuo(anterior)
+        bateria = anterior + r_anterior
+        for iteracion in range(ITERACIONES_MASA_MAXIMAS):
+            if abs(r_anterior) < TOLERANCIA_MASA:
+                bateria = anterior
+                break
+            r, vuelo = residuo(bateria)
+            if abs(r) < TOLERANCIA_MASA:
+                break
+            anterior, bateria, r_anterior = bateria, bateria - r * (bateria - anterior) / (r - r_anterior), r
+        print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.Modelo.evaluar iteraciones={iteracion + 1} fija={fija} bateria={bateria:.3f}", file=sys.stderr)
+        final = self.diseno({**valores, "fraccion_bateria": bateria / mtom, "energia_necesaria": vuelo.numero("energia_necesaria")})
+        return final, vuelo
 
     def numero(self, ident):
         return self._entradas[ident].numero
@@ -89,11 +120,12 @@ class Modelo:
 class ProblemaAeronave:
     """Variables normalizadas en [0, 1] entre sus cotas; objetivos y restricciones leidos por nombre del diseno candidato."""
 
-    def __init__(self, modelo, variables, objetivos, restricciones):
+    def __init__(self, modelo, variables, objetivos, restricciones, de_vuelo):
         self.modelo = modelo
         self.variables = tuple(variables)
         self.objetivos = tuple(objetivos)
         self.restricciones = tuple(restricciones)
+        self.de_vuelo = frozenset(de_vuelo)
         self.dimension = len(self.variables)
         self.cotas = {n: (modelo.numero(f"{n}_minimo"), modelo.numero(f"{n}_maximo")) for n in self.variables}
 
@@ -101,7 +133,7 @@ class ProblemaAeronave:
         return {n: self.cotas[n][0] + xi * (self.cotas[n][1] - self.cotas[n][0]) for n, xi in zip(self.variables, x)}
 
     def evaluar_valores(self, valores):
-        diseno = self.modelo.diseno(valores)
+        diseno, _ = self.modelo.evaluar(valores)
         objetivos = tuple(diseno.numero(o) for o in self.objetivos)
         restricciones = {r: diseno.numero(r) for r in self.restricciones}
         return objetivos, sum(max(0.0, -g) for g in restricciones.values()), {**valores, **restricciones}
@@ -110,6 +142,20 @@ class ProblemaAeronave:
         return self.evaluar_valores(self.valores(x))
 
     def informe(self, valores, magnitudes):
-        """Magnitudes de un diseno por nombre (para el elegido, el actual y la sensibilidad)."""
-        diseno = self.modelo.diseno(valores)
-        return {m: diseno.numero(m) for m in magnitudes}
+        """Magnitudes por nombre: las de la mision (de_vuelo) a la masa de vuelo y las demas del calculo a MTOM."""
+        calculo, vuelo = self.modelo.evaluar(valores)
+        return {m: (vuelo if m in self.de_vuelo else calculo).numero(m) for m in magnitudes}
+
+    def polar(self, valores):
+        """(V, CL, CD, L/D) a nivel del mar con la masa de vuelo, entre las cotas de la velocidad de medida."""
+        _, vuelo = self.modelo.evaluar(valores)
+        cd0, k, superficie = vuelo.numero("resistencia_parasita"), vuelo.numero("factor_inducido"), vuelo.numero("superficie_alar")
+        lo, hi = self.cotas["velocidad_crucero"]
+        filas = []
+        for i in range(MUESTRAS_POLAR):
+            velocidad = lo + (hi - lo) * i / (MUESTRAS_POLAR - 1)
+            cl = 2 * vuelo.numero("peso") / (vuelo.numero("densidad_nivel_mar") * velocidad ** 2 * superficie)
+            cd = cd0 + k * cl ** 2
+            filas.append({"velocidad": velocidad, "cl": cl, "cd": cd, "finura": cl / cd})
+        print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion.ProblemaAeronave.polar puntos={len(filas)} finura_max={max(f['finura'] for f in filas):.1f}", file=sys.stderr)
+        return filas

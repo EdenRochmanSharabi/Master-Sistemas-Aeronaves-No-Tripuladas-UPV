@@ -1,9 +1,10 @@
-"""Salidas LaTeX de la optimizacion leidas del CSV de resultado: macros, tablas y figuras del frente y de la convergencia."""
+"""Salidas LaTeX de la optimizacion leidas del CSV de resultado: macros, tablas y figuras."""
 import sys
 import time
 
 from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor
-from output.figuras import EscritorFigura, coordenadas
+from output.figuras import EscritorFigura
+from output.figuras_optimizacion import FigurasOptimizacion
 from output.latex import EscritorTabla, EscritorValores, LectorCeldas, claves_diseno
 
 CASOS = ("actual", "elegido")
@@ -53,7 +54,7 @@ class SalidasOptimizacion:
     def __init__(self, raiz, config, fuente, entradas, bloques, siglas):
         self._raiz, self._config, self._fuente, self._siglas = raiz, config, fuente, siglas
         self._opt = config["optimizacion"]
-        self._bloques = bloques
+        self._bloques, self._entradas = bloques, entradas
         valores = ValoresOptimizacion(bloques, self._opt)
         self._macros = {**valores.casos(), **valores.globales()}
         self._diseno = Diseno({**entradas, **self._macros, **valores.zdt()}, ())
@@ -86,31 +87,12 @@ class SalidasOptimizacion:
             escritos.append(self._escribir(f"{self._config['rutas']['tablas']}/{ident}.tex", texto))
         return escritos
 
-    def _pareto(self, cfg):
-        energia, rafaga = self._opt["objetivos"]
-        frente = sorted((p[energia], p[rafaga]) for p in self._bloques["frente"].values())
-        puntos = {caso: [(self._bloques[caso][caso][energia], self._bloques[caso][caso][rafaga])] for caso in CASOS}
-        series = [(cfg["series"]["frente"], frente), *((cfg["series"][caso], puntos[caso]) for caso in CASOS)]
-        return self._ejes(cfg, series)
-
-    def _convergencia(self, cfg):
-        generaciones = sorted(self._bloques["convergencia"].items(), key=lambda par: int(par[0]))
-        series = [(cfg["series"][m], [(int(g), fila[m]) for g, fila in generaciones]) for m in cfg["series"]]
-        return self._ejes(cfg, series)
-
-    @staticmethod
-    def _ejes(cfg, series):
-        lineas = [rf"\definecolor{{{cfg['color']['nombre']}}}{{HTML}}{{{cfg['color']['html']}}}", r"\begin{tikzpicture}", rf"\begin{{axis}}[{cfg['eje']}]"]
-        for serie, puntos in series:
-            lineas += [rf"\addplot[{serie['estilo']}] coordinates {{{coordenadas(puntos)}}};", rf"\addlegendentry{{{serie['leyenda']}}}"]
-        print(f"{time.strftime('%H:%M:%S')} [devlog] optimizacion_tex.SalidasOptimizacion._ejes series={len(series)} puntos={sum(len(p) for _, p in series)}", file=sys.stderr)
-        return lineas + [r"\end{axis}", r"\end{tikzpicture}"]
-
     def figuras(self):
         escritor = EscritorFigura(self._config["textos"], self._siglas)
+        figuras = FigurasOptimizacion(self._bloques, self._opt, self._entradas)
         escritos = []
         for ident, cfg in self._opt["figuras"].items():
-            cuerpo = getattr(self, f"_{cfg['tipo']}")(cfg)
+            cuerpo = getattr(figuras, cfg["tipo"])(cfg)
             texto = escritor.texto(ident, cfg, cuerpo, claves_diseno(self._fuente, self._diseno, cfg["citas"]))
             escritos.append(self._escribir(f"{self._config['rutas']['figuras']}/{ident}.tex", texto))
         return escritos

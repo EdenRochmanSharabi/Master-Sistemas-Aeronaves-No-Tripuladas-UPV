@@ -38,11 +38,26 @@ def _zdt(validacion):
     yield ("zdt", "criterio", "aceptada", int(validacion["aceptada"]))
 
 
+def _poblacion(problema, generacion, poblacion):
+    for i, (*objetivos, factible) in enumerate(poblacion):
+        yield from (("generaciones", f"{generacion}_{i}", m, n) for m, n in (*zip(problema.objetivos, objetivos), ("factible", int(factible)), ("generacion", generacion)))
+
+
+def _extras(problema, r):
+    for generacion in r["generaciones_guardadas"]:
+        yield from _poblacion(problema, generacion, r["poblaciones"][generacion - 1])
+    for i, (f1, f2) in enumerate(r["frente_zdt"]):
+        yield from (("zdt_frente", i, "f1", f1), ("zdt_frente", i, "f2", f2))
+    for caso, filas in r["polares"].items():
+        for i, fila in enumerate(filas):
+            yield from (("polar", f"{caso}_{i}", m, n) for m, n in {**fila, "caso": caso}.items())
+
+
 def filas_resultado(problema, resultados):
     """Todas las filas del CSV a partir de los resultados del estudio (diccionario por nombre)."""
     r = resultados
     filas = [*_frente(problema, r["frente"], r["elegido"]), *_convergencia(r["curvas"], r["convergencia"]), *_zdt(r["zdt"]),
-             *_sensibilidad(problema, r["sensibilidad"], r["informes"]["elegido"])]
+             *_sensibilidad(problema, r["sensibilidad"], r["informes"]["elegido"]), *_extras(problema, r)]
     for caso, informe in r["informes"].items():
         filas += [(caso, caso, m, n) for m, n in informe.items()]
     filas += [("estudio", "estudio", m, n) for m, n in r["estudio"].items()]
@@ -56,6 +71,16 @@ def escribir_resultado(ruta, filas):
         escritor.writerow(COLUMNAS)
         escritor.writerows(filas)
     print(f"{time.strftime('%H:%M:%S')} [devlog] resultado.escribir_resultado ruta={ruta.name} filas={len(filas)}", file=sys.stderr)
+
+
+def escribir_animacion(ruta, objetivos, poblaciones):
+    """Poblacion de cada generacion de la semilla de registro: generacion, individuo, objetivos y factibilidad."""
+    filas = [(g, i, *obj, int(factible)) for g, pob in enumerate(poblaciones, start=1) for i, (*obj, factible) in enumerate(pob)]
+    with ruta.open("w", encoding="utf-8", newline="") as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(("generacion", "individuo", *objetivos, "factible"))
+        escritor.writerows(filas)
+    print(f"{time.strftime('%H:%M:%S')} [devlog] resultado.escribir_animacion ruta={ruta.name} filas={len(filas)}", file=sys.stderr)
 
 
 def _numero(texto):

@@ -13,7 +13,7 @@ from core.optimizacion import Modelo, ProblemaAeronave, entradas_de
 from core.parametros import Diseno, leer_filas
 from output.latex import leer_spec
 from output.optimizacion_tex import SalidasOptimizacion
-from output.resultado import escribir_resultado, filas_resultado, leer_resultado
+from output.resultado import escribir_animacion, escribir_resultado, filas_resultado, leer_resultado
 from output.salidas import Generador
 from output.siglas import Siglas
 
@@ -45,7 +45,7 @@ def cargar_optimizacion(config, raiz, diseno):
     fuente = FuentePrincipal(filas, config["fuentes_retiradas"])
     actuales = entradas_de(raiz / config["rutas"]["parametros"], fuente)
     propias = entradas_de(raiz / config["rutas"]["parametros_optimizacion"], fuente)
-    problema = ProblemaAeronave(Modelo(diseno, actuales, propias), opt["variables"], opt["objetivos"], opt["restricciones"])
+    problema = ProblemaAeronave(Modelo(diseno, actuales, propias), opt["variables"], opt["objetivos"], opt["restricciones"], opt["magnitudes_vuelo"])
     return fuente, {**actuales, **propias}, problema
 
 
@@ -60,9 +60,9 @@ def optimizar(ruta_config):
     opt = config["optimizacion"]
     _, entradas, problema = cargar_optimizacion(config, raiz, diseno)
     n = lambda ident: entradas[ident].numero
-    estudio = Estudio(n, problema, _ajustes(n, "nsga_generaciones"), _ajustes(n, "zdt_generaciones"))
+    estudio = Estudio(n, problema, _ajustes(n, "nsga_generaciones"), _ajustes(n, "zdt_generaciones"), opt["semilla_registro"])
     zdt = estudio.validacion_zdt()
-    actual = {v: diseno.numero(v) for v in problema.variables}
+    actual = {v: diseno.numero(v) for v in [*problema.variables, *opt["fijos_actual"]]}
     escala, _, _ = problema.evaluar_valores(actual)
     finales, curvas = estudio.optimizacion(escala)
     frente = Estudio.frente_conjunto(finales)
@@ -74,8 +74,11 @@ def optimizar(ruta_config):
                "hipervolumen_final_mediana": convergencia[-1]["mediana"], "criterio_eleccion": opt["criterio_eleccion"],
                "segundos": time.perf_counter() - inicio}
     resultados = {"frente": frente, "elegido": elegido, "curvas": curvas, "convergencia": convergencia, "zdt": zdt,
-                  "sensibilidad": estudio.sensibilidad(valores), "informes": informes, "estudio": resumen}
+                  "sensibilidad": estudio.sensibilidad(valores), "informes": informes, "estudio": resumen, "poblaciones": estudio.poblaciones,
+                  "generaciones_guardadas": opt["generaciones_guardadas"], "frente_zdt": estudio.frente_zdt,
+                  "polares": {"actual": problema.polar(actual), "elegido": problema.polar(valores)}}
     escribir_resultado(raiz / config["rutas"]["resultado_optimizacion"], filas_resultado(problema, resultados))
+    escribir_animacion(raiz / config["rutas"]["animacion_optimizacion"], problema.objetivos, estudio.poblaciones)
     activas = [r for r in problema.restricciones if elegido.datos[r] < opt["umbral_activa"]]
     print(f"{time.strftime('%H:%M:%S')} [devlog] cli.optimizar frente={len(frente)} activas={len(activas)} segundos={resumen['segundos']:.0f}", file=sys.stderr)
     return {"zdt": {"semillas": zdt["semillas"], "mediana": zdt["mediana"], "exacto": zdt["exacto"], "aceptada": zdt["aceptada"]},

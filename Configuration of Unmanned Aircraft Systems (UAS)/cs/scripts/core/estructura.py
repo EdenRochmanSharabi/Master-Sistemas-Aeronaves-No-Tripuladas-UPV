@@ -2,9 +2,11 @@
 import math
 
 from core.cargas import KG_POR_LIBRA, METROS_POR_PIE
+from core.detalles import METROS_POR_PULGADA
 from core.dimensionado import PORCENTAJE
 from core.parametros import Derivado as D
 
+PSI_POR_KSI = 1000
 GRUPOS_ESTRUCTURA = ("ala", "colas", "gondola", "botalones", "tren")
 
 
@@ -75,12 +77,22 @@ DERIVADOS_ESTRUCTURA = (
     *(D(f"masa_{g}_raymer", "kg", 2, f"factor_masa * masa_{g}_bruta", lambda v, g=g: v("factor_masa") * v(f"masa_{g}_bruta")) for g in GRUPOS_ESTRUCTURA),
     D("masa_estructura_bruta", "kg", 2, "suma de los grupos sin calibrar", lambda v: sum(v(f"masa_{g}_bruta") for g in GRUPOS_ESTRUCTURA)),
     D("masa_estructura", "kg", 2, "factor_masa * masa_estructura_bruta", lambda v: v("factor_masa") * v("masa_estructura_bruta")),
-    D("masa_sistemas", "kg", 2, "motor + controlador + helice + avionica + paracaidas", lambda v: v("masa_motor") + v("masa_controlador_actual")
-      + v("masa_helice_actual") + v("masa_avionica_actual") + v("masa_paracaidas")),
+    D("masa_equipos", "kg", 2, "controlador + helice + avionica del presupuesto actual",
+      lambda v: v("masa_controlador_actual") + v("masa_helice_actual") + v("masa_avionica_actual")),
+    D("masa_sistemas", "kg", 2, "motor + equipos + paracaidas", lambda v: v("masa_motor") + v("masa_equipos") + v("masa_paracaidas")),
     D("masa_vacio_calculada", "kg", 2, "masa_estructura + masa_sistemas", lambda v: v("masa_estructura") + v("masa_sistemas")),
     D("holgura_masa", "kg", 2, "MTOM - vacio - bateria - carga util", lambda v: v("masa_despegue") - v("masa_vacio_calculada") - v("masa_bateria") - v("carga_util")),
     D("holgura_masa_relativa", "%", 1, "100 holgura_masa / masa_vacio_calculada", lambda v: PORCENTAJE * v("holgura_masa") / v("masa_vacio_calculada")),
     D("restriccion_masa", "", 3, "(holgura relativa - crecimiento) / 100 * vacio / MTOM", lambda v: (v("holgura_masa_relativa") - v("fraccion_crecimiento_masa"))
       / PORCENTAJE * v("masa_vacio_calculada") / v("masa_despegue")),
+    D("masa_vuelo", "kg", 2, "vacio + bateria + carga util (no mayor que la MTOM)", lambda v: v("masa_vacio_calculada") + v("masa_bateria") + v("carga_util")),
     D("momento_raiz", "N m", 0, "Nz W b / (3 pi): semiala eliptica", lambda v: v("factor_ultimo_operativa") * v("peso") * v("envergadura") / (3 * math.pi)),
+    D("momento_admisible", "N m", 0, "Fcu e (ancho_cajon c_raiz) (t/c c_raiz): cordones del cajon", lambda v: _ksi(v, v("resistencia_compresion_carbono"))
+      * v("espesor_cordon_larguero") * v("fraccion_ancho_cajon") * v("cuerda_raiz") * v("espesor_perfil") * v("cuerda_raiz")),
+    D("restriccion_flector", "", 3, "1 - momento_raiz / momento_admisible (g6)", lambda v: 1 - v("momento_raiz") / v("momento_admisible")),
 )
+
+
+def _ksi(v, valor):
+    """ksi a Pa: libra fuerza por pulgada cuadrada."""
+    return valor * PSI_POR_KSI * KG_POR_LIBRA * v("gravedad") / METROS_POR_PULGADA ** 2
