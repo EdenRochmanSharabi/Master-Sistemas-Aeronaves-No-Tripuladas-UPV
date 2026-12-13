@@ -1,0 +1,39 @@
+{
+ "rutas": {
+  "raiz": "../..",
+  "csv_principal": "sistemas_similares.csv"
+ },
+ "sistema_diseno": "BRISA",
+ "fuentes_retiradas": ["essd-2022-93"],
+ "textos": {
+  "fuente": "Fuente: elaboración propia a partir de",
+  "siglas": "Siglas:"
+ },
+ "tablas": {
+  "ficha": {
+   "formato": "ficha",
+   "titulo": "Bases automáticas",
+   "tamano": "\\small",
+   "columnas_tex": "@{}lX@{}",
+   "cabecera_filas": "Base",
+   "columnas": [{"id": "datos", "titulo": "Datos publicados"}],
+   "elementos": [
+    {"id": "carga", "etiqueta": "carga", "unidad": "min"},
+    {"id": "masa", "etiqueta": "masa", "unidad": "kg"}
+   ],
+   "filas": [{"id": "meteobase", "titulo": "Meteobase"}],
+   "marcar_etiquetas": true,
+   "nota": ""
+  },
+  "matriz": {
+   "titulo": "Bases automáticas",
+   "tamano": "\\small",
+   "columnas_tex": "@{}lcc@{}",
+   "cabecera_filas": "Base",
+   "columnas": [{"id": "carga", "titulo": "Carga (min)"}, {"id": "masa", "titulo": "Masa (kg)"}],
+   "filas": [{"id": "meteobase", "titulo": "Meteobase"}],
+   "marcar_etiquetas": false,
+   "nota": ""
+  }
+ }
+}
