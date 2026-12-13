@@ -74,3 +74,7 @@ JARUS,Joint Authorities for Rulemaking of Unmanned Systems,http://jarus-rpas.org
 RLP,Required C2 Performance,http://jarus-rpas.org/wp-content/uploads/2023/06/jar_05_doc_rlp_concept_upgraded.pdf
 ALADINA,Application of Light-weight Aircraft for Detecting IN situ Aerosol,https://amt.copernicus.org/articles/8/1627/2015/amt-8-1627-2015.pdf
 UE,Unión Europea,https://www.easa.europa.eu/sites/default/files/dfu/final_moc_light-uas_2510-01_sail_v_and_vi.pdf
+NSGA-II,Non-dominated Sorting Genetic Algorithm II,https://doi.org/10.1109/4235.996017
+SBX,Simulated Binary Crossover,https://www.complex-systems.com/abstracts/v09_i02_a02/
+ZDT,Zitzler-Deb-Thiele (familia de problemas de prueba multiobjetivo),https://doi.org/10.1162/106365600568202
+GNSS,Global Navigation Satellite System,https://www.navtechgps.com/wp-content/uploads/HC871E_DS.pdf
