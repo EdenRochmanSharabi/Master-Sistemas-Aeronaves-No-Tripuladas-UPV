@@ -1,0 +1,376 @@
+sistema,tipo,parametro,valor,unidad,fuente
+CopterSonde 2,multirotor (cuadricoptero X),tamano_bastidor,500,mm,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),masa_total_min,2.25,kg,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),masa_total_max,2.36,kg,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_maxima,26.4,m/s,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_ascenso_maxima,12.2,m/s,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_descenso_maxima,6.5,m/s,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),altitud_maxima_agl,1800,m,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),altitud_alcanzada_LAPSE-RATE_agl,914,m,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),magnitudes_medidas,presion; temperatura; humedad; velocidad y direccion del viento,,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),autonomia,18.5,min,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),carga_util,0.205,kg,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde-SWX,multirotor,sensores_temperatura,3x iMet-XF,,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,sensores_humedad,3x HYT-271,,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,tolerancia_viento_medio,25,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,tolerancia_rafagas,28,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+Meteodrone MM-670,multirotor (hexacoptero),diametro,70,cm,https://ust-media.com/ust-magazine/UST058/62
+Meteodrone MM-670,multirotor (hexacoptero),masa,5,kg,https://ust-media.com/ust-magazine/UST058/62
+Meteodrone MM-670,multirotor (hexacoptero),categoria_operacion,Especifica (EASA PR-176),,https://web.archive.org/web/20250806033950/https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-evtol-designs/approved-drones-eu-operations/pr-176-mm-670
+Meteodrone MM-670,multirotor (hexacoptero),autonomia,20,min,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),techo,6000,m,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+DataHawk2,ala fija,masa,1.7,kg,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+DataHawk2,ala fija,envergadura,1.3,m,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+DataHawk2,ala fija,autonomia,60,min,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+DataHawk2,ala fija,sensor_PTH,Vaisala RSS-421,,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+DataHawk2,ala fija,sensores_adicionales,2 sensores infrarrojos de temperatura CU; array de hilo fino CU,,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+DataHawk2,ala fija,viento,estimado con tubo pitot + GPS + IMU,,https://scholar.colorado.edu/concern/articles/r494vm67x?locale=fr
+Halo StreamLine XR,lidar Doppler (tierra),longitud_onda,1.5,um,https://csl.noaa.gov/groups/csl3/instruments/halo/
+Halo StreamLine XR,lidar Doppler (tierra),precision_velocidad,5,cm/s,https://csl.noaa.gov/groups/csl3/instruments/halo/
+Halo StreamLine XR,lidar Doppler (tierra),resolucion_rango,48,m,https://csl.noaa.gov/groups/csl3/instruments/halo/
+Halo StreamLine XR,lidar Doppler (tierra),rango_minimo,96,m,https://csl.noaa.gov/groups/csl3/instruments/halo/
+Halo StreamLine XR,lidar Doppler (tierra),rango_maximo,10000,m,https://csl.noaa.gov/groups/csl3/instruments/halo/
+Halo StreamLine (UAH),lidar Doppler (tierra),resolucion_vertical,18-60,m,https://www.nsstc.uah.edu/mapnet/facilities/instruments/lidar.php
+Halo StreamLine (AMOF),lidar Doppler (tierra),altura_minima_medida,18,m,https://amof.ac.uk/?p=318
+Halo StreamLine (AMOF),lidar Doppler (tierra),periodo_perfil_viento,2,min,https://amof.ac.uk/?p=318
+Halo StreamLine,lidar Doppler (tierra),magnitudes_medidas,viento (velocidad y direccion); no mide T ni HR,,https://www.nsstc.uah.edu/mapnet/facilities/instruments/lidar.php
+RPG-HATPRO G5,radiometro microondas (tierra),resolucion_vertical_nominal_fabricante,<100,m,https://www.ku.ac.ae/?p=107262
+RPG-HATPRO,radiometro microondas (tierra),resolucion_vertical_capa_limite,100-1000,m,https://amt.copernicus.org/articles/5/1121/2012/amt-5-1121-2012.pdf
+RPG-HATPRO,radiometro microondas (tierra),desviacion_temperatura_bajo_500m,0.5,K,https://amt.copernicus.org/articles/5/1121/2012/amt-5-1121-2012.pdf
+RPG-HATPRO,radiometro microondas (tierra),precision_humedad_capa_limite,0.25-0.5,g/m3,https://radiometrics.com/wp-content/uploads/2021/10/loehnert_jamc09.pdf
+RPG-HATPRO,radiometro microondas (tierra),limitacion,humedad con baja resolucion vertical (<2 piezas independientes de informacion),,https://amt.copernicus.org/articles/5/1121/2012/amt-5-1121-2012.pdf
+Scintec SFAS,sodar (tierra),altura_maxima,500,m,https://phanossci.com/p/sfas-flat-array-sodar/
+Scintec SFAS,sodar (tierra),altura_minima,10,m,https://phanossci.com/p/sfas-flat-array-sodar/
+Scintec SFAS,sodar (tierra),resolucion_vertical,5,m,https://phanossci.com/p/sfas-flat-array-sodar/
+Scintec SFAS,sodar (tierra),magnitudes_medidas,viento (velocidad y direccion); turbulencia,,https://phanossci.com/p/sfas-flat-array-sodar/
+Radian 600PA,sodar (tierra),rango_altura,50-800,m,https://www.noaa.inl.gov/capabilities/radar/radar.htm
+Fulcrum3D sodar,sodar (tierra),rango_altura,40-200,m,https://www.fulcrum3d.com/wp-content/uploads/2020/03/Fulcrum3D-Sodar-Specification.pdf
+ARM tethered balloon (aerostato 110 m3 / helikite 35 m3),globo cautivo,carga_util_maxima,36,kg,https://armgov.svcs.arm.gov/publications/fact-sheets/docs/doe-sc-arm-20-015.pdf
+ARM tethered balloon,globo cautivo,altura_maxima_SGP,1500,m AGL,https://armgov.svcs.arm.gov/publications/fact-sheets/docs/doe-sc-arm-20-015.pdf
+ARM tethered balloon,globo cautivo,altura_maxima_Oliktok,2100,m AGL,https://armgov.svcs.arm.gov/publications/fact-sheets/docs/doe-sc-arm-20-015.pdf
+Vaisala DigiCORA TT12 tethersonde,globo cautivo,altura_maxima,3000,m,https://efmlab.nd.edu/research-infrastructure/vaisala-digicora-tethersonde-system-tt12
+Vaisala DigiCORA TT12 tethersonde,globo cautivo,sondas_por_cable_max,6,unidades,https://efmlab.nd.edu/research-infrastructure/vaisala-digicora-tethersonde-system-tt12
+Vaisala DigiCORA TT12 tethersonde,globo cautivo,magnitudes_medidas,presion; temperatura; humedad; viento,,https://efmlab.nd.edu/research-infrastructure/vaisala-digicora-tethersonde-system-tt12
+Anasphere SmartTether,globo cautivo,autonomia_modulo,12,h,https://figtree.us.com/?p=15
+Anasphere SmartTether,globo cautivo,frecuencia_muestreo,1,Hz,https://figtree.us.com/?p=15
+Vaisala RS41,radiosonda (desechable),masa,80-84,g,https://spaces.awi.de/download/attachments/183009332/RS41SGP_Datasheet.pdf?api=v2
+Vaisala RS41,radiosonda (desechable),incertidumbre_temperatura_k2,0.3,C,https://spaces.awi.de/download/attachments/183009332/RS41SGP_Datasheet.pdf?api=v2
+Vaisala RS41,radiosonda (desechable),incertidumbre_humedad,<4 (k=2; T > -60 C),%HR,https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/IOM-116_TECO-2014/Session%201/O1_4_Survo_VaisalaRS41.pdf
+Radiosonda convencional (NWS),radiosonda (desechable),coste_por_lanzamiento,325,USD,https://amt.copernicus.org/articles/12/1311/2019/amt-12-1311-2019.xml
+Windsond S2,globo cautivo/deriva (sonda reutilizable),masa,9,g,https://sparv.vertel.se/blog/blog-1/windsonds2-25
+Windsond S2,globo cautivo/deriva (sonda reutilizable),altura_maxima_MSL,10000,m,https://sparv.vertel.se/blog/blog-1/windsonds2-25
+Windsond S2,globo cautivo/deriva (sonda reutilizable),sondas_por_receptor_max,8,unidades,https://sparv.vertel.se/blog/blog-1/windsonds2-25
+Estudio CopterSonde + lidar + MWR + AERI (Bell),fusion,hallazgo,el UAS subestima el viento frente al lidar; hay sinergia entre UAS y sensores remotos; se uso TROPoe para fusionar,,https://shareok.org/items/e97a911a-b3ce-42ee-a43a-60f6e9eb7bfd
+VITAL I,fusion,descripcion,perfiles T HR y viento con multicopteros + lidar Doppler + lidar vapor de agua + radiometros; evaluados contra radiosondas y torre de 120 m,,https://essd.copernicus.org/preprints/essd-2026-784/essd-2026-784.pdf
+Estudio Bell et al. AMT 2020,fusion,descripcion,comparacion estadistica de UAS meteorologicos con teledeteccion y radiosondas en dos campanas,,https://amt.copernicus.org/preprints/amt-2019-453/amt-2019-453.pdf
+ArcticShark,ala fija (media),hallazgo,perfiles UAS consistentes y complementarios con teledeteccion y radiosondas,,https://acp.copernicus.org/articles/25/3425/2025/acp-25-3425-2025.html
+UAV ala fija vs radiosonda,ala fija,hallazgo,los perfiles UAV resuelven gradientes de chorro de bajo nivel que los productos de radiosonda suavizan,,https://www.mdpi.com/2504-446X/10/2/118
+Tesis UTK,ala fija y rotor,hallazgo,velocidades constantes de ascenso/descenso pueden submuestrear o sobremuestrear capas,,https://voljournals.utk.edu/utk_gradthes/5612
+CopterSonde CS3,multirotor (cuadricoptero X),autonomia,30,min,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),tolerancia_viento_medio,19,m/s,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),tolerancia_rafagas,22,m/s,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),techo_msl,3000,m,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),altitud_maxima_agl,1500,m,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),altitud_maxima_agl_campana,900,m,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),duracion_vuelo_mediana_223_vuelos,10.1,min,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),duracion_vuelo_p10_p90_223_vuelos,8.2-12.2,min,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),duracion_vuelo_maxima,18.8,min,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),viento_infravalorado_desde,15,m/s,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),viento_alta_incertidumbre_por_debajo,3,m/s,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+Meteodrone MM-670,multirotor (hexacoptero),masa_despegue_whitepaper,4.9,kg,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),carga_util_maxima,1,kg,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),viento_maximo,90,km/h,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),velocidad_ascenso_maxima,10,m/s,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),techo_presion,500,hPa,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),nombre_actual,Meteodrone Tropo (antes MM-670),,https://www.meteomatics.com/en/meteodrones-technology/
+Meteobase (Meteomatics),base automatica (lanzamiento/aterrizaje/recarga),recarga_automatica,si: unidad de recarga integrada; inicia la recarga del UAV tras la mision,,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteobase (Meteomatics),base automatica (lanzamiento/aterrizaje/recarga),masa,450,kg,https://www.meteomatics.com/en/meteodrones-technology/
+Meteobase (Meteomatics),base automatica (lanzamiento/aterrizaje/recarga),vuelos_por_dia_MAGDA,hasta 4,vuelos/dia,https://meteomatics.com/en/meteobase
+Normativa UE/AESA,regulacion,altura_maxima_categoria_abierta,120,m sobre la superficie,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_altura_maxima,120,m sobre la superficie,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_margen_volumen_operacional,30,m sobre la altura maxima,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_clase_UA,C6,,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_tipo_operacion,BVLOS con observadores del espacio aereo sobre zona terrestre controlada en entorno poco poblado,,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_distancia_max_sin_observadores,1,km,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_distancia_max_con_observadores,2,km,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,STS-02_visibilidad_minima,5,km,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R0947-20220404
+Normativa UE/AESA,regulacion,metodologia_autorizacion_especifica,SORA 2.5 (AMC/GM al Reglamento 2019/947; Issue 1 Amendment 4; ED Decision 2025/018/R),,https://www.easa.europa.eu/en/document-library/agency-decisions/ed-decision-2025018r
+iMet-XF,sensor de temperatura,t63,<=2 (tiempo de respuesta del fabricante a 5 m/s de flujo; no dice si es t63),s,https://amt.copernicus.org/articles/13/2833/2020/
+HYT-271,sensor de humedad y temperatura,t63_humedad,<4,s,https://www.epsglobal.com/Media-Library/EPSGlobal/Products/files/ist/HYT271.pdf
+HYT-271,sensor de humedad y temperatura,t63_temperatura,<5,s,https://www.epsglobal.com/Media-Library/EPSGlobal/Products/files/ist/HYT271.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),precision_temperatura,0.3,K,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),precision_humedad_relativa,3,%HR,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),precision_presion,0.2,mbar,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),precision_velocidad_viento_horizontal,0.6,m/s,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),precision_direccion_viento,4,grados,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde CS3,multirotor (cuadricoptero X),frecuencia_datos_brutos,4,Hz,https://www.colorado.edu/research/musas-cif/coptersonde-cs3
+CopterSonde 2,multirotor (cuadricoptero X),carga_util_minima,0.090,kg,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),bateria,LiPo 4S 6750 mAh (una bateria),,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),energia_bateria_derivada,99.9 (derivado: 4 celdas x 3.7 V nominal x 6.75 Ah),Wh,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),potencia_media_derivada,324 (derivado: 99.9 Wh / (18.5 min / 60); vuelo con poco viento),W,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_ascenso_perfil_LAPSE-RATE,3.5,m/s,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_descenso_perfil_LAPSE-RATE,6,m/s,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),duracion_perfil_914m,8,min,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),cadencia_minima_LAPSE-RATE,15,min,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde 2,multirotor (cuadricoptero X),resolucion_vertical_procesada,3,m,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),constante_tiempo_sensores_empirica,2 (aprox.; ensayos sauna ISOBAR18),s,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.html
+CopterSonde 2,multirotor (cuadricoptero X),velocidad_aspiracion_ventilador,12,m/s,https://amt.copernicus.org/articles/13/2833/2020/
+CopterSonde CS3,multirotor (cuadricoptero X),masa_sin_bateria,1.5,kg,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),masa_total_media,2,kg,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),masa_bateria_derivada,0.5 (derivado: 2 kg masa media - 1.5 kg sin bateria),kg,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),bateria,Li-ion 4S 8000 mAh,,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),autonomia_tipica_ficha_InterMet,15,min,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),velocidad_ascenso_tipica,1-5,m/s,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),velocidad_descenso_tipica,1-6,m/s,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),velocidad_aspiracion_ventilador,10,m/s,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),resolucion_mensaje_altura,5,m,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde CS3,multirotor (cuadricoptero X),carga_util,no publicada en ficha InterMet ni en pagina CU,,https://www.intermetsystems.com/wp-content/uploads/2024/06/244001-12-CopterSonde-3-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),masa_despegue,2.25,kg,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),autonomia_maxima,20,min,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),velocidad_ascenso_media,3.5,m/s,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),velocidad_descenso_media,5,m/s,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),altitud_maxima_agl,1500,m,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde-SWX,multirotor,masa_total,2.85,kg,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,carga_util,0.300-0.450,kg,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,techo_agl_ensayado,1500,m,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,techo_agl_teorico,3000,m,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,autonomia_hover_hasta_10pct_bateria,15.6,min,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,bateria_alto_rendimiento,LiPo 6S 6000 mAh (130 Wh),,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,bateria_alta_autonomia,Li-ion 6S 9000 mAh (194 Wh; ~30 % mas autonomia),,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,velocidad_ascenso_perfil,3.5,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,velocidad_descenso_perfil,5,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,velocidad_ascenso_maxima_ensayada,5,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,velocidad_descenso_maxima_ensayada,7,m/s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,potencia_ascenso_sin_viento,419 (Pa(U)=0.0753U^3-1.344U^2+15.32U+419; U=0),W,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,potencia_descenso_sin_viento,352 (Pd(U)=0.0963U^3-2.63U^2+12.14U+352; U=0),W,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,periodo_muestreo,0.1,s,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde-SWX,multirotor,resolucion_vertical_derivada,0.35 (derivado: 3.5 m/s x 0.1 s),m,https://amt.copernicus.org/articles/19/3667/2026/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),techo_COA,609,m AGL,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),fraccion_vuelos_que_alcanzan_609m,75,%,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),duracion_vuelo_hasta_609m,6 (aprox.),min,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),velocidad_ascenso_nominal,3.5,m/s,https://repository.library.noaa.gov/view/noaa/76104/noaa_76104_DS1.pdf
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),vuelos_totales,549,vuelos,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),perfiles_totales,547,perfiles,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),dias_de_vuelo,33 (19 UHCC + 14 BRZ),dias,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),vuelos_por_dia_rango,10-22,vuelos/dia,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),vuelos_por_dia_media_derivada,16.6 (derivado: 549 vuelos / 33 dias),vuelos/dia,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),horas_de_vuelo,56,h,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),cadencia_estandar,30,min,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),cadencia_intensiva,15,min,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),cadencia_minima_brisa_tardia,7,min,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),resolucion_vertical,5,m,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),frecuencia_muestreo_T_HR,10,Hz,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),dias_con_brisa_marina,17 de 33,dias,https://www.osti.gov/servlets/purl/2572372
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),dias_con_brisa_de_bahia,4,dias,https://www.osti.gov/servlets/purl/2572372
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),distancia_a_la_costa,20 (aprox.),km,https://essd.copernicus.org/articles/16/2525/2024/
+CopterSonde (campana TRACER-UAS 2022),multirotor (cuadricoptero X),limite_horas_vuelo_por_piloto,8,h/dia,https://essd.copernicus.org/articles/16/2525/2024/
+Meteodrone MM-670,multirotor (hexacoptero),sensores,1 sensor de T + 2 sensores de HR y T + 1 de presion; modelos confidenciales,,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),viento,derivado de la potencia de los 6 motores para mantener posicion,,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),velocidad_vertical_programable,3-10,m/s,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),frecuencia_muestreo,10,Hz,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670,multirotor (hexacoptero),rms_temperatura_vs_radiosonda_Payerne,0.68,K,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),sesgo_temperatura_vs_radiosonda_Payerne,-0.01 +- 0.66,C,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),incertidumbre_HR_vs_radiosonda_Payerne,5.81,%HR,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),rmsvd_viento_vs_radiosonda_Payerne,3.1,m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670,multirotor (hexacoptero),vuelos_campana_Payerne,864 (8 por noche; 75.7 % disponibilidad),vuelos,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),masa,0.7,kg,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),precision_temperatura_fabricante,+-0.1,C,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),tiempo_respuesta_temperatura_fabricante,<1,s,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),precision_humedad_fabricante,<2,%HR,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),tiempo_respuesta_humedad_fabricante,<4,s,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),precision_presion_fabricante,+-0.1,hPa,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),precision_viento_fabricante,<1,m/s,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),precision_direccion_viento_fabricante,<10,grados,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),velocidad_ascenso_descenso_usada,3,m/s,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),duracion_vuelo_media_1000m,10 (aprox.),min,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),frecuencia_muestreo,10,Hz,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+DataHawk2,ala fija,velocidad_aire,10-20,m/s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,velocidad_crucero_nominal,15,m/s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,altitud_maxima_alcanzada_ShUREX,5000,m MSL,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,viento_maximo_operado_MOSAiC,12,m/s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,velocidad_ascenso_perfil_helice_IDEAL,2,m/s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,constante_tiempo_T_RSS421,0.5,s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,constante_tiempo_HR_RSS421,0.3 (20 C) a 10 (-40 C),s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,constante_tiempo_hilo_frio_y_caliente,0.0005,s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,constante_tiempo_IR,0.015,s,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,frecuencia_RSS421,5,Hz,https://amt.copernicus.org/articles/15/6789/2022/
+DataHawk2,ala fija,frecuencia_hilo_fino,800,Hz,https://amt.copernicus.org/articles/15/6789/2022/
+iMet-XQ2,sensor de T/HR/P para UAS (InterMet),tiempo_respuesta_temperatura,1 (a 5 m/s de flujo; termistor de vidrio Shibaura),s,https://www.intermetsystems.com/wp-content/uploads/2025/07/202021-10-iMet-XQ2-Data-Sheet.pdf
+iMet-XQ2,sensor de T/HR/P para UAS (InterMet),tiempo_respuesta_humedad,0.6 (25 C); 5.2 (5 C); 10.9 (-10 C),s,https://www.intermetsystems.com/wp-content/uploads/2025/07/202021-10-iMet-XQ2-Data-Sheet.pdf
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,masa_total_objetivo,<5,kg,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,bateria,444,Wh,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,autonomia_practica,46 (85 % de la energia),min,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,autonomia_teorica,54,min,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,montaje,mastil de 1 m; sonico a 1.15 m de los discos de helice (2.5 diametros de rotor),,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,frecuencia_registro,16,Hz,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,sesgo_velocidad_viento_vs_lidar,-2.0 a 4.2,%,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+OPTOkopter + Gill WindMaster (Thielicke et al. 2021),multirotor (cuadricoptero) con sonico en mastil,rmse_velocidad_viento_vs_lidar,4.3 a 15.5,%,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.html
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,masa_despegue_sin_carga,15 (aprox.),kg,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,masa_carga_colgada,4 (aprox.),kg,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,longitud_cuerda,18,m,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,masa_sonico_RM_Young_81000,1.7,kg,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,frecuencia_sonico,32,Hz,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,duracion_vuelos_validacion,10-28,min,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,autonomia_dron_sin_carga,40-45,min,https://amt.copernicus.org/articles/18/2103/2025/
+SAMURAI-S (Foxtech D130 + RM Young 81000),multirotor (octocoptero coaxial) con sonico colgado,bateria,2 x LiPo 6S 22 Ah (2 x 2.4 kg),,https://amt.copernicus.org/articles/18/2103/2025/
+KWT-X6L-15 + TriSonica Mini (Yang et al. 2025),multirotor (hexacoptero) con sonico en mastil,masa_despegue_sin_carga,22.5,kg,https://amt.copernicus.org/articles/18/3035/2025/
+KWT-X6L-15 + TriSonica Mini (Yang et al. 2025),multirotor (hexacoptero) con sonico en mastil,autonomia_con_carga_maxima_15kg,>30,min,https://amt.copernicus.org/articles/18/3035/2025/
+KWT-X6L-15 + TriSonica Mini (Yang et al. 2025),multirotor (hexacoptero) con sonico en mastil,montaje,TriSonica Mini a 70 cm sobre el plano de helices en tubo de carbono,,https://amt.copernicus.org/articles/18/3035/2025/
+TriSonica Mini (LI-550),anemometro sonico 3D miniatura,masa,50,g,https://www.licor.com/support/LI-550/topics/specifications.html
+TriSonica Mini (LI-550),anemometro sonico 3D miniatura,frecuencia_muestreo_maxima,40,Hz,https://www.licor.com/support/LI-550/topics/specifications.html
+TriSonica Mini (LI-550),anemometro sonico 3D miniatura,rango_velocidad,0-30,m/s,https://www.unmannedsystemstechnology.com/wp-content/uploads/2018/08/TriSonica-Mini-Anemometer-Datasheet.pdf
+Gill WindMaster 3D,anemometro sonico 3D,masa,1.0,kg,https://www.uniquegroup.com/wp-content/uploads/2022/10/WindMaster-iss7-Datasheet.pdf
+Gill WindMaster 3D,anemometro sonico 3D,frecuencia_salida,20 (32 opcional),Hz,https://www.uniquegroup.com/wp-content/uploads/2022/10/WindMaster-iss7-Datasheet.pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),velocidad_ascenso,0.5 (<10 m) y 1 (>10 m),m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),altura_perfil,200 (hasta 400),m AGL,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),duracion_vuelo,15-20,min,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),tiempo_en_tierra_entre_vuelos,5 (aprox.),min,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),viento_maximo,<10,m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,masa_vacio,1.5,kg,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,masa_maxima_despegue,4.9,kg,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,autonomia_maxima,60 (aprox.),min,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,viento_maximo,15,m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,velocidad_ascenso,1,m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,altura_perfil,200,m AGL,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Multicoptero OWL (MSB13, Mallorca)",multirotor,frecuencia_muestreo_T,1,Hz,https://repositorio.aemet.es/bitstream/20.500.11765/11891/1/ATMOSRES-D-15-00371R2_final1.pdf
+"Multicoptero OWL (MSB13, Mallorca)",multirotor,resolucion_vertical_procesada,1,m,https://repositorio.aemet.es/bitstream/20.500.11765/11891/1/ATMOSRES-D-15-00371R2_final1.pdf
+"Multicoptero OWL (MSB13, Mallorca)",multirotor,distancia_a_la_costa,500 (aprox.),m,https://repositorio.aemet.es/bitstream/20.500.11765/11891/1/ATMOSRES-D-15-00371R2_final1.pdf
+Metodo de dimensionado de multirrotores (Biczyski et al. 2020),metodo de calculo,profundidad_descarga_recomendada_LiPo,80,%,https://web.archive.org/web/2023/https://downloads.hindawi.com/journals/jat/2020/9689604.pdf
+Metodo de dimensionado de multirrotores (Biczyski et al. 2020),metodo de calculo,tension_nominal_celda_LiPo,3.7,V,https://web.archive.org/web/2023/https://downloads.hindawi.com/journals/jat/2020/9689604.pdf
+Metodo de dimensionado de multirrotores (Biczyski et al. 2020),metodo de calculo,ejemplo_1375g_potencia_mecanica_hover,124,W,https://web.archive.org/web/2023/https://downloads.hindawi.com/journals/jat/2020/9689604.pdf
+Metodo de dimensionado de multirrotores (Biczyski et al. 2020),metodo de calculo,ejemplo_1375g_empuje_especifico_hover,9.69,gf/W por motor,https://web.archive.org/web/2023/https://downloads.hindawi.com/journals/jat/2020/9689604.pdf
+"Sitio Campus Gandia UPV (EPS Gandia, C/ Paranimf 1)",sitio,latitud_WGS84,38.9964598,grados decimales N,https://www.openstreetmap.org/way/29701959
+"Sitio Campus Gandia UPV (EPS Gandia, C/ Paranimf 1)",sitio,longitud_WGS84,-0.1660282,grados decimales (negativo = O),https://www.openstreetmap.org/way/29701959
+"Sitio Campus Gandia UPV (EPS Gandia, C/ Paranimf 1)",sitio,distancia_a_linea_de_costa_OSM (D),0.57,km (D: distancia punto-segmento minima a natural=coastline OSM; punto mas cercano 38.99327 N 0.16088 O; incluye obras del puerto),https://www.openstreetmap.org/way/1385318545
+Aeropuerto de Valencia LEVC,aerodromo,ARP_latitud,39.489444,grados decimales N (392922N),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+Aeropuerto de Valencia LEVC,aerodromo,ARP_longitud,-0.481667,grados decimales (0002854W),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+Aeropuerto de Valencia LEVC,aerodromo,elevacion,73,m (240 ft),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+Sitio Campus Gandia UPV -> ARP LEVC,sitio,distancia_haversine_campus_ARP (D),61.2,"km (D: d=2R·asin(sqrt(sin²(Δφ/2)+cosφ1·cosφ2·sin²(Δλ/2))), R=6371,0088 km)",https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+CTR VALENCIA,espacio aereo (clase D),limites_verticales,SFC - 6000 ft AMSL,ft (1829 m),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+CTR VALENCIA,espacio aereo (clase D),distancia_minima_campus_a_limite_CTR (D),42.8,km (D: punto-segmento sobre los vertices de AD 2.17; el campus queda fuera; vertice mas al sur 392201.4N 0001827.2W),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+ATZ VALENCIA,espacio aereo (clase D),limites_verticales,SFC - 2500 ft AMSL,ft (762 m),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+ATZ VALENCIA,espacio aereo (clase D),distancia_minima_campus_a_limite_ATZ (D),53.2,km (D: punto-segmento sobre los vertices de AD 2.17),https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEVC/LE_AD_2_LEVC_en.pdf
+TMA VALENCIA sector TVAL-17 (contiene Gandia),espacio aereo (clase D bajo FL145),limite_inferior,5500,ft AMSL (1676 m); clase D de 5500 ft a FL145; C de FL145 a FL245 (AIRAC AMDT 09/26),https://aip.enaire.es/AIP/contenido_AIP/ENR/LE_ENR_2_1_en.pdf
+"ZGUAS TMA VALENCIA (ENAIRE, id LECL_TMA)",zona geografica UAS,limite_inferior,305,m AGL (1000 ft),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+"ZGUAS TMA VALENCIA (ENAIRE, id LECL_TMA)",zona geografica UAS,limite_superior,7468,m AMSL (FL245),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+"ZGUAS TMA VALENCIA (ENAIRE, id LECL_TMA)",zona geografica UAS,tipo_y_tramite,REQ_AUTHORIZATION (AIR_TRAFFIC); solicitud via ENAIRE Planea; un perfil a 500 m AGL entra en la zona,texto,https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+"ZGUAS TMA VALENCIA (ENAIRE, id LECL_TMA)",zona geografica UAS,texto_operaciones_permitidas,Estan permitidas las operaciones VLOS a una altura maxima de 60m fuera de las ZGUAS generales por razon de la seguridad operacional en el entorno de los aerodromos,texto literal (sin tildes),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+ZGUAS aerodromos/helipuertos (ENAIRE capa Aero),zona geografica UAS,zonas_aerodromo_o_helipuerto_en_8_km_del_campus,0,numero (consulta espacial radio 8000 m; solo devuelve la TMA),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+"ZGUAS ultraligero Benicolet (ENAIRE, id T0390/T03945)",zona geografica UAS,distancia_minima_campus (D),13.2,km (D: vertice mas cercano; REQ_AUTHORIZATION; coordinacion con la instalacion; AIP ENR 5.5),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/2
+"ZGUAS Puerto de Gandia (ENAIRE, id INF1424)",zona geografica UAS (infraestructura sensible),limites_verticales,0-94,m AGL (REQ_AUTHORIZATION),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/0
+"ZGUAS Puerto de Gandia (ENAIRE, id INF1424)",zona geografica UAS (infraestructura sensible),distancia_minima_campus (D),0.56,km (D: vertice mas cercano del poligono),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/0
+"ZGUAS ferroviaria ADIF (ENAIRE, id INF0224)",zona geografica UAS (infraestructura),distancia_minima_campus (D),0.6,km (D: vertice mas cercano; categoria especifica: 25 m laterales y 50 m sobre la infraestructura; permiso ADIF),https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/0
+"ZGUAS entorno urbano (ENAIRE, id NPLONA)",zona geografica UAS (poblacion),limites_verticales,0-900,m AGL; vuelo en entorno urbano (incluye playas con servicios) se comunica al Ministerio del Interior con antelacion minima de 5 dias naturales,https://servais.enaire.es/insignia/rest/services/NSF_SRV/SRV_UAS_ZG_V1/FeatureServer/3
+RECAB Valencia 2 jul 2001 (avioneta Sky Arrow sobre arrozales costeros),observacion brisa (perfil aereo 15-800 m),profundidad_capa_brisa,<400,m (This breeze cell remains confined below 400 m throughout the day),https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001 (avioneta Sky Arrow sobre arrozales costeros),observacion brisa (perfil aereo 15-800 m),velocidad_brisa_SE_11:47_UTC,5,m/s,https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001 (avioneta Sky Arrow sobre arrozales costeros),observacion brisa (perfil aereo 15-800 m),velocidad_brisa_SE_13:03_UTC,7,m/s,https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001 (avioneta Sky Arrow sobre arrozales costeros),observacion brisa (perfil aereo 15-800 m),altura_drenaje_nocturno_06:23_UTC,<200,m (drainage winds are confined below ≈200 m),https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001 (avioneta Sky Arrow sobre arrozales costeros),observacion brisa (perfil aereo 15-800 m),hora_transicion_drenaje_a_brisa,07:40,UTC (perfil con vientos flojos a todas las alturas),https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001 (estaciones de superficie),observacion brisa (superficie),velocidad_brisa_superficie_max,6,m/s (sea-breeze advecting air from sea to land at a speed of up to 6 m s−1),https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+RECAB Valencia 2 jul 2001,observacion brisa (perfil aereo),capa_calentada_por_subsidencia_compensatoria,200-800,m,https://acp.copernicus.org/articles/7/1835/2007/acp-7-1835-2007.pdf
+"Brisa en Castellon (Millan, CEAM) - analogo cercano",sintesis de campanas (MECAPIP/RECAPMA/SECAP),profundidad_brisa_inicio_08-10_UTC,600-700,m (la profundidad de la brisa pasa de unos 600-700 m en sus inicios (de 08:00-10:00 UTC) a menos de 200 m por la tarde),https://dialnet.unirioja.es/descarga/articulo/2159603.pdf
+"Brisa en Castellon (Millan, CEAM) - analogo cercano",sintesis de campanas (MECAPIP/RECAPMA/SECAP),profundidad_brisa_tarde,<200,m,https://dialnet.unirioja.es/descarga/articulo/2159603.pdf
+"Brisa en Castellon (Millan, CEAM) - analogo cercano",sintesis de campanas (MECAPIP/RECAPMA/SECAP),profundidad_media_brisa,250,"m (volumen largo, unos 160 Km en Castellon, pero poco profundo, unos 250 m de promedio)",https://dialnet.unirioja.es/descarga/articulo/2159603.pdf
+"Brisa en Castellon (Millan, CEAM) - analogo cercano",sintesis de campanas (MECAPIP/RECAPMA/SECAP),penetracion_tierra_adentro,160,km,https://dialnet.unirioja.es/descarga/articulo/2159603.pdf
+"Brisa costa este espanola (Millan et al. 2005 J. Climate, traduccion CEAM)",sintesis,altura_confinamiento_brisa_por_la_tarde,150-300,m (confinando los flujos superficiales de la brisa por debajo de unos 150 a 300 m de altura),https://www.divulgameteo.es/fotos/meteoroteca/Modelo-Mediterr%C3%A1neo.pdf
+Brisa costa este Peninsula Iberica (Azorin et al. FOGDEW2010),climatologia,frecuencia_dias_brisa,casi 2 de cada 3 dias,fraccion (Sea breezes develop over the eastern coast of the Iberian Peninsula for almost two out of three days),https://meetingorganizer.copernicus.org/FOGDEW2010/FOGDEW2010-38-1.pdf
+Valencia aeropuerto AEMET 8414A (Bedoya-Valestt et al. 2022),climatologia brisa 1961-2019,dias_brisa_pura_anual,29.7,"% de los 21549 dias (6394 dias; filtros estrictos, solo brisa pura)",https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+Valencia Viveros AEMET 8416 (Bedoya-Valestt et al. 2022),climatologia brisa 1961-2019,dias_brisa_pura_anual,30.3,% de los 21549 dias (6520 dias),https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+Este de Espana 16 estaciones (Bedoya-Valestt et al. 2022),climatologia brisa 1961-2019,dias_brisa_por_mes_verano_max,27,dias/mes (nivel regional),https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+Este de Espana 16 estaciones (Bedoya-Valestt et al. 2022),climatologia brisa 1961-2019,velocidad_media_brisa_verano,5.3,"m/s (media de 07, 13 y 18 UTC a 10 m en dias de brisa)",https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+Este de Espana 16 estaciones (Bedoya-Valestt et al. 2022),climatologia brisa 1961-2019,racha_media_brisa_verano,10.8,m/s,https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+"Este de Espana (Bedoya-Valestt et al. 2022, citando Azorin-Molina et al. 2011b)",climatologia brisa,racha_maxima_brisa,<14,"m/s (SB gusts in this region do not exceed 14 m s−1; filtro 13,9 m/s)",https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+Este de Espana (Bedoya-Valestt et al. 2022),criterio de deteccion,viento_geostrofico_850hPa_maximo_para_brisa,12,m/s,https://repositorio.aemet.es/bitstream/20.500.11765/14258/1/CD_Bedoya_2022.pdf
+"Radiosondeo Murcia (AEMET, WMO 08430)",radiosonda operativa mas cercana,distancia_al_campus (D),141,km (D: haversine con 38.0019 N 1.1708 O de IGRA2),https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt
+"Radiosondeo Murcia (AEMET, WMO 08430)",radiosonda operativa mas cercana,horas_lanzamiento,00 y 12,UTC (transmision de datos 00 h y 12 h UTC),https://www.aec.es/wp-media/uploads/2016-DM-Redes-de-observacion-de-AEMET.-Variables-medidas-y-control-de-calidad-de-los-datos.pdf
+Red de radiosondeos AEMET,red operativa,estaciones,A Coruna; Santander; Zaragoza; Madrid; Palma de Mallorca; Murcia; Santa Cruz de Tenerife (dos veces al dia),texto,https://www.aemet.es/es/idi/observacion/observacion_convencional
+"Valencia aeropuerto (WMO 08284, LEVC)",estacion sinoptica,distancia_al_campus (D),61.7,km (D: haversine; coordenadas Meteostat 39.5 N 0.4667 O),https://bulk.meteostat.net/v2/stations/lite.json.gz
+"Calidad del aire Gandia (Generalitat, EoI ES1182A, nacional 46131002)",estacion calidad del aire,coordenadas,38.9667 N; 0.19 O; 22 m,grados decimales; m,https://discomap.eea.europa.eu/map/fme/metadata/PanEuropean_metadata.csv
+"Calidad del aire Gandia (Generalitat, EoI ES1182A, nacional 46131002)",estacion calidad del aire,tipo,traffic / urban (activa: series de 2014 sin fecha de fin),texto,https://discomap.eea.europa.eu/map/fme/metadata/PanEuropean_metadata.csv
+"Calidad del aire Gandia (Generalitat, EoI ES1182A, nacional 46131002)",estacion calidad del aire,distancia_al_campus (D),3.9,km (D: haversine),https://discomap.eea.europa.eu/map/fme/metadata/PanEuropean_metadata.csv
+DJI Dock 2,base automatica (recarga),tiempo_carga_20_a_90_pct,32,min (a 25 C),https://enterprise.dji.com/dock-2/specs
+DJI Dock 2,base automatica (recarga),masa_sin_aeronave,34,kg,https://enterprise.dji.com/dock-2/specs
+DJI Dock 2,base automatica (recarga),viento_maximo_aterrizaje,8,m/s,https://enterprise.dji.com/dock-2/specs
+DJI Dock 3,base automatica (recarga),tiempo_carga_15_a_95_pct,27,"min (aeronave apagada, 25 C)",https://enterprise.dji.com/dock-3/specs
+DJI Dock 3,base automatica (recarga),masa_sin_aeronave,55,kg,https://enterprise.dji.com/dock-3/specs
+DJI Dock 3,base automatica (recarga),viento_maximo_aterrizaje,12,m/s,https://enterprise.dji.com/dock-3/specs
+DJI Dock 4,base automatica (cambio de bateria),tiempo_cambio_bateria,25,s (desde tapa cerrada hasta fin del cambio),https://enterprise-insights.dji.com/blog/dji-dock-4-battery-swapping-dock
+Meteodrone MM-670 / MM-641,multirotor meteo,velocidad_ascenso_descenso_perfil,3-10,m/s (constant climb rates between 3 and 10 m/s),https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone MM-670 / MM-641,multirotor meteo,frecuencia_muestreo,100,ms (10 Hz),https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),velocidad_ascenso_perfil,3.5,m/s,https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),velocidad_descenso_perfil,6,m/s,https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),duracion_perfil_914m,8,min (approximately 8 min to perform a profile),https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),cadencia_minima_perfiles,15,min,https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+"iMet-XF (segun fabricante, tabla de Segales et al. 2020)",sensor de temperatura (termistor de perla),tiempo_respuesta,<=2,s (a 5 m/s y SATP),https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+"iMet-XF (segun fabricante, tabla de Segales et al. 2020)",sensor de temperatura (termistor de perla),frecuencia_muestreo_CopterSonde,20,Hz,https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+"HYT-271 (segun fabricante, tabla de Segales et al. 2020)",sensor de humedad,tiempo_respuesta_humedad,<=5,s (a 5 m/s y SATP),https://amt.copernicus.org/articles/13/2833/2020/amt-13-2833-2020.pdf
+Vaisala RS41,radiosonda (desechable),tiempo_respuesta_temperatura_63pct,0.5,"s (6 m/s, 1000 hPa, con correccion de retardo)",https://www.vaisala.com/sites/default/files/documents/RS-Comparison-White-Paper-B211317EN.pdf
+Vaisala RS41,radiosonda (desechable),tiempo_respuesta_humedad_63pct,<0.3 (+20 C); <10 (-40 C),"s (6 m/s, 1000 hPa)",https://www.vaisala.com/sites/default/files/documents/RS-Comparison-White-Paper-B211317EN.pdf
+TriSonica Mini (LI-COR LI-550),anemometro sonico 3D pequeno,masa,50-67,g,https://licor.com/products/trisonica/LI-550-mini
+TriSonica Mini (LI-COR LI-550),anemometro sonico 3D pequeno,frecuencia_salida_max,40,Hz (1; 2; 5; 10; 20 o 40 Hz),https://licor.com/products/trisonica/LI-550-mini
+TriSonica Mini (LI-COR LI-550),anemometro sonico 3D pequeno,precision_velocidad_0-10_m/s,0.2,m/s (±),https://licor.com/products/trisonica/LI-550-mini
+FT Technologies FT6,anemometro sonico 2D ligero,masa,170,g,https://fttechnologies.com/wind-sensors/lightweight
+FT Technologies FT6,anemometro sonico 2D ligero,frecuencia_salida,10,Hz,https://fttechnologies.com/wind-sensors/lightweight
+uAvionix pingRX Pro,receptor ADS-B para UAS,masa,8,g (doble banda 978 MHz UAT + 1090 MHz ES),https://uavionix.com/products/pingrx-pro/
+"Wetz et al. 2021 (SWUF-3D, cuadricopteros)",metodo turbulencia multirrotor,periodo_promedio_tipico_turbulencia,30,min (A typical averaging period for turbulence retrievals is 30 min; autonomia 12 min),https://amt.copernicus.org/articles/14/3795/2021/amt-14-3795-2021.pdf
+"Wildmann y Wetz 2022 (SWUF-3D, cuadricopteros)",metodo turbulencia multirrotor,resolucion_espectral_valida,1,Hz (spectra ... good agreement with the sonic anemometer up to 1 Hz),https://amt.copernicus.org/articles/15/5465/2022/amt-15-5465-2022.pdf
+"Wildmann y Wetz 2022 (SWUF-3D, cuadricopteros)",metodo turbulencia multirrotor,filtro_paso_bajo_FFT,2,Hz (frecuencias por encima de 2 Hz eliminadas),https://amt.copernicus.org/articles/15/5465/2022/amt-15-5465-2022.pdf
+"Wildmann y Wetz 2022 (SWUF-3D, cuadricopteros)",metodo turbulencia multirrotor,error_varianzas_vs_sonico_mastil,<0.2,m²/s²,https://amt.copernicus.org/articles/15/5465/2022/amt-15-5465-2022.pdf
+"Bodini et al. 2018 (XPIA, sonicos en torre)",metodo disipacion epsilon (funcion de estructura),ventana_funcion_estructura,2,"min (un epsilon cada 30 s; ajuste entre tau = 0,1 y 2 s)",https://amt.copernicus.org/articles/11/4291/2018/amt-11-4291-2018.pdf
+Thielicke et al. 2021 (OPTOkopter con sonico WindMaster),multirotor con sonico,RMSE_velocidad_viento_vs_intervalo_promedio,"12 (0,1 s) a 1 (100 s)",%,https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.pdf
+Thielicke et al. 2021 (OPTOkopter con sonico WindMaster),multirotor con sonico,intervalo_promedio_intensidad_turbulenta,10,s (con 10 min de muestreo por altura),https://amt.copernicus.org/articles/14/1303/2021/amt-14-1303-2021.pdf
+Veismann et al. 2023 (pares de rotores 4-6 in),estado de anillo de vortices,descenso_con_perdida_maxima,1.2-1.3,x velocidad inducida en estacionario v_h,https://www.cambridge.org/core/journals/flow/article/effects-of-rotor-separation-on-the-axial-descent-performance-of-dualrotor-configurations/BE7FE0D2E732E777CBD43F8E65CA0692
+"Escenario BRISA (CopterSonde 2 a 2,36 kg; helices de 10 in = escenario)",estado de anillo de vortices,v_h (D),6.8,"m/s (D: v_h=sqrt(T/(2·rho·A)); T=m·g/4=5,79 N; A=pi·0,127²=0,0507 m²; rho=1,225 kg/m³)",https://www.cambridge.org/core/journals/flow/article/effects-of-rotor-separation-on-the-axial-descent-performance-of-dualrotor-configurations/BE7FE0D2E732E777CBD43F8E65CA0692
+"Escenario BRISA (CopterSonde 2 a 2,36 kg; helices de 10 in = escenario)",estado de anillo de vortices,descenso_perdida_maxima (D),8.2-8.9,"m/s (D: 1,2-1,3 x v_h)",https://www.cambridge.org/core/journals/flow/article/effects-of-rotor-separation-on-the-axial-descent-performance-of-dualrotor-configurations/BE7FE0D2E732E777CBD43F8E65CA0692
+PX4 autopilot,parametro por defecto,MPC_Z_V_AUTO_DN_descenso_modos_autonomos,1.5,"m/s (rango 0,5-4)",https://docs.px4.io/main/en/advanced_config/parameter_reference.html
+PX4 autopilot,parametro por defecto,MPC_Z_VEL_MAX_DN_descenso_maximo,1.5,"m/s (rango 0,5-4)",https://docs.px4.io/main/en/advanced_config/parameter_reference.html
+CopterSonde 2,multirotor (cuadricoptero X),viento_maximo_tolerado,22,m/s,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),tolerancia_viento_medio,19,m/s (37 kt),https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),tolerancia_rafagas,22,m/s (43 kt),https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),techo_msl,3000,m (10000 ft),https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),frecuencia_datos_brutos,2+,Hz (Individual sensors vary),https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+CopterSonde 3.1 (InterMet),multirotor (cuadricoptero X),carga_util,no publicada en ficha InterMet CS3.1,,https://www.intermetsystems.com/wp-content/uploads/2026/10/246023-12-CopterSonde-3.1-Data-Sheet.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),denominacion_fabricante,MM-641 (Severe Storms Edition),,https://www.osti.gov/biblio/1825058
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),masa_despegue_fabricante,1.1 (ca.),kg,https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),viento_maximo,100,km/h,https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),techo,1500,m (Max. flight altitude 1.500m),https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),techo_whitepaper_2022_MM-641,2000,m AGL,https://www.meteomatics.com/files/Verification-Documents/Meteomatics_Meteodrones_WhitePaper_2022-1.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),autonomia_fabricante,12 (ca.),min (Max. flight duration),https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),autonomia_maxima_OSTI,30 (aprox.),min,https://www.osti.gov/biblio/1825058
+Meteodrone SSE (Meteomatics),multirotor (hexacoptero),velocidad_ascenso_maxima,10,m/s,https://ams.confex.com/ams/102ANNUAL/mediafile/Handout/Session60255/Product_Fact_Sheets_2021_ios_Meteodrones.pdf
+Meteodrone SSE (NOAA ATDD 2020),multirotor (hexacoptero),vuelos_totales,241 (31 dias),vuelos,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (NOAA ATDD 2020),multirotor (hexacoptero),vuelos_por_dia,8 (29 de 31 dias),vuelos/dia,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+Meteodrone SSE (NOAA ATDD 2020),multirotor (hexacoptero),techo_COA,1000,m AGL,https://essd.copernicus.org/preprints/essd-2022-93/essd-2022-93.pdf
+DataHawk2,ala fija,velocidad_descenso_perfil_helice_IDEAL,2,m/s (helice de 100 m de diametro),https://amt.copernicus.org/articles/15/6789/2022/
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),vuelos_totales,180 (3 CopterSondes; 5 dias),vuelos,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.pdf
+CopterSonde (LAPSE-RATE 2018),multirotor (cuadricoptero X),cadencia_perfiles,15 o 30,min,https://essd.copernicus.org/articles/13/269/2021/essd-13-269-2021.pdf
+Campana LAPSE-RATE 2018 (todas las plataformas),campana,vuelos_totales,1300 (casi),vuelos,https://essd.copernicus.org/articles/12/3357/2020/essd-12-3357-2020.pdf
+Campana LAPSE-RATE 2018 (todas las plataformas),campana,horas_de_vuelo,>250,h,https://essd.copernicus.org/articles/12/3357/2020/essd-12-3357-2020.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),cadencia,30,min,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),vuelos_totales_tabla (D),229 (derivado: suma de la tabla 1.3),vuelos,https://web.archive.org/web/20250521234356/https://data.eol.ucar.edu/file/download/5587137651EC3/CopterSonde_M2HATS_README.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),velocidad_ascenso_tipica,5,m/s,https://artefacts-discovery.researcher.life/full_text/DA-2/c2/c28118b240bc386884ef723ac7f6e77b/full_text/7cb02abf4fba99dc197dcfbc11c220c4.pdf
+CopterSonde (campana M2HATS 2023),multirotor (cuadricoptero X),velocidad_descenso_tipica,3,m/s,https://artefacts-discovery.researcher.life/full_text/DA-2/c2/c28118b240bc386884ef723ac7f6e77b/full_text/7cb02abf4fba99dc197dcfbc11c220c4.pdf
+Meteodrone MM-670 (Payerne 2021-2022),multirotor (hexacoptero),cadencia,60,min (cada hora de 20:00 a 04:00 UTC),https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670 (Payerne 2021-2022),multirotor (hexacoptero),altura_nominal_perfil,2000,m a.s.l. (around 1500 m a.g.l.),https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670 (Payerne 2021-2022),multirotor (hexacoptero),vuelos_planificados,1024,vuelos,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670 (Payerne 2021-2022),multirotor (hexacoptero),fraccion_vuelos_altura_nominal,82.1 (709 vuelos),%,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+Meteodrone MM-670 (Payerne 2021-2022),multirotor (hexacoptero),viento_maximo_registrado_lidar,31.3,m/s,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/14/9/1382/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),vuelos_totales,53,vuelos,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"Bebop2Met (ISOBAR 2017, mar Baltico helado)",multirotor (cuadricoptero),cadencia (D),20-25 (derivado: 15-20 min de vuelo + 5 min en tierra),min,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+"AMOR (ISOBAR 2017, mar Baltico helado)",multirotor,vuelos_totales,30,vuelos,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+Campana ISOBAR 2017 (todas las plataformas),campana,vuelos_totales,139 (53 Bebop2Met; 39 SUMO; 30 AMOR; 14 MASC-2; 3 miniTalon),vuelos,https://web.archive.org/web/2024/https://www.mdpi.com/2073-4433/9/7/268/pdf
+DJI Dock 4,base automatica (cambio de bateria),masa,66,kg (sin baterias en el compartimento; sin aeronave),https://enterprise.dji.com/dock-4/specs
+DJI Dock 4,base automatica (cambio de bateria),viento_maximo_aterrizaje,12,m/s,https://enterprise.dji.com/dock-4/specs
+DJI Dock 4,base automatica (cambio de bateria),tiempo_carga_por_bateria_15_a_95_pct,27,min (25 C),https://enterprise.dji.com/dock-4/specs
+Skydio Dock for X10,base automatica (recarga),tiempo_carga_15_a_95_pct,35,min (25 C),https://support.skydio.com/hc/article_attachments/50099725285275
+Skydio Dock for X10,base automatica (recarga),tiempo_carga_maximo_con_climatizacion,73,min,https://support.skydio.com/hc/article_attachments/50099725285275
+Skydio Dock for X10,base automatica (recarga),masa_montada,105.5,kg (232 lb),https://support.skydio.com/hc/article_attachments/50099725285275
+Skydio Dock for X10,base automatica (recarga),viento_maximo_despegue_aterrizaje,12,m/s (27 mph),https://www.skydio.com/dock/technical-specs
+Airobotics Optimus,base automatica (cambio de bateria),tiempo_cambio_bateria,<1.5,min,https://www.janes.com/defence-news/air-platforms/latest/aero-a2z-airobotics-partner-to-manufacture-autonomous-drone-in-a-box-solution
+Airobotics Optimus,base automatica (cambio de bateria),tiempo_cambio_bateria_y_carga_util,2 (within 2 minutes),min,https://dronelife.com/2024/03/05/american-robotics-optimus-system-redefining-commercial-drone-applications/
+Percepto Base (Air Max),base automatica,masa,350,kg,https://percepto.co/wp-content/uploads/2022/05/Percepto-Air-data-sheet.pdf
+Percepto Base (Air Max),base automatica,dimensiones,166 x 162 x 168,cm (ancho x largo x alto),https://percepto.co/wp-content/uploads/2022/05/Percepto-Air-data-sheet.pdf
+Meteobase (Meteomatics),base automatica (lanzamiento/aterrizaje/recarga),dimensiones,2 x 1.6 cerrada; 2 x 3 abierta; 1.6 de alto,m,https://www.meteomatics.com/en/meteodrones-technology/
+Meteobase MM-B4 (Meteomatics; Illgraben),base automatica (lanzamiento/aterrizaje/recarga),dimensiones,1.6 x 1.8 x 1.3 cerrada; 3.3 x 1.8 x 1.3 abierta,m (largo x ancho x alto),https://nhess.copernicus.org/articles/22/4011/2022/nhess-22-4011-2022.pdf
+Meteobase MM-B4 (Meteomatics; Illgraben),base automatica (lanzamiento/aterrizaje/recarga),corriente_carga_bateria,20 A a 24 V,A; V,https://nhess.copernicus.org/articles/22/4011/2022/nhess-22-4011-2022.pdf
+Meteobase (Meteomatics),base automatica (lanzamiento/aterrizaje/recarga),cadencia_minima_vuelos,30,min (can be deployed every 30 minutes when required),https://www.meteorologicaltechnologyinternational.com/news/meteorological-technology-world-expo/meteomatics-to-demonstrate-its-meteodrones-at-meteorological-technology-world-expo.html
