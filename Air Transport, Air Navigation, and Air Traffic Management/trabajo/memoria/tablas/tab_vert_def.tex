@@ -15,8 +15,8 @@ Tramo & Tipo & Subtipo & Conocidas & Incógnitas & Config. & Descripción\\
 \endfoot
 \bottomrule
 \endlastfoot
-C1 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & Ascenso inicial a V$\sb{2}$+20 = 172~kt, empuje de despegue, flap TO\\
-C2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & V$\sb{2}$+20 con empuje de ascenso (reducción por ruido), flap TO\\
+C1 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & Ascenso inicial a V$\sb{2}$+20 = 172~kt, empuje máximo de ascenso BADA (sin modelo de despegue), flap TO\\
+C2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & V$\sb{2}$+20 con empuje de ascenso (potencia reducida BADA), flap TO\\
 C3.1 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso inicial & Aceleración 172 $\rightarrow$ 220~kt IAS con flap 1 (Vmin,CR + 10 = 219~kt, BADA: limpio en el tramo siguiente) a empuje de ascenso (ESF 0,3)\\
 C3.2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 220~kt (límite de velocidad hasta MD048)\\
 C3.3 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 220 $\rightarrow$ 240~kt IAS a empuje de ascenso, limpio (ESF 0,3)\\
@@ -36,8 +36,8 @@ D2.2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descens
 D2.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH LEGOH $\rightarrow$ ANOZA (mín. 5\,000~ft)\\
 D2.4 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH ANOZA $\rightarrow$ TOPPU (mín. 4\,000~ft)\\
 D2.5a & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & flap 5 & PTH TOPPU $\rightarrow$ selección de flap 15, decelerando 250 $\rightarrow$ 200~kt con flap 5 (flap 15 a la menor de Vmin,CR + 10 = 202~kt (BADA) y VFE = 200~kt)\\
-D2.5b & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & PTH hasta GALGA (IF, 2\,600~ft) con flap 15, IAS $\le$ 185~kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)\\
-D2.6 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & segmento intermedio a 2\,600~ft hasta el FAP, deceleración a $V\sb{app}$ = $V\sb{at}$ + 5~kt\\
+D2.5b & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & PTH hasta GALGA (IF, 2\,600~ft) con flap 15 y tren abajo, IAS $\le$ 185~kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)\\
+D2.6 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & segmento intermedio a 2\,600~ft hasta el FAP con flap 15 y tren abajo, deceleración a $V\sb{app}$ = $V\sb{at}$ + 5~kt\\
 D1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aterrizaje & senda ILS 3° hasta el umbral (183~ft), deceleración $V\sb{app}$ $\rightarrow$ $V\sb{at}$, flap 30\\
 \end{longtable}
 \endgroup

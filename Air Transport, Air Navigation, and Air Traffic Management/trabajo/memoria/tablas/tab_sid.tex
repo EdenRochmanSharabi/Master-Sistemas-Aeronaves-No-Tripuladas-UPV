@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
-\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.9cm}}
-\caption{SID NANDO3R desde el DER 36R (\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta~\cite[AD~2-LEMD SID~7]{aip_es}, altitud de la pendiente mínima del 5,5\,\% desde 1\,998~ft hasta MD824); IAS máx = límite de la carta o 250~kt por debajo de 10\,000~ft; -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt). Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (24,1°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas; de cada viraje de paso se muestran su inicio FIJO$-n$ y su fin FIJO$+n$ (puntos de tangencia) y el punto medio del arco, que lleva el nombre y los límites del fijo; los puntos auxiliares intermedios, cada 5°, solo figuran en el Excel, y la $d$ de las filas que siguen a los omitidos suma la longitud del arco (sección~\ref{sec:flyby}); el ángulo que acompaña a los puntos de tangencia en la descripción es su marcación desde el centro del viraje; en la SID, un punto auxiliar lleva la altitud mínima de la pendiente.}\label{tab:sid}\\
+\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.95cm}}
+\caption{SID NANDO3R desde el DER 36R (\texttt{SID-NANDO3R.xlsx}). Alt mín = máx(límite «a o por encima» de la carta~\cite[AD~2-LEMD SID~7]{aip_es}, altitud de la pendiente mínima de la carta desde 1\,938~ft en el DER hasta MD824 y la del enunciado después, columna Pend.); IAS máx = límite de la carta o 250~kt por debajo de 10\,000~ft; -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt). Derrota de CA2500: 360° (tramo CA al norte); la de MD047 (26,0°) difiere de los 015,3° de la carta porque el tramo CF se traza como TF desde CA2500. $D$: distancia acumulada desde el DER; Pend.: pendiente mínima del tramo deducida de las altitudes mínimas; filas agrupadas por viraje de paso (sección~\ref{sec:flyby}).}\label{tab:sid}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D$\\(NM)} & \makecell{Pend.\\(\%)} & Descripción (carta)\\
 \midrule
@@ -15,19 +15,19 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 \endfoot
 \bottomrule
 \endlastfoot
-1 & DER36R & 40,5326 & $-$3,5594 & 1\,998 & -- & 250 & 0,0 & 0,00 & 0,00 & -- & Extremo de pista 36R (AD 2 LEMD)\\
-2 & CA2500 & 40,5576 & $-$3,5594 & 2\,500 & -- & 250 & 360,0 & 1,50 & 1,50 & 5,50 & CA 360° hasta 2\,500~ft (posición calculada)\\
-3 & MD047 & 40,5936 & $-$3,5382 & 3\,291 & -- & 210 & 24,1 & 2,37 & 3,87 & 5,50 & CF 015,3\\
-4 & MD048-9 & 40,7311 & $-$3,3846 & 6\,907 & -- & 220 & 40,2 & 10,82 & 14,69 & 5,50 & Inicio del viraje de paso de MD048 (r = 1,88~NM; omitidos 16 aux. intermedios, MD048$-$8 a MD048$+$8); marcación desde el centro 310°\\
-13 & MD048 & 40,7419 & $-$3,3576 & 7\,383 & -- & 220 & 81,3 & 1,42 & 16,11 & 5,50 & TF 040,4; viraje de paso de 87° (r = 1,88~NM), punto medio del arco; fijo de carta: lat 40,753667, lon -3,359250\\
-22 & MD048+9 & 40,7357 & $-$3,3281 & 7\,859 & -- & 220 & 125,5 & 1,43 & 17,54 & 5,50 & Fin del viraje de paso de MD048; marcación desde el centro 37°\\
-23 & MD049-4 & 40,7105 & $-$3,2844 & 8\,694 & -- & 250 & 127,3 & 2,50 & 20,04 & 5,50 & Inicio del viraje de paso de MD049 (r = 2,54~NM; omitidos 6 aux. intermedios, MD049$-$3 a MD049$+$3); marcación desde el centro 37°\\
-27 & MD049 & 40,7025 & $-$3,2738 & 8\,922 & -- & 250 & 140,2 & 0,68 & 20,72 & 5,50 & TF 127,1; viraje de paso de 31° (r = 2,54~NM), punto medio del arco; fijo de carta: lat 40,703444, lon -3,272194\\
-31 & MD049+4 & 40,6926 & $-$3,2665 & 9\,150 & -- & 250 & 157,9 & 0,68 & 21,40 & 5,50 & Fin del viraje de paso de MD049; marcación desde el centro 68°\\
-32 & MD824 & 40,4030 & $-$3,1137 & 15\,411 & -- & 240 & 158,1 & 18,74 & 40,14 & 5,50 & TF 158,0 (fin pend. mín. 5,5\,\%)\\
-33 & MD922-4 & 40,1482 & $-$2,8243 & 15\,411 & -- & -- & 139,0 & 20,24 & 60,38 & 0,00 & Inicio del viraje de paso de MD922 (r = 4,12~NM; omitidos 6 aux. intermedios, MD922$-$3 a MD922$+$3); marcación desde el centro 229°\\
-37 & MD922 & 40,1354 & $-$2,8050 & 15\,411 & -- & -- & 125,3 & 1,18 & 61,56 & 0,00 & TF 138,9; viraje de paso de 33° (r = 4,12~NM), punto medio del arco; fijo de carta: lat 40,132917, lon -2,807028\\
-41 & MD922+4 & 40,1272 & $-$2,7817 & 15\,411 & -- & -- & 107,1 & 1,18 & 62,74 & 0,00 & Fin del viraje de paso de MD922; marcación desde el centro 196°\\
-42 & NANDO & 39,9889 & $-$2,1746 & 15\,411 & -- & -- & 106,4 & 29,11 & 91,85 & 0,00 & TF 106,3, sobrevuelo\\
+1 & DER36R & 40,5326 & $-$3,5594 & 1\,938 & -- & 250 & 0,0 & 0,00 & 0,00 & -- & Extremo de pista 36R (AD 2 LEMD)\\
+2 & CA2500 & 40,5606 & $-$3,5594 & 2\,500 & -- & 250 & 360,0 & 1,68 & 1,68 & 5,50 & CA 360° hasta 2\,500~ft (posición calculada)\\
+3 & MD047 & 40,5936 & $-$3,5382 & 3\,237 & -- & 210 & 26,0 & 2,20 & 3,89 & 5,50 & CF 015,3\\
+4 & MD048-9 & 40,7311 & $-$3,3845 & 6\,853 & -- & 220 & 40,2 & 10,82 & 14,71 & 5,50 & Inicio del viraje, marc. 310°\\
+13 & MD048 & 40,7419 & $-$3,3576 & 7\,328 & -- & 220 & 81,3 & 1,42 & 16,13 & 5,50 & TF 040,4; punto medio, $\Delta$~=~87°\\
+22 & MD048+9 & 40,7358 & $-$3,3282 & 7\,804 & -- & 220 & 125,5 & 1,42 & 17,55 & 5,50 & Fin del viraje, marc. 37°\\
+23 & MD049-4 & 40,7105 & $-$3,2844 & 8\,640 & -- & 250 & 127,3 & 2,50 & 20,05 & 5,50 & Inicio del viraje, marc. 37°\\
+27 & MD049 & 40,7025 & $-$3,2738 & 8\,868 & -- & 250 & 140,2 & 0,69 & 20,74 & 5,50 & TF 127,1; punto medio, $\Delta$~=~31°\\
+31 & MD049+4 & 40,6926 & $-$3,2665 & 9\,096 & -- & 250 & 157,9 & 0,68 & 21,42 & 5,50 & Fin del viraje, marc. 68°\\
+32 & MD824 & 40,4030 & $-$3,1137 & 15\,357 & -- & 240 & 158,1 & 18,74 & 40,15 & 5,50 & TF 158,0 (fin pend. mín. 5,5\,\%; después 3,3\,\%, enunciado §4)\\
+33 & MD922-4 & 40,1503 & $-$2,8266 & 19\,383 & -- & -- & 139,0 & 20,08 & 60,23 & 3,30 & Inicio del viraje, marc. 229°\\
+37 & MD922 & 40,1357 & $-$2,8047 & 19\,651 & -- & -- & 125,3 & 1,34 & 61,57 & 3,30 & TF 138,9; punto medio, $\Delta$~=~33°\\
+41 & MD922+4 & 40,1264 & $-$2,7782 & 19\,920 & -- & -- & 107,1 & 1,34 & 62,91 & 3,30 & Fin del viraje, marc. 196°\\
+42 & NANDO & 39,9889 & $-$2,1746 & 25\,724 & -- & -- & 106,4 & 28,95 & 91,86 & 3,30 & TF 106,3, sobrevuelo\\
 \end{longtable}
 \endgroup

@@ -1,18 +1,20 @@
 \begin{table}[htbp]
 \centering
 \footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Virajes de paso modelados (\texttt{VIRAJES-*.xlsx}). IAS máx: límite de la tabla del fijo (-- = sin límite: se vuela la IAS de ascenso o descenso de la APD; en-ruta, TAS de crucero). TAS a la altitud mínima de la tabla (ISA); $r = \mathrm{TAS}^2/(g\tan\phi)$, con la inclinación lateral $\phi$ de la sección~\ref{sec:flyby}; puntos aux.: FIJO$-k$ y FIJO$+k$, tangentes incluidas; ahorro: $2r\tan(\Delta/2) - r\Delta$ frente al vértice.}\label{tab:virajes}
+\caption{Virajes de paso modelados (\texttt{VIRAJES-*.xlsx}). IAS máx: límite de la tabla del fijo (-- = sin límite: se vuela la IAS de ascenso o descenso de la APD; en-ruta, TAS de crucero). TAS a la altitud mínima de la tabla (ISA); $r = \mathrm{TAS}^2/(g\tan\phi)$, con la inclinación lateral $\phi$ de la sección~\ref{sec:flyby}; puntos aux.: FIJO$-k$ y FIJO$+k$, tangentes incluidas; ahorro: $2r\tan(\Delta/2) - r\Delta$ frente al vértice. GINTU no es un viraje de paso sino la inversión tras sobrevolarlo (sección~\ref{sec:rnp}): sin anticipación, $\Delta$ es el ángulo girado hasta el directo a RABIN y el ahorro negativo es la longitud que añade frente al vértice GINTU--RABIN.}\label{tab:virajes}
 \begin{tabular}{llrrrrrrr}
 \toprule
 Fase & Fijo & $\Delta$ derrota (°) & \makecell{IAS máx\\(kt)} & \makecell{TAS\\(kt)} & \makecell{$r$\\(NM)} & \makecell{Anticipación\\$r\tan(\Delta/2)$ (NM)} & \makecell{Puntos\\aux.} & \makecell{Ahorro\\(NM)}\\
 \midrule
 SID & MD048 & 86,9 der. & 220 & 245 & 1,88 & 1,78 & 18 & 0,71\\
 SID & MD049 & 30,8 der. & 250 & 285 & 2,54 & 0,70 & 8 & 0,03\\
-SID & MD922 & 32,8 izq. & -- & 363 & 4,12 & 1,21 & 8 & 0,07\\
+SID & MD922 & 32,8 izq. & -- & 387 & 4,68 & 1,38 & 8 & 0,08\\
 En-ruta & LASPO & 33,9 izq. & -- & 450 & 6,33 & 1,93 & 8 & 0,11\\
 Llegada & KONFO & 62,1 izq. & -- & 323 & 3,26 & 1,96 & 14 & 0,39\\
 Llegada & LEGOH & 114,1 der. & 250 & 284 & 2,53 & 3,90 & 24 & 2,77\\
 RNP Y 21 & TOPPU & 58,1 izq. & 250 & 272 & 2,32 & 1,29 & 12 & 0,22\\
+RNP Y 21 & GINTU & 243,1 der. & 250 & 272 & 2,32 & 0,00 & 49 & $-$9,42\\
+RNP Y 21 & RABIN & 88,0 izq. & 250 & 265 & 2,19 & 2,11 & 18 & 0,86\\
 RNP Y 21 & VATAT & 109,9 izq. & 210 & 221 & 1,52 & 2,17 & 22 & 1,42\\
 \bottomrule
 \end{tabular}
