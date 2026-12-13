@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-13 · [sistemas_similares.csv](<Configuration of Unmanned Aircraft Systems (UAS)/sistemas_similares.csv>) · Configuration of Unmanned Aircraft Systems (UAS)
-- 2026-12-13 · [transiciones.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/transiciones.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [producir.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/producir.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [estilos.json](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/estilos.json>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [dron.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/dron.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [comun.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/comun.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [aproximacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/aproximacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [LEEME.md](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/LEEME.md>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
-- 2026-12-13 · [transicion_nubes_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_nubes.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_nubes.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_cruce_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_cruce.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_cruce.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-13 · [transicion_corrientes_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_corrientes_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [state.md](<Configuration of Unmanned Aircraft Systems (UAS)/state.md>) · Configuration of Unmanned Aircraft Systems (UAS)
+- 2026-12-13 · [rubrica_propia.md](<Configuration of Unmanned Aircraft Systems (UAS)/rubrica_propia.md>) · Configuration of Unmanned Aircraft Systems (UAS)
+- 2026-12-13 · [test_tres_vistas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_tres_vistas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [test_fuentes_latex_siglas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_fuentes_latex_siglas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [test_dimensionado.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_dimensionado.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [test_detalles.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_detalles.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [test_cargas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_cargas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [config_pruebas.json](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/config_pruebas.json>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-13 · [valores.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/valores.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [validacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/validacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [sondas_motor.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sondas_motor.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [sensibilidad.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sensibilidad.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [rafaga.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/rafaga.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [masas.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/masas.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-13 · [mandos.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/mandos.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
 
 ## Asignaturas
 
