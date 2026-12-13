@@ -22,21 +22,22 @@ names = {F.name}; amin = [F.alt_min]; amax = [F.alt_max];
 [zx, hidden] = zoom_ranges(ZOOMS, ZOOM_EVENT, names, d, ZOOM_PAD_FRAC);
 f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN FIG_H_IN]);
 t = tiledlayout(f, 4, 4, 'TileSpacing', 'compact', 'Padding', 'compact');
-shown = names; shown(hidden) = {''};
+EN_ROUTE = 2;                          % phase whose minima hold on the leg ending at each fix
 for k = 1:3
     x = [lim(k), lim(k+1)] + [-1 1]*X_PAD_FRAC*(lim(k+1) - lim(k));
     j = d >= lim(k) - 1e-6 & d <= lim(k+1) + 1e-6; z = [ZOOMS{:,4}] == k;
+    shown = names; shown(any(hidden(z,:), 1)) = {''};
     [ax, hp] = draw_panel(t, PHASE_TILES(k,:), ttl{k}, x, r, h, R);
     if k == 3, xlabel(ax, XLBL); end
     plot_fix_limits(d(j), amin(j), amax(j), shown(j), ...
-        @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1));
+        @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1), k == EN_ROUTE);
 end
 for z = 1:size(ZOOMS, 1)
-    x = zx(z,:); j = d >= x(1) & d <= x(2);
-    fprintf(2, '%s [devlog] plot_vertical_profile.zoom tag=%s x=%.1f-%.1f fixes=%d\n', ...
-            char(datetime('now', 'Format', 'HH:mm:ss')), ZOOMS{z,1}, x, nnz(j));
+    x = zx(z,:); j = d >= x(1) & d <= x(2); shown = names; stepped = ZOOMS{z,4} == EN_ROUTE;
+    i0 = find(j, 1);
+    if stepped && i0 > 1, j(i0 - 1) = true; shown{i0 - 1} = ''; end   % leg into the first fix
     draw_panel(t, [ZOOMS{z,5} 1], sprintf('%s: %s–%s', ZOOMS{z,1:3}), x, r, h, R);
-    plot_fix_limits(d(j), amin(j), amax(j), names(j));
+    plot_fix_limits(d(j), amin(j), amax(j), shown(j), [], stepped);
 end
 plot_comma_ticks(f); exportgraphics(f, file1, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 
@@ -56,12 +57,12 @@ plot_comma_ticks(f); exportgraphics(f, file2, 'Resolution', DPI, 'BackgroundColo
 end
 
 function [zx, hidden] = zoom_ranges(Z, events, names, d, padFrac)
-% x range of each zoom (its fixes and events, padded) and the fixes that are
-% labelled only in a zoom.
-zx = zeros(size(Z, 1), 2); hidden = false(size(d));
+% x range of each zoom (its fixes and events, padded) and, one row per zoom,
+% the fixes labelled only in that zoom and not in its phase panel.
+zx = zeros(size(Z, 1), 2); hidden = false(size(Z, 1), numel(d));
 for z = 1:size(Z, 1)
     i = find(strcmp(names, Z{z,2})):find(strcmp(names, Z{z,3}));
-    hidden(i) = true; xs = [d(i), events{z}];
+    hidden(z,i) = true; xs = [d(i), events{z}];
     zx(z,:) = [min(xs), max(xs)] + [-1 1]*padFrac*(max(xs) - min(xs));
 end
 end
@@ -85,12 +86,10 @@ for z = 1:numel(tags)
     plot(ax, x([1 2 2 1 1]), y([1 1 2 2 1]), 'k-', 'LineWidth', 0.8, 'HandleVisibility', 'off');
     tx = text(ax, x(1), y(1), tags{z}, 'FontWeight', 'bold', 'VerticalAlignment', 'top', 'HorizontalAlignment', 'right');
     if tx.Extent(2) < 0, tx.Position(2) = y(2); tx.VerticalAlignment = 'bottom'; end
-    fprintf(2, '%s [devlog] plot_vertical_profile.frame tag=%s y=%.0f-%.0f events=%d letter=%s\n', ...
-            char(datetime('now', 'Format', 'HH:mm:ss')), tags{z}, y, numel(ev), tx.VerticalAlignment);
 end
 if ~withLegend, return; end
 lg = legend(ax, [hp, hl], 'Perfil BADA', 'Altitud mínima', 'Altitud máxima', 'Orientation', 'horizontal');
-title(lg, 'Sin marca = sin límite en la carta', 'FontWeight', 'normal'); lg.Layout.Tile = 'south';
+lg.Layout.Tile = 'south';
 end
 
 function mark_toc_tod(R, x)

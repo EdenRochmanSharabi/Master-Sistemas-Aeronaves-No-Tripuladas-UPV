@@ -26,7 +26,7 @@
 		<Icon><href>http://maps.google.com/mapfiles/kml/shapes/triangle.png</href></Icon>
 	</IconStyle>
 	<LabelStyle>
-		<color>fffffffff</color>
+		<color>ffffffff</color>
 		<scale>0.8</scale>
 	</LabelStyle>
 </Style>

@@ -2,11 +2,14 @@ function kmlwrite_polyline(wp,filename,attr)
 % Copy of kgbx-lib/kml/kmlwrite_polyline.m (course library), shadowing it.
 % Changes: Document <name> is attr.label or the file name; the 2-D route
 % (alt 0) is drawn clamped to the terrain with a 3 px line; waypoint
-% styleUrl gets its missing '#'.
+% styleUrl gets its missing '#'; waypoint labels opaque white (create_attr
+% gives a 9-digit colour, invalid in KML).
 LINE_WIDTH = 3;
 ALT_MODE   = 'clampToGround';
+WP_LABEL_COLOR = 'ffffffff';   % aabbggrr
 attr.edgewidth = LINE_WIDTH;
 attr.altmode   = ALT_MODE;
+attr.wplabelcolor = WP_LABEL_COLOR;
 
 [~, base, ext] = fileparts(filename);
 docName = [base ext];

@@ -1,4 +1,4 @@
-function h = plot_fix_limits(d, amin, amax, names, onLines)
+function h = plot_fix_limits(d, amin, amax, names, onLines, stepped)
 % Draws the minimum / maximum altitude of each fix on the current axes, sets
 % the y range and labels the fixes with vertical text clear of every line and
 % text already drawn; a fix with an empty name keeps its markers unlabelled.
@@ -10,17 +10,25 @@ function h = plot_fix_limits(d, amin, amax, names, onLines)
 % label stays on its fix's side of the profile. Call it after the profile, the TOC/TOD
 % xlines and xlim. Chart "no limit" values (minimum 0 ft; maximum 40000 ft or
 % more, e.g. en-route FL660) are not drawn and do not stretch the axis.
-% Input:  d (NM), amin, amax (ft), names (cell array of fix names)
-% Output: h = [minimum line, maximum line] for the legend
-NO_MIN_FT = 0; NO_MAX_FT = 40000;
+% Input:  d (NM), amin, amax (ft), names (cell array of fix names);
+%         stepped = true when each minimum holds on the leg ending at its fix
+% Output: h = [minimum line, maximum line] for the legend (DisplayName set)
+NL = chart_no_limit();
 Y_HEADROOM = 1.15; MAX_NAMED = 3;
 BOX_PAD = 1.25;                        % label length margin
 PITCH_PAD = 1.05;                      % spacing of side-by-side labels, in text heights
 GAP_FRAC = 0.05;                      % gap between a fix and its label, share of the y range
-amin(amin <= NO_MIN_FT) = NaN; amax(amax >= NO_MAX_FT) = NaN;
-h = [plot(d, amin, '-o',  'Color', [0 0.6 0],   'LineWidth', 1.5), ...
-     plot(d, amax, '--s', 'Color', [0.85 0 0], 'LineWidth', 1.5)];
-if nargin > 4, onLines(h); end
+amin(amin <= NL.alt_min_ft) = NaN; amax(amax >= NL.alt_max_ft) = NaN;
+if nargin < 6, stepped = false; end
+MIN_STYLE = {'-o', 'Color', [0 0.6 0], 'LineWidth', 1.5, 'DisplayName', 'Altitud mínima'};
+if stepped
+    [xs, ys, iFix] = leg_steps(d, amin);
+    hMin = plot(xs, ys, MIN_STYLE{:}, 'MarkerIndices', iFix);
+else
+    hMin = plot(d, amin, MIN_STYLE{:});
+end
+h = [hMin, plot(d, amax, '--s', 'Color', [0.85 0 0], 'LineWidth', 1.5, 'DisplayName', 'Altitud máxima')];
+if nargin > 4 && ~isempty(onLines), onLines(h); end
 ax = gca; xlim(ax, xlim(ax));
 L = findobj(ax, 'Type', 'line');
 ylim(ax, [0, Y_HEADROOM*max([L.YData])]);
@@ -34,24 +42,29 @@ for j = 1:numel(k)
 end
 gap = GAP_FRAC*diff(ylim(ax));
 [c, grp] = spread(d(k), pitch/2);
-nLead = 0; nMiss = 0; nMerged = 0; done = false(size(k));
+done = false(size(k));
 for g = unique(grp)
     inGrp = grp == g; m = inGrp; xs = d(k(m)); ys = y(k(m)); p = pitch;
     if nnz(m) > MAX_NAMED
         [m, c, len, p] = merge_group(T, m, c, len, BOX_PAD, PITCH_PAD);
-        nMerged = nMerged + 1; xs = c(m); ys = interp1(d(k(inGrp)), y(k(inGrp)), xs);
+        xs = c(m); ys = interp1(d(k(inGrp)), y(k(inGrp)), xs);
     end
     [box, ok] = place_group(ax, T(~done), xs, ys, y(k(inGrp)), c(m), p, len(m), gap);
     if ~ok && nnz(m) == 1
         T(m).Rotation = 0; e = T(m).Extent; len(m) = BOX_PAD*e(4); p = PITCH_PAD*e(3);
         [box, ok] = place_group(ax, T(~done), xs, ys, y(k(inGrp)), c(m), p, len(m), gap);
-        fprintf(2, '%s [devlog] plot_fix_limits.flat name=%s ok=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), T(m).String, ok);
     end
-    nMiss = nMiss + ~ok; done(inGrp) = true;
-    nLead = nLead + draw_group(ax, T(m), xs, ys, box, p);
+    done(inGrp) = true;
+    draw_group(ax, T(m), xs, ys, box, p);
 end
-fprintf(2, '%s [devlog] plot_fix_limits.labels n=%d groups=%d merged=%d leaders=%d no_free_spot=%d\n', ...
-        char(datetime('now', 'Format', 'HH:mm:ss')), numel(k), numel(unique(grp)), nMerged, nLead, nMiss);
+end
+
+function [x, y, iFix] = leg_steps(d, a)
+% Polyline of steps: a(i) from d(i-1) to d(i); the first fix is a lone point.
+% iFix = indices of the fix points, for the markers.
+n = numel(d); x = [d(1), NaN, reshape([d(1:n-1); d(2:n)], 1, [])];
+y = [a(1), NaN, reshape([a(2:n); a(2:n)], 1, [])];
+iFix = [1, 4:2:numel(x)];
 end
 
 function [m, c, len, p] = merge_group(T, m, c, len, boxPad, pitchPad)
@@ -91,7 +104,7 @@ xl = ax.XLim + [1 -1]*xPad; yl = ax.YLim;
 shifts = [0, reshape([-1; 1]*(0.5:0.5:MAX_SHIFT), 1, [])]*p;
 n = numel(c); alt = mod(0:n - 1, 2)' == 1; one = true(n, 1);
 sides = {alt, ~alt, ~one, one};        % below flags: alternating, then all on one side
-cx = {c(:), c(:), mean(c) + ((1:n)' - (n + 1)/2)*p, mean(c) + ((1:n)' - (n + 1)/2)*p}; nCross = 0;
+cx = {c(:), c(:), mean(c) + ((1:n)' - (n + 1)/2)*p, mean(c) + ((1:n)' - (n + 1)/2)*p};
 for lev = 0:MAX_LEVELS
     for s = shifts
         for v = 1:numel(sides)
@@ -103,12 +116,11 @@ for lev = 0:MAX_LEVELS
             if any(box(:,1) < xl(1) | box(:,2) > xl(2) | box(:,3) < yl(1) | box(:,4) > yl(2)), continue; end
             if any(arrayfun(@(i) boxes_overlap(B, box(i,:)) || segments_hit_box(X, Y, box(i,:)), 1:numel(c))), continue; end
             if any(arrayfun(@(i) leader_hits_text(leader(x(i), y(i), box(i,:)), B), 1:numel(c))), continue; end
-            if any(arrayfun(@(i) leader_crosses(leader(x(i), y(i), box(i,:)), X, Y), 1:numel(c))), nCross = nCross + 1; continue; end
+            if any(arrayfun(@(i) leader_crosses(leader(x(i), y(i), box(i,:)), X, Y), 1:numel(c))), continue; end
             ok = true; return;
         end
     end
 end
-fprintf(2, '%s [devlog] plot_fix_limits.place_group.miss x=%.1f crossed=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), x(1), nCross);
 ok = false; top = min(yGrp) - gap; box = [c(:) - p/2, c(:) + p/2, top - len(:), repmat(top, numel(len), 1)];
 end
 
@@ -191,7 +203,6 @@ for o = findall(ax, 'Type', 'constantline')'
              'HorizontalAlignment', al{2 - right}, 'VerticalAlignment', 'top');
     e = t.Extent; flip = e(1) < ax.XLim(1) || e(1) + e(3) > ax.XLim(2);
     if flip, t.String = txt{2 - right}; t.HorizontalAlignment = al{1 + right}; end
-    fprintf(2, '%s [devlog] plot_fix_limits.xline label=%s flipped=%d\n', char(datetime('now', 'Format', 'HH:mm:ss')), o.Label, flip);
     o.Label = '';
 end
 end

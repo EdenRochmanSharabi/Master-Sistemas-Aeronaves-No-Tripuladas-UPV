@@ -12,6 +12,6 @@ plot_comma_ticks(f); exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundCo
 end
 
 function add_legend(h)
-lg = legend(h, 'Altitud mínima', 'Altitud máxima', 'Location', 'southoutside', 'Orientation', 'horizontal');
-title(lg, 'Sin marca = sin límite en la carta', 'FontWeight', 'normal');
+drawn = arrayfun(@(o) any(~isnan(o.YData)), h);
+legend(h(drawn), 'Location', 'southoutside', 'Orientation', 'horizontal');
 end

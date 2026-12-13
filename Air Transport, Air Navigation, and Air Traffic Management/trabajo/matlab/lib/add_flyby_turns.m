@@ -9,9 +9,11 @@ function [out, T] = add_flyby_turns(wp, tasKt, iasKt)
 %         ias_chart if a procedure); tasKt, iasKt = one value per fix;
 %         tasKt NaN = no fly-by (fly-over, RF, CA/DF). First and last fixes are kept.
 % Output: out = wp with the arcs inserted; T = one row per turn (delta, TAS, r,
-%         anticipation, aux points, saving 2a - r·delta against the vertex)
+%         anticipation, aux points, saving 2a - r·delta against the vertex),
+%         Spanish headers with units, rounded for the VIRAJES-*.xlsx sheets
 FLYBY_MIN_TURN_DEG = 30; BANK_DEG = 25; ARC_STEP_DEG = 5;
 G = 9.80665; KTS2MPS = 1852/3600; M2NM = 1/1852;
+DEC_DEG = 3; DEC_NM = 4; DEC_SAVED = 5;   % three more than the report prints
 n = numel(wp); dTrk = zeros(1, n); r = zeros(1, n); ant = zeros(1, n);
 for i = 2:n-1
     if isnan(tasKt(i)), continue; end
@@ -32,12 +34,10 @@ for i = 1:n
     P = turn_points(wp(i-1), wp(i), wp(i+1), dTrk(i), r(i), ant(i), iasKt(i), ARC_STEP_DEG);
     out = [out, P]; %#ok<AGROW>
     saved = (2*ant(i) - r(i)*deg2rad(abs(dTrk(i))))*M2NM;
-    T = [T; table(string(wp(i).name), dTrk(i), iasKt(i), tasKt(i), r(i)*M2NM, ant(i)*M2NM, numel(P) - 1, saved, ...
-         'VariableNames', {'fijo', 'delta_derrota_deg', 'ias_max_kt', 'tas_kt', 'radio_NM', 'anticipacion_NM', ...
-                           'puntos_aux', 'ahorro_NM'})]; %#ok<AGROW>
-    fprintf(2, '%s [devlog] add_flyby_turns.turn fix=%s dtrk=%.1f tas=%.0f r_nm=%.2f ant_nm=%.2f aux=%d saved_nm=%.3f\n', ...
-            char(datetime('now', 'Format', 'HH:mm:ss')), wp(i).name, dTrk(i), tasKt(i), r(i)*M2NM, ant(i)*M2NM, ...
-            numel(P) - 1, saved);
+    T = [T; table(string(wp(i).name), round(dTrk(i), DEC_DEG), iasKt(i), round(tasKt(i), DEC_DEG),round(r(i)*M2NM, DEC_NM), ...
+         round(ant(i)*M2NM, DEC_NM), numel(P) - 1, round(saved, DEC_SAVED), 'VariableNames', {'Fijo', ...
+         'Cambio de derrota (°)', 'IAS máxima (kt)', 'TAS (kt)', 'Radio (NM)', 'Anticipación (NM)', ...
+         'Puntos auxiliares', 'Ahorro (NM)'})]; %#ok<AGROW>
 end
 end
 
@@ -53,22 +53,22 @@ right = dTrk > 0;
 [~, b1] = orto_distazi(cLat, cLon, t1Lat, t1Lon);
 [~, b2] = orto_distazi(cLat, cLon, t2Lat, t2Lon);
 [~, bm] = orto_distazi(cLat, cLon, fix.lat, fix.lon);
-A = add_arc_points(cLat, cLon, r/1852, bm, b1, ~right, stepDeg, [fix.name '-'], NaN, ias);
-B = add_arc_points(cLat, cLon, r/1852, bm, b2, right, stepDeg, [fix.name '+'], NaN, ias);
-A(end+1,:) = {sprintf('%s-%d', fix.name, size(A,1)+1), t1Lat, t1Lon, NaN, ias, sprintf('Aux. arco RF, %.0f°', b1)};
-B(end+1,:) = {sprintf('%s+%d', fix.name, size(B,1)+1), t2Lat, t2Lon, NaN, ias, sprintf('Aux. arco RF, %.0f°', b2)};
+label = ['Aux. viraje de paso ' fix.name];
+A = add_arc_points(cLat, cLon, r/1852, bm, b1, ~right, stepDeg, [fix.name '-'], NaN, ias, label);
+B = add_arc_points(cLat, cLon, r/1852, bm, b2, right, stepDeg, [fix.name '+'], NaN, ias, label);
+A(end+1,:) = {sprintf('%s-%d', fix.name, size(A,1)+1), t1Lat, t1Lon, NaN, ias, sprintf('%s, %.0f°', label, b1)};
+B(end+1,:) = {sprintf('%s+%d', fix.name, size(B,1)+1), t2Lat, t2Lon, NaN, ias, sprintf('%s, %.0f°', label, b2)};
 mid = fix;
 [mid.lat, mid.lon] = orto_reckon(cLat, cLon, r, bm);
 mid.desc = sprintf('%s; viraje de paso de %.0f° (r = %.2f NM), punto medio del arco; fijo de carta: lat %.6f, lon %.6f', ...
                    fix.desc, abs(dTrk), r/1852, fix.lat, fix.lon);
-P = [aux_rows(prev, flipud(A), fix.name), mid, aux_rows(fix, B, fix.name)];
+P = [aux_rows(prev, flipud(A)), mid, aux_rows(fix, B)];
 end
 
-function P = aux_rows(base, R, fixName)
+function P = aux_rows(base, R)
 P = repmat(base, 1, size(R, 1));
 for k = 1:size(R, 1)
-    P(k).name = R{k,1}; P(k).lat = R{k,2}; P(k).lon = R{k,3};
-    P(k).desc = strrep(R{k,6}, 'Aux. arco RF', ['Aux. viraje de paso ' fixName]);
+    P(k).name = R{k,1}; P(k).lat = R{k,2}; P(k).lon = R{k,3}; P(k).desc = R{k,6};
     if isfield(base, 'alt_chart')
         P(k).alt_chart = NaN; P(k).alt_max_chart = NaN; P(k).ias_chart = R{k,5};
     end

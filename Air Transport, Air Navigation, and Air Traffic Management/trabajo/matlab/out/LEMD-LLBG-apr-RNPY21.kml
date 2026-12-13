@@ -26,7 +26,7 @@
 		<Icon><href>http://maps.google.com/mapfiles/kml/shapes/triangle.png</href></Icon>
 	</IconStyle>
 	<LabelStyle>
-		<color>fffffffff</color>
+		<color>ffffffff</color>
 		<scale>0.8</scale>
 	</LabelStyle>
 </Style>
@@ -36,14 +36,26 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>34.945488,32.198398,0.000000</coordinates>
+			<coordinates>34.959043,32.204799,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
 			<tessellate>1</tessellate>
 			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
-			35.051806,32.252167,0.000000 
+			35.063308,32.269910,0.000000 
+			35.061940,32.267611,0.000000 
+			35.060521,32.264668,0.000000 
+			35.059410,32.261632,0.000000 
+			35.058617,32.258525,0.000000 
+			35.058147,32.255372,0.000000 
+			35.058004,32.252196,0.000000 
+			35.058188,32.249021,0.000000 
+			35.058699,32.245872,0.000000 
+			35.059533,32.242773,0.000000 
+			35.060683,32.239747,0.000000 
+			35.062140,32.236818,0.000000 
+			35.063537,32.234532,0.000000 
 			35.166111,32.080000,0.000000 
 			35.122500,32.125556,0.000000 
 			35.013389,32.192083,0.000000 
@@ -78,18 +90,126 @@
 			34.933122,32.069876,0.000000 
 			34.931426,32.066461,0.000000 
 			34.929917,32.064083,0.000000 
-			34.900222,32.018111,0.000000 
+			34.900225,32.018125,0.000000 
 			</coordinates>
 		</LineString>
 	</MultiGeometry>
 </Placemark>
 <Placemark>
-	<name>TOPPU</name>
-	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
+	<name>TOPPU-6</name>
+	<description>Aux. viraje de paso TOPPU, 299°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.051806,32.252167,0.000000 </coordinates>
+		<coordinates>35.063308,32.269910,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU-5</name>
+	<description>Aux. viraje de paso TOPPU, 295°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.061940,32.267611,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU-4</name>
+	<description>Aux. viraje de paso TOPPU, 290°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.060521,32.264668,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU-3</name>
+	<description>Aux. viraje de paso TOPPU, 285°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.059410,32.261632,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU-2</name>
+	<description>Aux. viraje de paso TOPPU, 280°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.058617,32.258525,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU-1</name>
+	<description>Aux. viraje de paso TOPPU, 275°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.058147,32.255372,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU</name>
+	<description>TF 209.0T (mín. 4000); enlace supuesto DCT GINTU; viraje de paso de 58° (r = 2.19 NM), punto medio del arco; fijo de carta: lat 32.252167, lon 35.051806</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.058004,32.252196,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+1</name>
+	<description>Aux. viraje de paso TOPPU, 265°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.058188,32.249021,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+2</name>
+	<description>Aux. viraje de paso TOPPU, 260°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.058699,32.245872,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+3</name>
+	<description>Aux. viraje de paso TOPPU, 255°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.059533,32.242773,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+4</name>
+	<description>Aux. viraje de paso TOPPU, 250°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.060683,32.239747,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+5</name>
+	<description>Aux. viraje de paso TOPPU, 245°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.062140,32.236818,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>TOPPU+6</name>
+	<description>Aux. viraje de paso TOPPU, 241°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>35.063537,32.234532,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -404,7 +524,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.900222,32.018111,0.000000 </coordinates>
+		<coordinates>34.900225,32.018125,0.000000 </coordinates>
 	</Point>
 </Placemark>
 </Document>

@@ -12,8 +12,6 @@ end
 L = readtable(limitsFile, 'TextType', 'string');
 [found, k] = ismember(string(owner), L.fijo);
 assert(all(found), 'build_enroute: %s lacks fixes: %s', limitsFile, strjoin(owner(~found), ' '));
-fprintf(2, '%s [devlog] build_enroute.limits rows=%d points=%d aux=%d with_min=%d\n', ...
-        char(datetime('now','Format','HH:mm:ss')), height(L), numel(wp), nnz(aux), sum(~isnan(L.alt_min_ft(k))));
 for i = 1:numel(wp)
     wp(i).alt_min = L.alt_min_ft(k(i));
     wp(i).alt_max = L.alt_max_ft(k(i));

@@ -4,7 +4,7 @@ clear; clc;
 here = fileparts(mfilename('fullpath'));
 lib  = fullfile(here, '..', 'Bada-matlab-Fatzip');
 addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), fullfile(lib,'kgbx-lib','bada'));
-ALT_MAX_DEFAULT = 40000; IAS_MAX_DEFAULT = 350;   % ft, kt: "no limit"
+NL = chart_no_limit(); ALT_MAX_DEFAULT = NL.alt_max_ft; IAS_MAX_DEFAULT = NL.ias_max_kt;
 apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
 IAS_DESCENT = apd.ias_kt(apd.fase == "descent");   % kt, fly-by turns where the chart sets none above FL100
 out = fullfile(here,'out');
@@ -27,7 +27,7 @@ P = { ...
 wp = build_procedure(P);
 w0 = apply_chart_limits(wp, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 [wp, turns] = add_flyby_turns(wp, flyby_tas(w0, IAS_DESCENT, IAS_MAX_DEFAULT), [w0.ias_max]);
-writetable(turns, fullfile(out,'VIRAJES-LLEGADA.xlsx'), 'WriteMode', 'replacefile');
+writetable(turns, fullfile(out,'VIRAJES-LLEGADA.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 wp = route_distances(wp);                 % distance flown along the whole path
 wpCum = wp;                               % keep "flown" distance for the plots
 wp = to_remaining_dist(wp);               % tables: distance remaining to THR21
@@ -44,23 +44,22 @@ cum = wpCum; for i=1:numel(cum), cum(i).alt_min = wp(i).alt_min; cum(i).alt_max 
 % altitude (a ceiling, may be reached in the hold), not a crossing minimum.
 MA_GRAD = 0.045; MA_TURN_ALT = 1000; MA_HOLD_ALT = 5000; MA_IAS = 190; MA_BANK = 25; MA_STEP = 5;
 G = 9.80665; KTS2MPS = 1852/3600; FT2M = 0.3048;
-thr = P(strcmp(P(:,1),'THR21'),:);
-gem = {'GEMDA','320326N','0345948E',NaN,MA_IAS,'DF, aprox. frustrada, espera a 5000 ft',MA_HOLD_ALT};
-crs = wpCum(end).track;
-dCA = (MA_TURN_ALT - thr{4}) / MA_GRAD * FT2M;
-[aLat, aLon] = orto_reckon(wpCum(end).lat, wpCum(end).lon, dCA, crs);
+thr = wpCum(strcmp({wpCum.name}, 'THR21'));
+gem = {'GEMDA','320326N','0345948E',NaN,MA_IAS,sprintf('DF, aprox. frustrada, espera a %d ft', MA_HOLD_ALT),MA_HOLD_ALT};
+crs = thr.track;
+dCA = (MA_TURN_ALT - thr.alt_chart) / MA_GRAD * FT2M;
+[aLat, aLon] = orto_reckon(thr.lat, thr.lon, dCA, crs);
 rTurn = (MA_IAS*KTS2MPS)^2 / (G*tand(MA_BANK));
 [cLat, cLon] = orto_reckon(aLat, aLon, rTurn, mod(crs-90, 360));
 [dG, bG] = orto_distazi(cLat, cLon, dms2deg(gem{2}), dms2deg(gem{3}));
 bExit = mod(bG + acosd(rTurn/dG), 360);   % centre bearing where the tangent hits GEMDA
 [tLat, tLon] = orto_reckon(cLat, cLon, rTurn, bExit);
-TURN = add_arc_points(cLat, cLon, rTurn/1852, mod(crs+90, 360), bExit, false, MA_STEP, 'MAT', NaN, MA_IAS);
-TURN(:,6) = strrep(TURN(:,6), 'Aux. arco RF', 'Aux. viraje');
-M = [ thr(1:5), {'MAPt', NaN}; ...
-      {'CA1000', aLat, aLon, MA_TURN_ALT, NaN, 'CA 204°M hasta 1000 ft (4.5 %), viraje izq.', NaN}; ...
+TURN = add_arc_points(cLat, cLon, rTurn/1852, mod(crs+90, 360), bExit, false, MA_STEP, 'MAT', NaN, MA_IAS, 'Aux. viraje');
+M = [ {thr.name, thr.lat, thr.lon, thr.alt_chart, thr.ias_chart, 'MAPt', NaN}; ...
+      {'CA1000', aLat, aLon, MA_TURN_ALT, NaN, sprintf('CA 204°M hasta %d ft (%.1f %%), viraje izq.', MA_TURN_ALT, 100*MA_GRAD), NaN}; ...
       [TURN, repmat({NaN}, size(TURN,1), 1)]; ...
       {'MATEND', tLat, tLon, NaN, MA_IAS, 'Fin del viraje izq., DF a GEMDA', NaN}; gem ];
-wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr{4}, MA_GRAD, 'GEMDA', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+wp_missed = apply_restrictions(route_distances(build_procedure(M)), thr.alt_chart, MA_GRAD, 'GEMDA', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 for i = 1:numel(wp_missed), wp_missed(i).alt_min = min(wp_missed(i).alt_min, MA_HOLD_ALT); end
 
 % --- Outputs ------------------------------------------------------------------
@@ -88,8 +87,6 @@ for f = {'SID-NANDO3R', 'enroute-sinviento', 'LLEGADA-ERREZ1A', 'APR-ILS21'}
 end
 isLink = [false; strcmp(R.Nombre(2:end), R.Nombre(1:end-1))];   % link fix ends one phase and starts the next
 R = R(~isLink, :);
-fprintf(2, '%s [devlog] main_star_app.complete_kml fixes=%d links_removed=%d\n', ...
-        char(datetime('now', 'Format', 'HH:mm:ss')), height(R), nnz(isLink));
 wpAll = struct('name', R.Nombre, 'lat', num2cell(R{:,2}), 'lon', num2cell(R{:,3}), 'alt', 0, 'desc', R{:,4});
 attr = create_attr(); attr.label = 'LEMD-LLBG ruta completa (SID NANDO3R, en-ruta, ERREZ1A, ILS 21)';
 attr.edgecolor = KML_COLOR_COMPLETE;
@@ -110,25 +107,32 @@ for i=1:numel(wp_missed), fprintf('%-6s trk %6.1f  d %5.2f NM  tot %5.2f  alt %5
 % Source: IAC 21RNPY-3 (AIRAC AMDT 001/2026). BG217 -> BG216 is an RF arc.
 cLat = dms2deg('320504.6N'); cLon = dms2deg('0345310.0E'); rArc = 2.55;   % centre BG999
 RF_STEP = 5;   % deg between aux points of the RF arc
-[~, bA] = orto_distazi(cLat, cLon, dms2deg('320503.8N'), dms2deg('0345610.0E'));   % centre -> BG217
-[~, bB] = orto_distazi(cLat, cLon, dms2deg('320350.7N'), dms2deg('0345547.7E'));   % centre -> BG216
-ARC = add_arc_points(cLat, cLon, rArc, bA, bB, true, RF_STEP, 'ARC', 1200, 185);
-PR = [ P(strcmp(P(:,1),'TOPPU'),:); ...
+ARC_ALT_FT = 1200; ARC_IAS_KT = 185;   % limits of BG217, the arc and BG216
+BG217 = {'320503.8N', '0345610.0E'}; BG216 = {'320350.7N', '0345547.7E'};
+[~, bA] = orto_distazi(cLat, cLon, dms2deg(BG217{1}), dms2deg(BG217{2}));
+[~, bB] = orto_distazi(cLat, cLon, dms2deg(BG216{1}), dms2deg(BG216{2}));
+ARC = add_arc_points(cLat, cLon, rArc, bA, bB, true, RF_STEP, 'ARC', ARC_ALT_FT, ARC_IAS_KT, 'Aux. arco RF');
+% ANOZA only gives the inbound leg of the fly-by turn at TOPPU; it is dropped after it
+anoza = wpCum(strcmp({wpCum.name}, 'ANOZA')); toppu = wpCum(strcmp({wpCum.name}, 'TOPPU'));
+toppuDesc = regexprep(toppu.desc, ';.*$', '; enlace supuesto DCT GINTU');
+PR = [ {anoza.name, anoza.lat, anoza.lon, anoza.alt_chart, anoza.ias_chart, anoza.desc, NaN}; ...
+       {toppu.name, toppu.lat, toppu.lon, toppu.alt_chart, toppu.ias_chart, toppuDesc, NaN}; ...
  {'GINTU', '320448N',   '0350958E',   6000, NaN, 'IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)', NaN; ...
   'RABIN', '320732N',   '0350721E',   4000, NaN, 'TF 320.8T',                 NaN; ...
   'OFFIK', '321131.5N', '0350048.2E', 3500, NaN, 'TF 305.7T',                 NaN; ...
   'VATAT', '321300.0N', '0345613.0E', 3500, 210, 'TF 290.7T',                 NaN; ...
   'NAMIM', '320915N',   '0345609E',   2500, 185, 'IF, TF 180.9T',             NaN; ...
-  'BG217', '320503.8N', '0345610.0E', 1200, 185, 'TF 179.5T',                 NaN}; ...
+  'BG217', BG217{:}, ARC_ALT_FT, ARC_IAS_KT, 'TF 179.5T',                     NaN}; ...
  [ARC, repmat({NaN},size(ARC,1),1)]; ...
- {'BG216', '320350.7N', '0345547.7E', 1200, 185, 'FAF, arco RF der., r = 2.55 NM', NaN; ...
-  'THR21', '320105.2N', '0345400.8E', 183,  190, 'MAPt, TF 208.8T',             NaN}];
+ {'BG216', BG216{:}, ARC_ALT_FT, ARC_IAS_KT, sprintf('FAF, arco RF der., r = %.2f NM', rArc), NaN; ...
+  'THR21', thr.lat, thr.lon, thr.alt_chart, MA_IAS, 'MAPt, TF 208.8T',        NaN}];
 wpR = build_procedure(PR);
 w0 = apply_chart_limits(wpR, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 tas = flyby_tas(w0, IAS_DESCENT, IAS_MAX_DEFAULT);
 tas(strcmp({wpR.name}, 'GINTU')) = NaN;   % 170° reversal after the assumed ATC direct: no coded fly-by
 [wpR, turns] = add_flyby_turns(wpR, tas, [w0.ias_max]);
-writetable(turns, fullfile(out,'VIRAJES-RNPY21.xlsx'), 'WriteMode', 'replacefile');
+wpR = wpR(~strcmp({wpR.name}, 'ANOZA'));   % the approach starts where the turn at TOPPU starts
+writetable(turns, fullfile(out,'VIRAJES-RNPY21.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 wpR = route_distances(wpR); cumR = wpR;
 wpR = to_remaining_dist(wpR);
 wpR = apply_chart_limits(wpR, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);

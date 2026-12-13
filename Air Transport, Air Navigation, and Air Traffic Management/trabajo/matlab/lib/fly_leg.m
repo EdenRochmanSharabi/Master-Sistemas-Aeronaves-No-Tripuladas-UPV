@@ -95,7 +95,7 @@ switch [L.type '/' L.known]
     case 'PTH/dVdr', S.subtipo = 'dV/dr fijo'; S.conocidas = 'FPA, dV/dr (IAS inicial y final)'; S.incognitas = 'Tr';
     otherwise,       S.subtipo = 'Tr fijo';    S.conocidas = 'FPA, Tr';                      S.incognitas = 'dV/dt';
 end
-CONFIG_ES = struct('takeoff', 'despegue', 'initialclimb', 'ascenso inicial', 'climb', 'ascenso', ...
+CONFIG_ES = struct('takeoff', 'despegue', 'flap5', 'flap 5', 'initialclimb', 'ascenso inicial', 'climb', 'ascenso', ...
     'cruise', 'crucero', 'descent', 'descenso', 'approach', 'aproximación', 'landing', 'aterrizaje');
 S.config = CONFIG_ES.(L.phase);
 S.h_ini_ft = tr.h(1)*M2FT;      S.h_fin_ft = tr.h(end)*M2FT;

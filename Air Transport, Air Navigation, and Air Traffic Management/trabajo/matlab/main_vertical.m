@@ -28,7 +28,7 @@ dof = @(n) fix(strcmp({fix.name}, n)).d;        % route distance of a fix (NM)
 % --- Parameters of the profile ----------------------------------------------
 fp = xml2struct(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'));
 P.m_tow = str2double(fp.OFP.weights.est_tow.Text);      % kg, SimBrief estimated TOW
-P.elev  = 1998;                                         % ft, LEMD (AD 2 LEMD)
+P.elev  = sid(strcmp({sid.name}, 'DER36R')).alt_min;   % ft, LEMD elevation: start of the SID gradient
 P.v2    = round(1.2*ac.aero.takeoff.Vstall*sqrt(P.m_tow/ac.mass.m_ref)); % kt, BADA Vstall(TO) x 1.2, mass-corrected
 P.h_thrred = 1500; P.h_acc = 3000;                      % ft AAL, LEMD AD 2.21 noise abatement
 P.tr_to = 1.0; P.tr_clb = NaN;                          % take-off Tr; climb Tr is computed (BADA 3.8 Cpow,red, Cred = 0.15)
@@ -37,8 +37,6 @@ apdv = @(fase, col) apd.(col)(apd.fase == fase);
 P.cas_clb = apdv("climb_fl240", 'ias_kt'); P.M_clb = apdv("mach_climb", 'mach');
 P.cas_des = apdv("descent", 'ias_kt');     P.M_des = apdv("initial_descent", 'mach');
 assert(apdv("climb_fl150", 'ias_kt') == P.cas_clb, 'main_vertical: one climb IAS assumed');
-fprintf(2, '%s [devlog] main_vertical.apd rows=%d cas_clb=%g M_clb=%g M_des=%g cas_des=%g\n', ...
-    datestr(now,'HH:MM:SS'), height(apd), P.cas_clb, P.M_clb, P.M_des, P.cas_des);
 P.h_cruise = maxCruiseAlt(d_total, ac.envelope.hmax);   % ft, BADA cruise ceiling hmax (6.3.2)
 P.hcross_clb = CrossOverAltitude(P.cas_clb, P.M_clb, P.h_cruise);   % ft (6.3.3)
 P.hcross_des = CrossOverAltitude(P.cas_des, P.M_des, P.h_cruise);
@@ -48,28 +46,43 @@ P.sid = sid; P.dt = 1;
 % 250 kt below FL100, approach speeds for category D (PANS-OPS: final approach 130-185 kt)
 % Vat (threshold) and Vapp = Vat + 5 are set in the landing-mass loop below
 FINAL_APP_CAT_D = [130 185];                            % kt, PANS-OPS Table I-4-1-2 (figure 21)
-h_pikog = fix(strcmp({fix.name}, 'PIKOG')).alt_min;   % ft, NICFRA lower limit (enroute_limits.csv)
-fprintf(2, '%s [devlog] main_vertical.des pikog_min_ft=%g d_pikog=%.1f\n', datestr(now,'HH:MM:SS'), h_pikog, dof('PIKOG'));
+IAS_BELOW_FL100 = 250;                                  % kt, speed limit below FL100
+IAS_GALGA = 185;                                        % kt, ILS chart maximum at HADAS and DEMOV
+alt = @(n, col) fix(strcmp({fix.name}, n)).(col);       % ft, limit of a fix of the phase tables
+h_pikog = alt('PIKOG', 'alt_min');                      % NICFRA lower limit (enroute_limits.csv)
+h_zukko = alt('ZUKKO', 'alt_max'); h_konfo = alt('KONFO', 'alt_max'); h_konfo_min = alt('KONFO', 'alt_min');
+h_errez = alt('ERREZ', 'alt_min'); h_legoh = alt('LEGOH', 'alt_min'); h_anoza = alt('ANOZA', 'alt_min');
+h_toppu = alt('TOPPU', 'alt_min'); h_galga = alt('GALGA', 'alt_min'); h_fap = alt('BG074', 'alt_min');
+h_thr = alt('THR21', 'alt_min');
+V1 = IAS_BELOW_FL100;
 D = {'PIKOG', h_pikog, P.cas_des, 'descent',  'D4',   sprintf('fin del descenso en ralentí (PIKOG mín. %g ft, NICFRA)', h_pikog); ...
-     'ZUKKO', 13000, P.cas_des, 'descent',  'D4.3', sprintf('PTH PIKOG → ZUKKO por la L609 a IAS constante %g kt (ZUKKO máx. 13000 ft)', P.cas_des); ...
-     'KONFO', 11000, 250,       'descent',  'D3',   sprintf('PTH decelerando %g → 250 kt hasta KONFO (11000 ft, ventana 10000-11000 ft)', P.cas_des); ...
-     'ERREZ',  9000, 250,       'descent',  'D2.1', 'PTH KONFO → ERREZ (@9000 ft)'; ...
-     'LEGOH',  9000, 250,       'descent',  'D2.2', 'tramo plano a 9000 ft ERREZ-IVONA-RAPIV-ALIQA-LEGOH'; ...
-     'ANOZA',  5000, 250,       'descent',  'D2.3', 'PTH LEGOH → ANOZA (mín. 5000 ft)'; ...
-     'TOPPU',  4000, 250,       'descent',  'D2.4', 'PTH ANOZA → TOPPU (mín. 4000 ft)'; ...
-     'GALGA',  2600, 185,       'approach', 'D2.5', 'PTH TOPPU → GALGA (IF, 2600 ft), IAS ≤ 185 kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA), flap 15'; ...
-     'BG074',  2600, NaN,       'approach', 'D2.6', 'segmento intermedio a 2600 ft hasta el FAP, deceleración a Vapp = Vat + 5 kt'; ...
-     'THR21',   183, NaN,       'landing',  'D1',   'senda ILS 3° hasta el umbral (183 ft), deceleración Vapp → Vat, flap 30'};
-P.des = [D(:,1), cellfun(dof, D(:,1), 'UniformOutput', false), D(:,2:end)];
-i_fap = strcmp(P.des(:,1), 'BG074'); i_thr = strcmp(P.des(:,1), 'THR21');
+     'ZUKKO', h_zukko, P.cas_des, 'descent',  'D4.3', sprintf('PTH PIKOG → ZUKKO por la L609 a IAS constante %g kt (ZUKKO máx. %g ft)', P.cas_des, h_zukko); ...
+     'KONFO', h_konfo, V1,        'descent',  'D3',   sprintf('PTH decelerando %g → %g kt hasta KONFO (%g ft, ventana %g-%g ft)', P.cas_des, V1, h_konfo, h_konfo_min, h_konfo); ...
+     'ERREZ', h_errez, V1,        'descent',  'D2.1', sprintf('PTH KONFO → ERREZ (@%g ft)', h_errez); ...
+     'LEGOH', h_legoh, V1,        'descent',  'D2.2', sprintf('tramo plano a %g ft ERREZ-IVONA-RAPIV-ALIQA-LEGOH', h_legoh); ...
+     'ANOZA', h_anoza, V1,        'descent',  'D2.3', sprintf('PTH LEGOH → ANOZA (mín. %g ft)', h_anoza); ...
+     'TOPPU', h_toppu, V1,        'descent',  'D2.4', sprintf('PTH ANOZA → TOPPU (mín. %g ft)', h_toppu); ...
+     'GALGA', h_galga, IAS_GALGA, 'approach', 'D2.5', sprintf('PTH hasta GALGA (IF, %g ft) con flap 15, IAS ≤ %g kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)', h_galga, IAS_GALGA); ...
+     'BG074', h_fap,   NaN,       'approach', 'D2.6', sprintf('segmento intermedio a %g ft hasta el FAP, deceleración a Vapp = Vat + 5 kt', h_fap); ...
+     'THR21', h_thr,   NaN,       'landing',  'D1',   sprintf('senda ILS 3° hasta el umbral (%g ft), deceleración Vapp → Vat, flap 30', h_thr)};
+des0 = [D(:,1), cellfun(dof, D(:,1), 'UniformOutput', false), D(:,2:end)];
+% BADA 3.14 user manual 3.5 and 5.6: approach configuration below Hmax,AP and Vmin,CR + 10 kt
+H_MAX_AP_FT = 8000; AP_SPEED_MARGIN_KT = 10;
+VFE_FLAP15_KT = 200;   % B737-800 flap placard (manufacturer limit, not in BADA)
 
 % --- MRC at the mean cruise mass, Vat at the landing mass: two passes ---------
-m_cru = P.m_tow - 2500;
+FIRST_PASS_BURN_KG = 2500;   % guess of the fuel burnt up to mid-cruise, refined by the loop
+CVMIN = 1.3;                 % BADA minimum speed coefficient, Vat = 1.3 Vstall(LD)
+VAPP_ADD_KT = 5;             % Vapp = Vat + 5 kt
+m_cru = P.m_tow - FIRST_PASS_BURN_KG;
 m_ldg = str2double(fp.OFP.weights.est_ldw.Text);       % kg, SimBrief estimate for the first pass
 for pass = 1:2
-    v_at = round(1.3*ac.aero.landing.Vstall*sqrt(m_ldg/ac.mass.m_ref));   % kt, BADA Vstall(LD), mass-corrected
-    v_app = v_at + 5;
-    P.des{i_fap,4} = v_app; P.des{i_thr,4} = v_at;
+    v_at = round(CVMIN*ac.aero.landing.Vstall*sqrt(m_ldg/ac.mass.m_ref));   % kt, BADA Vstall(LD), mass-corrected
+    v_app = v_at + VAPP_ADD_KT;
+    v_ap = round(CVMIN*ac.aero.cruise.Vstall*sqrt(m_ldg/ac.mass.m_ref)) + AP_SPEED_MARGIN_KT;   % kt, Vmin,CR + 10
+    P.des = split_for_flaps(des0, 'GALGA', min(v_ap, VFE_FLAP15_KT), 'flap5', H_MAX_AP_FT, ...
+        sprintf('flap 15 a la menor de Vmin,CR + %g = %g kt (BADA) y VFE = %g kt', AP_SPEED_MARGIN_KT, v_ap, VFE_FLAP15_KT));
+    P.des{strcmp(P.des(:,1), 'BG074'),4} = v_app; P.des{strcmp(P.des(:,1), 'THR21'),4} = v_at;
     C = cruise_speeds(ac, P.h_cruise, m_cru); P.M_cruise = C.M_mrc;
     [legs, tr, R] = build_profile(ac, P);
     m_cru = (R.m_toc + R.m_tod)/2; m_ldg = R.m_ldg;
@@ -77,8 +90,6 @@ end
 chk = check_profile(tr, fix);
 
 % --- Outputs ------------------------------------------------------------------
-writetable(struct2table(legs), fullfile(out,'VERTICAL-tramos.xlsx'));
-writetable(struct2table(chk),  fullfile(out,'VERTICAL-comprobacion.xlsx'));
 plot_vertical_profile(tr, fix, R, [sid(end).d, enr(end).d], ...
     fullfile(out,'VERTICAL-perfil-fases.png'), fullfile(out,'VERTICAL-perfil-completo.png'));
 MRC_FIG_IN = [4.8 3.0]; MRC_FONT_PT = 8;   % printed at 0.72 of the A4 text width
@@ -113,17 +124,20 @@ if isempty(bad), fprintf('\nRestricciones de altitud/IAS: todas cumplidas en %d 
 else, fprintf('\nRESTRICCIONES NO CUMPLIDAS:\n'); for i = 1:numel(bad), disp(bad(i)); end; end
 
 % --- Fuel study: 2 cruise speeds x 2 cruise altitudes --------------------------
-cases = {P.h_cruise, 'MRC'; P.h_cruise, 'LRC'; 31000, 'MRC'; 31000, 'LRC'};
-T = table();
+H_CRUISE_LOW_FT = 31000;   % second cruise altitude of the fuel study
+cases = {P.h_cruise, 'MRC'; P.h_cruise, 'LRC'; H_CRUISE_LOW_FT, 'MRC'; H_CRUISE_LOW_FT, 'LRC'};
+T = struct([]);
 for i = 1:size(cases,1)
     Q = P; Q.h_cruise = cases{i,1};
     Q.hcross_clb = CrossOverAltitude(Q.cas_clb, Q.M_clb, Q.h_cruise); Q.hcross_des = CrossOverAltitude(Q.cas_des, Q.M_des, Q.h_cruise);
     Ci = cruise_speeds(ac, Q.h_cruise, m_cru);
     if strcmp(cases{i,2}, 'MRC'), Q.M_cruise = Ci.M_mrc; else, Q.M_cruise = Ci.M_lrc; end
     [~, ~, Ri] = build_profile(ac, Q);
-    T = [T; table(Q.h_cruise, string(cases{i,2}), Q.M_cruise, Ri.r_toc, Ri.r_tod, Ri.r_tod - Ri.r_toc, ...
-         Ri.fuel_climb, Ri.fuel_cruise, Ri.fuel_descent, Ri.fuel_total, Ri.t_total/3600, ...
-         'VariableNames', {'h_crucero_ft','velocidad','Mach','TOC_NM','TOD_NM','crucero_NM','fuel_ascenso_kg','fuel_crucero_kg','fuel_descenso_kg','fuel_total_kg','tiempo_h'})]; %#ok<AGROW>
+    T(i).h_crucero_ft = Q.h_cruise; T(i).velocidad = cases{i,2}; T(i).Mach = Q.M_cruise;
+    T(i).TOC_NM = Ri.r_toc; T(i).TOD_NM = Ri.r_tod; T(i).crucero_NM = Ri.r_tod - Ri.r_toc;
+    T(i).fuel_ascenso_kg = Ri.fuel_climb; T(i).fuel_crucero_kg = Ri.fuel_cruise;
+    T(i).fuel_descenso_kg = Ri.fuel_descent; T(i).fuel_total_kg = Ri.fuel_total; T(i).tiempo_h = Ri.t_total/3600;
 end
-writetable(T, fullfile(out,'VERTICAL-consumo.xlsx'));
-fprintf('\nConsumo por velocidad y altitud de crucero:\n'); disp(T);
+turnsProf = flyby_profile_check(fullfile(out, {'VIRAJES-SID.xlsx', 'VIRAJES-LLEGADA.xlsx'}), chk);
+export_vertical_tables(out, legs, chk, T, turnsProf);
+fprintf('\nConsumo por velocidad y altitud de crucero:\n'); disp(struct2table(T));

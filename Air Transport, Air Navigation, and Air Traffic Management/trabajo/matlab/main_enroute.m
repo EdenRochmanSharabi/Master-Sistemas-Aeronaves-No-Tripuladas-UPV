@@ -11,7 +11,8 @@ TAS = 450;   % kt, cruise speed required by the assignment
 % --- Horizontal profile from the SimBrief LIDO plan, fly-by turns at TAS ----
 [wp, turns] = build_enroute(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO', ...
                             fullfile(here,'data','enroute_limits.csv'), TAS);
-writetable(turns, fullfile(out,'VIRAJES-ENRUTA.xlsx'), 'WriteMode', 'replacefile');
+NL = chart_no_limit(); turns.('IAS máxima (kt)')(:) = NL.ias_max_kt;   % en-route: no IAS limit
+writetable(turns, fullfile(out,'VIRAJES-ENRUTA.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 
 % --- Case 1: no wind -------------------------------------------------------
 w0 = route_time_nowind(wp, TAS);

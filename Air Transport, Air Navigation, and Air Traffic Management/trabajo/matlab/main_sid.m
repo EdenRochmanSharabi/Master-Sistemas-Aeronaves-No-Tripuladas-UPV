@@ -7,9 +7,10 @@ out = fullfile(here,'out');
 
 % --- Procedure data, read from the official chart ---------------------------
 % name, lat, lon, "at or above" altitude (ft), max IAS (kt), description
+CA_ALT_FT = 2500; CA_HDG_DEG = 360;   % CA leg of the chart; its end point is computed below
 P = { ...
  'DER36R', '403157.44N', '0033333.77W', NaN,   NaN, 'Extremo de pista 36R (AD 2 LEMD)'; ...
- 'CA2500', '403157.44N', '0033333.77W', 2500,  NaN, 'CA 360° hasta 2500 ft (posición calculada)'; ...
+ 'CA2500', NaN,          NaN,           CA_ALT_FT, NaN, sprintf('CA %03d° hasta %d ft (posición calculada)', CA_HDG_DEG, CA_ALT_FT); ...
  'MD047',  '403537.1N',  '0033217.6W',  3000,  210, 'CF 015.3'; ...
  'MD048',  '404513.2N',  '0032133.3W',  7000,  220, 'TF 040.4'; ...
  'MD049',  '404212.4N',  '0031619.9W',  8000,  NaN, 'TF 127.1'; ...
@@ -19,19 +20,20 @@ P = { ...
 GRAD = 0.055; ELEV = 1998;   % min climb gradient 5.5% (chart); ARP elevation ft (AD 2 LEMD)
 wp = build_procedure(P);
 
-% --- CA leg: climb on heading 360 until 2500 ft at the minimum gradient -----
-dCA = (2500 - ELEV) / GRAD * 0.3048;               % metres from DER
-[wp(2).lat, wp(2).lon] = orto_reckon(wp(1).lat, wp(1).lon, dCA, 360);
+% --- CA leg: climb on heading CA_HDG_DEG until CA_ALT_FT at the minimum gradient
+FT2M = 0.3048; iDER = strcmp({wp.name}, 'DER36R'); iCA = strcmp({wp.name}, 'CA2500');
+dCA = (CA_ALT_FT - ELEV) / GRAD * FT2M;            % metres from DER
+[wp(iCA).lat, wp(iCA).lon] = orto_reckon(wp(iDER).lat, wp(iDER).lon, dCA, CA_HDG_DEG);
 
 % --- Fly-by turns, at the IAS/altitude limits of the vertex table ----------
-ALT_MAX_DEFAULT = 40000; IAS_MAX_DEFAULT = 350;   % ft, kt: "no limit"
+NL = chart_no_limit(); ALT_MAX_DEFAULT = NL.alt_max_ft; IAS_MAX_DEFAULT = NL.ias_max_kt;
 apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
 IAS_CLIMB = apd.ias_kt(apd.fase == "climb_fl150");   % kt, where the chart sets none above FL100
 w0 = apply_restrictions(route_distances(wp), ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 tas = flyby_tas(w0, IAS_CLIMB, IAS_MAX_DEFAULT);
 tas(ismember({wp.name}, {'CA2500', 'NANDO'})) = NaN;   % end of the CA leg; NANDO is fly-over
 [wp, turns] = add_flyby_turns(wp, tas, [w0.ias_max]);
-writetable(turns, fullfile(out,'VIRAJES-SID.xlsx'), 'WriteMode', 'replacefile');
+writetable(turns, fullfile(out,'VIRAJES-SID.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 
 wp = route_distances(wp);
 wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);

@@ -13,7 +13,7 @@ function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M] = bada_leg(ac, W, h, cas, phase
 %   W        = weight (N);  h = altitude (m);  cas = calibrated airspeed (m/s)
 %   phase    = drag configuration: 'takeoff' (flap 5), 'initialclimb' (flap 1),
 %              'climb' (clean), 'cruise' (clean, cruise fuel correction),
-%              'descent' (clean, idle), 'approach' (flap 15), 'landing' (flap 30)
+%              'descent' (clean, idle), 'flap5' (flap 5 in descent), 'approach' (flap 15), 'landing' (flap 30)
 %   leg_type = 'SPD' (constant CAS/Mach) or 'PTH' (constant flight path angle)
 %   FPA      = flight path angle (deg), PTH legs only (negative = descent)
 %   known    = second degree of freedom: 'Tr' (thrust ratio), 'idle', 'red' (BADA
@@ -43,6 +43,7 @@ switch phase
     case 'descent'
     case 'climb'
     case 'approach', cfg = 'approach';
+    case 'flap5',    cfg = 'takeoff';                 % BADA TO aerodynamics are flap 5
     case 'landing',  cfg = 'landing';
     otherwise,       cfg = phase;                 % 'takeoff', 'initialclimb'
 end
