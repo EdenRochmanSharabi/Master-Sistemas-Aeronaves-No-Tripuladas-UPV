@@ -1,0 +1,31 @@
+\begin{table}[tbp]
+\centering
+\caption{Centrado de la bibiga BRISA: punto neutro, centro de masas y margen estático en las cuatro esquinas de carga, y criterios del tren triciclo}
+\label{tab:centrado}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
+\midrule
+Punto neutro desde el morro & $x_{PN}$ & \mbox{\vPuntoNeutroMorro} & m & \mbox{(D)} & Raymer ec. 16.9 \\
+CG sin carga útil, cartucho adelantado & $x_{CG,1}$ & \mbox{\vCentroMasasSinCargaDelante} & m & \mbox{(D)} & cartucho a $-\Delta x_b$ \\
+Margen estático sin carga, cartucho adelantado & $SM_1$ & \mbox{\vMargenEstaticoSinCargaDelante} & \% & \mbox{(D)} & $(x_{PN}-x_{CG})/c_{MAC}$ \\
+CG sin carga útil, cartucho atrasado & $x_{CG,2}$ & \mbox{\vCentroMasasSinCargaDetras} & m & \mbox{(D)} & cartucho a $+\Delta x_b$ \\
+Margen estático sin carga, cartucho atrasado & $SM_2$ & \mbox{\vMargenEstaticoSinCargaDetras} & \% & \mbox{(D)} & $(x_{PN}-x_{CG})/c_{MAC}$ \\
+CG con carga útil, cartucho adelantado & $x_{CG,3}$ & \mbox{\vCentroMasasConCargaDelante} & m & \mbox{(D)} & cartucho a $-\Delta x_b$ \\
+Margen estático con carga, cartucho adelantado & $SM_3$ & \mbox{\vMargenEstaticoConCargaDelante} & \% & \mbox{(D)} & $(x_{PN}-x_{CG})/c_{MAC}$ \\
+CG con carga útil, cartucho atrasado & $x_{CG,4}$ & \mbox{\vCentroMasasConCargaDetras} & m & \mbox{(D)} & cartucho a $+\Delta x_b$ \\
+Margen estático con carga, cartucho atrasado & $SM_4$ & \mbox{\vMargenEstaticoConCargaDetras} & \% & \mbox{(D)} & $(x_{PN}-x_{CG})/c_{MAC}$ \\
+Altura del CG sin carga útil & $z_{CG,0}$ & \mbox{\vAlturaCentroMasasSinCarga} & m & \mbox{(D)} & $\sum m z/\sum m$ \\
+Altura del CG con carga útil & $z_{CG,u}$ & \mbox{\vAlturaCentroMasasConCarga} & m & \mbox{(D)} & $\sum m z/\sum m$ \\
+\midrule
+Ángulo de vuelco hacia atrás & $\psi_t$ & \mbox{\vAnguloVuelcoAtras} & \textdegree & \mbox{(D)} & $\geq$ \vAnguloVuelcoAtrasMinimo\textdegree{} (Raymer) \\
+Ángulo de toque de cola & $\theta$ & \mbox{\vAnguloToqueCola} & \textdegree & \mbox{(D)} & $\geq$ \vAnguloColaAbajoMinimo\textdegree{} (Raymer) \\
+Peso en la rueda de morro, CG adelantado & $W_n/W$ & \mbox{\vRepartoRuedaMorroDelantero} & \% & \mbox{(D)} & Raymer: \vRepartoRuedaMorroMinimo{} a \vRepartoRuedaMorroMaximo \\
+Peso en la rueda de morro, CG atrasado & $W_n/W$ & \mbox{\vRepartoRuedaMorroTrasero} & \% & \mbox{(D)} & Raymer: \vRepartoRuedaMorroMinimo{} a \vRepartoRuedaMorroMaximo \\
+Ángulo de vuelco lateral & $\psi_l$ & \mbox{\vAnguloVuelcoLateral} & \textdegree & \mbox{(D)} & $\leq$ \vAnguloVuelcoLateralMaximo\textdegree{} (Raymer) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Punto neutro (PN) y margen estático, del inglés static margin (SM). Centro de masas (CG) a la masa de vuelo con el modelo de estabilidad del optimizador (Raymer ec. 16.9 y 16.11): las cuatro esquinas combinan la carga útil nula o máxima con el cartucho de batería en los extremos de su tolerancia de \vToleranciaBateria\,m en la base automática; el margen estático $SM$ queda entre el \vMargenEstaticoMinimo{} y el \vMargenEstaticoMaximo\,\% de la cuerda media aerodinámica $c_{mean aerodynamic chord (MAC)}$. Alturas $z$ sobre el eje de la góndola con la masa de cada subsistema en su sitio. El tren principal va a \vAnguloVuelcoAtrasMinimo\textdegree{} por detrás del CG más retrasado y la vía da el ángulo de vuelco lateral de diseño (Raymer, cap.~11, fig.~11.5); el peso en la rueda de morro queda entre los límites de Raymer, por encima de su intervalo óptimo del 8 al 15\,\% con el CG adelantado. Fuente: elaboración propia a partir de \citep{r46fd347e,rf718fef8,rc4adbe7a,r4e05b08d,rbaae7d7b,ra7a56d45,r78f67b98,r986e6954,rdba85215,r90350443,r5469a710,r58cc99a9,red278c69,r6cc95918}.\par}
+\end{table}

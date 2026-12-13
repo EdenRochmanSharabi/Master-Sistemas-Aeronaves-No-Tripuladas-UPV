@@ -1,37 +1,39 @@
 \begin{table}[tbp]
 \centering
-\caption{Superficies de mando del dron BRISA: flaps sencillos de charnela, alerones y timones de profundidad y de dirección}
+\caption{Superficies de mando de la bibiga BRISA: flaps sencillos cortados en los botalones, alerones y un timón por panel de la cola en V invertida}
 \label{tab:mandos}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
 Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
 \midrule
-Cuerda del flap entre cuerda local & $c_f/c$ & \mbox{\vFraccionCuerdaFlap} &  & \mbox{(C)} & flap sencillo de charnela (Scholz) \\
-Inicio del flap en la semienvergadura & $\eta_{f,i}$ & \mbox{\vInicioFlap} &  & \mbox{(D)} & $(d_f/2)/(b/2)$, costado del fuselaje \\
-Fin del flap en la semienvergadura & $\eta_{f,e}$ & \mbox{\vFinFlap} &  & \mbox{(E)} & ejemplo de Sadraey \\
-Envergadura de cada flap & $b_f$ & \mbox{\vEnvergaduraFlap} & m & \mbox{(D)} & $(\eta_{f,e}-\eta_{f,i})\,b/2$ \\
-Superficie de los dos flaps & $S_f$ & \mbox{\vSuperficieFlaps} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ \\
+Cuerda del flap entre la local & $c_f/c$ & \mbox{\vFraccionCuerdaFlap} &  & \mbox{(C)} & flap sencillo de charnela (Scholz) \\
+Inicio del flap & $\eta_{f,i}$ & \mbox{\vInicioFlap} &  & \mbox{(D)} & $(d_g/2)/(b/2)$, costado de la góndola \\
+Estación de los botalones & $\eta_b$ & \mbox{\vEstacionBotalon} &  & \mbox{(D)} & $(s/2)/(b/2)$ \\
+Fin del flap interior & $\eta_{fi,e}$ & \mbox{\vFinFlapInterior} &  & \mbox{(D)} & $\eta_b - d_b/b$, corte en el botalón \\
+Inicio del flap exterior & $\eta_{fe,i}$ & \mbox{\vInicioFlapExterior} &  & \mbox{(D)} & $\eta_b + d_b/b$ \\
+Fin del flap & $\eta_{f,e}$ & \mbox{\vFinFlap} &  & \mbox{(E)} & ejemplo de Sadraey \\
+Envergadura del flap interior & $b_{fi}$ & \mbox{\vEnvergaduraFlapInterior} & m & \mbox{(D)} & $(\eta_{fi,e}-\eta_{f,i})\,b/2$ \\
+Envergadura del flap exterior & $b_{fe}$ & \mbox{\vEnvergaduraFlapExterior} & m & \mbox{(D)} & $(\eta_{f,e}-\eta_{fe,i})\,b/2$ \\
+Envergadura de cada flap & $b_f$ & \mbox{\vEnvergaduraFlap} & m & \mbox{(D)} & $b_{fi} + b_{fe}$ \\
+Superficie de los flaps & $S_f$ & \mbox{\vSuperficieFlaps} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ por tramo \\
 \midrule
-Cuerda del alerón entre cuerda local & $c_a/c$ & \mbox{\vFraccionCuerdaAleron} &  & \mbox{(C)} & Sadraey: 0,15-0,25 \\
-Inicio del alerón en la semienvergadura & $\eta_{a,i}$ & \mbox{\vInicioAleron} &  & \mbox{(E)} & Sadraey: 0,6-0,8 \\
-Fin del alerón en la semienvergadura & $\eta_{a,e}$ & \mbox{\vFinAleron} &  & \mbox{(C)} & Cessna 182 (Sadraey) \\
+Cuerda del alerón entre la local & $c_a/c$ & \mbox{\vFraccionCuerdaAleron} &  & \mbox{(C)} & Sadraey: 0,15 a 0,25 \\
+Inicio del alerón & $\eta_{a,i}$ & \mbox{\vInicioAleron} &  & \mbox{(E)} & Sadraey: 0,6 a 0,8 \\
+Fin del alerón & $\eta_{a,e}$ & \mbox{\vFinAleron} &  & \mbox{(C)} & Cessna 182 (Sadraey) \\
 Envergadura de cada alerón & $b_a$ & \mbox{\vEnvergaduraAleron} & m & \mbox{(D)} & $(\eta_{a,e}-\eta_{a,i})\,b/2$ \\
-Superficie de los dos alerones & $S_a$ & \mbox{\vSuperficieAlerones} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ \\
-Alerones entre superficie alar & $S_a/S$ & \mbox{\vFraccionSuperficieAlerones} & \% & \mbox{(D)} & Sadraey: 5-10\,\% \\
+Superficie de los alerones & $S_a$ & \mbox{\vSuperficieAlerones} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ \\
+Alerones entre superficie alar & $S_a/S$ & \mbox{\vFraccionSuperficieAlerones} & \% & \mbox{(D)} & Sadraey: 5 a 10 \\
 \midrule
-Radio del fuselaje en la cola & $r_c$ & \mbox{\vRadioFuselajeCola} & m & \mbox{(D)} & radio del fuselaje en el CA de la cola \\
-Cuerda del timón de profundidad entre la de la cola & $c_E/c_H$ & \mbox{\vFraccionCuerdaTimonProfundidad} &  & \mbox{(C)} & Roskam (Barua et al.) \\
-Cuerda del timón de profundidad & $c_E$ & \mbox{\vCuerdaTimonProfundidad} & m & \mbox{(D)} & $(c_E/c_H)\,c_H$ \\
-Envergadura del timón de profundidad & $b_E$ & \mbox{\vEnvergaduraTimonProfundidad} & m & \mbox{(D)} & $b_H - 2r_c$, del fuselaje a las puntas \\
-Superficie del timón de profundidad & $S_E$ & \mbox{\vSuperficieTimonProfundidad} & m\textsuperscript{2} & \mbox{(D)} & $c_E\,b_E$ \\
-\midrule
-Cuerda del timón de dirección entre la de la deriva & $c_R/c_V$ & \mbox{\vFraccionCuerdaTimonDireccion} &  & \mbox{(C)} & Roskam (Barua et al.) \\
-Cuerda del timón de dirección & $c_R$ & \mbox{\vCuerdaTimonDireccion} & m & \mbox{(D)} & $(c_R/c_V)\,c_V$ \\
-Altura del timón de dirección & $h_R$ & \mbox{\vAlturaTimonDireccion} & m & \mbox{(D)} & $h_V - r_c$, del lomo a la punta \\
-Superficie del timón de dirección & $S_R$ & \mbox{\vSuperficieTimonDireccion} & m\textsuperscript{2} & \mbox{(D)} & $c_R\,h_R$ \\
+Cuerda del timón de la V entre la local & $c_m/c$ & \mbox{\vFraccionCuerdaTimonCola} &  & \mbox{(E)} & Raymer, tabla 6.5: 0,25 a 0,50 \\
+Envergadura del timón entre la del panel & $b_m/b_p$ & \mbox{\vFraccionEnvergaduraTimonCola} &  & \mbox{(E)} & vértice fijo \\
+Envergadura de cada timón & $b_m$ & \mbox{\vEnvergaduraTimonCola} & m & \mbox{(D)} & $(b_m/b_p)\,b_p$ \\
+Cuerda del timón en el botalón & $c_{m,r}$ & \mbox{\vCuerdaTimonColaRaiz} & m & \mbox{(D)} & $(c_m/c)\,c_{rV}$ \\
+Cuerda del timón en su extremo & $c_{m,e}$ & \mbox{\vCuerdaTimonColaPunta} & m & \mbox{(D)} & $(c_m/c)\,c(b_m)$ \\
+Superficie de los dos timones & $S_m$ & \mbox{\vSuperficieTimonesCola} & m\textsuperscript{2} & \mbox{(D)} & $2\,b_m\,(c_{m,r}+c_{m,e})/2$ \\
+Timones entre área de la cola & $S_m/S_{cola}$ & \mbox{\vFraccionSuperficieTimonesCola} & \% & \mbox{(D)} & un timón por panel \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado del fuselaje, y alerón por fuera hasta cerca de la punta; $\eta$ es la fracción de la semienvergadura $b/2$, $\Delta\eta$ el tramo y $\bar{c}_{\Delta\eta}$ su cuerda media. El flap es el que da el coeficiente de sustentación máximo de \vClMaxFlaps{} (E) del cálculo de pérdida. Los alerones ocupan el \vFraccionSuperficieAlerones\,\% de la superficie alar, dentro del 5-10\,\% de Sadraey. Los timones van del costado del fuselaje, de radio $r_c$ en el centro aerodinámico (CA) de la cola, a las puntas (Raymer, recogido por Barua, Sousa y Scholz). Las líneas de charnela son las de la \cref{fig:tres_vistas}. Fuente: elaboración propia a partir de \citep{r405802a7,r46fd347e,rf718fef8,r2eb86712,r4e05b08d,rb72d2b8c}.\par}
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\eta$ es la fracción de la semienvergadura $b/2$, $\Delta\eta$ el tramo y $\bar{c}_{\Delta\eta}$ su cuerda media. El coeficiente de sustentación máximo con flaps, \vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \vDiametroBotalonCola\,m de cada lado. Los alerones ocupan el \vFraccionSuperficieAlerones\,\% de la superficie alar, dentro del 5 al 10\,\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \cref{fig:tres_vistas}. Fuente: elaboración propia a partir de \citep{r405802a7,r4e05b08d,r46fd347e,rf718fef8,rb72d2b8c,rc4adbe7a}.\par}
 \end{table}

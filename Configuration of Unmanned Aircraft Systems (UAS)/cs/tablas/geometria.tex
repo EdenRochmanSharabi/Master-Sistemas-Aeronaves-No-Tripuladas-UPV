@@ -1,43 +1,55 @@
 \begin{table}[tbp]
 \centering
-\caption{Geometría completa del ala fija: ala trapecial, fuselaje, cola horizontal y vertical por coeficientes de volumen, y pendiente de sustentación}
+\caption{Geometría de la bibiga propulsora BRISA: ala trapecial, góndola, cola en V invertida por volúmenes de cola equivalentes y pendiente de sustentación}
 \label{tab:geometria}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r l >{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
 Cota & Valor & Unidad & Fórmula o respaldo \\
 \midrule
-Envergadura, $b$ & \mbox{4{,}44\textsuperscript{(D)}} & m & $\sqrt{A\,S}$ \\
-Superficie alar, $S$ & \mbox{1{,}515\textsuperscript{(D)}} & m\textsuperscript{2} & masa entre carga alar \\
-Alargamiento, $A$ & \mbox{13\textsuperscript{(E)}} &  & análogo Penguin BE \\
-Cuerda media geométrica, $\bar{c}$ & \mbox{0{,}341\textsuperscript{(D)}} & m & $S/b$ \\
-Estrechamiento, $\lambda = c_t/c_r$ & \mbox{0{,}5\textsuperscript{(E)}} &  & ala trapecial de escenario \\
-Cuerda de raíz, $c_r$ & \mbox{0{,}455\textsuperscript{(D)}} & m & $2S/(b\,(1+\lambda))$ \\
-Cuerda de punta, $c_t$ & \mbox{0{,}228\textsuperscript{(D)}} & m & $\lambda\,c_r$ \\
-Cuerda media aerodinámica, $c_{MAC}$ & \mbox{0{,}354\textsuperscript{(D)}} & m & $\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$ \\
+Envergadura, $b$ & \mbox{5{,}00\textsuperscript{(D)}} & m & $\sqrt{A\,S}$ \\
+Superficie alar, $S$ & \mbox{1{,}999\textsuperscript{(D)}} & m\textsuperscript{2} & $m/(W/S)$ \\
+Carga alar, $W/S$ & \mbox{25{,}0\textsuperscript{(D)}} & kg/m\textsuperscript{2} & optimizador, diseño elegido \\
+Alargamiento, $A$ & \mbox{12{,}5\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Estrechamiento, $\lambda = c_t/c_r$ & \mbox{0{,}30\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Espesor relativo, $t/c$ & \mbox{0{,}090\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Cuerda media geométrica, $\bar{c}$ & \mbox{0{,}400\textsuperscript{(D)}} & m & $S/b$ \\
+Cuerda de raíz, $c_r$ & \mbox{0{,}615\textsuperscript{(D)}} & m & $2S/(b\,(1+\lambda))$ \\
+Cuerda de punta, $c_t$ & \mbox{0{,}185\textsuperscript{(D)}} & m & $\lambda\,c_r$ \\
+Cuerda media aerodinámica, $c_{MAC}$ & \mbox{0{,}438\textsuperscript{(D)}} & m & $\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$ \\
+Flecha del borde de ataque, $\Lambda_{BA}$ & \mbox{2{,}5\textsuperscript{(D)}} & \textdegree & cuarto de cuerda sin flecha \\
+Diedro del ala, $\Gamma_a$ & \mbox{1\textsuperscript{(E)}} & \textdegree & Raymer, tabla 4.2: ala alta de 0 a 2 \\
 \midrule
-Longitud total entre envergadura & \mbox{0{,}60\textsuperscript{(E)}} &  & análogo Velis Electro, hélice delantera \\
-Longitud total, $L$ & \mbox{2{,}66\textsuperscript{(D)}} & m & relación por $b$ \\
-Brazo de cola entre longitud total & \mbox{0{,}60\textsuperscript{(C)}} &  & Raymer, hélice delante del fuselaje \\
-Brazo de cola, $l_H = l_V$ & \mbox{1{,}60\textsuperscript{(D)}} & m & fracción por $L$ \\
+Longitud de referencia, $L_{ref}$ & \mbox{3{,}45\textsuperscript{(D)}} & m & relación del Penguin BE por $b$ \\
+Brazo de cola entre $L_{ref}$ & \mbox{0{,}61\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Brazo de cola, $l_H = l_V$ & \mbox{2{,}10\textsuperscript{(D)}} & m & fracción por $L_{ref}$ \\
+CA del ala desde el morro, $x_{CA}$ & \mbox{0{,}77\textsuperscript{(D)}} & m & posición del ala en la góndola \\
+Longitud de la góndola, $L_g$ & \mbox{1{,}40\textsuperscript{(E)}} & m & bodegas en línea \\
+Diámetro de la góndola, $d_g$ & \mbox{0{,}24\textsuperscript{(E)}} & m & cartucho de batería y carga útil \\
+Longitud total, $L$ & \mbox{3{,}96\textsuperscript{(D)}} & m & mástil más borde de salida de la cola \\
 \midrule
-Coeficiente de volumen horizontal, $C_H$ & \mbox{0{,}50\textsuperscript{(C)}} &  & Raymer, velero y construcción amateur \\
-Superficie horizontal, $S_H$ & \mbox{0{,}168\textsuperscript{(D)}} & m\textsuperscript{2} & $C_H\,S\,c_{MAC}/l_H$ \\
-Alargamiento horizontal, $A_H$ & \mbox{5\textsuperscript{(E)}} &  & Roskam, aviación general monomotor \\
-Envergadura horizontal, $b_H$ & \mbox{0{,}92\textsuperscript{(D)}} & m & $\sqrt{A_H\,S_H}$ \\
-Cuerda media horizontal, $c_H$ & \mbox{0{,}183\textsuperscript{(D)}} & m & $S_H/b_H$ \\
+Coeficiente de volumen horizontal, $C_H$ & \mbox{0{,}35\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Superficie horizontal equivalente, $S_H$ & \mbox{0{,}146\textsuperscript{(D)}} & m\textsuperscript{2} & $C_H\,S\,c_{MAC}/l_H$ (Raymer ec. 6.28) \\
+Coeficiente de volumen vertical, $C_V$ & \mbox{0{,}025\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Superficie vertical equivalente, $S_V$ & \mbox{0{,}119\textsuperscript{(D)}} & m\textsuperscript{2} & $C_V\,S\,b/l_V$ (Raymer ec. 6.29) \\
+Área real de la cola en V, $S_{cola}$ & \mbox{0{,}266\textsuperscript{(D)}} & m\textsuperscript{2} & $S_H + S_V$ (Raymer cap. 6, p. 160) \\
+Diedro de la V invertida, $\Gamma$ & \mbox{42{,}1\textsuperscript{(D)}} & \textdegree & $\arctan\sqrt{S_V/S_H}$ \\
+Área proyectada en planta & \mbox{0{,}197\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\cos\Gamma \geq S_H$ \\
+Área proyectada en alzado & \mbox{0{,}178\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\sin\Gamma \geq S_V$ \\
+Alargamiento horizontal equivalente, $A_H$ & \mbox{5\textsuperscript{(E)}} &  & Roskam (Barua et al.) \\
+Separación de los botalones, $s$ & \mbox{0{,}856\textsuperscript{(D)}} & m & $\sqrt{A_H\,S_H}$ \\
+Envergadura de cada panel, $b_p$ & \mbox{0{,}576\textsuperscript{(D)}} & m & $(s/2)/\cos\Gamma$ \\
+Cuerda en el botalón, $c_{rV}$ & \mbox{0{,}307\textsuperscript{(D)}} & m & $S_{cola}/(b_p\,(1+\lambda_V))$ \\
+Cuerda en el vértice, $c_{tV}$ & \mbox{0{,}154\textsuperscript{(D)}} & m & $\lambda_V\,c_{rV}$ \\
+Estrechamiento de la cola, $\lambda_V$ & \mbox{0{,}5\textsuperscript{(E)}} &  & Raymer, tabla 4.3 \\
+Alargamiento de la V, $A_{cola}$ & \mbox{5{,}00\textsuperscript{(D)}} &  & $(2\,b_p)^2/S_{cola}$ \\
+Altura del vértice sobre los botalones, $h_p$ & \mbox{0{,}386\textsuperscript{(D)}} & m & $b_p\sin\Gamma$ \\
 \midrule
-Coeficiente de volumen vertical, $C_V$ & \mbox{0{,}040\textsuperscript{(C)}} &  & Raymer, construcción amateur y monomotor \\
-Superficie vertical, $S_V$ & \mbox{0{,}168\textsuperscript{(D)}} & m\textsuperscript{2} & $C_V\,S\,b/l_V$ \\
-Alargamiento vertical, $A_V$ & \mbox{1{,}5\textsuperscript{(E)}} &  & Raymer, velero; Roskam, monomotor \\
-Altura vertical, $h_V$ & \mbox{0{,}50\textsuperscript{(D)}} & m & $\sqrt{A_V\,S_V}$ \\
-Cuerda media vertical, $c_V$ & \mbox{0{,}335\textsuperscript{(D)}} & m & $S_V/h_V$ \\
-\midrule
-Eficiencia de envergadura, $e$ & \mbox{0{,}95\textsuperscript{(E)}} &  & ejemplo de Bijl y Timmer, $A = 10$ \\
-Pendiente de sustentación, $a$ & \mbox{5{,}41\textsuperscript{(D)}} & rad$^{-1}$ & $a_0/(1 + a_0/(\pi A e))$, $a_0 = 2\pi$ \\
-Pendiente de sustentación por grado & \mbox{0{,}0944\textsuperscript{(D)}} & grado$^{-1}$ & $a\,\pi/180$ \\
+Pendiente de sustentación, $a$ & \mbox{5{,}04\textsuperscript{(D)}} & rad$^{-1}$ & Raymer ec. 12.6 con el factor de fuselaje \\
+Pendiente de sustentación por grado & \mbox{0{,}0879\textsuperscript{(D)}} & grado$^{-1}$ & $a\,\pi/180$ \\
+Factor de Oswald, $e$ & \mbox{0{,}770\textsuperscript{(D)}} &  & Nita y Scholz \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Coeficientes de volumen de cola, fracción del brazo de cola y alargamientos de cola tomados de las tablas de Raymer y Roskam recopiladas por Barua, Sousa y Scholz; pendiente de sustentación del ala finita de Prandtl con $a_0 = 2\pi$ de la teoría del perfil delgado (Bijl y Timmer). Los brazos de cola se miden entre los centros aerodinámicos del ala y de cada superficie de cola. El subíndice de $c_{MAC}$ corresponde a mean aerodynamic chord (MAC), la cuerda media aerodinámica. Fuente: elaboración propia a partir de \citep{rf718fef8,r4e05b08d,r2eb86712,r46fd347e,r01b5f93e}.\par}
+{\footnotesize\raggedright Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Las variables marcadas Non-dominated Sorting Genetic Algorithm II (NSGA-II) son las del diseño elegido por el optimizador (resultado del estudio, sin copiar a mano). Volúmenes de cola de Raymer (cap.~6, ec.~6.28 y 6.29): la cola en V invertida tiene el área real $S_{cola}$ igual a la suma de las equivalentes y el diedro cuya tangente es la raíz de su cociente (cap.~6, p.~160); así su área efectiva, $S_{cola}\cos^2\Gamma = S_H$ en planta y $S_{cola}\sin^2\Gamma = S_V$ en alzado, cumple los dos volúmenes, y las proyectadas son mayores. La separación de los botalones da a la cola proyectada el alargamiento horizontal equivalente del modelo. Los brazos de cola se miden entre los centros aerodinámicos (CA) del ala y de la cola; la longitud de referencia es la del Penguin BE escalada con la envergadura. Pendiente de sustentación por la ecuación 12.6 de Raymer y factor de Oswald de Nita y Scholz, los del modelo del optimizador. El subíndice de $c_{MAC}$ corresponde a mean aerodynamic chord (MAC), la cuerda media aerodinámica. Fuente: elaboración propia a partir de \citep{r4e05b08d,rc4adbe7a,rf718fef8,r46fd347e,r5173a161,r5469a710}.\par}
 \end{table}

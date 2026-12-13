@@ -1,46 +1,54 @@
 \begin{table}[tbp]
 \centering
-\caption{Bodegas y compuertas del dron BRISA: batería de cambio automático, carga útil y paracaídas de terminación de vuelo, con su cabida en el fuselaje}
+\caption{Bodegas y compuertas de la góndola de BRISA: cartucho de batería de cambio automático y carga útil con compuerta inferior, aviónica con compuerta superior y paracaídas de terminación de vuelo en el carenado dorsal}
 \label{tab:bodegas}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
 Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
 \midrule
-Densidad másica del pack & $\rho_{pack}$ & \mbox{\vDensidadMasicaPack} & kg/L & \mbox{(D)} & masa entre volumen del pack de referencia \\
+Densidad másica del pack & $\rho_{pack}$ & \mbox{\vDensidadMasicaPack} & kg/L & \mbox{(D)} & pack de referencia (Grepow) \\
 Densidad de energía del pack de referencia & $e_{V,ref}$ & \mbox{\vDensidadVolumetricaReferencia} & Wh/L & \mbox{(D)} & pack de referencia (Grepow) \\
 Densidad de energía del pack de diseño & $e_V$ & \mbox{\vDensidadVolumetricaPack} & Wh/L & \mbox{(D)} & $e\,\rho_{pack}$ \\
 Volumen de la batería & $V_b$ & \mbox{\vVolumenBateria} & L & \mbox{(D)} & $E_b/e_V$ \\
-Holgura de la bodega de batería & $\Delta V_b$ & \mbox{\vHolguraBodegaBateria} &  & \mbox{(E)} & guías y conector del cambio \\
+Holgura de volumen de la bodega & $\Delta V_b$ & \mbox{\vHolguraBodegaBateria} &  & \mbox{(E)} & guías y conector del cambio \\
 Volumen de la bodega de batería & $V_{bb}$ & \mbox{\vVolumenBodegaBateria} & L & \mbox{(D)} & $V_b\,(1+\Delta V_b)$ \\
-Lado de la sección de las bodegas & $a$ & \mbox{\vLadoBodega} & m & \mbox{(D)} & $(a/d_f)\,d_f$, sección cuadrada \\
-Longitud de la bodega y compuerta de batería & $l_b$ & \mbox{\vLongitudBodegaBateria} & m & \mbox{(D)} & $V_{bb}/a^2$, compuerta inferior \\
-Centro de la bodega de batería & $x_b$ & \mbox{\vAbscisaBateria} & m & \mbox{(D)} & $(x_b/L)\,L$ \\
-Margen de cabida de la bodega de batería & $\delta_b$ & \mbox{\vMargenBodegaBateria} & m & \mbox{(D)} & $\min d(x) - a\sqrt{2} > 0$ \\
+Ancho de las bodegas y lado del cartucho & $a$ & \mbox{\vLadoBodega} & m & \mbox{(D)} & $(a/d_g)\,d_g$ \\
+Longitud del cartucho & $l_b$ & \mbox{\vLongitudBodegaBateria} & m & \mbox{(D)} & $V_{bb}/a^2$, compuerta inferior \\
+Centro del cartucho desde el morro & $x_b$ & \mbox{\vAbscisaBateria} & m & \mbox{(D)} & centra el margen estático \\
+Base del cartucho & $z_{b,0}$ & \mbox{\vBaseBodegaBateria} & m & \mbox{(D)} & $-\sqrt{r_{min}^2 - a^2/4} + \delta$ \\
+Holgura de la esquina del cartucho & $\delta_b$ & \mbox{\vMargenBodegaBateria} & m & \mbox{(D)} & $r_{min} - $ esquina $> 0$ \\
 \midrule
-Longitud de la bodega y compuerta de carga útil & $l_c$ & \mbox{\vLongitudBodegaCarga} & m & \mbox{(D)} & $(l_c/L)\,L$, compuerta superior \\
-Volumen de la bodega de carga útil & $V_c$ & \mbox{\vVolumenBodegaCarga} & L & \mbox{(D)} & $a^2\,l_c$ \\
-Densidad media de la carga útil & $\rho_c$ & \mbox{\vDensidadCargaUtil} & kg/L & \mbox{(D)} & $m_u/V_c$ \\
-Centro de la bodega de carga útil & $x_c$ & \mbox{\vAbscisaCargaUtil} & m & \mbox{(D)} & $(x_c/L)\,L$ \\
-Margen de cabida de la bodega de carga útil & $\delta_c$ & \mbox{\vMargenBodegaCarga} & m & \mbox{(D)} & $\min d(x) - a\sqrt{2} > 0$ \\
-Centro de la aviónica & $x_{av}$ & \mbox{\vAbscisaAvionica} & m & \mbox{(D)} & $(x_{av}/L)\,L$, sin compuerta \\
+Longitud de la bodega de carga útil & $l_c$ & \mbox{\vLongitudBodegaCarga} & m & \mbox{(D)} & $(l_c/L_g)\,L_g$, compuerta inferior \\
+Alto de la bodega de carga útil & $h_c$ & \mbox{\vAltoBodegaCarga} & m & \mbox{(D)} & $(h_c/d_g)\,d_g$ \\
+Volumen de la bodega de carga útil & $V_c$ & \mbox{\vVolumenBodegaCarga} & L & \mbox{(D)} & $a\,h_c\,l_c$ \\
+Densidad de la carga útil & $\rho_c$ & \mbox{\vDensidadCargaUtil} & kg/L & \mbox{(D)} & $m_u/V_c$ \\
+Centro de la carga útil desde el morro & $x_c$ & \mbox{\vAbscisaCargaUtil} & m & \mbox{(D)} & $(x_c/L_g)\,L_g$ \\
+Holgura de la esquina de la carga útil & $\delta_c$ & \mbox{\vMargenBodegaCarga} & m & \mbox{(D)} & $r_{min} - $ esquina $> 0$ \\
+Separación entre bodegas inferiores & $\Delta x_{bc}$ & \mbox{\vSeparacionBodegas} & m & \mbox{(D)} & sin solape si es positiva \\
+\midrule
+Centro de la aviónica desde el morro & $x_{av}$ & \mbox{\vAbscisaAvionica} & m & \mbox{(D)} & $(x_{av}/L_g)\,L_g$ \\
+Longitud de la compuerta de aviónica & $l_{av}$ & \mbox{\vLongitudCompuertaAvionica} & m & \mbox{(E)} & compuerta superior \\
+Alto de la bandeja de aviónica & $h_{av}$ & \mbox{\vAltoAvionica} & m & \mbox{(D)} & sobre la carga útil \\
+Volumen de la bandeja de aviónica & $V_{av}$ & \mbox{\vVolumenAvionica} & L & \mbox{(D)} & $a\,h_{av}\,l_{av}$ \\
 \midrule
 Velocidad de descenso bajo paracaídas & $v_d$ & \mbox{\vVelocidadDescensoMs} & m/s & \mbox{(D)} & 15 ft/s (Fruity Chutes) \\
-Coeficiente de resistencia del paracaídas & $C_D$ & \mbox{\vCoeficienteResistenciaParacaidas} &  & \mbox{(C)} & paracaídas anular \\
+Coeficiente de resistencia & $C_D$ & \mbox{\vCoeficienteResistenciaParacaidas} &  & \mbox{(C)} & paracaídas anular \\
 Superficie del paracaídas & $S_p$ & \mbox{\vSuperficieParacaidas} & m\textsuperscript{2} & \mbox{(D)} & $2mg/(\rho_0\,C_D\,v_d^2)$ \\
 Diámetro del paracaídas & $D_p$ & \mbox{\vDiametroParacaidas} & m & \mbox{(D)} & $\sqrt{4S_p/\pi}$ \\
-Masa por superficie del dosel & $m''_p$ & \mbox{\vMasaSuperficialParacaidas} & kg/m\textsuperscript{2} & \mbox{(D)} & IFC-120-S: 22 oz, 120 in \\
+Masa superficial del dosel & $m''_p$ & \mbox{\vMasaSuperficialParacaidas} & kg/m\textsuperscript{2} & \mbox{(D)} & IFC-120-S: 22 oz, 120 in \\
 Masa del dosel & $m_d$ & \mbox{\vMasaDosel} & kg & \mbox{(D)} & $m''_p\,S_p$ \\
 Masa del sistema entre la del dosel & $k_p$ & \mbox{\vFactorSistemaParacaidas} &  & \mbox{(E)} & bolsa, eyector y liberador \\
-Masa del sistema de terminación de vuelo & $m_p$ & \mbox{\vMasaParacaidas} & kg & \mbox{(D)} & $k_p\,m_d$ \\
-Densidad del paracaídas empaquetado & $\rho_p$ & \mbox{\vDensidadParacaidas} & kg/m\textsuperscript{3} & \mbox{(D)} & 0,18 oz/in\textsuperscript{3}, bolsa de despliegue \\
-Volumen del paracaídas empaquetado & $V_p$ & \mbox{\vVolumenParacaidas} & L & \mbox{(D)} & $m_d/\rho_p$ \\
-Diámetro del contenedor & $d_c$ & \mbox{\vDiametroContenedor} & m & \mbox{(D)} & $(d_c/d_f)\,d_f$ \\
-Longitud del contenedor y su compuerta & $l_p$ & \mbox{\vLongitudContenedor} & m & \mbox{(D)} & $V_p/(\pi d_c^2/4)$, compuerta superior \\
-Centro del contenedor & $x_p$ & \mbox{\vAbscisaParacaidas} & m & \mbox{(D)} & $(x_p/L)\,L$ \\
-Margen de cabida del contenedor & $\delta_p$ & \mbox{\vMargenContenedor} & m & \mbox{(D)} & $\min d(x) - d_c > 0$ \\
+Masa del sistema de paracaídas & $m_p$ & \mbox{\vMasaParacaidas} & kg & \mbox{(D)} & $k_p\,m_d$ \\
+Densidad del paracaídas empaquetado & $\rho_p$ & \mbox{\vDensidadParacaidas} & kg/m\textsuperscript{3} & \mbox{(D)} & 0,18 oz/in\textsuperscript{3} \\
+Volumen del paracaídas & $V_p$ & \mbox{\vVolumenParacaidas} & L & \mbox{(D)} & $m_d/\rho_p$ \\
+Diámetro del contenedor & $d_c$ & \mbox{\vDiametroContenedor} & m & \mbox{(D)} & $(d_c/d_g)\,d_g$ \\
+Longitud del contenedor y de su compuerta & $l_p$ & \mbox{\vLongitudContenedor} & m & \mbox{(D)} & $V_p/(\pi d_c^2/4)$, compuerta superior \\
+Centro del contenedor desde el morro & $x_p$ & \mbox{\vAbscisaParacaidas} & m & \mbox{(D)} & $(x_p/L_g)\,L_g$ \\
+Eje del contenedor & $z_p$ & \mbox{\vAlturaContenedor} & m & \mbox{(D)} & carenado dorsal sobre la góndola \\
+Fin de la compuerta del paracaídas & $x_{p,f}$ & \mbox{\vFinCompuertaParacaidas} & m & \mbox{(D)} & delante del plano de la hélice \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Volumen de la batería por su energía, $E_b$ = \vEnergiaBateria\,Wh, y la densidad de energía volumétrica del pack de diseño, que combina su energía específica $e$ = \vEnergiaEspecifica\,Wh/kg con la densidad másica del pack de referencia (Tattu G-Tech de Grepow, de mayor energía específica). Bodegas de sección cuadrada de lado $a$; cada margen $\delta$ es el menor diámetro $d(x)$ del fuselaje a lo largo de la bodega menos la diagonal de la sección o el diámetro del contenedor: si es positivo, la bodega cabe en el fuselaje de \vDiametroFuselaje\,m. Compuerta inferior de batería para el cambio automático en la base (BRISA.2445); compuertas superiores de la carga útil y del paracaídas, este tras el borde de salida del ala. Paracaídas anular de BRISA.2512 dimensionado para bajar la masa máxima a \vVelocidadDescensoParacaidas\,ft/s a nivel del mar; $m_u$ es la carga útil y $x$ se mide desde el morro. Fuente: elaboración propia a partir de \citep{r6cc95918,red278c69,r4e05b08d,rf718fef8,r2eb86712,rdba85215,r986e6954}.\par}
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Volumen de la batería por su energía, $E_b$ = \vEnergiaBateria\,Wh (la batería justa del optimizador), y la densidad de energía volumétrica del pack de diseño, que combina su energía específica $e$ = \vEnergiaEspecifica\,Wh/kg con la densidad másica del pack de referencia (Tattu G-Tech de Grepow). El cartucho tiene sección cuadrada de lado $a$ y su centro es el que deja el margen estático en el centro de la banda admitida (\cref{tab:centrado}). Las cajas de batería y de carga útil apoyan en su compuerta inferior con un juego $\delta$ = \vJuegoBodega\,m entre sus esquinas y la piel; la bandeja de aviónica va encima de la carga útil, bajo la compuerta superior; cada holgura es el menor radio $r_{min}$ de la góndola en el tramo menos la distancia al eje de la esquina más alejada: si es positiva, la caja cabe en la góndola de \vDiametroGondola\,m. Compuerta inferior de batería para el cambio automático en la base (BRISA.2445). Paracaídas anular de BRISA.2512 dimensionado para bajar la masa máxima a \vVelocidadDescensoParacaidas\,ft/s a nivel del mar, en un contenedor apoyado en el lomo de la góndola dentro de un carenado dorsal sobre la sección central, tras el larguero y delante de la hélice, con compuerta superior; $m_u$ es la carga útil, $x$ se mide desde el morro y $z$ desde el eje de la góndola. Fuente: elaboración propia a partir de \citep{r6cc95918,red278c69,r4e05b08d,rbaae7d7b,ra7a56d45,r46fd347e,r78f67b98,r986e6954,rdba85215,r90350443,r5469a710,rf718fef8,rc4adbe7a,r58cc99a9}.\par}
 \end{table}

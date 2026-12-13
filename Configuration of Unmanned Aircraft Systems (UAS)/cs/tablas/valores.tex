@@ -1,15 +1,16 @@
 \newcommand{\vMasaDespegue}{50}% kg (E) Skylark 3 electrico (Elbit Systems)|masa_maxima_despegue
 \newcommand{\vCargaUtil}{6}% kg (E) Penguin BE (UAV Factory / Edge Autonomy)|carga_util
-\newcommand{\vFraccionBateria}{0{,}25}%  (E) Pipistrel Velis Electro (Virus SW 128)|fraccion_bateria
 \newcommand{\vEnergiaEspecifica}{160}% Wh/kg (E) Pipistrel Velis Electro (Virus SW 128)|energia_especifica_pack
-\newcommand{\vCargaAlar}{33}% kg/m2 (E) Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
-\newcommand{\vAlargamiento}{13}%  (E) Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
-\newcommand{\vVelocidadCrucero}{25}% m/s (E) ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
-\newcommand{\vFinura}{12}%  (E) Pipistrel Velis Electro (Virus SW 128)|finura_aerodinamica
-\newcommand{\vEficienciaTotal}{0{,}75}%  (C) Hepperle 2012 (DLR; STO-MP-AVT-209)|eta_total_supuesta_figura15
-\newcommand{\vEficienciaAscenso}{0{,}75}%  (C) Hepperle 2012 (DLR; STO-MP-AVT-209)|eta_total_supuesta_figura15
+\newcommand{\vReferenciaFraccionBateria}{0{,}25}%  (E) Pipistrel Velis Electro (Virus SW 128)|fraccion_bateria
+\newcommand{\vReferenciaCargaAlar}{33}% kg/m2 (E) Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
+\newcommand{\vReferenciaAlargamiento}{13}%  (E) Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+\newcommand{\vReferenciaVelocidadCrucero}{25}% m/s (E) ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+\newcommand{\vReferenciaEstrechamiento}{0{,}5}%  (E) Diseño de referencia (tractora) del optimizador: estrechamiento del ala trapecial
+\newcommand{\vReferenciaEspesorPerfil}{0{,}12}%  (E) Diseño de referencia (tractora) del optimizador: espesor relativo del perfil (NACA 2412)
+\newcommand{\vReferenciaFraccionBrazoCola}{0{,}60}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|brazo_cola_fraccion_longitud
+\newcommand{\vReferenciaCoeficienteVolumenHorizontal}{0{,}50}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_horizontal
+\newcommand{\vReferenciaCoeficienteVolumenVertical}{0{,}040}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_vertical
 \newcommand{\vClMaxLimpio}{1{,}3}%  (C) Penguin BE (UAV Factory / Edge Autonomy)|CL_max_ala_limpia
-\newcommand{\vClMaxFlaps}{1{,}8}%  (E) Coeficiente de sustentación máximo con flaps (decisión de escenario sin análogo en los datos)
 \newcommand{\vVelocidadPerdidaObjetivo}{18}% m/s (E) ALADINA (Carolo P360; TU Braunschweig)|velocidad_perdida
 \newcommand{\vProfundidadDescarga}{80}% % (C) Metodo de dimensionado de multirrotores (Biczyski et al. 2020)|profundidad_descarga_recomendada_LiPo
 \newcommand{\vReserva}{20}% min (E) Reserva adicional en vuelo a potencia de crucero (escenario de vuelo visual)
@@ -24,30 +25,37 @@
 \newcommand{\vAnguloAlabeo}{30}% deg (E) Ángulo de alabeo de los virajes de 180 grados entre tramos
 \newcommand{\vTiempoDespegue}{1}% min (E) Despegue y salida a potencia de ascenso
 \newcommand{\vTiempoAproximacion}{2}% min (E) Aproximación y aterrizaje a potencia de crucero
-\newcommand{\vEstrechamiento}{0{,}5}%  (E) Relación entre la cuerda de punta y la de raíz del ala trapecial (decisión de escenario sin análogo en los datos)
-\newcommand{\vRelacionLongitudEnvergadura}{0{,}60}%  (E) Pipistrel Velis Electro (Virus SW 128)|relacion_longitud_envergadura
-\newcommand{\vFraccionBrazoCola}{0{,}60}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|brazo_cola_fraccion_longitud
-\newcommand{\vCoeficienteVolumenHorizontal}{0{,}50}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_horizontal
-\newcommand{\vCoeficienteVolumenVertical}{0{,}040}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|coeficiente_volumen_cola_vertical
 \newcommand{\vAlargamientoColaHorizontal}{5}%  (E) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|alargamiento_cola_horizontal
 \newcommand{\vAlargamientoColaVertical}{1{,}5}%  (E) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|alargamiento_cola_vertical
-\newcommand{\vEficienciaEnvergadura}{0{,}95}%  (E) Bijl y Timmer (TU Delft AE1101; Anderson cap. 5)|factor_eficiencia_envergadura
-\newcommand{\vEspesorPerfil}{0{,}12}%  (E) Espesor relativo máximo de los perfiles del modelo 3D de Fusion: NACA 2412 en el ala y NACA 0012 en la cola
-\newcommand{\vCurvaturaPerfilAla}{0{,}02}%  (E) Curvatura máxima relativa del perfil NACA 2412 del ala del modelo 3D
-\newcommand{\vPosicionCurvaturaPerfilAla}{0{,}40}%  (E) Posición de la curvatura máxima del perfil NACA 2412 en fracción de la cuerda
-\newcommand{\vPosicionCentroAerodinamico}{0{,}25}%  (E) Centro aerodinámico del ala y de las colas en fracción de la cuerda desde el borde de ataque (cuarto de cuerda)
-\newcommand{\vRelacionDiametroLongitud}{0{,}10}%  (E) Diámetro máximo del fuselaje entre la longitud total (fineza 10 del modelo 3D)
-\newcommand{\vPosicionDiametroMaximo}{0{,}30}%  (E) Posición del diámetro máximo del fuselaje en fracción de la longitud total
-\newcommand{\vRadioMorroRelativo}{0{,}25}%  (E) Radio del morro elíptico truncado (asiento de la hélice) entre el radio máximo del fuselaje
-\newcommand{\vRadioColaRelativo}{0{,}12}%  (E) Radio final del cono de cola cosenoidal entre el radio máximo del fuselaje
-\newcommand{\vRelacionHeliceEnvergadura}{0{,}15}%  (E) Diámetro de la hélice bipala tractora entre la envergadura (a revisar al dimensionar la planta propulsora)
-\newcommand{\vSemicuerdaPalaRelativa}{0{,}07}%  (E) Semicuerda de la pala elíptica entre el radio de la hélice
-\newcommand{\vAlturaAlaRelativa}{0{,}75}%  (E) Altura de la línea de cuerdas del ala alta sobre el eje del fuselaje entre el radio máximo del fuselaje
-\newcommand{\vRelacionViaLongitud}{0{,}25}%  (E) Vía del tren triciclo fijo entre la longitud total
-\newcommand{\vRelacionRuedaLongitud}{0{,}025}%  (E) Radio de las ruedas entre la longitud total
-\newcommand{\vPosicionRuedaDelantera}{0{,}15}%  (E) Posición de la rueda delantera desde el morro en fracción de la longitud total
-\newcommand{\vFraccionTrenPrincipal}{0{,}5}%  (E) Distancia del tren principal detrás del centro aerodinámico del ala en fracción de la cuerda de raíz
-\newcommand{\vHolguraSueloHelice}{0{,}05}% m (E) Distancia vertical entre la punta inferior de la hélice y el suelo
+\newcommand{\vCurvaturaPerfilAla}{0{,}02}%  (E) Curvatura máxima relativa del perfil NACA de 4 cifras del ala (2 %)
+\newcommand{\vPosicionCurvaturaPerfilAla}{0{,}40}%  (E) Posición de la curvatura máxima del perfil del ala en fracción de la cuerda (NACA 24xx)
+\newcommand{\vPosicionCentroAerodinamico}{0{,}25}%  (E) Centro aerodinámico del ala y de la cola en fracción de la cuerda desde el borde de ataque (cuarto de cuerda)
+\newcommand{\vDiedroAla}{1}% deg (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 89, Tabla 4.2
+\newcommand{\vAdelantoSondaCincoOrificios}{3{,}6}%  (E) MASC-3 (Univ. Tubingen)|disposicion_sensores
+\newcommand{\vAdelantoSondaThr}{3{,}2}%  (E) MASC-3 (Univ. Tubingen)|disposicion_sensores
+\newcommand{\vAdelantoMinimoSondas}{3}%  (E) Adelanto mínimo de las sondas por delante del morro en diámetros de góndola (criterio de diseño del autor)
+\newcommand{\vDiametroMastil}{0{,}020}% m (E) Diámetro exterior del tubo de carbono del mástil de morro (aloja los conductos de presión y el cable del sensor)
+\newcommand{\vDiametroSondaCincoOrificios}{0{,}012}% m (E) Diámetro de la cabeza cónica de la sonda de cinco orificios
+\newcommand{\vLongitudSondaCincoOrificios}{0{,}10}% m (E) Longitud de la sonda de cinco orificios desde su punta hasta el mástil
+\newcommand{\vDiametroSondaThr}{0{,}030}% m (E) Diámetro de la cápsula con protección de radiación del sensor de temperatura y humedad relativa
+\newcommand{\vLongitudSondaThr}{0{,}060}% m (E) Longitud de la cápsula del sensor de temperatura y humedad relativa
+\newcommand{\vInduccionMaximaSonda}{1}% % (E) Velocidad inducida por la hélice admisible en la sonda en % de la del disco (criterio de aire limpio)
+\newcommand{\vHolguraMinimaHelice}{0{,}23}% m (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 10, p. 314, holgura de helice
+\newcommand{\vHolguraLateralMinimaHelice}{0{,}05}% m (E) Holgura mínima entre la punta de pala y cada botalón
+\newcommand{\vCoeficienteDiametroHelice}{0{,}56}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 10, p. 311-312, Ec. (10.23)
+\newcommand{\vExponenteDiametroHelice}{0{,}25}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 10, p. 311-312, Ec. (10.23)
+\newcommand{\vPalasHelice}{2}%  (E) Penguin B (UAV Factory; variante VTOL)|disposicion
+\newcommand{\vSentidoGiroHelice}{1}%  (E) Sentido de giro de la hélice visto desde atrás: 1 horario (hélice de paso invertido para montaje propulsor)
+\newcommand{\vSemicuerdaPalaRelativa}{0{,}07}%  (E) Semicuerda de la pala elíptica del dibujo entre el radio de la hélice
+\newcommand{\vAnguloColaAbajoMinimo}{10}% deg (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 341
+\newcommand{\vAnguloVuelcoAtrasMinimo}{15}% deg (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 342-343, Fig. 11.5
+\newcommand{\vRepartoRuedaMorroMinimo}{5}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 342-343, Fig. 11.5
+\newcommand{\vRepartoRuedaMorroMaximo}{20}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 342-343, Fig. 11.5
+\newcommand{\vAnguloVuelcoLateralMaximo}{63}% deg (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 342-343, Fig. 11.5
+\newcommand{\vAnguloVuelcoLateralDiseno}{55}% deg (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 342-343, Fig. 11.5
+\newcommand{\vPosicionRuedaDelanteraGondola}{0{,}10}%  (E) Rueda de morro en fracción de la longitud de la góndola (delante de la compuerta de la batería)
+\newcommand{\vRelacionLongitudCarenado}{2{,}5}%  (E) Longitud de los carenados de rueda entre el diámetro de rueda
+\newcommand{\vRelacionAnchoCarenado}{0{,}5}%  (E) Ancho de los carenados de rueda entre el diámetro de rueda
 \newcommand{\vRafagaVc}{15{,}24}% m/s (C) CS-23 Amendment 4 (EASA)|rafaga_vc
 \newcommand{\vRafagaVd}{7{,}62}% m/s (C) CS-23 Amendment 4 (EASA)|rafaga_vd
 \newcommand{\vAlivioNumerador}{0{,}88}%  (C) CS-23 Amendment 4 (EASA)|alivio_rafaga
@@ -83,18 +91,16 @@
 \newcommand{\vFraccionCuerdaAleron}{0{,}25}%  (C) Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos
 \newcommand{\vInicioAleron}{0{,}62}%  (E) Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos
 \newcommand{\vFinAleron}{0{,}95}%  (C) Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_cessna_182
-\newcommand{\vFraccionCuerdaTimonProfundidad}{0{,}43}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|timon_profundidad_cuerda_fraccion
-\newcommand{\vFraccionCuerdaTimonDireccion}{0{,}41}%  (C) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|timon_direccion_cuerda_fraccion
-\newcommand{\vAdelantoSonda}{2{,}0}%  (E) MASC-3 (Univ. Tubingen)|disposicion_sensores
-\newcommand{\vDiametroBotalon}{0{,}020}% m (E) Diámetro exterior del tubo de los botalones de sonda (decisión de escenario: tubo de carbono que aloja los conductos de presión)
+\newcommand{\vFraccionCuerdaTimonCola}{0{,}40}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 162, Tabla 6.5
+\newcommand{\vFraccionEnvergaduraTimonCola}{0{,}90}%  (E) Envergadura del timón de cada panel de la cola en V entre la del panel (desde el botalón; el vértice queda fijo)
 \newcommand{\vFactorPotenciaPico}{1{,}25}%  (E) Potencia eléctrica pico del motor entre la potencia de ascenso (margen para despegue con ráfaga y motor y al aire)
 \newcommand{\vMotorReferenciaPotencia}{4400}% W (C) T-MOTOR AT7215 KV200|potencia_maxima
 \newcommand{\vMotorReferenciaMasa}{550}% g (C) T-MOTOR AT7215 KV200|masa
 \newcommand{\vMotorReferenciaDiametro}{81{,}4}% mm (C) T-MOTOR AT7215 KV200|dimensiones
 \newcommand{\vMotorReferenciaLongitud}{57{,}9}% mm (C) T-MOTOR AT7215 KV200|dimensiones
-\newcommand{\vHolguraRadialMotor}{0{,}005}% m (E) Holgura radial entre el motor y el carenado del morro (pared y aire de refrigeración)
-\newcommand{\vRelacionLongitudOjiva}{1{,}0}%  (E) Longitud de la ojiva entre su diámetro (decisión de escenario: ojiva ojival que cierra el morro truncado)
-\newcommand{\vRelacionEntradaRefrigeracion}{0{,}25}%  (E) Área de la entrada de refrigeración bajo el morro entre el área frontal del motor (decisión de escenario a validar en ensayo térmico)
+\newcommand{\vHolguraRadialMotor}{0{,}005}% m (E) Holgura radial entre el motor y su carenado (pared y aire de refrigeración)
+\newcommand{\vRelacionLongitudOjiva}{1{,}0}%  (E) Longitud de la ojiva entre su diámetro (ojiva ojival tras la hélice propulsora)
+\newcommand{\vRelacionEntradaRefrigeracion}{0{,}25}%  (E) Área de la entrada de refrigeración bajo el carenado del motor entre el área frontal del motor (decisión de escenario a validar en ensayo térmico)
 \newcommand{\vRelacionAspectoEntrada}{2{,}0}%  (E) Ancho entre alto de la entrada de refrigeración rectangular
 \newcommand{\vBateriaReferenciaEnergia}{666}% Wh (C) Tattu G-Tech 6S 30000 mAh (Grepow)|energia_pack
 \newcommand{\vBateriaReferenciaMasa}{2525}% g (C) Tattu G-Tech 6S 30000 mAh (Grepow)|masa_pack
@@ -102,101 +108,284 @@
 \newcommand{\vBateriaReferenciaAncho}{90}% mm (C) Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
 \newcommand{\vBateriaReferenciaAlto}{65}% mm (C) Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
 \newcommand{\vHolguraBodegaBateria}{0{,}15}%  (E) Volumen añadido de la bodega de batería sobre el del pack (guías y conector del cambio automático)
-\newcommand{\vFraccionLadoBodega}{0{,}60}%  (E) Lado de la sección cuadrada de las bodegas entre el diámetro máximo del fuselaje (cuadrado inscrito: 0.71)
-\newcommand{\vPosicionBateria}{0{,}30}%  (E) Centro de la bodega de batería en fracción de la longitud total (bajo el diámetro máximo; compuerta inferior para el cambio automático)
-\newcommand{\vRelacionBodegaCarga}{0{,}10}%  (E) Longitud de la bodega de carga útil entre la longitud total (compuerta superior)
-\newcommand{\vPosicionCargaUtil}{0{,}20}%  (E) Centro de la bodega de carga útil en fracción de la longitud total (delante del ala)
-\newcommand{\vPosicionAvionica}{0{,}42}%  (E) Centro de la aviónica y del enlace en fracción de la longitud total (bajo el ala)
+\newcommand{\vFraccionLadoBodega}{0{,}60}%  (E) Ancho de las bodegas (y lado del cartucho de batería) entre el diámetro de la góndola
+\newcommand{\vJuegoBodega}{0{,}005}% m (E) Juego entre las esquinas de las cajas interiores y la piel de la góndola
+\newcommand{\vFraccionBodegaCarga}{0{,}18}%  (E) Longitud de la bodega de carga útil (compuerta inferior) entre la longitud de la góndola
+\newcommand{\vFraccionAltoBodegaCarga}{0{,}42}%  (E) Alto de la bodega de carga útil entre el diámetro de la góndola (la bandeja de aviónica va encima)
+\newcommand{\vLongitudCompuertaAvionica}{0{,}10}% m (E) Longitud de la bandeja y de la compuerta superior de aviónica (delante del borde de ataque del ala)
 \newcommand{\vVelocidadDescensoParacaidas}{15}% ft/s (C) Fruity Chutes Iris Ultra (IFC-120-S)|velocidad_descenso
 \newcommand{\vCoeficienteResistenciaParacaidas}{2{,}2}%  (C) Fruity Chutes Iris Ultra (IFC-120-S)|coeficiente_resistencia
 \newcommand{\vParacaidasReferenciaDiametro}{120}% in (C) Fruity Chutes Iris Ultra (IFC-120-S)|paracaidas_compacto
 \newcommand{\vParacaidasReferenciaMasa}{22}% oz (C) Fruity Chutes Iris Ultra (IFC-120-S)|paracaidas_compacto
 \newcommand{\vDensidadEmpaquetadoParacaidas}{0{,}18}% oz/in3 (C) Fruity Chutes Iris Ultra (IFC-120-S)|densidad_empaquetado
 \newcommand{\vFactorSistemaParacaidas}{1{,}5}%  (E) Masa del sistema de terminación de vuelo entre la del dosel (bolsa; eyector; liberador y disparo independiente)
-\newcommand{\vFraccionDiametroContenedor}{0{,}55}%  (E) Diámetro del contenedor cilíndrico del paracaídas entre el diámetro máximo del fuselaje
-\newcommand{\vPosicionParacaidas}{0{,}49}%  (E) Centro del contenedor del paracaídas en fracción de la longitud total (compuerta superior tras el borde de salida del ala)
+\newcommand{\vFraccionDiametroContenedor}{0{,}55}%  (E) Diámetro del contenedor cilíndrico del paracaídas entre el diámetro de la góndola (carenado dorsal con compuerta superior delante de la hélice)
 \newcommand{\vVelocidadLuz}{299792458}% m/s (C) Velocidad de la luz en el vacío (definición del SI)
 \newcommand{\vFrecuenciaEnlaceInferior}{5030}% MHz (C) Banda C del enlace C2 de UAS (FAA; uAvionix)|banda_enlace
 \newcommand{\vFrecuenciaEnlaceSuperior}{5091}% MHz (C) Banda C del enlace C2 de UAS (FAA; uAvionix)|banda_enlace
 \newcommand{\vFrecuenciaAdsb}{1090}% MHz (C) 14 CFR 91.225 (FAA; ADS-B Out)|frecuencia_adsb
 \newcommand{\vAntenaGnssDiametro}{27{,}5}% mm (C) Tallysman HC871E|dimensiones_antena
 \newcommand{\vAntenaGnssAltura}{49{,}6}% mm (C) Tallysman HC871E|dimensiones_antena
-\newcommand{\vPosicionAntenaGnss}{0{,}58}%  (E) Antena GNSS sobre el fuselaje en fracción de la longitud total (cielo despejado; lejos del motor)
-\newcommand{\vPosicionAntenaEnlace}{0{,}65}%  (E) Antenas del enlace C2 (una arriba y otra abajo: dos canales; BRISA.2710) en fracción de la longitud total
-\newcommand{\vPosicionAntenaAdsb}{0{,}55}%  (E) Antena del ADS-B bajo el fuselaje en fracción de la longitud total (detrás del tren principal)
+\newcommand{\vPosicionAntenaGnssGondola}{0{,}55}%  (E) Antena GNSS sobre el extradós de la sección central en fracción de la longitud de la góndola (cielo despejado; delante del carenado del paracaídas)
+\newcommand{\vPosicionAntenaEnlaceSuperior}{0{,}25}%  (E) Antena superior del enlace C2 (dos canales; BRISA.2710) en fracción de la góndola: lomo delante de la compuerta de aviónica
+\newcommand{\vPosicionAntenaEnlaceInferior}{0{,}80}%  (E) Antena inferior del enlace C2 en fracción de la góndola: vientre detrás del tren principal
+\newcommand{\vPosicionAntenaAdsb}{0{,}69}%  (E) Antena del ADS-B bajo la góndola en fracción de su longitud (entre el tren principal y la antena inferior del enlace)
 \newcommand{\vFraccionCuerdaLucesNavegacion}{0{,}50}%  (E) Luces de navegación (roja izquierda y verde derecha) en las puntas del ala en fracción de la cuerda de punta
-\newcommand{\vFraccionCuerdaLuzAnticolision}{0{,}50}%  (E) Luz estroboscópica anticolisión en la punta de la deriva en fracción de su cuerda
-\newcommand{\vRelacionLongitudCarenado}{2{,}5}%  (E) Longitud de los carenados de rueda entre el diámetro de rueda
-\newcommand{\vRelacionAnchoCarenado}{0{,}5}%  (E) Ancho de los carenados de rueda entre el diámetro de rueda
-\newcommand{\vFraccionMasaAla}{0{,}32}%  (E) Masa de la estructura del ala entre la masa en vacío (reparto de escenario a contrastar con el modelo de Fusion)
-\newcommand{\vFraccionMasaFuselaje}{0{,}24}%  (E) Masa de la estructura del fuselaje entre la masa en vacío
-\newcommand{\vFraccionMasaColas}{0{,}06}%  (E) Masa de la cola horizontal y la deriva con sus timones entre la masa en vacío
-\newcommand{\vFraccionMasaTren}{0{,}08}%  (E) Masa del tren triciclo fijo con carenados entre la masa en vacío
-\newcommand{\vFraccionMasaControlador}{0{,}02}%  (E) Masa del controlador del motor entre la masa en vacío
-\newcommand{\vFraccionMasaHelice}{0{,}02}%  (E) Masa de la hélice y la ojiva entre la masa en vacío
-\newcommand{\vFraccionMasaAvionica}{0{,}10}%  (E) Masa de la aviónica; el enlace C2; DAA; ADS-B; antenas y luces entre la masa en vacío
+\newcommand{\vFraccionCuerdaLuzAnticolision}{0{,}50}%  (E) Luz estroboscópica anticolisión sobre el vértice de la cola en V en fracción de su cuerda
+\newcommand{\vFraccionMasaAla}{0{,}32}%  (E) Reparto de referencia que calibra el modelo de masas: estructura del ala entre la masa en vacío sin batería
+\newcommand{\vFraccionMasaFuselaje}{0{,}24}%  (E) Reparto de referencia que calibra el modelo de masas: estructura del fuselaje entre la masa en vacío sin batería
+\newcommand{\vFraccionMasaColas}{0{,}06}%  (E) Reparto de referencia que calibra el modelo de masas: colas con sus timones entre la masa en vacío sin batería
+\newcommand{\vFraccionMasaTren}{0{,}08}%  (E) Reparto de referencia que calibra el modelo de masas: tren triciclo fijo con carenados entre la masa en vacío sin batería
+\newcommand{\vFraccionMasaControlador}{0{,}02}%  (E) Masa del controlador del motor entre la masa en vacío del diseño de referencia
+\newcommand{\vFraccionMasaHelice}{0{,}02}%  (E) Masa de la hélice y la ojiva entre la masa en vacío del diseño de referencia
+\newcommand{\vFraccionMasaAvionica}{0{,}10}%  (E) Masa de la aviónica; el enlace C2; DAA; ADS-B; antenas y luces entre la masa en vacío del diseño de referencia
+\newcommand{\vFraccionBateria}{0{,}150}%  (D) fraccion_bateria del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vCargaAlar}{25{,}0}% kg/m2 (D) carga_alar del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vAlargamiento}{12{,}5}%  (D) alargamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vVelocidadCrucero}{23{,}4}% m/s (D) velocidad_crucero del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vEstrechamiento}{0{,}30}%  (D) estrechamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vEspesorPerfil}{0{,}090}%  (D) espesor_perfil del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vFraccionBrazoCola}{0{,}61}%  (D) fraccion_brazo_cola del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vCoeficienteVolumenHorizontal}{0{,}35}%  (D) coeficiente_volumen_horizontal del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vCoeficienteVolumenVertical}{0{,}025}%  (D) coeficiente_volumen_vertical del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+\newcommand{\vNsgaPoblacion}{100}%  (C) Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+\newcommand{\vNsgaGeneraciones}{200}%  (E) Generaciones de cada ejecución sobre la aeronave (20 000 evaluaciones por semilla)
+\newcommand{\vNsgaSemillas}{11}%  (E) Número de semillas fijas (0 a 10) para la mediana y la dispersión
+\newcommand{\vNsgaProbabilidadCruce}{0{,}9}%  (C) Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+\newcommand{\vNsgaIndiceCruce}{20}%  (C) Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+\newcommand{\vNsgaIndiceMutacion}{20}%  (C) Deb et al. 2002 (NSGA-II)|operadores de las pruebas
+\newcommand{\vZdtVariables}{30}%  (C) Zitzler Deb y Thiele 2000 (ZDT)|ZDT1
+\newcommand{\vZdtCoeficienteG}{9}%  (C) Zitzler Deb y Thiele 2000 (ZDT)|ZDT1
+\newcommand{\vZdtGeneraciones}{1000}%  (E) Zitzler Deb y Thiele 2000 (ZDT)|ZDT1
+\newcommand{\vZdtReferencia}{1}%  (C) Zitzler Deb y Thiele 2000 (ZDT)|hipervolumen del frente de ZDT1
+\newcommand{\vZdtAceptacionHipervolumen}{0{,}99}%  (E) Fracción mínima del hipervolumen exacto que debe alcanzar la mediana de las semillas
+\newcommand{\vZdtAceptacionDistancia}{0{,}001}%  (E) Distancia generacional media máxima al frente analítico de ZDT1
+\newcommand{\vHvReferenciaRelativa}{1{,}1}%  (E) Zitzler y Thiele 1999 (hipervolumen)|metrica
+\newcommand{\vSensibilidadPaso}{10}% % (E) Variación de cada variable alrededor del diseño elegido en el estudio de sensibilidad
+\newcommand{\vCargaAlarMinimo}{25}% kg/m2 (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5
+\newcommand{\vCargaAlarMaximo}{45}% kg/m2 (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5
+\newcommand{\vAlargamientoMinimo}{9}%  (E) Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+\newcommand{\vAlargamientoMaximo}{18}%  (E) Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3
+\newcommand{\vEstrechamientoMinimo}{0{,}3}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 84, Fig. 4.23 y 4.24
+\newcommand{\vEstrechamientoMaximo}{1{,}0}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 84, Fig. 4.23 y 4.24
+\newcommand{\vEspesorPerfilMinimo}{0{,}09}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 19, p. 724, Tabla 19.1
+\newcommand{\vEspesorPerfilMaximo}{0{,}18}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 19, p. 724, Tabla 19.1
+\newcommand{\vVelocidadCruceroMinimo}{18}% m/s (E) ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+\newcommand{\vVelocidadCruceroMaximo}{32}% m/s (E) ALADINA (Carolo P360; TU Braunschweig)|velocidad_crucero
+\newcommand{\vCoeficienteVolumenHorizontalMinimo}{0{,}35}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4
+\newcommand{\vCoeficienteVolumenHorizontalMaximo}{0{,}70}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4
+\newcommand{\vCoeficienteVolumenVerticalMinimo}{0{,}025}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4
+\newcommand{\vCoeficienteVolumenVerticalMaximo}{0{,}050}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160, Tabla 6.4
+\newcommand{\vFraccionBrazoColaMinimo}{0{,}45}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 160
+\newcommand{\vFraccionBrazoColaMaximo}{0{,}65}%  (E) Barua Sousa y Scholz 2013 (HAW Hamburg; AERO TN TailSizing)|brazo_cola_fraccion_longitud
+\newcommand{\vResistenciaCompresionCarbono}{180}% ksi (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 14, p. 531, Tabla 14.5
+\newcommand{\vEspesorCordonLarguero}{0{,}0005}% m (E) Espesor de cada cordón del larguero cajón (dos capas de unidireccional de 0.25 mm; escenario sin fuente: a sustituir por el laminado de diseño)
+\newcommand{\vFraccionAnchoCajon}{0{,}30}%  (E) Ancho del cajón del larguero entre la cuerda de raíz (escenario sin fuente)
+\newcommand{\vMargenEnergiaMinimo}{20}% % (E) Margen de energía mínimo sobre la utilizable: los 20 min de reserva ya están en la energía necesaria; este margen cubre la degradación del pack y el error del modelo y fija la batería justa
+\newcommand{\vEnvergaduraMaxima}{5{,}0}% m (E) Envergadura máxima por la base automática y el manejo en tierra (análogos 3.3-4.8 m)
+\newcommand{\vMargenEstaticoMinimo}{5}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 16, p. 593, Ec. (16.11)
+\newcommand{\vMargenEstaticoMaximo}{20}% % (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 16, p. 593, Ec. (16.11)
+\newcommand{\vFraccionCrecimientoMasa}{20}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 582, Fig. 15.4
+\newcommand{\vFactorVelocidadMinima}{1{,}3}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 125
+\newcommand{\vViscosidadNivelMar}{0{,}000017894}% Pa s (C) Viscosidad dinámica del aire a nivel del mar (atmósfera estándar internacional)
+\newcommand{\vGammaAire}{1{,}4}%  (C) Relación de calores específicos del aire
+\newcommand{\vCfLaminarCoeficiente}{1{,}328}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 420, Ec. (12.26) y (12.27)
+\newcommand{\vCfTurbulentoCoeficiente}{0{,}455}%  (E) Coeficiente de la fricción turbulenta de Prandtl y Schlichting sin corrección de Mach (sustituye a la ec. 12.27 ilegible hasta cotejarla)
+\newcommand{\vCfTurbulentoExponente}{2{,}58}%  (E) Exponente del logaritmo del Reynolds en la fricción turbulenta de Prandtl y Schlichting
+\newcommand{\vCorteRugosidadCoeficiente}{38{,}21}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 421, Ec. (12.28) y Tabla 12.5
+\newcommand{\vCorteRugosidadExponente}{1{,}053}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 421, Ec. (12.28) y Tabla 12.5
+\newcommand{\vRugosidadSuperficie}{5{,}2E-7}% m (C) Rugosidad del compuesto moldeado liso (Raymer cap. 12 p. 421 tabla 12.5)
+\newcommand{\vFraccionLaminarAla}{50}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4
+\newcommand{\vFraccionLaminarFuselaje}{25}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4
+\newcommand{\vFactorLaminarEstela}{0{,}85}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 419, Tabla 12.4
+\newcommand{\vMojadaBase}{1{,}977}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 7, p. 204, Ec. (7.11) y (7.12)
+\newcommand{\vMojadaEspesor}{0{,}52}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 7, p. 204, Ec. (7.11) y (7.12)
+\newcommand{\vPosicionEspesorMaximo}{0{,}3}%  (E) Posición del espesor máximo de los perfiles en fracción de la cuerda
+\newcommand{\vFfEspesorCoeficiente}{0{,}6}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)
+\newcommand{\vFfEspesorCuarta}{100}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)
+\newcommand{\vFfMachCoeficiente}{1{,}34}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)
+\newcommand{\vFfMachExponente}{0{,}18}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.30)
+\newcommand{\vFfMachTope}{1}%  (E) Tope del término de Mach: a Mach 0.07 valdría 0.84 y rebajaría el factor incompresible (decisión conservadora del estudio)
+\newcommand{\vFfCuerpoBase}{0{,}9}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)
+\newcommand{\vFfCuerpoCoeficiente}{5}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)
+\newcommand{\vFfCuerpoExponente}{1{,}5}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)
+\newcommand{\vFfCuerpoDivisor}{400}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 422, Ec. (12.31)
+\newcommand{\vFfIncrementoTimon}{10}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 423, Ec. (12.32) y (12.33)
+\newcommand{\vFfFactorCierrePropulsora}{0{,}5}%  (C) Factor del incremento del factor de forma de la góndola con cierre ante una hélice propulsora en marcha (Raymer cap. 12 p. 423: a la mitad)
+\newcommand{\vInterferenciaAla}{1{,}0}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425
+\newcommand{\vInterferenciaGondola}{1{,}0}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425
+\newcommand{\vInterferenciaCola}{1{,}03}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425
+\newcommand{\vInterferenciaBotalon}{1{,}0}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 425
+\newcommand{\vProtuberancias}{7{,}5}% % (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 431, Tabla 12.8
+\newcommand{\vResistenciaRuedaCarenada}{0{,}13}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 429, Tabla 12.6
+\newcommand{\vResistenciaPataCarenada}{0{,}05}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 429, Tabla 12.6
+\newcommand{\vRuedasTren}{3}%  (E) Ruedas del tren triciclo fijo carenado
+\newcommand{\vDiametroRueda}{0{,}13}% m (E) Diámetro de las ruedas del tren
+\newcommand{\vAnchoRueda}{0{,}04}% m (E) Ancho de las ruedas del tren
+\newcommand{\vLongitudPata}{0{,}20}% m (E) Longitud de cada pata del tren (también longitud del tren en las ec. 15.50 y 15.51)
+\newcommand{\vCuerdaPata}{0{,}03}% m (E) Cuerda de la pata carenada
+\newcommand{\vLongitudGondola}{1{,}40}% m (E) Longitud de la góndola de morro a cierre ante la hélice (bodegas; mástil de sonda aparte)
+\newcommand{\vDiametroGondola}{0{,}24}% m (E) Diámetro máximo de la góndola (cartucho de batería y carga útil)
+\newcommand{\vPosicionDiametroMaximoGondola}{0{,}30}%  (E) Posición del diámetro máximo de la góndola en fracción de su longitud
+\newcommand{\vRadioMorroGondola}{0{,}25}%  (E) Radio del morro truncado (asiento del mástil de sonda) entre el radio máximo
+\newcommand{\vRadioCierreGondola}{0{,}35}%  (E) Radio del cierre ante la hélice (motor) entre el radio máximo
+\newcommand{\vDiametroBotalonCola}{0{,}040}% m (E) Diámetro exterior de los botalones de cola (tubo de carbono)
+\newcommand{\vEspesorParedBotalon}{0{,}0015}% m (E) Espesor de pared del tubo de carbono de los botalones
+\newcommand{\vDensidadCarbono}{1600}% kg/m3 (E) Densidad del laminado de carbono de los botalones
+\newcommand{\vNumeroBotalones}{2}%  (E) Botalones que unen el ala con la cola en V invertida
+\newcommand{\vEspesorCola}{0{,}12}%  (E) Espesor relativo de los perfiles de la cola (NACA 0012)
+\newcommand{\vRelacionLongitudBibiga}{0{,}69}%  (C) Penguin BE (UAV Factory / Edge Autonomy)|relacion_longitud_envergadura
+\newcommand{\vEtaPerfil}{0{,}95}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 399-400, Ec. (12.6) a (12.8)
+\newcommand{\vFactorFuselajeCoeficiente}{1{,}07}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 400, Ec. (12.9)
+\newcommand{\vFactorFuselajeTope}{0{,}98}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 400, Ec. (12.9)
+\newcommand{\vFlechaAla}{0}% deg (E) Flecha de la línea de cuartos de cuerda del ala
+\newcommand{\vNitaDeltaBase}{$-$0{,}357}%  (C) Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3
+\newcommand{\vNitaDeltaCoeficiente}{0{,}45}%  (C) Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3
+\newcommand{\vNitaDeltaExponente}{0{,}0375}%  (C) Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3
+\newcommand{\vNitaFuselaje}{2}%  (C) Nita y Scholz 2012 (DLRK; factor de Oswald)|Ec. (36) a (40), Tab. 3
+\newcommand{\vFactorClmaxFlap}{0{,}9}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2
+\newcommand{\vIncrementoClFlapSencillo}{0{,}9}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 12, p. 415, Ec. (12.21) y Tabla 12.2
+\newcommand{\vRendimientoControlador}{0{,}98}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756
+\newcommand{\vRendimientoMotor}{0{,}95}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756
+\newcommand{\vRendimientoHelice}{0{,}80}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 20, p. 756
+\newcommand{\vPerdidaPropulsora}{3{,}5}% % (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 13, p. 487, Ec. (13.21)
+\newcommand{\vCoeficienteFlujoDescendente}{2}%  (E) Coeficiente de d epsilon/d alpha = 2 CLalpha/(pi A) del ala elíptica (orden de la fig. 16.11)
+\newcommand{\vEficienciaCola}{0{,}9}%  (E) Relación de presiones dinámicas en la cola
+\newcommand{\vCoeficienteMomentoGondola}{0{,}015}% 1/deg (E) Coeficiente K_fus del momento de la góndola (fig. 16.14 a cotejar)
+\newcommand{\vRaymerAlaCoeficiente}{0{,}036}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpSuperficie}{0{,}758}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpCombustible}{0{,}0035}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpAlargamiento}{0{,}6}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpPresion}{0{,}006}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpEstrechamiento}{0{,}04}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpEspesor}{$-$0{,}3}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerAlaExpCarga}{0{,}49}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vMasaCombustibleAla}{1}% lb (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 575, Ec. (15.46)
+\newcommand{\vRaymerHorizontalCoeficiente}{0{,}016}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpCarga}{0{,}414}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpPresion}{0{,}168}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpSuperficie}{0{,}896}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpEspesor}{$-$0{,}12}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpAlargamiento}{0{,}043}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerHorizontalExpEstrechamiento}{$-$0{,}02}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.47) y (15.48)
+\newcommand{\vRaymerVerticalCoeficiente}{0{,}073}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalColaT}{0{,}2}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpCarga}{0{,}376}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpPresion}{0{,}122}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpSuperficie}{0{,}873}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpEspesor}{$-$0{,}49}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpAlargamiento}{0{,}357}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRaymerVerticalExpEstrechamiento}{0{,}039}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.48)
+\newcommand{\vRelacionAlturaCola}{0}%  (E) Ht/Hv de la ec. 15.48: cola en V sin cola en T
+\newcommand{\vRaymerFuselajeCoeficiente}{0{,}052}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerFuselajeExpSuperficie}{1{,}086}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerFuselajeExpCarga}{0{,}177}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerFuselajeExpBrazo}{$-$0{,}051}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerFuselajeExpFinura}{$-$0{,}072}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerFuselajeExpPresion}{0{,}241}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.49) a (15.51)
+\newcommand{\vRaymerTrenPrincipalCoeficiente}{0{,}095}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vRaymerTrenPrincipalExpCarga}{0{,}768}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vRaymerTrenPrincipalExpLongitud}{0{,}409}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vRaymerTrenMorroCoeficiente}{0{,}125}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vRaymerTrenMorroExpCarga}{0{,}566}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vRaymerTrenMorroExpLongitud}{0{,}845}%  (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 576, Ec. (15.50) y (15.51)
+\newcommand{\vReduccionTrenFijo}{$-$1{,}4}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2
+\newcommand{\vFactorCargaTren}{3}%  (E) Factor de carga del tren (Nl = 1.5 veces este valor)
+\newcommand{\vEstrechamientoCola}{0{,}5}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 111, Tabla 4.3
+\newcommand{\vFactorCompuestoAla}{0{,}875}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4
+\newcommand{\vFactorCompuestoColas}{0{,}855}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4
+\newcommand{\vFactorCompuestoFuselaje}{0{,}925}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4
+\newcommand{\vFactorCompuestoTren}{0{,}975}%  (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 580, Tabla 15.4
+\newcommand{\vPenguinEnergiaEspecifica}{145}% Wh/kg (C) Penguin BE (UAV Factory / Edge Autonomy)|energia_especifica_pack
+\newcommand{\vPenguinCargaAlar}{27{,}2}% kg/m2 (C) Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
+\newcommand{\vPenguinAlargamiento}{13{,}8}%  (C) Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+\newcommand{\vPosicionMasaAla}{40}% % (C) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2
+\newcommand{\vPosicionMasaGondola}{45}% % (E) Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2
+\newcommand{\vPosicionAlaGondola}{0{,}55}%  (E) Cuarto de cuerda del ala en fracción de la longitud de la góndola desde el morro
+\newcommand{\vPosicionCargaGondola}{0{,}45}%  (E) Centro de la bodega de carga útil en fracción de la góndola (justo delante del ala para que 0 a 6 kg no muevan el centrado)
+\newcommand{\vPosicionAvionicaGondola}{0{,}40}%  (E) Centro de la aviónica en fracción de la góndola
+\newcommand{\vPosicionParacaidasGondola}{0{,}75}%  (E) Centro del contenedor del paracaídas en fracción de la góndola (compuerta superior delante de la hélice)
+\newcommand{\vInicioBodegaBateria}{0{,}25}%  (E) Comienzo de la bodega de batería en fracción de la góndola
+\newcommand{\vFinBodegaBateria}{0{,}80}%  (E) Final de la bodega de batería en fracción de la góndola
+\newcommand{\vToleranciaBateria}{0{,}02}% m (E) Tolerancia de posición del cartucho en la base automática
+\newcommand{\vPosicionTrenCma}{25}% % (E) Centro de masas del tren en porcentaje de la cuerda media (principal detrás y de morro delante)
+\newcommand{\vMasaControladorActual}{0{,}630}% kg (D) fraccion_masa_controlador * vacio del diseno de referencia
+\newcommand{\vMasaHeliceActual}{0{,}630}% kg (D) fraccion_masa_helice * vacio del diseno de referencia
+\newcommand{\vMasaAvionicaActual}{3{,}150}% kg (D) fraccion_masa_avionica * vacio del diseno de referencia
+\newcommand{\vFactorResistencia}{2{,}045}%  (D) CD0 del Penguin BE con su (L/D) eta / CD0 del modelo
+\newcommand{\vFactorMasa}{1{,}217}%  (D) estructura del Penguin BE (fraccion actual del vacio sin bateria) / modelo
+\newcommand{\vPotenciaPicoMotor}{3336}% W (D) factor_potencia_pico * potencia_ascenso a MTOM
+\newcommand{\vMasaGondolaBruta}{0{,}81}% kg (D) compuesto * ec. 15.49 con el area mojada de la gondola
+\newcommand{\vFinura}{16{,}6}%  (D) CL / (CD0 + K CL^2) en crucero (ec. 12.4)
+\newcommand{\vClCrucero}{0{,}57}%  (D) 2 m g / (rho0 V^2 S)
+\newcommand{\vEnergiaVuelo}{496}% Wh (D) suma de las energias sin la reserva
+\newcommand{\vEnergiaNecesaria}{768}% Wh (D) energia_vuelo + energia_reserva
+\newcommand{\vPotenciaPropulsivaCrucero}{754}% W (D) Hepperle ec. 6: m g V / (finura * eficiencia_total)
+\newcommand{\vPotenciaDespegue}{2152}% W (D) potencia de ascenso (Planta)
+\newcommand{\vPotenciaAscenso}{2152}% W (D) potencia de ascenso (Planta)
+\newcommand{\vPotenciaTramos}{814}% W (D) potencia de crucero (Planta)
+\newcommand{\vPotenciaVirajes}{940}% W (D) potencia de viraje (Planta)
+\newcommand{\vPotenciaDescenso}{60}% W (D) potencia de descenso (Planta)
+\newcommand{\vPotenciaAproximacion}{814}% W (D) potencia de crucero (Planta)
+\newcommand{\vPotenciaReserva}{814}% W (D) potencia de crucero (Planta)
+\newcommand{\vEnergiaDespegue}{36}% Wh (D) potencia_despegue * duracion_despegue / 60
+\newcommand{\vEnergiaAscenso}{120}% Wh (D) potencia_ascenso * duracion_ascenso / 60
+\newcommand{\vEnergiaTramos}{290}% Wh (D) potencia_tramos * duracion_tramos / 60
+\newcommand{\vEnergiaVirajes}{20}% Wh (D) potencia_virajes * duracion_virajes / 60
+\newcommand{\vEnergiaDescenso}{3}% Wh (D) potencia_descenso * duracion_descenso / 60
+\newcommand{\vEnergiaAproximacion}{27}% Wh (D) potencia_aproximacion * duracion_aproximacion / 60
+\newcommand{\vEnergiaReserva}{271}% Wh (D) potencia_reserva * duracion_reserva / 60
+\newcommand{\vSensPotenciaVelis}{1241}% W (D) m g V / velis_producto + carga_fija
+\newcommand{\vSensPotenciaDiseno}{814}% W (D) m g V / producto_efectivo + carga_fija
+\newcommand{\vSensPotenciaPenguin}{882}% W (D) m g V / penguin_producto + carga_fija
+\newcommand{\vSensPotenciaPenguinmtom}{737}% W (D) m g V / penguin_producto_mtom + carga_fija
+\newcommand{\vSensEnergiaVelis}{1118}% Wh (D) energia necesaria de la mision con velis_producto
+\newcommand{\vSensEnergiaDiseno}{768}% Wh (D) energia necesaria de la mision con producto_efectivo
+\newcommand{\vSensEnergiaPenguin}{823}% Wh (D) energia necesaria de la mision con penguin_producto
+\newcommand{\vSensEnergiaPenguinmtom}{704}% Wh (D) energia necesaria de la mision con penguin_producto_mtom
 \newcommand{\vPeso}{490{,}3}% N (D) masa_despegue * gravedad
-\newcommand{\vSuperficieAlar}{1{,}515}% m2 (D) masa_despegue / carga_alar
-\newcommand{\vEnvergadura}{4{,}44}% m (D) raiz(alargamiento * superficie_alar)
-\newcommand{\vCuerdaMedia}{0{,}341}% m (D) superficie_alar / envergadura
+\newcommand{\vSuperficieAlar}{1{,}999}% m2 (D) masa_despegue / carga_alar
+\newcommand{\vEnvergadura}{5{,}00}% m (D) raiz(alargamiento * superficie_alar)
+\newcommand{\vCuerdaMedia}{0{,}400}% m (D) superficie_alar / envergadura
 \newcommand{\vDensidadTecho}{1{,}1673}% kg/m3 (D) ISA: rho0 (1 - L h / T0)^(g / (R L) - 1) con h = techo
-\newcommand{\vPerdidaLimpiaMar}{20{,}2}% m/s (D) raiz(2 m g / (rho0 S cl_max_limpio))
-\newcommand{\vPerdidaFlapsMar}{17{,}1}% m/s (D) raiz(2 m g / (rho0 S cl_max_flaps))
-\newcommand{\vPerdidaLimpiaTecho}{20{,}7}% m/s (D) raiz(2 m g / (rho_techo S cl_max_limpio))
-\newcommand{\vPerdidaFlapsTecho}{17{,}6}% m/s (D) raiz(2 m g / (rho_techo S cl_max_flaps))
+\newcommand{\vPerdidaLimpiaMar}{17{,}6}% m/s (D) raiz(2 m g / (rho0 S cl_max_limpio))
+\newcommand{\vPerdidaFlapsMar}{14{,}8}% m/s (D) raiz(2 m g / (rho0 S cl_max_flaps))
+\newcommand{\vPerdidaLimpiaTecho}{18{,}0}% m/s (D) raiz(2 m g / (rho_techo S cl_max_limpio))
+\newcommand{\vPerdidaFlapsTecho}{15{,}1}% m/s (D) raiz(2 m g / (rho_techo S cl_max_flaps))
 \newcommand{\vCargaAlarMaximaLimpia}{26{,}3}% kg/m2 (D) rho0 Vs_objetivo^2 cl_max_limpio / (2 g)
-\newcommand{\vClCrucero}{0{,}85}%  (D) 2 m g / (rho0 V^2 S)
-\newcommand{\vRelacionCruceroPerdida}{1{,}24}%  (D) velocidad_crucero / perdida_limpia_mar
-\newcommand{\vMasaBateria}{12{,}5}% kg (D) fraccion_bateria * masa_despegue
-\newcommand{\vEnergiaBateria}{2000}% Wh (D) masa_bateria * energia_especifica
-\newcommand{\vEnergiaUtilizable}{1600}% Wh (D) energia_bateria * profundidad_descarga / 100
-\newcommand{\vMasaVacio}{31{,}5}% kg (D) masa_despegue - carga_util - masa_bateria
-\newcommand{\vProductoEfectivo}{9{,}0}%  (D) finura * eficiencia_total
-\newcommand{\vPotenciaPropulsivaCrucero}{1362}% W (D) Hepperle ec. 6: m g V / (finura * eficiencia_total)
+\newcommand{\vRelacionCruceroPerdida}{1{,}33}%  (D) velocidad_crucero / perdida_limpia_mar
+\newcommand{\vMasaBateria}{7{,}5}% kg (D) fraccion_bateria * masa_despegue
+\newcommand{\vEnergiaBateria}{1200}% Wh (D) masa_bateria * energia_especifica
+\newcommand{\vEnergiaUtilizable}{960}% Wh (D) energia_bateria * profundidad_descarga / 100
+\newcommand{\vProductoEfectivo}{11{,}9}%  (D) finura * eficiencia_total
 \newcommand{\vFactorCargaViraje}{1{,}15}%  (D) 1 / cos(angulo_alabeo)
-\newcommand{\vRadioViraje}{110}% m (D) V^2 / (g tan(angulo_alabeo))
+\newcommand{\vRadioViraje}{97}% m (D) V^2 / (g tan(angulo_alabeo))
 \newcommand{\vNumeroNiveles}{3}%  (D) niveles de medida (bajo, medio y alto)
 \newcommand{\vNumeroTramos}{6}%  (D) numero_niveles * 2 * idas_vueltas_nivel
 \newcommand{\vDuracionDespegue}{1{,}0}% min (D) duracion del segmento despegue (Mision.duraciones_min)
-\newcommand{\vPotenciaDespegue}{3056}% W (D) potencia de ascenso (Planta)
-\newcommand{\vEnergiaDespegue}{51}% Wh (D) potencia_despegue * duracion_despegue / 60
-\newcommand{\vFraccionDespegue}{3{,}2}% % (D) 100 * energia_despegue / energia_utilizable
+\newcommand{\vFraccionDespegue}{3{,}7}% % (D) 100 * energia_despegue / energia_utilizable
 \newcommand{\vDuracionAscenso}{3{,}3}% min (D) duracion del segmento ascenso (Mision.duraciones_min)
-\newcommand{\vPotenciaAscenso}{3056}% W (D) potencia de ascenso (Planta)
-\newcommand{\vEnergiaAscenso}{170}% Wh (D) potencia_ascenso * duracion_ascenso / 60
-\newcommand{\vFraccionAscenso}{10{,}6}% % (D) 100 * energia_ascenso / energia_utilizable
-\newcommand{\vDuracionTramos}{20{,}0}% min (D) duracion del segmento tramos (Mision.duraciones_min)
-\newcommand{\vPotenciaTramos}{1422}% W (D) potencia de crucero (Planta)
-\newcommand{\vEnergiaTramos}{474}% Wh (D) potencia_tramos * duracion_tramos / 60
-\newcommand{\vFraccionTramos}{29{,}6}% % (D) 100 * energia_tramos / energia_utilizable
-\newcommand{\vDuracionVirajes}{1{,}4}% min (D) duracion del segmento virajes (Mision.duraciones_min)
-\newcommand{\vPotenciaVirajes}{1649}% W (D) potencia de viraje (Planta)
-\newcommand{\vEnergiaVirajes}{38}% Wh (D) potencia_virajes * duracion_virajes / 60
-\newcommand{\vFraccionVirajes}{2{,}4}% % (D) 100 * energia_virajes / energia_utilizable
+\newcommand{\vFraccionAscenso}{12{,}5}% % (D) 100 * energia_ascenso / energia_utilizable
+\newcommand{\vDuracionTramos}{21{,}4}% min (D) duracion del segmento tramos (Mision.duraciones_min)
+\newcommand{\vFraccionTramos}{30{,}2}% % (D) 100 * energia_tramos / energia_utilizable
+\newcommand{\vDuracionVirajes}{1{,}3}% min (D) duracion del segmento virajes (Mision.duraciones_min)
+\newcommand{\vFraccionVirajes}{2{,}1}% % (D) 100 * energia_virajes / energia_utilizable
 \newcommand{\vDuracionDescenso}{3{,}3}% min (D) duracion del segmento descenso (Mision.duraciones_min)
-\newcommand{\vPotenciaDescenso}{60}% W (D) potencia de descenso (Planta)
-\newcommand{\vEnergiaDescenso}{3}% Wh (D) potencia_descenso * duracion_descenso / 60
-\newcommand{\vFraccionDescenso}{0{,}2}% % (D) 100 * energia_descenso / energia_utilizable
+\newcommand{\vFraccionDescenso}{0{,}3}% % (D) 100 * energia_descenso / energia_utilizable
 \newcommand{\vDuracionAproximacion}{2{,}0}% min (D) duracion del segmento aproximacion (Mision.duraciones_min)
-\newcommand{\vPotenciaAproximacion}{1422}% W (D) potencia de crucero (Planta)
-\newcommand{\vEnergiaAproximacion}{47}% Wh (D) potencia_aproximacion * duracion_aproximacion / 60
-\newcommand{\vFraccionAproximacion}{3{,}0}% % (D) 100 * energia_aproximacion / energia_utilizable
+\newcommand{\vFraccionAproximacion}{2{,}8}% % (D) 100 * energia_aproximacion / energia_utilizable
 \newcommand{\vDuracionReserva}{20{,}0}% min (D) duracion del segmento reserva (Mision.duraciones_min)
-\newcommand{\vPotenciaReserva}{1422}% W (D) potencia de crucero (Planta)
-\newcommand{\vEnergiaReserva}{474}% Wh (D) potencia_reserva * duracion_reserva / 60
-\newcommand{\vFraccionReserva}{29{,}6}% % (D) 100 * energia_reserva / energia_utilizable
-\newcommand{\vDuracionVuelo}{31{,}1}% min (D) suma de las duraciones sin la reserva
-\newcommand{\vEnergiaVuelo}{784}% Wh (D) suma de las energias sin la reserva
-\newcommand{\vPotenciaVuelo}{1514}% W (D) 60 * energia_vuelo / duracion_vuelo
-\newcommand{\vFraccionVuelo}{49{,}0}% % (D) 100 * energia_vuelo / energia_utilizable
-\newcommand{\vDuracionNecesaria}{51{,}1}% min (D) duracion_vuelo + duracion_reserva
-\newcommand{\vEnergiaNecesaria}{1258}% Wh (D) energia_vuelo + energia_reserva
-\newcommand{\vPotenciaNecesaria}{1478}% W (D) 60 * energia_necesaria / duracion_necesaria
-\newcommand{\vFraccionNecesaria}{78{,}6}% % (D) 100 * energia_necesaria / energia_utilizable
-\newcommand{\vMargenEnergia}{21{,}4}% % (D) 100 * (1 - energia_necesaria / energia_utilizable)
-\newcommand{\vAutonomiaCrucero}{68}% min (D) 60 * energia_utilizable / potencia_tramos (Hepperle ec. 2)
-\newcommand{\vAlcanceBreguet}{132}% km (D) Hepperle ec. 8: E* eta (1/g) (L/D) (m_bat/m)
-\newcommand{\vAlcanceUtilizable}{106}% km (D) alcance_breguet * profundidad_descarga / 100
+\newcommand{\vFraccionReserva}{28{,}3}% % (D) 100 * energia_reserva / energia_utilizable
+\newcommand{\vDuracionVuelo}{32{,}4}% min (D) suma de las duraciones sin la reserva
+\newcommand{\vPotenciaVuelo}{921}% W (D) 60 * energia_vuelo / duracion_vuelo
+\newcommand{\vFraccionVuelo}{51{,}7}% % (D) 100 * energia_vuelo / energia_utilizable
+\newcommand{\vDuracionNecesaria}{52{,}4}% min (D) duracion_vuelo + duracion_reserva
+\newcommand{\vPotenciaNecesaria}{880}% W (D) 60 * energia_necesaria / duracion_necesaria
+\newcommand{\vFraccionNecesaria}{80{,}0}% % (D) 100 * energia_necesaria / energia_utilizable
+\newcommand{\vMargenEnergia}{20{,}0}% % (D) 100 * (1 - energia_necesaria / energia_utilizable)
+\newcommand{\vAutonomiaCrucero}{71}% min (D) 60 * energia_utilizable / potencia_tramos (Hepperle ec. 2)
+\newcommand{\vAlcanceBreguet}{105}% km (D) Hepperle ec. 8: E* eta (1/g) (L/D) (m_bat/m)
+\newcommand{\vAlcanceUtilizable}{84}% km (D) alcance_breguet * profundidad_descarga / 100
 \newcommand{\vPenguinPotenciaMedia}{349}% W (D) 60 * penguin_energia / penguin_autonomia
 \newcommand{\vPenguinMasaVuelo}{17{,}7}% kg (D) penguin_masa_vacio + penguin_carga_autonomia
 \newcommand{\vPenguinProducto}{10{,}9}%  (D) penguin_masa_vuelo g penguin_velocidad / penguin_potencia_media
@@ -205,139 +394,135 @@
 \newcommand{\vVelisEnergia}{22000}% Wh (D) velis_packs * velis_energia_pack * 1000
 \newcommand{\vVelisProducto}{7{,}6}%  (D) velis_masa g velis_velocidad_ms / (1000 velis_potencia_crucero)
 \newcommand{\vVelisAutonomiaPotenciaPublicada}{38}% min (D) 60 * velis_energia / (1000 velis_potencia_crucero)
-\newcommand{\vPenguinAutonomiaModelo}{91}% min (D) Hepperle ec. 2 y 6: 60 * penguin_energia * producto_efectivo / (penguin_masa_vuelo g penguin_velocidad)
-\newcommand{\vPenguinError}{$-$18}% % (D) 100 * (penguin_autonomia_modelo - penguin_autonomia) / penguin_autonomia
-\newcommand{\vVelisAutonomiaModelo}{45}% min (D) Hepperle ec. 2 y 6: 60 * velis_energia * producto_efectivo / (velis_masa g velis_velocidad_ms)
-\newcommand{\vVelisError}{$-$11}% % (D) 100 * (velis_autonomia_modelo - velis_autonomia) / velis_autonomia
+\newcommand{\vPenguinAutonomiaModelo}{120}% min (D) Hepperle ec. 2 y 6: 60 * penguin_energia * producto_efectivo / (penguin_masa_vuelo g penguin_velocidad)
+\newcommand{\vPenguinError}{9}% % (D) 100 * (penguin_autonomia_modelo - penguin_autonomia) / penguin_autonomia
+\newcommand{\vVelisAutonomiaModelo}{59}% min (D) Hepperle ec. 2 y 6: 60 * velis_energia * producto_efectivo / (velis_masa g velis_velocidad_ms)
+\newcommand{\vVelisError}{18}% % (D) 100 * (velis_autonomia_modelo - velis_autonomia) / velis_autonomia
 \newcommand{\vSensProductoVelis}{7{,}6}%  (D) velis_producto
-\newcommand{\vSensPotenciaVelis}{1671}% W (D) m g V / velis_producto + carga_fija
-\newcommand{\vSensAutonomiaVelis}{57}% min (D) 60 * energia_utilizable / sens_potencia_velis
-\newcommand{\vSensEnergiaVelis}{1456}% Wh (D) energia necesaria de la mision con velis_producto
-\newcommand{\vSensMargenVelis}{9}% % (D) 100 * (1 - sens_energia_velis / energia_utilizable)
-\newcommand{\vSensAlcanceVelis}{89}% km (D) Hepperle ec. 8 con velis_producto * profundidad_descarga / 100
-\newcommand{\vSensProductoDiseno}{9{,}0}%  (D) producto_efectivo
-\newcommand{\vSensPotenciaDiseno}{1422}% W (D) m g V / producto_efectivo + carga_fija
-\newcommand{\vSensAutonomiaDiseno}{68}% min (D) 60 * energia_utilizable / sens_potencia_diseno
-\newcommand{\vSensEnergiaDiseno}{1258}% Wh (D) energia necesaria de la mision con producto_efectivo
-\newcommand{\vSensMargenDiseno}{21}% % (D) 100 * (1 - sens_energia_diseno / energia_utilizable)
-\newcommand{\vSensAlcanceDiseno}{106}% km (D) Hepperle ec. 8 con producto_efectivo * profundidad_descarga / 100
+\newcommand{\vSensAutonomiaVelis}{46}% min (D) 60 * energia_utilizable / sens_potencia_velis
+\newcommand{\vSensMargenVelis}{$-$16}% % (D) 100 * (1 - sens_energia_velis / energia_utilizable)
+\newcommand{\vSensAlcanceVelis}{54}% km (D) Hepperle ec. 8 con velis_producto * profundidad_descarga / 100
+\newcommand{\vSensProductoDiseno}{11{,}9}%  (D) producto_efectivo
+\newcommand{\vSensAutonomiaDiseno}{71}% min (D) 60 * energia_utilizable / sens_potencia_diseno
+\newcommand{\vSensMargenDiseno}{20}% % (D) 100 * (1 - sens_energia_diseno / energia_utilizable)
+\newcommand{\vSensAlcanceDiseno}{84}% km (D) Hepperle ec. 8 con producto_efectivo * profundidad_descarga / 100
 \newcommand{\vSensProductoPenguin}{10{,}9}%  (D) penguin_producto
-\newcommand{\vSensPotenciaPenguin}{1181}% W (D) m g V / penguin_producto + carga_fija
-\newcommand{\vSensAutonomiaPenguin}{81}% min (D) 60 * energia_utilizable / sens_potencia_penguin
-\newcommand{\vSensEnergiaPenguin}{1065}% Wh (D) energia necesaria de la mision con penguin_producto
-\newcommand{\vSensMargenPenguin}{33}% % (D) 100 * (1 - sens_energia_penguin / energia_utilizable)
-\newcommand{\vSensAlcancePenguin}{129}% km (D) Hepperle ec. 8 con penguin_producto * profundidad_descarga / 100
+\newcommand{\vSensAutonomiaPenguin}{65}% min (D) 60 * energia_utilizable / sens_potencia_penguin
+\newcommand{\vSensMargenPenguin}{14}% % (D) 100 * (1 - sens_energia_penguin / energia_utilizable)
+\newcommand{\vSensAlcancePenguin}{77}% km (D) Hepperle ec. 8 con penguin_producto * profundidad_descarga / 100
 \newcommand{\vSensProductoPenguinmtom}{13{,}3}%  (D) penguin_producto_mtom
-\newcommand{\vSensPotenciaPenguinmtom}{983}% W (D) m g V / penguin_producto_mtom + carga_fija
-\newcommand{\vSensAutonomiaPenguinmtom}{98}% min (D) 60 * energia_utilizable / sens_potencia_penguinmtom
-\newcommand{\vSensEnergiaPenguinmtom}{906}% Wh (D) energia necesaria de la mision con penguin_producto_mtom
-\newcommand{\vSensMargenPenguinmtom}{43}% % (D) 100 * (1 - sens_energia_penguinmtom / energia_utilizable)
-\newcommand{\vSensAlcancePenguinmtom}{156}% km (D) Hepperle ec. 8 con penguin_producto_mtom * profundidad_descarga / 100
-\newcommand{\vCuerdaRaiz}{0{,}455}% m (D) 2 superficie_alar / (envergadura (1 + estrechamiento))
-\newcommand{\vCuerdaPunta}{0{,}228}% m (D) estrechamiento * cuerda_raiz
-\newcommand{\vCuerdaMediaAerodinamica}{0{,}354}% m (D) 2/3 cuerda_raiz (1 + l + l^2) / (1 + l) con l = estrechamiento
-\newcommand{\vLongitudTotal}{2{,}66}% m (D) relacion_longitud_envergadura * envergadura
-\newcommand{\vBrazoCola}{1{,}60}% m (D) fraccion_brazo_cola * longitud_total
-\newcommand{\vSuperficieColaHorizontal}{0{,}168}% m2 (D) C_H S c_MAC / l_H (Barua et al. ec. 2.4)
-\newcommand{\vEnvergaduraColaHorizontal}{0{,}92}% m (D) raiz(alargamiento_cola_horizontal * superficie_cola_horizontal)
-\newcommand{\vCuerdaColaHorizontal}{0{,}183}% m (D) superficie_cola_horizontal / envergadura_cola_horizontal
-\newcommand{\vSuperficieColaVertical}{0{,}168}% m2 (D) C_V S b / l_V (Barua et al. ec. 2.5)
-\newcommand{\vAlturaColaVertical}{0{,}50}% m (D) raiz(alargamiento_cola_vertical * superficie_cola_vertical)
-\newcommand{\vCuerdaColaVertical}{0{,}335}% m (D) superficie_cola_vertical / altura_cola_vertical
-\newcommand{\vPendientePerfil}{6{,}283}% 1/rad (D) a0 = 2 pi (teoria del perfil delgado)
-\newcommand{\vPendienteSustentacion}{5{,}41}% 1/rad (D) a0 / (1 + a0 / (pi alargamiento eficiencia_envergadura))
-\newcommand{\vPendienteSustentacionGrado}{0{,}0944}% 1/deg (D) pendiente_sustentacion * pi / 180
-\newcommand{\vEstacionCuerdaMedia}{1{,}11}% m (D) envergadura / 2 * (cuerda_raiz - cuerda_media) / (cuerda_raiz - cuerda_punta)
+\newcommand{\vSensAutonomiaPenguinmtom}{78}% min (D) 60 * energia_utilizable / sens_potencia_penguinmtom
+\newcommand{\vSensMargenPenguinmtom}{27}% % (D) 100 * (1 - sens_energia_penguinmtom / energia_utilizable)
+\newcommand{\vSensAlcancePenguinmtom}{94}% km (D) Hepperle ec. 8 con penguin_producto_mtom * profundidad_descarga / 100
+\newcommand{\vCuerdaRaiz}{0{,}615}% m (D) 2 superficie_alar / (envergadura (1 + estrechamiento))
+\newcommand{\vCuerdaPunta}{0{,}185}% m (D) estrechamiento * cuerda_raiz
+\newcommand{\vCuerdaMediaAerodinamica}{0{,}438}% m (D) 2/3 cuerda_raiz (1 + l + l^2) / (1 + l) con l = estrechamiento
+\newcommand{\vLongitudReferencia}{3{,}45}% m (D) relacion_longitud_bibiga * envergadura: longitud de referencia del brazo de cola
+\newcommand{\vBrazoCola}{2{,}10}% m (D) fraccion_brazo_cola * longitud_referencia
+\newcommand{\vSuperficieColaHorizontal}{0{,}146}% m2 (D) C_H S c_MAC / l_H (Raymer ec. 6.28): cola horizontal equivalente
+\newcommand{\vEnvergaduraColaHorizontal}{0{,}86}% m (D) raiz(alargamiento_cola_horizontal * superficie_cola_horizontal)
+\newcommand{\vCuerdaColaHorizontal}{0{,}171}% m (D) superficie_cola_horizontal / envergadura_cola_horizontal
+\newcommand{\vSuperficieColaVertical}{0{,}119}% m2 (D) C_V S b / l_V (Raymer ec. 6.29): cola vertical equivalente
+\newcommand{\vAlturaColaVertical}{0{,}42}% m (D) raiz(alargamiento_cola_vertical * superficie_cola_vertical)
+\newcommand{\vCuerdaColaVertical}{0{,}282}% m (D) superficie_cola_vertical / altura_cola_vertical
+\newcommand{\vPendienteSustentacionGrado}{0{,}0879}% 1/deg (D) pendiente_sustentacion * pi / 180
+\newcommand{\vEstacionCuerdaMedia}{1{,}25}% m (D) envergadura / 2 * (cuerda_raiz - cuerda_media) / (cuerda_raiz - cuerda_punta)
 \newcommand{\vEspesorRaiz}{0{,}055}% m (D) espesor_perfil * cuerda_raiz
-\newcommand{\vPosicionCentroAerodinamicoAla}{0{,}81}% m (D) longitud_total - brazo_cola - (1 - posicion_centro_aerodinamico) * cuerda_cola_vertical
-\newcommand{\vDiametroFuselaje}{0{,}266}% m (D) relacion_diametro_longitud * longitud_total
-\newcommand{\vAbscisaDiametroMaximo}{0{,}80}% m (D) posicion_diametro_maximo * longitud_total
-\newcommand{\vAlturaAla}{0{,}100}% m (D) altura_ala_relativa * diametro_fuselaje / 2
-\newcommand{\vDiametroHelice}{0{,}666}% m (D) relacion_helice_envergadura * envergadura
-\newcommand{\vViaTren}{0{,}666}% m (D) relacion_via_longitud * longitud_total
-\newcommand{\vRadioRueda}{0{,}067}% m (D) relacion_rueda_longitud * longitud_total
-\newcommand{\vAbscisaRuedaDelantera}{0{,}40}% m (D) posicion_rueda_delantera * longitud_total
-\newcommand{\vAbscisaTrenPrincipal}{1{,}04}% m (D) posicion_centro_aerodinamico_ala + fraccion_tren_principal * cuerda_raiz
-\newcommand{\vAlturaTotal}{0{,}89}% m (D) altura_cola_vertical + diametro_helice / 2 + holgura_suelo_helice
-\newcommand{\vCargaAlarPeso}{323{,}6}% N/m2 (D) peso / superficie_alar
-\newcommand{\vCargaAlarLibras}{6{,}76}% lb/ft2 (D) masa_despegue / superficie_alar * 0.3048^2 / 0.45359237
-\newcommand{\vRelacionMasica}{30{,}6}%  (D) 2 (W/S) / (rho_techo C a g) (CS 23.341(c))
-\newcommand{\vAlivioRafaga}{0{,}750}%  (D) 0.88 mu / (5.3 + mu) (CS 23.341(c))
+\newcommand{\vFlechaBordeAtaque}{2{,}5}% deg (D) arctan(tan(flecha_ala) + (x_CA/c) (c_r - c_t) / (b/2))
+\newcommand{\vDiametroFuselaje}{0{,}240}% m (D) diametro_gondola: el fuselaje de la bibiga es su gondola
+\newcommand{\vAbscisaDiametroMaximo}{0{,}42}% m (D) posicion_diametro_maximo_gondola * longitud_gondola
+\newcommand{\vPosicionCentroAerodinamicoAla}{0{,}77}% m (D) posicion_ala_gondola * longitud_gondola: cuarto de cuerda del ala desde el morro
+\newcommand{\vPosicionCentroAerodinamicoCola}{2{,}87}% m (D) posicion_centro_aerodinamico_ala + brazo_cola
+\newcommand{\vAlturaAla}{0{,}148}% m (D) d_g/2 + espesor_raiz/2: linea de cuerdas del ala alta apoyada en el lomo de la gondola
+\newcommand{\vSuperficieColaV}{0{,}266}% m2 (D) S_H + S_V: area real de la cola en V invertida (Raymer cap. 6, p. 160)
+\newcommand{\vDiedroCola}{42{,}1}% deg (D) arctan raiz(S_V / S_H) (Raymer cap. 6, p. 160); V invertida: los paneles bajan hacia los botalones
+\newcommand{\vSuperficieProyectadaHorizontal}{0{,}197}% m2 (D) S_cola cos(diedro_cola): area proyectada en planta
+\newcommand{\vSuperficieProyectadaVertical}{0{,}178}% m2 (D) S_cola sen(diedro_cola): area proyectada en alzado
+\newcommand{\vSeparacionBotalones}{0{,}856}% m (D) envergadura_cola_horizontal: la cola proyectada tiene el alargamiento de la horizontal del modelo
+\newcommand{\vEnvergaduraPanelCola}{0{,}576}% m (D) (separacion_botalones / 2) / cos(diedro_cola): de cada panel, de botalon a vertice
+\newcommand{\vCuerdaRaizCola}{0{,}307}% m (D) S_cola / (b_panel (1 + estrechamiento_cola)): en el botalon
+\newcommand{\vCuerdaPuntaCola}{0{,}154}% m (D) estrechamiento_cola * cuerda_raiz_cola: en el vertice
+\newcommand{\vAlargamientoColaV}{5{,}00}%  (D) (2 b_panel)^2 / S_cola medido sobre los paneles
+\newcommand{\vAlturaPanelCola}{0{,}386}% m (D) b_panel sen(diedro_cola): del eje del botalon al vertice
+\newcommand{\vAlturaBotalones}{0{,}111}% m (D) z_a + (s/2) tan(diedro_ala) - t(s/2)/2 - d_b/2: eje de los botalones
+\newcommand{\vAlturaVerticeCola}{0{,}497}% m (D) altura_botalones + altura_panel_cola
+\newcommand{\vAlturaCentroideCola}{0{,}282}% m (D) altura_botalones + centroide del panel * sen(diedro_cola)
+\newcommand{\vBordeSalidaCola}{3{,}10}% m (D) x_CA cola + (1 - x_CA/c) cuerda_raiz_cola: punto mas atrasado de la aeronave
+\newcommand{\vLongitudTotal}{3{,}96}% m (D) longitud_mastil + borde_salida_cola: de la punta de la sonda al borde de salida de la cola
+\newcommand{\vCargaAlarPeso}{245{,}3}% N/m2 (D) peso / superficie_alar
+\newcommand{\vCargaAlarLibras}{5{,}12}% lb/ft2 (D) masa_despegue / superficie_alar * 0.3048^2 / 0.45359237
+\newcommand{\vRelacionMasica}{21{,}3}%  (D) 2 (W/S) / (rho_techo C a g) (CS 23.341(c))
+\newcommand{\vAlivioRafaga}{0{,}704}%  (D) 0.88 mu / (5.3 + mu) (CS 23.341(c))
 \newcommand{\vFactorManiobraPositivo}{3{,}80}%  (D) min(2.1 + 10900 / (masa_despegue + 4536), 3.8) (CS-LUAS.337)
 \newcommand{\vFactorManiobraNegativo}{$-$1{,}52}%  (D) -0.4 factor_maniobra_positivo (CS-LUAS.337)
 \newcommand{\vFactorManiobraFormula}{4{,}48}%  (D) 2.1 + 10900 / (masa_despegue + 4536) sin el tope (CS-LUAS.337)
-\newcommand{\vVcMinimaNormativaKt}{85{,}8}% kt (D) 33 raiz(carga_alar_libras) (CS 23.335(a))
-\newcommand{\vVcMinimaNormativa}{44{,}1}% m/s (D) vc_minima_normativa_kt * 1852 / 3600
-\newcommand{\vVcOperativa}{25{,}0}% m/s (D) velocidad_crucero (CS-LUAS.335: VC fijada por la operacion)
-\newcommand{\vVcNormativa}{44{,}1}% m/s (D) vc_minima_normativa (CS 23.335(a))
-\newcommand{\vVdOperativa}{31{,}3}% m/s (D) factor_vd_vc VC (y factor_vd_vc_minima VC_min en CS-23)
-\newcommand{\vVaOperativa}{25{,}0}% m/s (D) min(VS raiz(factor_maniobra_positivo), vc_operativa) (CS 23.335(c))
-\newcommand{\vFactorPerdidaVcOperativa}{1{,}54}%  (D) (vc_operativa / perdida_limpia_mar)^2
-\newcommand{\vFactorRafagaVcPositivoOperativa}{3{,}93}%  (D) 1 + rho0 vc_operativa a Kg rafaga_vc / (2 W/S)
-\newcommand{\vFactorRafagaVcNegativoOperativa}{$-$1{,}93}%  (D) 1 - rho0 vc_operativa a Kg rafaga_vc / (2 W/S)
-\newcommand{\vFactorRafagaVdPositivoOperativa}{2{,}83}%  (D) 1 + rho0 vd_operativa a Kg rafaga_vd / (2 W/S)
-\newcommand{\vFactorRafagaVdNegativoOperativa}{$-$0{,}83}%  (D) 1 - rho0 vd_operativa a Kg rafaga_vd / (2 W/S)
-\newcommand{\vFactorLimitePositivoOperativa}{3{,}93}%  (D) max(factor_maniobra_positivo, rafagas positivas a VC y VD)
-\newcommand{\vFactorLimiteNegativoOperativa}{$-$1{,}93}%  (D) min(factor_maniobra_negativo, rafagas negativas a VC y VD)
-\newcommand{\vFactorUltimoOperativa}{5{,}89}%  (D) factor_seguridad * factor_limite_positivo_operativa
-\newcommand{\vCargaLimiteOperativa}{1925}% N (D) factor_limite_positivo_operativa * peso
-\newcommand{\vCargaUltimaOperativa}{2887}% N (D) factor_seguridad * carga_limite_operativa
-\newcommand{\vVdNormativa}{61{,}8}% m/s (D) factor_vd_vc VC (y factor_vd_vc_minima VC_min en CS-23)
-\newcommand{\vVaNormativa}{39{,}3}% m/s (D) min(VS raiz(factor_maniobra_positivo), vc_normativa) (CS 23.335(c))
+\newcommand{\vVcMinimaNormativaKt}{74{,}7}% kt (D) 33 raiz(carga_alar_libras) (CS 23.335(a))
+\newcommand{\vVcMinimaNormativa}{38{,}4}% m/s (D) vc_minima_normativa_kt * 1852 / 3600
+\newcommand{\vVcOperativa}{23{,}4}% m/s (D) velocidad_crucero (CS-LUAS.335: VC fijada por la operacion)
+\newcommand{\vVcNormativa}{38{,}4}% m/s (D) vc_minima_normativa (CS 23.335(a))
+\newcommand{\vVdOperativa}{29{,}2}% m/s (D) factor_vd_vc VC (y factor_vd_vc_minima VC_min en CS-23)
+\newcommand{\vVaOperativa}{23{,}4}% m/s (D) min(VS raiz(factor_maniobra_positivo), vc_operativa) (CS 23.335(c))
+\newcommand{\vFactorPerdidaVcOperativa}{1{,}77}%  (D) (vc_operativa / perdida_limpia_mar)^2
+\newcommand{\vFactorRafagaVcPositivoOperativa}{4{,}16}%  (D) 1 + rho0 vc_operativa a Kg rafaga_vc / (2 W/S)
+\newcommand{\vFactorRafagaVcNegativoOperativa}{$-$2{,}16}%  (D) 1 - rho0 vc_operativa a Kg rafaga_vc / (2 W/S)
+\newcommand{\vFactorRafagaVdPositivoOperativa}{2{,}97}%  (D) 1 + rho0 vd_operativa a Kg rafaga_vd / (2 W/S)
+\newcommand{\vFactorRafagaVdNegativoOperativa}{$-$0{,}97}%  (D) 1 - rho0 vd_operativa a Kg rafaga_vd / (2 W/S)
+\newcommand{\vFactorLimitePositivoOperativa}{4{,}16}%  (D) max(factor_maniobra_positivo, rafagas positivas a VC y VD)
+\newcommand{\vFactorLimiteNegativoOperativa}{$-$2{,}16}%  (D) min(factor_maniobra_negativo, rafagas negativas a VC y VD)
+\newcommand{\vFactorUltimoOperativa}{6{,}23}%  (D) factor_seguridad * factor_limite_positivo_operativa
+\newcommand{\vCargaLimiteOperativa}{2038}% N (D) factor_limite_positivo_operativa * peso
+\newcommand{\vCargaUltimaOperativa}{3057}% N (D) factor_seguridad * carga_limite_operativa
+\newcommand{\vVdNormativa}{53{,}8}% m/s (D) factor_vd_vc VC (y factor_vd_vc_minima VC_min en CS-23)
+\newcommand{\vVaNormativa}{34{,}2}% m/s (D) min(VS raiz(factor_maniobra_positivo), vc_normativa) (CS 23.335(c))
 \newcommand{\vFactorPerdidaVcNormativa}{4{,}79}%  (D) (vc_normativa / perdida_limpia_mar)^2
-\newcommand{\vFactorRafagaVcPositivoNormativa}{6{,}16}%  (D) 1 + rho0 vc_normativa a Kg rafaga_vc / (2 W/S)
-\newcommand{\vFactorRafagaVcNegativoNormativa}{$-$4{,}16}%  (D) 1 - rho0 vc_normativa a Kg rafaga_vc / (2 W/S)
-\newcommand{\vFactorRafagaVdPositivoNormativa}{4{,}62}%  (D) 1 + rho0 vd_normativa a Kg rafaga_vd / (2 W/S)
-\newcommand{\vFactorRafagaVdNegativoNormativa}{$-$2{,}62}%  (D) 1 - rho0 vd_normativa a Kg rafaga_vd / (2 W/S)
-\newcommand{\vFactorLimitePositivoNormativa}{6{,}16}%  (D) max(factor_maniobra_positivo, rafagas positivas a VC y VD)
-\newcommand{\vFactorLimiteNegativoNormativa}{$-$4{,}16}%  (D) min(factor_maniobra_negativo, rafagas negativas a VC y VD)
-\newcommand{\vFactorUltimoNormativa}{9{,}25}%  (D) factor_seguridad * factor_limite_positivo_normativa
-\newcommand{\vCargaLimiteNormativa}{3023}% N (D) factor_limite_positivo_normativa * peso
-\newcommand{\vCargaUltimaNormativa}{4534}% N (D) factor_seguridad * carga_limite_normativa
-\newcommand{\vInicioFlap}{0{,}060}%  (D) (d_f / 2) / (b / 2): el flap empieza en el costado del fuselaje
-\newcommand{\vEnvergaduraFlap}{1{,}20}% m (D) (fin_flap - inicio_flap) b / 2, de cada flap
-\newcommand{\vSuperficieFlaps}{0{,}273}% m2 (D) 2 c_f/c (b/2) (fin - inicio) (c(inicio) + c(fin)) / 2
-\newcommand{\vEnvergaduraAleron}{0{,}73}% m (D) (fin_aleron - inicio_aleron) b / 2, de cada aleron
-\newcommand{\vSuperficieAlerones}{0{,}101}% m2 (D) 2 c_a/c (b/2) (fin - inicio) (c(inicio) + c(fin)) / 2
-\newcommand{\vFraccionSuperficieAlerones}{6{,}7}% % (D) 100 superficie_alerones / superficie_alar
-\newcommand{\vRadioFuselajeCola}{0{,}021}% m (D) radio del fuselaje en el CA de la cola
-\newcommand{\vCuerdaTimonProfundidad}{0{,}079}% m (D) c_E/c_H * c_H
-\newcommand{\vEnvergaduraTimonProfundidad}{0{,}87}% m (D) b_H - 2 r_cola: del costado del fuselaje a las puntas
-\newcommand{\vSuperficieTimonProfundidad}{0{,}069}% m2 (D) cuerda_timon_profundidad * envergadura_timon_profundidad
-\newcommand{\vCuerdaTimonDireccion}{0{,}137}% m (D) c_R/c_V * c_V
-\newcommand{\vAlturaTimonDireccion}{0{,}48}% m (D) h_V - r_cola: del lomo del fuselaje a la punta
-\newcommand{\vSuperficieTimonDireccion}{0{,}066}% m2 (D) cuerda_timon_direccion * altura_timon_direccion
-\newcommand{\vLongitudBotalon}{0{,}455}% m (D) adelanto_sonda * cuerda_punta
-\newcommand{\vAbscisaPuntaSonda}{0{,}30}% m (D) x_CA - (x_CA/c) c_t - longitud_botalon
-\newcommand{\vAnguloInducidoSonda}{1{,}7}% deg (D) cl_crucero / (4 pi (adelanto_sonda + x_CA/c)) en grados: vortice ligado 2D, cota alta
-\newcommand{\vDistanciaSondaDisco}{1{,}89}% m (D) b/2 - D_h/2: separacion lateral de las sondas al borde del disco de la helice
-\newcommand{\vRadiosHeliceSonda}{6{,}7}%  (D) (b/2) / (D_h/2)
-\newcommand{\vPotenciaPicoMotor}{3821}% W (D) factor_potencia_pico * potencia_ascenso
+\newcommand{\vFactorRafagaVcPositivoNormativa}{6{,}19}%  (D) 1 + rho0 vc_normativa a Kg rafaga_vc / (2 W/S)
+\newcommand{\vFactorRafagaVcNegativoNormativa}{$-$4{,}19}%  (D) 1 - rho0 vc_normativa a Kg rafaga_vc / (2 W/S)
+\newcommand{\vFactorRafagaVdPositivoNormativa}{4{,}63}%  (D) 1 + rho0 vd_normativa a Kg rafaga_vd / (2 W/S)
+\newcommand{\vFactorRafagaVdNegativoNormativa}{$-$2{,}63}%  (D) 1 - rho0 vd_normativa a Kg rafaga_vd / (2 W/S)
+\newcommand{\vFactorLimitePositivoNormativa}{6{,}19}%  (D) max(factor_maniobra_positivo, rafagas positivas a VC y VD)
+\newcommand{\vFactorLimiteNegativoNormativa}{$-$4{,}19}%  (D) min(factor_maniobra_negativo, rafagas negativas a VC y VD)
+\newcommand{\vFactorUltimoNormativa}{9{,}28}%  (D) factor_seguridad * factor_limite_positivo_normativa
+\newcommand{\vCargaLimiteNormativa}{3035}% N (D) factor_limite_positivo_normativa * peso
+\newcommand{\vCargaUltimaNormativa}{4552}% N (D) factor_seguridad * carga_limite_normativa
+\newcommand{\vInicioFlap}{0{,}048}%  (D) (d_g/2) / (b/2): el flap empieza en el costado de la gondola
+\newcommand{\vEstacionBotalon}{0{,}171}%  (D) (s/2) / (b/2): estacion de los botalones en fraccion de la semienvergadura
+\newcommand{\vFinFlapInterior}{0{,}163}%  (D) estacion_botalon - d_b/b: el flap se corta a cada lado del botalon
+\newcommand{\vInicioFlapExterior}{0{,}179}%  (D) estacion_botalon + d_b/b
+\newcommand{\vEnvergaduraFlapInterior}{0{,}29}% m (D) (fin_flap_interior - inicio_flap) b/2
+\newcommand{\vEnvergaduraFlapExterior}{1{,}05}% m (D) (fin_flap - inicio_flap_exterior) b/2
+\newcommand{\vEnvergaduraFlap}{1{,}34}% m (D) envergadura de los dos tramos de cada flap
+\newcommand{\vSuperficieFlaps}{0{,}381}% m2 (D) 2 c_f/c (b/2) suma de los tramos (c(inicio) + c(fin)) / 2
+\newcommand{\vEnvergaduraAleron}{0{,}82}% m (D) (fin_aleron - inicio_aleron) b / 2, de cada aleron
+\newcommand{\vSuperficieAlerones}{0{,}114}% m2 (D) 2 c_a/c (b/2) (fin - inicio) (c(inicio) + c(fin)) / 2
+\newcommand{\vFraccionSuperficieAlerones}{5{,}7}% % (D) 100 superficie_alerones / superficie_alar
+\newcommand{\vEnvergaduraTimonCola}{0{,}519}% m (D) fraccion_envergadura_timon_cola * b_panel, desde el botalon
+\newcommand{\vCuerdaTimonColaRaiz}{0{,}123}% m (D) c_m/c * cuerda_raiz_cola
+\newcommand{\vCuerdaTimonColaPunta}{0{,}068}% m (D) c_m/c * cuerda del panel en el extremo del timon
+\newcommand{\vSuperficieTimonesCola}{0{,}099}% m2 (D) 2 b_m (c_m raiz + c_m extremo) / 2: un timon de cola en V por panel
+\newcommand{\vFraccionSuperficieTimonesCola}{37{,}2}% % (D) 100 superficie_timones_cola / superficie_cola_v
+\newcommand{\vLongitudMastil}{0{,}864}% m (D) adelanto_sonda_cinco_orificios * d_g: del morro a la punta de la sonda
+\newcommand{\vAbscisaSondaCincoOrificios}{$-$0{,}864}% m (D) -longitud_mastil: delante del morro
+\newcommand{\vAbscisaSondaThr}{$-$0{,}768}% m (D) -adelanto_sonda_thr * d_g
+\newcommand{\vDistanciaSondaThr}{0{,}768}% m (D) -abscisa_sonda_thr: del sensor de T y HR al morro
+\newcommand{\vDiametroMorro}{0{,}060}% m (D) radio_morro_gondola * d_g: morro truncado donde se encastra el mastil
+\newcommand{\vAnguloInducidoSonda}{0{,}70}% deg (D) cl c_MAC / (4 pi (x_CA - x_sonda)) en grados: vortice ligado 2D, cota alta
+\newcommand{\vAbscisaHelice}{1{,}400}% m (D) longitud_gondola: plano de la helice en el cierre de la gondola
+\newcommand{\vDistanciaSondaDisco}{2{,}26}% m (D) abscisa_helice - abscisa_sonda_cinco_orificios: la sonda va aguas arriba del disco
+\newcommand{\vRadiosHeliceSonda}{11{,}9}%  (D) distancia_sonda_disco / (D_h/2)
+\newcommand{\vInduccionHeliceSonda}{0{,}35}% % (D) 100 (1 - d / raiz(d^2 + R_h^2)): velocidad inducida por el disco actuador en su eje, en % de la del disco
 \newcommand{\vPotenciaEspecificaMotor}{8{,}0}% kW/kg (D) motor_referencia_potencia / motor_referencia_masa
-\newcommand{\vMasaMotor}{0{,}48}% kg (D) potencia_pico_motor / potencia_especifica_motor
-\newcommand{\vDiametroMotor}{0{,}078}% m (D) d_ref (masa_motor / m_ref)^(1/3), semejanza geometrica
-\newcommand{\vLongitudMotor}{0{,}055}% m (D) l_ref (masa_motor / m_ref)^(1/3)
-\newcommand{\vAbscisaMotor}{0{,}004}% m (D) abscisa del morro con radio d_m/2 + holgura (inversa del morro eliptico)
-\newcommand{\vDiametroOjiva}{0{,}067}% m (D) 2 (r_m/R) R: cierra el morro truncado
-\newcommand{\vLongitudOjiva}{0{,}067}% m (D) relacion_longitud_ojiva * diametro_ojiva
-\newcommand{\vAreaEntradaRefrigeracion}{11{,}8}% cm2 (D) relacion_entrada_refrigeracion pi d_m^2 / 4
-\newcommand{\vAltoEntradaRefrigeracion}{0{,}024}% m (D) raiz(area / relacion_aspecto_entrada)
-\newcommand{\vAnchoEntradaRefrigeracion}{0{,}049}% m (D) relacion_aspecto_entrada * alto_entrada_refrigeracion
-\newcommand{\vDensidadMasicaPack}{2{,}10}% kg/L (D) masa / (largo ancho alto) del pack de referencia
-\newcommand{\vDensidadVolumetricaReferencia}{553}% Wh/L (D) energia / (largo ancho alto) del pack de referencia
-\newcommand{\vDensidadVolumetricaPack}{335}% Wh/L (D) energia_especifica * densidad_masica_pack
-\newcommand{\vVolumenBateria}{5{,}97}% L (D) energia_bateria / densidad_volumetrica_pack
-\newcommand{\vVolumenBodegaBateria}{6{,}86}% L (D) volumen_bateria (1 + holgura_bodega_bateria)
-\newcommand{\vLadoBodega}{0{,}160}% m (D) fraccion_lado_bodega * diametro_fuselaje
-\newcommand{\vLongitudBodegaBateria}{0{,}269}% m (D) volumen_bodega_bateria / lado_bodega^2
-\newcommand{\vAbscisaBateria}{0{,}80}% m (D) posicion_bateria * longitud_total
-\newcommand{\vMargenBodegaBateria}{0{,}037}% m (D) menor diametro del tramo - lado raiz(2): la seccion cuadrada cabe si es positivo
-\newcommand{\vLongitudBodegaCarga}{0{,}266}% m (D) relacion_bodega_carga * longitud_total
-\newcommand{\vVolumenBodegaCarga}{6{,}80}% L (D) lado_bodega^2 * longitud_bodega_carga
-\newcommand{\vDensidadCargaUtil}{0{,}88}% kg/L (D) carga_util / volumen_bodega_carga
-\newcommand{\vAbscisaCargaUtil}{0{,}53}% m (D) posicion_carga_util * longitud_total
-\newcommand{\vMargenBodegaCarga}{0{,}014}% m (D) menor diametro del tramo - lado raiz(2)
-\newcommand{\vAbscisaAvionica}{1{,}12}% m (D) posicion_avionica * longitud_total
+\newcommand{\vMasaMotor}{0{,}42}% kg (D) potencia_pico_motor / potencia_especifica_motor
+\newcommand{\vDiametroMotor}{0{,}074}% m (D) d_ref (masa_motor / m_ref)^(1/3), semejanza geometrica
+\newcommand{\vLongitudMotor}{0{,}053}% m (D) l_ref (masa_motor / m_ref)^(1/3)
+\newcommand{\vDiametroCarenadoMotor}{0{,}084}% m (D) d_m + 2 holgura_radial_motor
+\newcommand{\vAbscisaCarenadoMotor}{1{,}231}% m (D) x_CA + (1 - x_CA/c) c_r: el carenado del motor nace en el borde de salida de la raiz
+\newcommand{\vLongitudCarenadoMotor}{0{,}169}% m (D) abscisa_helice - abscisa_carenado_motor
+\newcommand{\vAbscisaMotor}{1{,}374}% m (D) abscisa_helice - longitud_motor / 2: centro del motor, junto a la helice
+\newcommand{\vDiametroOjiva}{0{,}084}% m (D) diametro_carenado_motor: la ojiva cierra el carenado tras la helice
+\newcommand{\vLongitudOjiva}{0{,}084}% m (D) relacion_longitud_ojiva * diametro_ojiva
+\newcommand{\vAreaEntradaRefrigeracion}{10{,}8}% cm2 (D) relacion_entrada_refrigeracion pi d_m^2 / 4
+\newcommand{\vAltoEntradaRefrigeracion}{0{,}023}% m (D) raiz(area / relacion_aspecto_entrada)
+\newcommand{\vAnchoEntradaRefrigeracion}{0{,}047}% m (D) relacion_aspecto_entrada * alto_entrada_refrigeracion
 \newcommand{\vVelocidadDescensoMs}{4{,}57}% m/s (D) velocidad_descenso_paracaidas * 0,3048
 \newcommand{\vSuperficieParacaidas}{17{,}4}% m2 (D) 2 m g / (rho0 C_D v^2)
 \newcommand{\vDiametroParacaidas}{4{,}71}% m (D) raiz(4 S_p / pi)
@@ -346,40 +531,196 @@
 \newcommand{\vMasaParacaidas}{2{,}23}% kg (D) factor_sistema_paracaidas * masa_dosel
 \newcommand{\vDensidadParacaidas}{311}% kg/m3 (D) densidad_empaquetado_paracaidas en kg/m3
 \newcommand{\vVolumenParacaidas}{4{,}78}% L (D) masa_dosel / densidad_paracaidas
-\newcommand{\vDiametroContenedor}{0{,}146}% m (D) fraccion_diametro_contenedor * diametro_fuselaje
-\newcommand{\vLongitudContenedor}{0{,}284}% m (D) volumen_paracaidas / (pi d_c^2 / 4)
-\newcommand{\vAbscisaParacaidas}{1{,}30}% m (D) posicion_paracaidas * longitud_total
-\newcommand{\vMargenContenedor}{0{,}057}% m (D) menor diametro del tramo - diametro_contenedor
+\newcommand{\vDiametroContenedor}{0{,}132}% m (D) fraccion_diametro_contenedor * diametro_gondola
+\newcommand{\vLongitudContenedor}{0{,}349}% m (D) volumen_paracaidas / (pi d_c^2 / 4)
+\newcommand{\vAbscisaParacaidas}{1{,}05}% m (D) posicion_paracaidas_gondola * longitud_gondola
+\newcommand{\vAlturaContenedor}{0{,}186}% m (D) d_g/2 + d_c/2: el contenedor apoya en el lomo de la gondola, en el carenado dorsal tras el larguero
+\newcommand{\vFinCompuertaParacaidas}{1{,}225}% m (D) abscisa_paracaidas + longitud_contenedor / 2
 \newcommand{\vFrecuenciaEnlace}{5060{,}5}% MHz (D) centro de la banda C del enlace
 \newcommand{\vLongitudAntenaEnlace}{0{,}0148}% m (D) c / (4 f): monopolo de cuarto de onda
 \newcommand{\vLongitudAntenaAdsb}{0{,}0688}% m (D) c / (4 f): monopolo de cuarto de onda
-\newcommand{\vAbscisaAntenaGnss}{1{,}54}% m (D) posicion_antena_gnss * longitud_total
-\newcommand{\vAbscisaAntenaEnlace}{1{,}73}% m (D) posicion_antena_enlace * longitud_total
-\newcommand{\vAbscisaAntenaAdsb}{1{,}46}% m (D) posicion_antena_adsb * longitud_total
-\newcommand{\vLongitudCarenado}{0{,}333}% m (D) relacion_longitud_carenado * 2 r_w
-\newcommand{\vAnchoCarenado}{0{,}067}% m (D) relacion_ancho_carenado * 2 r_w
-\newcommand{\vMasaAla}{10{,}08}% kg (D) fraccion_masa_ala * masa_vacio
-\newcommand{\vMasaFuselaje}{7{,}56}% kg (D) fraccion_masa_fuselaje * masa_vacio
-\newcommand{\vMasaColas}{1{,}89}% kg (D) fraccion_masa_colas * masa_vacio
-\newcommand{\vMasaTren}{2{,}52}% kg (D) fraccion_masa_tren * masa_vacio
-\newcommand{\vMasaControlador}{0{,}63}% kg (D) fraccion_masa_controlador * masa_vacio
-\newcommand{\vMasaHelice}{0{,}63}% kg (D) fraccion_masa_helice * masa_vacio
-\newcommand{\vMasaAvionica}{3{,}15}% kg (D) fraccion_masa_avionica * masa_vacio
-\newcommand{\vMasaCableado}{2{,}33}% kg (D) masa_vacio menos los demas subsistemas del vacio: cableado, uniones y varios
-\newcommand{\vSumaMasas}{50{,}00}% kg (D) suma de todos los subsistemas
-\newcommand{\vPorcentajeMasaBateria}{25{,}0}% % (D) 100 masa_bateria / masa_despegue
+\newcommand{\vAbscisaAntenaGnss}{0{,}77}% m (D) posicion_antena_gnss_gondola * longitud_gondola
+\newcommand{\vAlturaAntenaGnss}{0{,}175}% m (D) z_a + espesor_raiz / 2: base sobre el extrados de la seccion central
+\newcommand{\vAbscisaAntenaEnlaceSuperior}{0{,}35}% m (D) posicion_antena_enlace_superior * longitud_gondola
+\newcommand{\vAbscisaAntenaEnlaceInferior}{1{,}12}% m (D) posicion_antena_enlace_inferior * longitud_gondola
+\newcommand{\vAbscisaAntenaAdsb}{0{,}97}% m (D) posicion_antena_adsb * longitud_gondola
+\newcommand{\vSeparacionAntenasInferiores}{0{,}154}% m (D) |x C2 inferior - x ADS-B|
+\newcommand{\vAbscisaLucesNavegacion}{0{,}82}% m (D) x_CA - (x_CA/c) c_t + f c_t: en la punta del ala
+\newcommand{\vAlturaLucesNavegacion}{0{,}191}% m (D) z_a + (b/2) tan(diedro_ala)
+\newcommand{\vAbscisaLuzCola}{2{,}98}% m (D) x_CA cola + (1 - x_CA/c) c_t cola: borde de salida del vertice de la V
+\newcommand{\vAbscisaLuzAnticolision}{2{,}90}% m (D) x_CA cola + (f - x_CA/c) c_t cola: sobre el vertice de la V
+\newcommand{\vLongitudCarenado}{0{,}325}% m (D) relacion_longitud_carenado * 2 r_w
+\newcommand{\vAnchoCarenado}{0{,}065}% m (D) relacion_ancho_carenado * 2 r_w
+\newcommand{\vDensidadMasicaPack}{2{,}10}% kg/L (D) masa / (largo ancho alto) del pack de referencia
+\newcommand{\vDensidadVolumetricaReferencia}{553}% Wh/L (D) energia / (largo ancho alto) del pack de referencia
+\newcommand{\vDensidadVolumetricaPack}{335}% Wh/L (D) energia_especifica * densidad_masica_pack
+\newcommand{\vVolumenBateria}{3{,}58}% L (D) energia_bateria / densidad_volumetrica_pack
+\newcommand{\vVolumenBodegaBateria}{4{,}12}% L (D) volumen_bateria (1 + holgura_bodega_bateria)
+\newcommand{\vLadoBodega}{0{,}144}% m (D) fraccion_lado_bodega * diametro_gondola
+\newcommand{\vLongitudBodegaBateria}{0{,}198}% m (D) volumen_bodega_bateria / lado_bodega^2
+\newcommand{\vAbscisaBateria}{0{,}38}% m (D) x_CA + abscisa_cartucho: el cartucho centra el margen estatico
+\newcommand{\vRadioMinimoBateria}{0{,}115}% m (D) menor radio de la gondola en el tramo del cartucho
+\newcommand{\vBaseBodegaBateria}{$-$0{,}085}% m (D) -raiz(r^2 - (l/2)^2) + juego: cartucho sobre la compuerta inferior
+\newcommand{\vAlturaBateria}{$-$0{,}013}% m (D) base_bodega_bateria + lado_bodega / 2
+\newcommand{\vMargenBodegaBateria}{0{,}004}% m (D) radio minimo - distancia al eje de la esquina mas alejada: cabe si es positivo
+\newcommand{\vLongitudBodegaCarga}{0{,}252}% m (D) fraccion_bodega_carga * longitud_gondola
+\newcommand{\vAbscisaCargaUtil}{0{,}63}% m (D) posicion_carga_gondola * longitud_gondola
+\newcommand{\vAltoBodegaCarga}{0{,}101}% m (D) fraccion_alto_bodega_carga * diametro_gondola
+\newcommand{\vRadioMinimoCarga}{0{,}099}% m (D) menor radio de la gondola en el tramo de la carga util
+\newcommand{\vBaseBodegaCarga}{$-$0{,}064}% m (D) -raiz(r^2 - (l/2)^2) + juego: carga util sobre la compuerta inferior
+\newcommand{\vAlturaCargaUtil}{$-$0{,}013}% m (D) base_bodega_carga + alto_bodega_carga / 2
+\newcommand{\vMargenBodegaCarga}{0{,}003}% m (D) radio minimo - distancia al eje de la esquina mas alejada
+\newcommand{\vVolumenBodegaCarga}{3{,}66}% L (D) lado_bodega * alto_bodega_carga * longitud_bodega_carga
+\newcommand{\vDensidadCargaUtil}{1{,}64}% kg/L (D) carga_util / volumen_bodega_carga
+\newcommand{\vSeparacionBodegas}{0{,}022}% m (D) inicio de la bodega de carga - fin de la de bateria: no se solapan si es positiva
+\newcommand{\vAbscisaAvionica}{0{,}56}% m (D) posicion_avionica_gondola * longitud_gondola
+\newcommand{\vRadioMinimoAvionica}{0{,}113}% m (D) menor radio de la gondola en el tramo de la avionica
+\newcommand{\vBaseAvionica}{0{,}037}% m (D) base_bodega_carga + alto_bodega_carga: bandeja de avionica sobre la carga util
+\newcommand{\vAltoAvionica}{0{,}045}% m (D) raiz(r^2 - (l/2)^2) - juego - base_avionica: hasta la compuerta superior
+\newcommand{\vAlturaAvionica}{0{,}060}% m (D) base_avionica + alto_avionica / 2
+\newcommand{\vVolumenAvionica}{0{,}65}% L (D) lado_bodega * alto_avionica * longitud_compuerta_avionica
+\newcommand{\vFinCompuertaAvionica}{0{,}610}% m (D) abscisa_avionica + longitud_compuerta_avionica / 2
+\newcommand{\vAlturaGondola}{0{,}000}% m (D) eje de la gondola: origen de alturas
+\newcommand{\vAbscisaMasaAla}{0{,}836}% m (D) abscisa desde el morro del centro de masas de ala
+\newcommand{\vAbscisaMasaColas}{2{,}865}% m (D) abscisa desde el morro del centro de masas de colas
+\newcommand{\vAbscisaMasaBotalones}{1{,}818}% m (D) abscisa desde el morro del centro de masas de botalones
+\newcommand{\vAbscisaMasaFuselaje}{0{,}630}% m (D) abscisa desde el morro del centro de masas de fuselaje
+\newcommand{\vAbscisaMasaTren}{0{,}770}% m (D) abscisa desde el morro del centro de masas de tren
+\newcommand{\vAbscisaMasaPlanta}{1{,}400}% m (D) abscisa desde el morro del centro de masas de planta
+\newcommand{\vAbscisaMasaAvionica}{0{,}560}% m (D) abscisa desde el morro del centro de masas de avionica
+\newcommand{\vAbscisaMasaParacaidas}{1{,}050}% m (D) abscisa desde el morro del centro de masas de paracaidas
+\newcommand{\vAbscisaMasaBateria}{0{,}383}% m (D) abscisa desde el morro del centro de masas de bateria
+\newcommand{\vAbscisaMasaCargaUtil}{0{,}630}% m (D) abscisa desde el morro del centro de masas de carga_util
+\newcommand{\vAlturaMasaAla}{0{,}148}% m (D) altura_ala: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaColas}{0{,}282}% m (D) altura_centroide_cola: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaBotalones}{0{,}111}% m (D) altura_botalones: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaFuselaje}{0{,}000}% m (D) altura_gondola: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaTren}{$-$0{,}220}% m (D) altura_tren: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaPlanta}{0{,}148}% m (D) altura_eje_helice: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaAvionica}{0{,}060}% m (D) altura_avionica: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaParacaidas}{0{,}186}% m (D) altura_contenedor: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaBateria}{$-$0{,}013}% m (D) altura_bateria: altura sobre el eje de la gondola
+\newcommand{\vAlturaMasaCargaUtil}{$-$0{,}013}% m (D) altura_carga_util: altura sobre el eje de la gondola
+\newcommand{\vCentroMasasSinCargaDelante}{0{,}798}% m (D) x_CA + centro de masas de la esquina sin_carga_delante (Raymer cap. 16, ec. 16.11)
+\newcommand{\vMargenEstaticoSinCargaDelante}{10{,}5}% % (D) margen estatico de la esquina sin_carga_delante
+\newcommand{\vCentroMasasSinCargaDetras}{0{,}807}% m (D) x_CA + centro de masas de la esquina sin_carga_detras (Raymer cap. 16, ec. 16.11)
+\newcommand{\vMargenEstaticoSinCargaDetras}{8{,}5}% % (D) margen estatico de la esquina sin_carga_detras
+\newcommand{\vCentroMasasConCargaDelante}{0{,}772}% m (D) x_CA + centro de masas de la esquina con_carga_delante (Raymer cap. 16, ec. 16.11)
+\newcommand{\vMargenEstaticoConCargaDelante}{16{,}4}% % (D) margen estatico de la esquina con_carga_delante
+\newcommand{\vCentroMasasConCargaDetras}{0{,}780}% m (D) x_CA + centro de masas de la esquina con_carga_detras (Raymer cap. 16, ec. 16.11)
+\newcommand{\vMargenEstaticoConCargaDetras}{14{,}6}% % (D) margen estatico de la esquina con_carga_detras
+\newcommand{\vCentroMasasDelantero}{0{,}772}% m (D) menor abscisa de las cuatro esquinas
+\newcommand{\vCentroMasasTrasero}{0{,}807}% m (D) mayor abscisa de las cuatro esquinas
+\newcommand{\vAlturaCentroMasasSinCarga}{0{,}037}% m (D) suma(m z) / suma(m) sin carga util
+\newcommand{\vAlturaCentroMasasConCarga}{0{,}029}% m (D) suma(m z) / suma(m) con la carga util maxima
+\newcommand{\vPuntoNeutroMorro}{0{,}844}% m (D) x_CA + punto_neutro: punto neutro desde el morro
+\newcommand{\vRadioRueda}{0{,}065}% m (D) diametro_rueda / 2
+\newcommand{\vAlturaTren}{$-$0{,}220}% m (D) -(d_g/2 + longitud_pata/2): centro de masas del tren
+\newcommand{\vCotaSuelo}{$-$0{,}385}% m (D) -(d_g/2 + longitud_pata + r_w): suelo bajo el eje de la gondola
+\newcommand{\vAbscisaTrenPrincipal}{0{,}920}% m (D) x_cg trasero + (z_cg - z_suelo) tan(angulo_vuelco_atras_minimo) (Raymer cap. 11, p. 343)
+\newcommand{\vAbscisaRuedaDelantera}{0{,}140}% m (D) posicion_rueda_delantera_gondola * longitud_gondola
+\newcommand{\vBatalla}{0{,}780}% m (D) abscisa_tren_principal - abscisa_rueda_delantera
+\newcommand{\vRepartoRuedaMorroDelantero}{18{,}9}% % (D) 100 (x_tren - x_cg delantero) / batalla: peso en la rueda de morro
+\newcommand{\vRepartoRuedaMorroTrasero}{14{,}5}% % (D) 100 (x_tren - x_cg trasero) / batalla
+\newcommand{\vAnguloVuelcoAtras}{15{,}0}% deg (D) arctan((x_tren - x_cg trasero) / (z_cg - z_suelo))
+\newcommand{\vAnguloToqueCola}{12{,}3}% deg (D) arctan((z bajo botalon - z_suelo) / (x borde de salida de la cola - x_tren))
+\newcommand{\vViaTren}{0{,}824}% m (D) 2 batalla tan(asin(h / (l_n tan(angulo_vuelco_lateral_diseno))))
+\newcommand{\vAnguloVuelcoLateral}{55{,}0}% deg (D) arctan(h / (l_n sen(arctan(v/2 / batalla)))) (Raymer fig. 11.5)
+\newcommand{\vAlturaEjeHelice}{0{,}148}% m (D) altura_ala: el eje de la helice en la linea de cuerdas, sobre el cierre de la gondola
+\newcommand{\vDiametroHeliceMaximo}{0{,}385}% m (D) 2 (z_h - z_suelo - (holgura_minima + (x_h - x_tren) sen(toque)) / cos(toque))
+\newcommand{\vDiametroHelice}{0{,}381}% m (D) diametro_helice_maximo redondeado por debajo a pulgadas enteras (helice comercial)
+\newcommand{\vDiametroHelicePulgadas}{15}% in (D) diametro_helice / 0,0254
+\newcommand{\vDiametroHeliceRaymer}{0{,}757}% m (D) K_p (P_pico en kW)^(1/4) (Raymer ec. 10.23, dos palas)
+\newcommand{\vHolguraSueloHelice}{0{,}342}% m (D) z_h - D_h/2 - z_suelo con el avion sobre sus tres ruedas
+\newcommand{\vHolguraHeliceToqueCola}{0{,}232}% m (D) holgura de la punta de pala con la cola apoyada en el suelo
+\newcommand{\vHolguraHeliceBotalon}{0{,}217}% m (D) (s - d_b)/2 - D_h/2: de la punta de pala a cada botalon
+\newcommand{\vAlturaTotal}{0{,}88}% m (D) altura_vertice_cola - cota_suelo: del suelo al vertice de la V
+\newcommand{\vMasaAla}{9{,}92}% kg (D) masa_ala_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+\newcommand{\vMasaFuselaje}{0{,}99}% kg (D) masa_gondola_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+\newcommand{\vMasaBotalones}{1{,}54}% kg (D) masa_botalones_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+\newcommand{\vMasaColas}{0{,}40}% kg (D) masa_colas_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+\newcommand{\vMasaTren}{5{,}81}% kg (D) masa_tren_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+\newcommand{\vMasaControlador}{0{,}63}% kg (D) masa_controlador_actual: fraccion del vacio del diseno de referencia
+\newcommand{\vMasaHelice}{0{,}63}% kg (D) masa_helice_actual: fraccion del vacio del diseno de referencia
+\newcommand{\vMasaAvionica}{3{,}15}% kg (D) masa_avionica_actual: fraccion del vacio del diseno de referencia
+\newcommand{\vMasaVacio}{25{,}72}% kg (D) masa_vacio_calculada: estructura y sistemas
+\newcommand{\vSumaMasas}{50{,}00}% kg (D) suma de todos los subsistemas y de la holgura de crecimiento
+\newcommand{\vPorcentajeMasaBateria}{15{,}0}% % (D) 100 masa_bateria / masa_despegue
 \newcommand{\vPorcentajeCargaUtil}{12{,}0}% % (D) 100 carga_util / masa_despegue
-\newcommand{\vPorcentajeMasaAla}{20{,}2}% % (D) 100 masa_ala / masa_despegue
-\newcommand{\vPorcentajeMasaFuselaje}{15{,}1}% % (D) 100 masa_fuselaje / masa_despegue
-\newcommand{\vPorcentajeMasaColas}{3{,}8}% % (D) 100 masa_colas / masa_despegue
-\newcommand{\vPorcentajeMasaTren}{5{,}0}% % (D) 100 masa_tren / masa_despegue
+\newcommand{\vPorcentajeMasaAla}{19{,}8}% % (D) 100 masa_ala / masa_despegue
+\newcommand{\vPorcentajeMasaFuselaje}{2{,}0}% % (D) 100 masa_fuselaje / masa_despegue
+\newcommand{\vPorcentajeMasaBotalones}{3{,}1}% % (D) 100 masa_botalones / masa_despegue
+\newcommand{\vPorcentajeMasaColas}{0{,}8}% % (D) 100 masa_colas / masa_despegue
+\newcommand{\vPorcentajeMasaTren}{11{,}6}% % (D) 100 masa_tren / masa_despegue
+\newcommand{\vPorcentajeMasaMotor}{0{,}8}% % (D) 100 masa_motor / masa_despegue
 \newcommand{\vPorcentajeMasaControlador}{1{,}3}% % (D) 100 masa_controlador / masa_despegue
 \newcommand{\vPorcentajeMasaHelice}{1{,}3}% % (D) 100 masa_helice / masa_despegue
 \newcommand{\vPorcentajeMasaAvionica}{6{,}3}% % (D) 100 masa_avionica / masa_despegue
-\newcommand{\vPorcentajeMasaMotor}{1{,}0}% % (D) 100 masa_motor / masa_despegue
 \newcommand{\vPorcentajeMasaParacaidas}{4{,}5}% % (D) 100 masa_paracaidas / masa_despegue
-\newcommand{\vPorcentajeMasaCableado}{4{,}7}% % (D) 100 masa_cableado / masa_despegue
+\newcommand{\vPorcentajeHolguraMasa}{21{,}6}% % (D) 100 holgura_masa / masa_despegue
 \newcommand{\vPorcentajeSumaMasas}{100{,}0}% % (D) 100 suma_masas / masa_despegue
+\newcommand{\vMachCrucero}{0{,}069}%  (D) V / raiz(gamma R T0)
+\newcommand{\vSuperficieExpuestaAla}{1{,}851}% m2 (D) S - d_gondola c_raiz
+\newcommand{\vAreaMojadaAla}{3{,}75}% m2 (D) S_exp (1.977 + 0.52 t/c) (ec. 7.12)
+\newcommand{\vAreaMojadaCola}{0{,}54}% m2 (D) (S_HT + S_VT) (1.977 + 0.52 t/c): cola en V con el area de las dos
+\newcommand{\vAreaMojadaGondola}{0{,}77}% m2 (D) superficie de revolucion del contorno de la gondola
+\newcommand{\vLongitudBotalon}{2{,}10}% m (D) brazo_cola: del ala a la cola
+\newcommand{\vAreaMojadaBotalones}{0{,}53}% m2 (D) n pi d l
+\newcommand{\vResistenciaAla}{0{,}00586}%  (D) Cf FF Q Swet / S del ala (ec. 12.24)
+\newcommand{\vResistenciaCola}{0{,}00128}%  (D) Cf FF Q Swet / S de la cola en V en la estela
+\newcommand{\vResistenciaGondola}{0{,}00137}%  (D) Cf FF Q Swet / S de la gondola con cierre propulsor
+\newcommand{\vResistenciaBotalones}{0{,}00082}%  (D) Cf FF Q Swet / S de los botalones
+\newcommand{\vResistenciaTren}{0{,}00146}%  (D) suma de D/q de ruedas y patas carenadas / S (tabla 12.6)
+\newcommand{\vResistenciaComponentes}{0{,}0108}%  (D) suma de las resistencias de los componentes
+\newcommand{\vResistenciaParasita}{0{,}0237}%  (D) factor_resistencia * componentes * (1 + protuberancias)
+\newcommand{\vOswald}{0{,}770}%  (D) Nita y Scholz: e_teorico ke_F ke_D0
+\newcommand{\vFactorInducido}{0{,}0331}%  (D) 1 / (pi A e) (ec. 12.47)
+\newcommand{\vFinuraMaxima}{17{,}8}%  (D) 1 / (2 raiz(CD0 K)) (ec. 17.15)
+\newcommand{\vEficienciaTotal}{0{,}719}%  (D) controlador * motor * helice * (1 - perdida_propulsora)
+\newcommand{\vEficienciaAscenso}{0{,}719}%  (D) eficiencia_total
+\newcommand{\vFactorSustentacionFuselaje}{0{,}980}%  (D) min(tope, (Sexp/S) 1.07 (1 + d/b)^2) (ec. 12.9)
+\newcommand{\vPendienteSustentacion}{5{,}04}% 1/rad (D) ec. 12.6 con el factor de fuselaje
+\newcommand{\vPendienteCola}{4{,}12}% 1/rad (D) ec. 12.6 con el alargamiento de la cola
+\newcommand{\vSuperficieConFlap}{1{,}312}% m2 (D) ala delante del flap: del costado de la gondola a fin_flap (fig. 12.21)
+\newcommand{\vClMaxFlaps}{1{,}83}%  (D) cl_max_limpio + 0.9 Dclmax (Sflapped/S) cos(flecha) (ec. 12.21)
+\newcommand{\vRestriccionPerdida}{0{,}158}%  (D) 1 - perdida_flaps_techo / velocidad_perdida_objetivo
+\newcommand{\vRelacionVelocidadPerdidaTecho}{1{,}30}%  (D) V / perdida_limpia_techo
+\newcommand{\vRestriccionVelocidad}{0{,}000}%  (D) relacion_velocidad_perdida_techo / 1.3 - 1
+\newcommand{\vMasaAlaBruta}{8{,}15}% kg (D) compuesto * ec. 15.46 en kg
+\newcommand{\vMasaColasBruta}{0{,}33}% kg (D) compuesto * (ec. 15.47 + ec. 15.48) en kg: cola en V con las dos areas
+\newcommand{\vMasaBotalonesBruta}{1{,}26}% kg (D) n pi d e rho l: tubos de carbono
+\newcommand{\vMasaTrenBruta}{4{,}77}% kg (D) compuesto * (ec. 15.50 + ec. 15.51 - 1.4 % W0)
+\newcommand{\vMasaAlaRaymer}{9{,}92}% kg (D) factor_masa * masa_ala_bruta
+\newcommand{\vMasaColasRaymer}{0{,}40}% kg (D) factor_masa * masa_colas_bruta
+\newcommand{\vMasaGondolaRaymer}{0{,}99}% kg (D) factor_masa * masa_gondola_bruta
+\newcommand{\vMasaBotalonesRaymer}{1{,}54}% kg (D) factor_masa * masa_botalones_bruta
+\newcommand{\vMasaTrenRaymer}{5{,}81}% kg (D) factor_masa * masa_tren_bruta
+\newcommand{\vMasaEstructuraBruta}{15{,}33}% kg (D) suma de los grupos sin calibrar
+\newcommand{\vMasaEstructura}{18{,}66}% kg (D) factor_masa * masa_estructura_bruta
+\newcommand{\vMasaEquipos}{4{,}41}% kg (D) controlador + helice + avionica del presupuesto actual
+\newcommand{\vMasaSistemas}{7{,}06}% kg (D) motor + equipos + paracaidas
+\newcommand{\vMasaVacioCalculada}{25{,}72}% kg (D) masa_estructura + masa_sistemas
+\newcommand{\vHolguraMasa}{10{,}79}% kg (D) MTOM - vacio - bateria - carga util
+\newcommand{\vHolguraMasaRelativa}{41{,}9}% % (D) 100 holgura_masa / masa_vacio_calculada
+\newcommand{\vRestriccionMasa}{0{,}113}%  (D) (holgura relativa - crecimiento) / 100 * vacio / MTOM
+\newcommand{\vMasaVuelo}{39{,}21}% kg (D) vacio + bateria + carga util (no mayor que la MTOM)
+\newcommand{\vMomentoRaiz}{1621}% N m (D) Nz W b / (3 pi): semiala eliptica
+\newcommand{\vMomentoAdmisible}{6335}% N m (D) Fcu e (ancho_cajon c_raiz) (t/c c_raiz): cordones del cajon
+\newcommand{\vRestriccionFlector}{0{,}744}%  (D) 1 - momento_raiz / momento_admisible (g6)
+\newcommand{\vGradienteFlujoDescendente}{0{,}257}%  (D) 2 CLalpha / (pi A)
+\newcommand{\vPendienteColaEfectiva}{0{,}202}% 1/rad (D) eta_h (S_HT/S) a_h (1 - d epsilon/d alpha)
+\newcommand{\vPuntoNeutro}{0{,}074}% m (D) abscisa del punto neutro detras del centro aerodinamico del ala (ec. 16.9)
+\newcommand{\vAbscisaCartucho}{$-$0{,}387}% m (D) abscisa del cartucho que centra el margen en la banda admitida
+\newcommand{\vMargenEstaticoMenor}{8{,}5}% % (D) menor margen de las cuatro esquinas de carga (ec. 16.11)
+\newcommand{\vMargenEstaticoMayor}{16{,}4}% % (D) mayor margen de las cuatro esquinas de carga
+\newcommand{\vRestriccionMargenMenor}{0{,}035}%  (D) (margen_menor - margen_minimo) / 100
+\newcommand{\vRestriccionMargenMayor}{0{,}036}%  (D) (margen_maximo - margen_mayor) / 100
+\newcommand{\vRestriccionBodegaDelantera}{0{,}024}%  (D) (abscisa_cartucho - inicio de la bodega) / longitud_gondola
+\newcommand{\vRestriccionBodegaTrasera}{0{,}526}%  (D) (fin de la bodega - abscisa_cartucho) / longitud_gondola
+\newcommand{\vIncrementoRafaga}{3{,}16}%  (D) factor_rafaga_vc_positivo_operativa - 1: Delta n a VC
+\newcommand{\vMasaBateriaNecesaria}{7{,}50}% kg (D) energia_necesaria / ((1 - margen minimo) Esb DoD): la bateria justa para el margen
+\newcommand{\vRestriccionEnergia}{0{,}000}%  (D) (margen_energia - margen_energia_minimo) / 100
+\newcommand{\vRestriccionEnvergadura}{0{,}001}%  (D) 1 - envergadura / envergadura_maxima
 \newcommand{\vOptCargaAlarActual}{33{,}0}% kg/m2 (D) carga_alar del diseno actual (resultado_optimizacion.csv)
 \newcommand{\vOptAlargamientoActual}{13{,}0}%  (D) alargamiento del diseno actual (resultado_optimizacion.csv)
 \newcommand{\vOptEstrechamientoActual}{0{,}50}%  (D) estrechamiento del diseno actual (resultado_optimizacion.csv)

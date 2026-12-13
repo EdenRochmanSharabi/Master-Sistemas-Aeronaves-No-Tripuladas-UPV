@@ -1,8 +1,8 @@
 \begin{table}[tbp]
 \centering
-\caption{Cotas del dibujo de tres vistas y del modelo tridimensional (3D) de la aeronave BRISA}
+\caption{Cotas del dibujo de tres vistas y del modelo tridimensional (3D) de la bibiga propulsora BRISA}
 \label{tab:cotas}
-\small
+\footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c r c c >{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
 Cota & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
@@ -12,51 +12,50 @@ Cuerda de raíz & $c_r$ & \mbox{\vCuerdaRaiz} & m & \mbox{(D)} & $2S/(b\,(1+\lam
 Cuerda de punta & $c_t$ & \mbox{\vCuerdaPunta} & m & \mbox{(D)} & $\lambda\,c_r$ \\
 Cuerda media geométrica & $\bar{c}$ & \mbox{\vCuerdaMedia} & m & \mbox{(D)} & $S/b$ \\
 Estación de la cuerda media & $y_{\bar{c}}$ & \mbox{\vEstacionCuerdaMedia} & m & \mbox{(D)} & $\tfrac{b}{2}\,(c_r-\bar{c})/(c_r-c_t)$ \\
-Espesor relativo de los perfiles & $t/c$ & \mbox{\vEspesorPerfil} &  & \mbox{(E)} & NACA 2412 en el ala y NACA 0012 en la cola \\
-Curvatura máxima del perfil del ala & $f/c$ & \mbox{\vCurvaturaPerfilAla} &  & \mbox{(E)} & NACA 2412 \\
-Posición de la curvatura máxima & $x_f/c$ & \mbox{\vPosicionCurvaturaPerfilAla} &  & \mbox{(E)} & NACA 2412 \\
-Espesor máximo en la raíz & $t_r$ & \mbox{\vEspesorRaiz} & m & \mbox{(D)} & $(t/c)\,c_r$ \\
-Centro aerodinámico (CA) en la cuerda & $x_{CA}/c$ & \mbox{\vPosicionCentroAerodinamico} &  & \mbox{(E)} & cuarto de cuerda, ala y colas \\
-Posición del CA del ala desde el morro & $x_{CA}$ & \mbox{\vPosicionCentroAerodinamicoAla} & m & \mbox{(D)} & $L - l_H - (1 - x_{CA}/c)\,c_V$ \\
-Altura relativa del ala alta & $z_a/R$ & \mbox{\vAlturaAlaRelativa} &  & \mbox{(E)} & línea de cuerdas sobre el eje \\
-Altura de la línea de cuerdas sobre el eje & $z_a$ & \mbox{\vAlturaAla} & m & \mbox{(D)} & $(z_a/R)\,R$ \\
+Flecha del borde de ataque & $\Lambda_{BA}$ & \mbox{\vFlechaBordeAtaque} & \textdegree & \mbox{(D)} & cuarto de cuerda sin flecha \\
+Diedro del ala & $\Gamma_a$ & \mbox{\vDiedroAla} & \textdegree & \mbox{(E)} & Raymer, tabla 4.2 \\
+Espesor relativo del perfil & $t/c$ & \mbox{\vEspesorPerfil} &  & \mbox{(D)} & optimizador; NACA de 4 cifras \\
+Curvatura máxima del perfil & $f/c$ & \mbox{\vCurvaturaPerfilAla} &  & \mbox{(E)} & NACA 24xx \\
+Posición de la curvatura máxima & $x_f/c$ & \mbox{\vPosicionCurvaturaPerfilAla} &  & \mbox{(E)} & NACA 24xx \\
+Espesor en la raíz & $t_r$ & \mbox{\vEspesorRaiz} & m & \mbox{(D)} & $(t/c)\,c_r$ \\
+CA del ala desde el morro & $x_{CA}$ & \mbox{\vPosicionCentroAerodinamicoAla} & m & \mbox{(D)} & fracción de la góndola \\
+Línea de cuerdas sobre el eje de la góndola & $z_a$ & \mbox{\vAlturaAla} & m & \mbox{(D)} & $d_g/2 + t_r/2$, ala alta \\
 \midrule
-Longitud total & $L$ & \mbox{\vLongitudTotal} & m & \mbox{(D)} & relación por $b$ \\
-Diámetro máximo entre longitud & $d_f/L$ & \mbox{\vRelacionDiametroLongitud} &  & \mbox{(E)} & fuselaje esbelto, fineza 10 \\
-Diámetro máximo del fuselaje & $d_f$ & \mbox{\vDiametroFuselaje} & m & \mbox{(D)} & $(d_f/L)\,L$ \\
-Posición relativa del diámetro máximo & $x_d/L$ & \mbox{\vPosicionDiametroMaximo} &  & \mbox{(E)} & desde el morro \\
-Posición del diámetro máximo & $x_d$ & \mbox{\vAbscisaDiametroMaximo} & m & \mbox{(D)} & $(x_d/L)\,L$ \\
-Radio del morro truncado & $r_m/R$ & \mbox{\vRadioMorroRelativo} &  & \mbox{(E)} & morro elíptico, asiento de la hélice \\
-Radio final del cono de cola & $r_c/R$ & \mbox{\vRadioColaRelativo} &  & \mbox{(E)} & cono de cola cosenoidal \\
+Longitud de la góndola & $L_g$ & \mbox{\vLongitudGondola} & m & \mbox{(E)} & bodegas en línea \\
+Diámetro de la góndola & $d_g$ & \mbox{\vDiametroFuselaje} & m & \mbox{(D)} & cartucho de batería \\
+Posición del diámetro máximo & $x_d$ & \mbox{\vAbscisaDiametroMaximo} & m & \mbox{(D)} & $(x_d/L_g)\,L_g$ \\
+Diámetro del morro truncado & $d_0$ & \mbox{\vDiametroMorro} & m & \mbox{(D)} & $(r_0/R)\,d_g$, asiento del mástil \\
+Longitud del mástil hasta la sonda & $l_m$ & \mbox{\vLongitudMastil} & m & \mbox{(D)} & \vAdelantoSondaCincoOrificios{} $d_g$ \\
+Sensor de temperatura y humedad desde el morro & $x_{THR}$ & \mbox{\vDistanciaSondaThr} & m & \mbox{(D)} & \vAdelantoSondaThr{} $d_g$ \\
 \midrule
-Brazo de cola & $l_H$ & \mbox{\vBrazoCola} & m & \mbox{(D)} & fracción por $L$ \\
-Envergadura de la cola horizontal & $b_H$ & \mbox{\vEnvergaduraColaHorizontal} & m & \mbox{(D)} & $\sqrt{A_H\,S_H}$ \\
-Cuerda de la cola horizontal & $c_H$ & \mbox{\vCuerdaColaHorizontal} & m & \mbox{(D)} & $S_H/b_H$, rectangular \\
-Altura de la deriva & $h_V$ & \mbox{\vAlturaColaVertical} & m & \mbox{(D)} & $\sqrt{A_V\,S_V}$ \\
-Cuerda de la deriva & $c_V$ & \mbox{\vCuerdaColaVertical} & m & \mbox{(D)} & $S_V/h_V$, rectangular \\
+Separación de los botalones & $s$ & \mbox{\vSeparacionBotalones} & m & \mbox{(D)} & $\sqrt{A_H\,S_H}$ \\
+Diámetro de los botalones & $d_b$ & \mbox{\vDiametroBotalonCola} & m & \mbox{(E)} & tubo de carbono \\
+Eje de los botalones & $z_b$ & \mbox{\vAlturaBotalones} & m & \mbox{(D)} & bajo el intradós del ala \\
+Brazo de cola & $l_H$ & \mbox{\vBrazoCola} & m & \mbox{(D)} & $(l_H/L_{ref})\,L_{ref}$ \\
+Diedro de la V invertida & $\Gamma$ & \mbox{\vDiedroCola} & \textdegree & \mbox{(D)} & $\arctan\sqrt{S_V/S_H}$ \\
+Envergadura de cada panel & $b_p$ & \mbox{\vEnvergaduraPanelCola} & m & \mbox{(D)} & $(s/2)/\cos\Gamma$ \\
+Cuerda de la cola en el botalón & $c_{rV}$ & \mbox{\vCuerdaRaizCola} & m & \mbox{(D)} & $S_{cola}/(b_p\,(1+\lambda_V))$ \\
+Cuerda de la cola en el vértice & $c_{tV}$ & \mbox{\vCuerdaPuntaCola} & m & \mbox{(D)} & $\lambda_V\,c_{rV}$ \\
+Vértice de la V sobre el eje & $z_v$ & \mbox{\vAlturaVerticeCola} & m & \mbox{(D)} & $z_b + b_p\sin\Gamma$ \\
+Borde de salida de la cola & $x_{BS}$ & \mbox{\vBordeSalidaCola} & m & \mbox{(D)} & $x_{CA,V} + \tfrac{3}{4}\,c_{rV}$ \\
 \midrule
-Diámetro de la hélice entre envergadura & $D_h/b$ & \mbox{\vRelacionHeliceEnvergadura} &  & \mbox{(E)} & hélice bipala tractora \\
-Diámetro de la hélice & $D_h$ & \mbox{\vDiametroHelice} & m & \mbox{(D)} & $(D_h/b)\,b$ \\
-Semicuerda de la pala entre radio & $s_p/R_h$ & \mbox{\vSemicuerdaPalaRelativa} &  & \mbox{(E)} & pala elíptica \\
+Diámetro de la hélice & $D_h$ & \mbox{\vDiametroHelice} & m & \mbox{(D)} & máximo con la holgura, en pulgadas enteras \\
+Eje de la hélice & $z_h$ & \mbox{\vAlturaEjeHelice} & m & \mbox{(D)} & en la línea de cuerdas \\
+Plano de la hélice & $x_h$ & \mbox{\vAbscisaHelice} & m & \mbox{(D)} & cierre de la góndola \\
+Holgura de la hélice al suelo & $h_h$ & \mbox{\vHolguraSueloHelice} & m & \mbox{(D)} & sobre las tres ruedas \\
+Holgura con la cola en el suelo & $h_{h,\theta}$ & \mbox{\vHolguraHeliceToqueCola} & m & \mbox{(D)} & $\geq$ \vHolguraMinimaHelice\,m (Raymer) \\
 \midrule
-Vía del tren entre longitud & $v/L$ & \mbox{\vRelacionViaLongitud} &  & \mbox{(E)} & tren triciclo fijo \\
-Vía del tren & $v$ & \mbox{\vViaTren} & m & \mbox{(D)} & $(v/L)\,L$ \\
-Radio de rueda entre longitud & $r_w/L$ & \mbox{\vRelacionRuedaLongitud} &  & \mbox{(E)} & tres ruedas iguales \\
-Radio de rueda & $r_w$ & \mbox{\vRadioRueda} & m & \mbox{(D)} & $(r_w/L)\,L$ \\
-Posición relativa de la rueda delantera & $x_{rd}/L$ & \mbox{\vPosicionRuedaDelantera} &  & \mbox{(E)} & desde el morro \\
-Posición de la rueda delantera & $x_{rd}$ & \mbox{\vAbscisaRuedaDelantera} & m & \mbox{(D)} & $(x_{rd}/L)\,L$ \\
-Retraso del tren principal entre cuerda de raíz & $\Delta x_{tp}/c_r$ & \mbox{\vFraccionTrenPrincipal} &  & \mbox{(E)} & detrás del CA del ala \\
-Posición del tren principal & $x_{tp}$ & \mbox{\vAbscisaTrenPrincipal} & m & \mbox{(D)} & $x_{CA} + (\Delta x_{tp}/c_r)\,c_r$ \\
-Holgura de la hélice sobre el suelo & $h_s$ & \mbox{\vHolguraSueloHelice} & m & \mbox{(E)} & punta inferior de la hélice \\
-Altura total & $H$ & \mbox{\vAlturaTotal} & m & \mbox{(D)} & $h_V + D_h/2 + h_s$ \\
+Suelo bajo el eje de la góndola & $z_s$ & \mbox{\vCotaSuelo} & m & \mbox{(D)} & $-(d_g/2 + l_p + r_w)$ \\
+Rueda de morro & $x_n$ & \mbox{\vAbscisaRuedaDelantera} & m & \mbox{(D)} & $(x_n/L_g)\,L_g$ \\
+Tren principal & $x_{tp}$ & \mbox{\vAbscisaTrenPrincipal} & m & \mbox{(D)} & 15\textdegree{} tras el CG más retrasado \\
+Batalla & $B$ & \mbox{\vBatalla} & m & \mbox{(D)} & $x_{tp} - x_n$ \\
+Vía & $v$ & \mbox{\vViaTren} & m & \mbox{(D)} & vuelco lateral de \vAnguloVuelcoLateralDiseno\textdegree \\
+Ángulo de toque de cola & $\theta$ & \mbox{\vAnguloToqueCola} & \textdegree & \mbox{(D)} & $\geq$ \vAnguloColaAbajoMinimo\textdegree{} (Raymer) \\
 \midrule
-Envergadura de cada flap & $b_f$ & \mbox{\vEnvergaduraFlap} & m & \mbox{(D)} & $(\eta_{f,e}-\eta_{f,i})\,b/2$, cada flap \\
-Envergadura de cada alerón & $b_a$ & \mbox{\vEnvergaduraAleron} & m & \mbox{(D)} & $(\eta_{a,e}-\eta_{a,i})\,b/2$, cada alerón \\
-Botalón de sonda ante la punta del ala & $l_s$ & \mbox{\vLongitudBotalon} & m & \mbox{(D)} & $(l_s/c_t)\,c_t$, ante el borde de ataque \\
-Compuerta de la bodega de carga útil & $l_c$ & \mbox{\vLongitudBodegaCarga} & m & \mbox{(D)} & $(l_c/L)\,L$, compuerta superior \\
-Compuerta del paracaídas & $l_p$ & \mbox{\vLongitudContenedor} & m & \mbox{(D)} & $V_p/(\pi d_c^2/4)$, compuerta superior \\
+Longitud total & $L$ & \mbox{\vLongitudTotal} & m & \mbox{(D)} & punta de la sonda a borde de salida \\
+Altura total & $H$ & \mbox{\vAlturaTotal} & m & \mbox{(D)} & suelo al vértice de la V \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (E) decisión de escenario, la misma del modelo de Autodesk Fusion; (D) derivado por cálculo. $R = d_f/2$ es el radio máximo del fuselaje y $R_h = D_h/2$ el de la hélice. Perfiles de 4 cifras del National Advisory Committee for Aeronautics (NACA). Las cotas en metros son las que acota la \cref{fig:tres_vistas}; las relaciones sin unidad son las entradas de escenario que las fijan. Las cinco últimas filas son detalles del dron real que también acota la figura; su cálculo está en la \cref{tab:mandos} (mandos), la \cref{tab:sondas_motor} (sondas) y la \cref{tab:bodegas} (compuertas). Fuente: elaboración propia a partir de \citep{rf718fef8,r4e05b08d,r46fd347e,r2eb86712,rb72d2b8c,r5173a161,r986e6954,rdba85215}.\par}
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo, aquí casi siempre del diseño elegido por el optimizador. CA, centro aerodinámico; $x_{THR}$, sensor de temperatura y humedad relativa; $\Lambda_{BA}$, flecha del borde de ataque; $x_{BS}$, borde de salida. Ejes: $x$ hacia atrás desde el morro de la góndola, $z$ hacia arriba desde su eje e $y$ a la derecha; $\lambda_V$, $S_{cola}$ y $L_{ref}$ son los de la \cref{tab:geometria}. Perfiles de 4 cifras del National Advisory Committee for Aeronautics (NACA). Son las cotas que acota la \cref{fig:tres_vistas} y las del archivo de dimensiones del modelo de Autodesk Fusion; el cálculo de mandos, sondas, hélice y compuertas está en la \cref{tab:mandos,tab:sondas_motor,tab:bodegas}, y el del tren y el centrado en la \cref{tab:centrado}. Siglas: CG, centre of gravity. Fuente: elaboración propia a partir de \citep{r4e05b08d,rc4adbe7a,r5173a161,r46fd347e,rf718fef8,rbaae7d7b,ra7a56d45,r78f67b98,r986e6954,rdba85215,r90350443,r5469a710,red278c69,r58cc99a9,r6cc95918}.\par}
 \end{table}

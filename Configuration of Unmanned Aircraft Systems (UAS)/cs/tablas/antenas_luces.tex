@@ -7,23 +7,31 @@
 \toprule
 Magnitud & Símbolo & Valor & Unidad & Etiqueta & Fórmula u origen \\
 \midrule
-Frecuencia del enlace C2 & $f_{C2}$ & \mbox{\vFrecuenciaEnlace} & MHz & \mbox{(D)} & centro de la banda C del enlace \\
-Antenas del enlace C2 & $\lambda_{C2}/4$ & \mbox{\vLongitudAntenaEnlace} & m & \mbox{(D)} & $c/(4f)$, arriba y abajo \\
-Posición de las antenas del enlace C2 & $x_{C2}$ & \mbox{\vAbscisaAntenaEnlace} & m & \mbox{(D)} & $(x_{C2}/L)\,L$ \\
-Frecuencia del ADS-B Out & $f_A$ & \mbox{\vFrecuenciaAdsb} & MHz & \mbox{(C)} & 14 CFR 91.225, squitter ampliado \\
-Antena del ADS-B & $\lambda_A/4$ & \mbox{\vLongitudAntenaAdsb} & m & \mbox{(D)} & $c/(4f)$, abajo \\
-Posición de la antena del ADS-B & $x_A$ & \mbox{\vAbscisaAntenaAdsb} & m & \mbox{(D)} & $(x_A/L)\,L$ \\
+Frecuencia del enlace C2 & $f_{C2}$ & \mbox{\vFrecuenciaEnlace} & MHz & \mbox{(D)} & centro de la banda C \\
+Monopolo del enlace C2 & $\lambda_{C2}/4$ & \mbox{\vLongitudAntenaEnlace} & m & \mbox{(D)} & $c/(4f)$, arriba y abajo \\
+Antena C2 superior desde el morro & $x_{C2,s}$ & \mbox{\vAbscisaAntenaEnlaceSuperior} & m & \mbox{(D)} & lomo de la góndola \\
+Antena C2 inferior desde el morro & $x_{C2,i}$ & \mbox{\vAbscisaAntenaEnlaceInferior} & m & \mbox{(D)} & vientre, tras el tren \\
+Frecuencia del ADS-B & $f_A$ & \mbox{\vFrecuenciaAdsb} & MHz & \mbox{(C)} & 14 CFR 91.225 \\
+Monopolo del ADS-B & $\lambda_A/4$ & \mbox{\vLongitudAntenaAdsb} & m & \mbox{(D)} & $c/(4f)$, abajo \\
+Antena ADS-B desde el morro & $x_A$ & \mbox{\vAbscisaAntenaAdsb} & m & \mbox{(D)} & $(x_A/L_g)\,L_g$ \\
+Separación de las antenas inferiores & $\Delta x_{i}$ & \mbox{\vSeparacionAntenasInferiores} & m & \mbox{(D)} & $|x_{C2,i} - x_A|$ \\
 Diámetro de la antena GNSS & $d_G$ & \mbox{\vAntenaGnssDiametro} & mm & \mbox{(C)} & Tallysman HC871E \\
 Altura de la antena GNSS & $h_G$ & \mbox{\vAntenaGnssAltura} & mm & \mbox{(C)} & Tallysman HC871E \\
-Posición de la antena GNSS & $x_G$ & \mbox{\vAbscisaAntenaGnss} & m & \mbox{(D)} & $(x_G/L)\,L$, arriba \\
+Antena GNSS desde el morro & $x_G$ & \mbox{\vAbscisaAntenaGnss} & m & \mbox{(D)} & sobre la sección central \\
+Base de la antena GNSS & $z_G$ & \mbox{\vAlturaAntenaGnss} & m & \mbox{(D)} & $z_a + t_r/2$ \\
 \midrule
-Luces de navegación en la cuerda de punta & $\xi_n$ & \mbox{\vFraccionCuerdaLucesNavegacion} &  & \mbox{(E)} & roja izquierda y verde derecha, en $c_t$ \\
-Luz anticolisión en la cuerda de la deriva & $\xi_e$ & \mbox{\vFraccionCuerdaLuzAnticolision} &  & \mbox{(E)} & estroboscópica en la punta de la deriva \\
+Luces de navegación en la cuerda de punta & $\xi_n$ & \mbox{\vFraccionCuerdaLucesNavegacion} &  & \mbox{(E)} & roja izquierda y verde derecha \\
+Luces de navegación desde el morro & $x_n$ & \mbox{\vAbscisaLucesNavegacion} & m & \mbox{(D)} & punta del ala \\
+Altura de las luces de navegación & $z_n$ & \mbox{\vAlturaLucesNavegacion} & m & \mbox{(D)} & $z_a + \tfrac{b}{2}\tan\Gamma_a$ \\
+Luz blanca de cola desde el morro & $x_{bl}$ & \mbox{\vAbscisaLuzCola} & m & \mbox{(D)} & borde de salida del vértice \\
+Luz anticolisión en la cuerda del vértice & $\xi_e$ & \mbox{\vFraccionCuerdaLuzAnticolision} &  & \mbox{(E)} & estroboscópica \\
+Luz anticolisión desde el morro & $x_e$ & \mbox{\vAbscisaLuzAnticolision} & m & \mbox{(D)} & sobre el vértice de la V \\
+Altura de las luces del vértice & $z_v$ & \mbox{\vAlturaVerticeCola} & m & \mbox{(D)} & $z_b + b_p\sin\Gamma$ \\
 \midrule
 Longitud de los carenados de rueda & $l_w$ & \mbox{\vLongitudCarenado} & m & \mbox{(D)} & $(l_w/2r_w)\,2r_w$ \\
 Ancho de los carenados de rueda & $a_w$ & \mbox{\vAnchoCarenado} & m & \mbox{(D)} & $(a_w/2r_w)\,2r_w$ \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Enlace de mando y control (C2) en la banda C de \vFrecuenciaEnlaceInferior{} a \vFrecuenciaEnlaceSuperior\,MHz, con dos antenas de cuarto de onda, una sobre el fuselaje y otra debajo, para los dos canales independientes de BRISA.2710; vigilancia dependiente automática por radiodifusión (ADS-B) de salida, subíndice $A$, con antena inferior y la frecuencia del título 14 del Code of Federal Regulations (CFR) de Estados Unidos; antena helicoidal del sistema global de navegación por satélite (GNSS) sobre el fuselaje. $c$ es la velocidad de la luz y $x$ se mide desde el morro. Luces de BRISA.2530: de navegación roja en la punta izquierda y verde en la derecha, blanca en el extremo del cono de cola y anticolisión estroboscópica en la punta de la deriva. Tres ruedas con carenado. Fuente: elaboración propia a partir de \citep{rffd460e7,rf718fef8,r2eb86712,r4e05b08d,r61a4d416,rf8578c5a}.\par}
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Enlace de mando y control (C2) en la banda C de \vFrecuenciaEnlaceInferior{} a \vFrecuenciaEnlaceSuperior\,MHz, con dos antenas de cuarto de onda para los dos canales independientes de BRISA.2710: una en el lomo de la góndola, delante de la compuerta de aviónica, y otra en el vientre, detrás del tren principal; vigilancia dependiente automática por radiodifusión (ADS-B) de salida, subíndice $A$, con antena inferior entre el tren y la del enlace y la frecuencia del título 14 del Code of Federal Regulations (CFR) de Estados Unidos; antena helicoidal del sistema global de navegación por satélite (GNSS) sobre el extradós de la sección central, a cielo abierto y delante del carenado del paracaídas. $c$ es la velocidad de la luz, $x$ se mide desde el morro y $z$ desde el eje de la góndola. Luces de BRISA.2530: de navegación roja en la punta izquierda y verde en la derecha, blanca de cola en el borde de salida del vértice de la V y anticolisión estroboscópica sobre el vértice. Tres ruedas con carenado. Fuente: elaboración propia a partir de \citep{rffd460e7,r61a4d416,rf8578c5a,r4e05b08d,rc4adbe7a,r46fd347e,rf718fef8}.\par}
 \end{table}
