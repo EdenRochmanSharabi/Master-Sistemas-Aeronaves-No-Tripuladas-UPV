@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-13 · [xlsx2csv.m](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/xlsx2csv.m>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [tab_virajes.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_virajes.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_vert_num.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_num.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_vert_def.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_def.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_sid.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_sid.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_rnp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_rnp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_llegada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_llegada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_frustrada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_frustrada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_enr_sinviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_sinviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_enr_comp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_comp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [tab_consumo.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_consumo.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [nums.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/nums.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-13 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-13 · [gen_tablas.py](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/gen_tablas.py>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-13 · [sistemas_similares.csv](<Configuration of Unmanned Aircraft Systems (UAS)/sistemas_similares.csv>) · Configuration of Unmanned Aircraft Systems (UAS)
+- 2026-12-13 · [transiciones.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/transiciones.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [producir.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/producir.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [estilos.json](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/estilos.json>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [dron.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/dron.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [comun.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/comun.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [aproximacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/aproximacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [LEEME.md](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/LEEME.md>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
+- 2026-12-13 · [transicion_nubes_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_nubes.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_nubes.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_cruce_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_cruce.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_cruce.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
+- 2026-12-13 · [transicion_corrientes_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_corrientes_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
 
 ## Asignaturas
 
