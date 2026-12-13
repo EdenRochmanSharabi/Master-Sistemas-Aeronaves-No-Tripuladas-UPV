@@ -7,7 +7,8 @@ function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M] = bada_leg(ac, W, h, cas, phase
 %   - optional energy share factor (BADA: 0.3 for acceleration in climb)
 %   - PTH legs return the REQUIRED Tr without clamping (Tr < 0 means that
 %     speed brakes or a shallower FPA are needed, section 6.2.3)
-%   - idle fuel flow (Cf3, Cf4) whenever Tr <= idle thrust (BADA 3.9.3)
+%   - idle fuel flow (Cf3, Cf4) whenever Tr <= idle thrust (BADA 3.9-4);
+%     approach / landing configuration: max(nominal, idle) (BADA 3.9-5)
 % Input:
 %   ac       = aircraft struct from LoadAircraftBADA
 %   W        = weight (N);  h = altitude (m);  cas = calibrated airspeed (m/s)
@@ -26,8 +27,10 @@ function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M] = bada_leg(ac, W, h, cas, phase
 %   T = thrust (N); Tr = T/Tmax; D = drag (N); V = TAS (m/s);
 %   Wdot = fuel flow (N/s, negative); hdot = vertical speed (m/s);
 %   Vdot = dV/dt (m/s2); ESF = energy share factor; M = Mach
-G = 9.80665; KTS2MPS = 1852/3600; FT2M = 0.3048; HTROP = 36000;   % ft
-kappa = 1.4; R = 287.05287; Beta = -0.0065;
+C = constants();
+G = C.G; KTS2MPS = C.KTS2MPS; FT2M = C.FT2M; HTROP = C.HTROP_FT;
+kappa = C.KAPPA; R = C.R_AIR; Beta = C.BETA_T;
+N_PER_KN = 1000; THRUST_EQ_TOL_N = 1;
 if nargin < 11, esf = []; end
 
 V = cas2tas(cas, h);
@@ -73,8 +76,8 @@ switch leg_type
             case 'Tr',   Tr = value;
             case 'idle', Tr = Ctidle;
             case 'red'    % BADA 3.8 reduced climb power: Cpow,red multiplies the excess power
-                Cred = 0.15;                                   % jets (BADA 3.14 manual, 5.11)
-                if h >= 0.8*ac.envelope.hmax*FT2M, Cpow = 1;   % Cred = 0 above 0.8 hmax
+                Cred = C.CRED_JET;
+                if h >= C.CRED_HMAX_FRAC*ac.envelope.hmax*FT2M, Cpow = 1;
                 else, Cpow = 1 - Cred*(ac.mass.m_max - W/G)/(ac.mass.m_max - ac.mass.m_min); end
                 Tr = (D + Cpow*(Tmax - D)) / Tmax;             % thrust giving (T-D) = Cpow (Tmax-D)
             otherwise,   error('bada_leg: SPD legs need known = Tr, idle or red');
@@ -95,17 +98,19 @@ switch leg_type
                 Tr = T / Tmax;
             otherwise, error('bada_leg: PTH legs need known = Tr, idle or dVdr');
         end
-        if abs(T - D) < 1, ESF = 0; else, ESF = W*sind(FPA)/(T - D); end
+        if abs(T - D) < THRUST_EQ_TOL_N, ESF = 0; else, ESF = W*sind(FPA)/(T - D); end
     otherwise
         error('bada_leg: leg type must be SPD or PTH');
 end
 
-% --- fuel flow (BADA 3.9): nominal, or minimum (idle) when Tr <= idle ------
+% --- fuel flow (BADA 3.9): nominal, or minimum (idle) when Tr <= idle; in
+% approach and landing configuration max(nominal, minimum) (3.9-5) -------
 f = ac.fuel;
-if Tr > Ctidle
-    eta  = f.Cf1*G/60000 * (1 + V/(f.Cf2*KTS2MPS));    % N/(s*N)
-    Wdot = -eta * T * Cf;
-else
-    Wdot = -f.Cf3*G/60 * (1 - h/(f.Cf4*FT2M));          % idle
+eta  = f.Cf1*G/(C.S_PER_MIN*N_PER_KN) * (1 + V/(f.Cf2*KTS2MPS));    % N/(s*N)
+fnom = eta * T * Cf;
+fmin = f.Cf3*G/C.S_PER_MIN * (1 - h/(f.Cf4*FT2M));
+if any(strcmp(cfg, {'approach', 'landing'})), Wdot = -max(fnom, fmin);
+elseif Tr > Ctidle,                         Wdot = -fnom;
+else,                                       Wdot = -fmin;
 end
 end

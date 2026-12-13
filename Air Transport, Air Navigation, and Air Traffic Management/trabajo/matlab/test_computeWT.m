@@ -5,7 +5,7 @@
 % Run: matlab -batch "cd matlab; test_computeWT"
 here = fileparts(mfilename('fullpath')); lib = fullfile(here, '..', 'Bada-matlab-Fatzip');
 addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'));
-TAS = 450; W = 50; TOL_KT = 1e-6; TOL_DEG = 1e-6; TOL_M = 1;
+C = constants(); TAS = 450; W = 50; TOL_KT = 1e-6; TOL_DEG = 1e-6; TOL_M = 1;
 LAT1 = 0; LON1 = 0; LAT2 = 1; LON2 = 0;   % leg due north along a meridian
 [d, crs] = orto_distazi(LAT1, LON1, LAT2, LON2);
 
@@ -23,4 +23,4 @@ assert(abs(over - d*W/TAS) < TOL_M, 'tailwind: overshoot %.1f m, expected %.1f m
 [gs, trk] = computeWT(LAT1, LON1, LAT2, LON2, W, crs - 90, TAS);              % wind from the left (west)
 assert(abs(gs - hypot(TAS, W)) < TOL_KT, 'crosswind: GS %.3f kt, expected %.3f', gs, hypot(TAS, W));
 assert(abs(trk - mod(crs + atand(W/TAS), 360)) < TOL_DEG, 'crosswind: track %.4f°, expected %.4f°', trk, crs + atand(W/TAS));
-fprintf('test_computeWT: OK (crosswind drift %.2f°, tailwind overshoot %.2f NM)\n', atand(W/TAS), over/1852);
+fprintf('test_computeWT: OK (crosswind drift %.2f°, tailwind overshoot %.2f NM)\n', atand(W/TAS), over/C.NM2M);

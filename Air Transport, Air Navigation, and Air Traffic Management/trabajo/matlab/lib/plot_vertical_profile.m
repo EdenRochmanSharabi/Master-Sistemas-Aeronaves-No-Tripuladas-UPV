@@ -1,13 +1,14 @@
 function plot_vertical_profile(tr, F, R, dPhase, file1, file2)
 % Plots the vertical profile: (1) altitude vs distance for each phase (SID,
 % en-route, arrival+approach) with the minimum / maximum altitudes of the
-% horizontal study; (2) whole route: altitude, speeds, thrust ratio and
-% vertical speed.
-% Input:  tr = trace (SI); F = fixes (d NM, alt_min, alt_max); R = results
+% horizontal study; (2) whole route: altitude, speeds with the IAS limit of
+% each leg (that of the fix ending it), thrust ratio and vertical speed.
+% Input:  tr = trace (SI); F = fixes (d NM, alt_min, alt_max, ias_max); R = results
 %         (r_toc, r_tod); dPhase = [d end of SID, d end of en-route] (NM);
 %         file1, file2 = output PNG files
-M2FT = 1/0.3048; M2NM = 1/1852; MPS2KTS = 3600/1852; MPS2FPM = 60/0.3048;
-X_PAD_FRAC = 0.02; Y_HEADROOM = 1.15; MACH_COLOR = [0 0.6 0];
+C = constants(); M2FT = C.M2FT; M2NM = C.M2NM; MPS2KTS = C.MPS2KTS; MPS2FPM = C.MPS2FPM;
+X_PAD_FRAC = 0.02; Y_HEADROOM = 1.15; MACH_COLOR = [0 0.6 0]; IAS_LIM_COLOR = [0.45 0.2 0.7];
+NL = chart_no_limit();
 FIG_W_IN = 6.7; FONT_PT = 8; DPI = 300;    % printed at the full A4 text width
 FIG_OPTS = {'Visible', 'off', 'Theme', 'light', 'Units', 'inches', 'DefaultAxesFontSize', FONT_PT, 'DefaultTextFontSize', FONT_PT};
 XLBL = 'Distancia desde el DER 36R (NM)';
@@ -29,7 +30,8 @@ for k = 1:3
     shown = names; shown(any(hidden(z,:), 1)) = {''};
     [ax, hp] = draw_panel(t, PHASE_TILES(k,:), ttl{k}, x, r, h, R);
     if k == 3, xlabel(ax, XLBL); end
-    plot_fix_limits(d(j), amin(j), amax(j), shown(j), ...
+    a = amin(j); if k > EN_ROUTE, a(1) = NaN; end   % ZUKKO minimum: en-route leg, drawn in that panel
+    plot_fix_limits(d(j), a, amax(j), shown(j), ...
         @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1), k == EN_ROUTE);
 end
 for z = 1:size(ZOOMS, 1)
@@ -41,18 +43,30 @@ for z = 1:size(ZOOMS, 1)
 end
 plot_comma_ticks(f); exportgraphics(f, file1, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 
-f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN 6.4]);
-t = tiledlayout(f, 4, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
-ax = nexttile(t); plot(r, h, 'b-', 'LineWidth', 1.5); grid on; hold on; ax.YAxis.Exponent = 0;
+FULL = [1 2];                          % main panels span both columns; zooms of the IAS below
+f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN 8.0]);
+t = tiledlayout(f, 5, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+ax = nexttile(t, FULL); plot(r, h, 'b-', 'LineWidth', 1.5); grid on; hold on; ax.YAxis.Exponent = 0;
 mark_toc_tod(R, [0, max(r)]); ylim([0, Y_HEADROOM*max(h)]); ylabel('Altitud (ft)');
 title(t, 'Perfil vertical LEMD 36R – LLBG 21 (B738, BADA 3.14)', 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
-ax(2) = nexttile(t); plot(r, tr.cas*MPS2KTS, 'b-', r, tr.V*MPS2KTS, 'r-', 'LineWidth', 1.2); grid on;
-yyaxis right; plot(r, tr.M, 'Color', MACH_COLOR, 'LineWidth', 1.2); ylim([0 1]); ylabel('Mach');
+ias = [F.ias_max]; ias(ias >= NL.ias_max_kt) = NaN;
+[xs, ys] = leg_steps(d, ias);
+ax(2) = nexttile(t, FULL); hv = plot(r, tr.cas*MPS2KTS, 'b-', r, tr.V*MPS2KTS, 'r-', 'LineWidth', 1.2); grid on; hold on;
+hl = plot(xs, ys, '-', 'Color', IAS_LIM_COLOR, 'LineWidth', 1.0);
+yyaxis right; hm = plot(r, tr.M, 'Color', MACH_COLOR, 'LineWidth', 1.2); ylim([0 1]); ylabel('Mach');
 ax(2).YAxis(2).Color = MACH_COLOR; yyaxis left; ylabel('Velocidad (kt)');
-legend('IAS (CAS)', 'TAS', 'Mach', 'Location', 'south', 'Orientation', 'horizontal');
-ax(3) = nexttile(t); plot(r, 100*tr.Tr, 'b-', 'LineWidth', 1.2); grid on; ylabel('Empuje T/T_{max} (%)'); ylim([0, 100*Y_HEADROOM]);
-ax(4) = nexttile(t); plot(r, tr.hdot*MPS2FPM, 'r-', 'LineWidth', 1.2); grid on; ylabel('Vel. vertical (fpm)');
+legend([hv; hl; hm], {'IAS (CAS)', 'TAS', 'IAS máx. (cartas, por tramo)', 'Mach'}, 'Location', 'south', 'Orientation', 'horizontal');
+ax(3) = nexttile(t, FULL); plot(r, 100*tr.Tr, 'b-', 'LineWidth', 1.2); grid on; ylabel('Empuje T/T_{max} (%)'); ylim([0, 100*Y_HEADROOM]);
+ax(4) = nexttile(t, FULL); plot(r, tr.hdot*MPS2FPM, 'r-', 'LineWidth', 1.2); grid on; ylabel('Vel. vertical (fpm)');
 linkaxes(ax, 'x'); xlim(ax(1), [0, max(r)]); xlabel(t, XLBL, 'FontSize', FONT_PT);
+ZOOM_TTL = {'IAS en la salida (SID)', 'IAS en la llegada y la ILS'};
+zx = {[0, lim(2)], [lim(3), lim(4)]};
+for z = 1:2
+    nexttile(t); s = r >= zx{z}(1) & r <= zx{z}(2);
+    plot(r(s), tr.cas(s)*MPS2KTS, 'b-', 'LineWidth', 1.2); hold on; grid on;
+    plot(xs, ys, '-', 'Color', IAS_LIM_COLOR, 'LineWidth', 1.0);
+    xlim(zx{z}); title(ZOOM_TTL{z}); if z == 1, ylabel('IAS (kt)'); end
+end
 plot_comma_ticks(f); exportgraphics(f, file2, 'Resolution', DPI, 'BackgroundColor', 'white'); close(f);
 end
 

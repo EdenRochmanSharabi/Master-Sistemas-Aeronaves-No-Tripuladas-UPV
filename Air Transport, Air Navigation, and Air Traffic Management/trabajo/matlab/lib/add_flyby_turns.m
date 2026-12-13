@@ -12,7 +12,7 @@ function [out, T] = add_flyby_turns(wp, tasKt, iasKt)
 %         anticipation, aux points, saving 2a - r·delta against the vertex),
 %         Spanish headers with units, rounded for the VIRAJES-*.xlsx sheets
 FLYBY_MIN_TURN_DEG = 30; BANK_DEG = 25; ARC_STEP_DEG = 5;
-G = 9.80665; KTS2MPS = 1852/3600; M2NM = 1/1852;
+C = constants(); G = C.G; KTS2MPS = C.KTS2MPS; M2NM = C.M2NM;
 DEC_DEG = 3; DEC_NM = 4; DEC_SAVED = 5;   % three more than the report prints
 n = numel(wp); dTrk = zeros(1, n); r = zeros(1, n); ant = zeros(1, n);
 for i = 2:n-1
@@ -53,15 +53,15 @@ right = dTrk > 0;
 [~, b1] = orto_distazi(cLat, cLon, t1Lat, t1Lon);
 [~, b2] = orto_distazi(cLat, cLon, t2Lat, t2Lon);
 [~, bm] = orto_distazi(cLat, cLon, fix.lat, fix.lon);
-label = ['Aux. viraje de paso ' fix.name];
-A = add_arc_points(cLat, cLon, r/1852, bm, b1, ~right, stepDeg, [fix.name '-'], NaN, ias, label);
-B = add_arc_points(cLat, cLon, r/1852, bm, b2, right, stepDeg, [fix.name '+'], NaN, ias, label);
+label = ['Aux. viraje de paso ' fix.name]; C = constants();
+A = add_arc_points(cLat, cLon, r/C.NM2M, bm, b1, ~right, stepDeg, [fix.name '-'], NaN, ias, label);
+B = add_arc_points(cLat, cLon, r/C.NM2M, bm, b2, right, stepDeg, [fix.name '+'], NaN, ias, label);
 A(end+1,:) = {sprintf('%s-%d', fix.name, size(A,1)+1), t1Lat, t1Lon, NaN, ias, sprintf('%s, %.0f°', label, b1)};
 B(end+1,:) = {sprintf('%s+%d', fix.name, size(B,1)+1), t2Lat, t2Lon, NaN, ias, sprintf('%s, %.0f°', label, b2)};
 mid = fix;
 [mid.lat, mid.lon] = orto_reckon(cLat, cLon, r, bm);
 mid.desc = sprintf('%s; viraje de paso de %.0f° (r = %.2f NM), punto medio del arco; fijo de carta: lat %.6f, lon %.6f', ...
-                   fix.desc, abs(dTrk), r/1852, fix.lat, fix.lon);
+                   fix.desc, abs(dTrk), r/C.NM2M, fix.lat, fix.lon);
 P = [aux_rows(prev, flipud(A)), mid, aux_rows(fix, B)];
 end
 

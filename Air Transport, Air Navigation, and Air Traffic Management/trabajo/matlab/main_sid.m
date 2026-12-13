@@ -21,7 +21,7 @@ GRAD = 0.055; ELEV = 1998;   % min climb gradient 5.5% (chart); ARP elevation ft
 wp = build_procedure(P);
 
 % --- CA leg: climb on heading CA_HDG_DEG until CA_ALT_FT at the minimum gradient
-FT2M = 0.3048; iDER = strcmp({wp.name}, 'DER36R'); iCA = strcmp({wp.name}, 'CA2500');
+C = constants(); FT2M = C.FT2M; iDER = strcmp({wp.name}, 'DER36R'); iCA = strcmp({wp.name}, 'CA2500');
 dCA = (CA_ALT_FT - ELEV) / GRAD * FT2M;            % metres from DER
 [wp(iCA).lat, wp(iCA).lon] = orto_reckon(wp(iDER).lat, wp(iDER).lon, dCA, CA_HDG_DEG);
 
@@ -43,7 +43,7 @@ KML_COLOR_SID = 'ffff8000';   % aabbggrr, opaque azure
 attr = create_attr(); attr.label = 'NANDO3R'; attr.edgecolor = KML_COLOR_SID;
 kmlwrite_polyline(wp, fullfile(out,'SID-NANDO3R.kml'), attr);
 export_proc_table(fullfile(out,'SID-NANDO3R'), wp, 'Distancia total (NM)');
-plot_vertical_limits(wp, 'SID NANDO3R – perfil vertical mínimo/máximo', fullfile(out,'SID-NANDO3R-vertical.png'));
-fprintf('SID NANDO3R: %d puntos, %.1f NM\n', numel(wp), wp(end).Total_dist/1852);
+plot_vertical_limits(wp, 'SID NANDO3R – altitud mínima e IAS máxima', fullfile(out,'SID-NANDO3R-vertical.png'), 'DER36R');
+fprintf('SID NANDO3R: %d puntos, %.1f NM\n', numel(wp), wp(end).Total_dist/C.NM2M);
 for i=1:numel(wp), fprintf('%-7s trk %5.1f  d %5.1f NM  tot %5.1f  alt %5d-%d  IAS<=%d\n', ...
-   wp(i).name, wp(i).track, wp(i).dist/1852, wp(i).Total_dist/1852, wp(i).alt_min, wp(i).alt_max, wp(i).ias_max); end
+   wp(i).name, wp(i).track, wp(i).dist/C.NM2M, wp(i).Total_dist/C.NM2M, wp(i).alt_min, wp(i).alt_max, wp(i).ias_max); end

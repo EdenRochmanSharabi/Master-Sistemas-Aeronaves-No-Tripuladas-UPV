@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
-<name>LLBG RNP Y 21 aproximacion</name>
+<name>LLBG RNP Y 21 aproximación</name>
 <Style id="inline0">
 	<LineStyle>
 		<color>ffffff00</color>
@@ -31,7 +31,7 @@
 	</LabelStyle>
 </Style>
 <Placemark>
-	<name>LLBG RNP Y 21 aproximacion</name>
+	<name>LLBG RNP Y 21 aproximación</name>
 	<styleUrl>#inline0</styleUrl>
 	<MultiGeometry>
 		<Point>
@@ -43,19 +43,19 @@
 			<tessellate>1</tessellate>
 			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
-			35.063308,32.269910,0.000000 
-			35.061940,32.267611,0.000000 
-			35.060521,32.264668,0.000000 
-			35.059410,32.261632,0.000000 
-			35.058617,32.258525,0.000000 
-			35.058147,32.255372,0.000000 
-			35.058004,32.252196,0.000000 
-			35.058188,32.249021,0.000000 
-			35.058699,32.245872,0.000000 
-			35.059533,32.242773,0.000000 
-			35.060683,32.239747,0.000000 
-			35.062140,32.236818,0.000000 
-			35.063537,32.234532,0.000000 
+			35.063990,32.270961,0.000000 
+			35.062541,32.268527,0.000000 
+			35.061037,32.265409,0.000000 
+			35.059861,32.262193,0.000000 
+			35.059021,32.258902,0.000000 
+			35.058523,32.255562,0.000000 
+			35.058371,32.252197,0.000000 
+			35.058567,32.248835,0.000000 
+			35.059108,32.245499,0.000000 
+			35.059991,32.242217,0.000000 
+			35.061209,32.239011,0.000000 
+			35.062752,32.235908,0.000000 
+			35.064232,32.233487,0.000000 
 			35.166111,32.080000,0.000000 
 			35.122500,32.125556,0.000000 
 			35.013389,32.192083,0.000000 
@@ -101,7 +101,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.063308,32.269910,0.000000 </coordinates>
+		<coordinates>35.063990,32.270961,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -110,7 +110,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.061940,32.267611,0.000000 </coordinates>
+		<coordinates>35.062541,32.268527,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -119,7 +119,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.060521,32.264668,0.000000 </coordinates>
+		<coordinates>35.061037,32.265409,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -128,7 +128,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059410,32.261632,0.000000 </coordinates>
+		<coordinates>35.059861,32.262193,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -137,7 +137,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058617,32.258525,0.000000 </coordinates>
+		<coordinates>35.059021,32.258902,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -146,16 +146,16 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058147,32.255372,0.000000 </coordinates>
+		<coordinates>35.058523,32.255562,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>TOPPU</name>
-	<description>TF 209.0T (mín. 4000); enlace supuesto DCT GINTU; viraje de paso de 58° (r = 2.19 NM), punto medio del arco; fijo de carta: lat 32.252167, lon 35.051806</description>
+	<description>TF 209.0T (carta: mín. 4000; mín. 6000 para enlazar con GINTU, supuesto); DCT GINTU supuesto; viraje de paso de 58° (r = 2.32 NM), punto medio del arco; fijo de carta: lat 32.252167, lon 35.051806</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058004,32.252196,0.000000 </coordinates>
+		<coordinates>35.058371,32.252197,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -164,7 +164,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058188,32.249021,0.000000 </coordinates>
+		<coordinates>35.058567,32.248835,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -173,7 +173,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058699,32.245872,0.000000 </coordinates>
+		<coordinates>35.059108,32.245499,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -182,7 +182,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059533,32.242773,0.000000 </coordinates>
+		<coordinates>35.059991,32.242217,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -191,7 +191,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.060683,32.239747,0.000000 </coordinates>
+		<coordinates>35.061209,32.239011,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -200,7 +200,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.062140,32.236818,0.000000 </coordinates>
+		<coordinates>35.062752,32.235908,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -209,7 +209,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.063537,32.234532,0.000000 </coordinates>
+		<coordinates>35.064232,32.233487,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

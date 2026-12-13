@@ -59,14 +59,6 @@ for g = unique(grp)
 end
 end
 
-function [x, y, iFix] = leg_steps(d, a)
-% Polyline of steps: a(i) from d(i-1) to d(i); the first fix is a lone point.
-% iFix = indices of the fix points, for the markers.
-n = numel(d); x = [d(1), NaN, reshape([d(1:n-1); d(2:n)], 1, [])];
-y = [a(1), NaN, reshape([a(2:n); a(2:n)], 1, [])];
-iFix = [1, 4:2:numel(x)];
-end
-
 function [m, c, len, p] = merge_group(T, m, c, len, boxPad, pitchPad)
 % Keeps the first label of the group, renamed "FIRST–LAST" on one line and
 % centred on the group; deletes the rest.

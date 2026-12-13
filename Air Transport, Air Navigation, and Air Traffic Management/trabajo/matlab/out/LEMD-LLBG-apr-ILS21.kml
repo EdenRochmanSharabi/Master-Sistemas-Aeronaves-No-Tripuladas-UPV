@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
-<name>LLBG ILS 21 aproximacion</name>
+<name>LLBG ILS 21 aproximación</name>
 <Style id="inline0">
 	<LineStyle>
 		<color>ff00ff00</color>
@@ -31,7 +31,7 @@
 	</LabelStyle>
 </Style>
 <Placemark>
-	<name>LLBG ILS 21 aproximacion</name>
+	<name>LLBG ILS 21 aproximación</name>
 	<styleUrl>#inline0</styleUrl>
 	<MultiGeometry>
 		<Point>

@@ -4,7 +4,7 @@ function T = flyby_profile_check(files, chk)
 % and change of the path length, -(r - r0)·(2 tan(Δ/2) - Δ).
 % Input:  files = VIRAJES-*.xlsx paths; chk = check_profile output (name, h_ft, cas_kt)
 % Output: T = struct array, one element per turn (Spanish field names are set at export)
-KTS2MPS = 1852/3600; FT2M = 0.3048;
+C = constants(); KTS2MPS = C.KTS2MPS; FT2M = C.FT2M;
 T = struct('fijo', {}, 'tas_tabla_kt', {}, 'h_perfil_ft', {}, 'cas_perfil_kt', {}, 'tas_perfil_kt', {}, ...
            'radio_tabla_NM', {}, 'radio_perfil_NM', {}, 'cambio_distancia_NM', {});
 for k = 1:numel(files)

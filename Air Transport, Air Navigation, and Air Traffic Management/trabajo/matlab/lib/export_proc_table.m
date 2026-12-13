@@ -3,7 +3,7 @@ function export_proc_table(file, wp, distLabel)
 % Input: file = name w/o extension, wp = struct array,
 %        distLabel = 'Distancia total (NM)' (SID) or 'Distancia restante (NM)'
 DEC_COORD = 6; DEC_ANGLE = 1; DEC_NM = 2; DEC_SLOPE = 2;
-m2NM = 1/1852;
+C = constants(); m2NM = C.M2NM;
 xlsx = [file '.xlsx'];
 if isfile(xlsx), delete(xlsx); end
 [~, sheet] = fileparts(file);

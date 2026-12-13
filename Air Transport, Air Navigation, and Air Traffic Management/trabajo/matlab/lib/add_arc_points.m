@@ -10,10 +10,10 @@ function R = add_arc_points(cLat, cLon, r_NM, brg1, brg2, clockwise, stepDeg, pr
 if clockwise, span = mod(brg2 - brg1, 360); sgn = 1; else, span = mod(brg1 - brg2, 360); sgn = -1; end
 END_TOL_STEPS = 0.01;   % a point closer than this to the end point would repeat it
 n = ceil(span / stepDeg - END_TOL_STEPS) - 1;
-R = cell(0, 6);
+R = cell(0, 6); C = constants();
 for k = 1:n
     b = mod(brg1 + sgn * k * stepDeg, 360);
-    [la, lo] = orto_reckon(cLat, cLon, r_NM * 1852, b);
+    [la, lo] = orto_reckon(cLat, cLon, r_NM * C.NM2M, b);
     R(end+1,:) = {sprintf('%s%d', prefix, k), la, lo, altMin, iasMax, sprintf('%s, %.0f°', label, b)}; %#ok<AGROW>
 end
 end

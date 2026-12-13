@@ -20,12 +20,14 @@ function [x, S, tr] = fly_leg(ac, x, L)
 %   x  = state at the end of the leg
 %   S  = summary of the leg (one row of the results table)
 %   tr = trace: arrays t, r, h, V, cas, M, Tr, hdot, Vdot, W (SI)
-KTS2MPS = 1852/3600; FT2M = 0.3048; NM2M = 1852;
-if ~isfield(L, 'dt') || isempty(L.dt), L.dt = 1; end
+C = constants(); KTS2MPS = C.KTS2MPS; FT2M = C.FT2M; NM2M = C.NM2M;
+DT_DEFAULT_S = 1; N_STEPS_MAX = 200000; DT_MIN_S = 1e-3;
+H_STOP_TOL_M = 0.01; R_STOP_TOL_M = 1; V_STOP_TOL_MPS = 0.05;
+if ~isfield(L, 'dt') || isempty(L.dt), L.dt = DT_DEFAULT_S; end
 if ~isfield(L, 'esf'), L.esf = []; end
 if ~isfield(L, 'FPA'), L.FPA = 0; end
 x.V = held_speed(x, L);
-n = 0; N = 200000; done = false;
+n = 0; N = N_STEPS_MAX; done = false;
 tr = struct('t',zeros(1,0),'r',[],'h',[],'V',[],'cas',[],'M',[],'Tr',[],'hdot',[],'Vdot',[],'W',[]);
 while ~done
     n = n + 1; if n > N, error('fly_leg: leg %s does not reach its end condition', L.name); end
@@ -35,30 +37,30 @@ while ~done
     tr.Tr(n) = Tr; tr.hdot(n) = hdot; tr.Vdot(n) = Vdot; tr.W(n) = x.W;
     % --- time to the end conditions ------------------------------------------
     gam = asin(max(-1, min(1, hdot / x.V)));
-    dt = L.dt; tol = 1e-3;
+    dt = L.dt; tol = DT_MIN_S;
     if isfield(L.stop, 'h')
         dh = L.stop.h*FT2M - x.h;
-        if abs(dh) < 0.01 || dh*hdot < 0 && n > 1, done = true; end
+        if abs(dh) < H_STOP_TOL_M || dh*hdot < 0 && n > 1, done = true; end
         if hdot ~= 0 && dh*hdot > 0, dt = min(dt, dh/hdot); end
     end
     if isfield(L.stop, 'r')
         dr = L.stop.r*NM2M - x.r; vg = x.V*cos(gam);
-        if dr < 1, done = true; end
+        if dr < R_STOP_TOL_M, done = true; end
         dt = min(dt, max(dr/vg, tol));
     end
     if isfield(L.stop, 'cas')
         dV = cas2tas(L.stop.cas*KTS2MPS, x.h) - x.V;
-        if abs(dV) < 0.05 || (dV*Vdot < 0 && n > 1), done = true; end
+        if abs(dV) < V_STOP_TOL_MPS || (dV*Vdot < 0 && n > 1), done = true; end
         if Vdot ~= 0 && dV*Vdot > 0, dt = min(dt, dV/Vdot); end
     end
     if isfield(L.stop, 'mach')
         [~, ~, ~, a] = getAtmosphericData(x.h); dV = L.stop.mach*a - x.V;
-        if abs(dV) < 0.05 || (dV*Vdot < 0 && n > 1), done = true; end
+        if abs(dV) < V_STOP_TOL_MPS || (dV*Vdot < 0 && n > 1), done = true; end
         if Vdot ~= 0 && dV*Vdot > 0, dt = min(dt, dV/Vdot); end
     end
     if done, break; end
     if strcmp(L.type,'SPD') && isfield(L.stop,'h') && isempty(L.esf) && hdot*(L.stop.h*FT2M - x.h) <= 0
-        error('fly_leg: leg %s cannot reach %g ft (vertical speed %.0f fpm)', L.name, L.stop.h, hdot/0.00508);
+        error('fly_leg: leg %s cannot reach %g ft (vertical speed %.0f fpm)', L.name, L.stop.h, hdot*C.MPS2FPM);
     end
     dt = max(dt, tol);
     % --- Euler step ---------------------------------------------------------
@@ -74,7 +76,7 @@ end
 
 function V = held_speed(x, L)
 % TAS that keeps the held CAS or Mach at the current altitude
-KTS2MPS = 1852/3600;
+C = constants(); KTS2MPS = C.KTS2MPS;
 switch L.hold
     case 'cas',  V = cas2tas(L.cas*KTS2MPS, x.h);
     case 'mach', [~, ~, ~, a] = getAtmosphericData(x.h); V = L.mach*a;
@@ -84,7 +86,8 @@ end
 
 function S = summary(L, tr, ac)
 % One table row with the parameters of the leg (units of the assignment)
-MPS2KTS = 3600/1852; M2FT = 1/0.3048; M2NM = 1/1852; G = 9.80665;
+C = constants(); MPS2KTS = C.MPS2KTS; M2FT = C.M2FT; M2NM = C.M2NM; G = C.G;
+PCT = 100; EPS_DIV = 1e-9;
 S.tramo = L.name; S.descripcion = L.desc; S.tipo = L.type;
 % sub-type: second degree of freedom, known and unknown variables (6.1)
 switch [L.type '/' L.known]
@@ -102,17 +105,17 @@ S.h_ini_ft = tr.h(1)*M2FT;      S.h_fin_ft = tr.h(end)*M2FT;
 S.cas_ini_kt = tr.cas(1)*MPS2KTS; S.cas_fin_kt = tr.cas(end)*MPS2KTS;
 S.tas_ini_kt = tr.V(1)*MPS2KTS;   S.tas_fin_kt = tr.V(end)*MPS2KTS;
 S.M_ini = tr.M(1); S.M_fin = tr.M(end);
-dtt = max(tr.t(end) - tr.t(1), 1e-9);
-S.vs_med_fpm = (tr.h(end) - tr.h(1)) / dtt * M2FT * 60;
-S.FPA_deg = atand((tr.h(end) - tr.h(1)) / max(tr.r(end) - tr.r(1), 1e-9));
-S.Tr_med_pct = 100*mean(tr.Tr); S.Tr_min_pct = 100*min(tr.Tr); S.Tr_max_pct = 100*max(tr.Tr);
+dtt = max(tr.t(end) - tr.t(1), EPS_DIV);
+S.vs_med_fpm = (tr.h(end) - tr.h(1)) / dtt * M2FT * C.S_PER_MIN;
+S.FPA_deg = atand((tr.h(end) - tr.h(1)) / max(tr.r(end) - tr.r(1), EPS_DIV));
+S.Tr_med_pct = PCT*mean(tr.Tr); S.Tr_min_pct = PCT*min(tr.Tr); S.Tr_max_pct = PCT*max(tr.Tr);
 S.dist_NM = (tr.r(end) - tr.r(1)) * M2NM;
 S.dist_ini_NM = tr.r(1) * M2NM; S.dist_fin_NM = tr.r(end) * M2NM;
-S.t_min = dtt / 60;
+S.t_min = dtt / C.S_PER_MIN;
 S.fuel_kg = (tr.W(1) - tr.W(end)) / G;
 S.masa_fin_kg = tr.W(end) / G;
 S.nota = '';
-if min(tr.h) < ac.enginethrust.h_des*0.3048, ct_idle = ac.enginethrust.Ctcdeslow; else, ct_idle = ac.enginethrust.Ctcdeshigh; end
+if min(tr.h) < ac.enginethrust.h_des*C.FT2M, ct_idle = ac.enginethrust.Ctcdeslow; else, ct_idle = ac.enginethrust.Ctcdeshigh; end
 if strcmp(L.type, 'PTH') && min(tr.Tr) < ct_idle
     S.nota = 'Tr requerido < ralentí BADA: aerofrenos o FPA menor'; end
 if min(tr.Tr) < 0, S.nota = 'Tr<0: aerofrenos / FPA menor'; end

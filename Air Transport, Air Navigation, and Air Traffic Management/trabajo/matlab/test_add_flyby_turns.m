@@ -5,7 +5,7 @@
 % Run: matlab -batch "cd matlab; test_add_flyby_turns"
 here = fileparts(mfilename('fullpath')); lib = fullfile(here, '..', 'Bada-matlab-Fatzip');
 addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'));
-G = 9.80665; KTS2MPS = 1852/3600; TAS = 250; IAS = 220; BANK = 25; STEP = 5; TOL_M = 5;
+C = constants(); G = C.G; KTS2MPS = C.KTS2MPS; TAS = 250; IAS = 220; BANK = 25; STEP = 5; TOL_M = 5;
 P = {'A', 0, 0, NaN, NaN, 'a'; 'F', 0, 1, 7000, IAS, 'f'; 'B', 1, 1, NaN, NaN, 'b'};
 wp = build_procedure(P);
 r = (TAS*KTS2MPS)^2 / (G*tand(BANK));
@@ -30,4 +30,4 @@ assert(numel(add_flyby_turns(wp, [NaN NaN NaN], [NaN IAS NaN])) == 3, 'NaN TAS (
 P(3,2:3) = {0.02, 1}; short = build_procedure(P);
 try, add_flyby_turns(short, [NaN TAS NaN], [NaN IAS NaN]); ok = false; catch, ok = true; end
 assert(ok, 'a turn longer than its leg must be rejected');
-fprintf('test_add_flyby_turns: OK (r = %.2f NM, %d points, saved %.3f NM)\n', r/1852, numel(out), saved/1852);
+fprintf('test_add_flyby_turns: OK (r = %.2f NM, %d points, saved %.3f NM)\n', r/C.NM2M, numel(out), saved/C.NM2M);

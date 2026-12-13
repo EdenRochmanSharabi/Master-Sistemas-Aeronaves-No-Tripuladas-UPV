@@ -4,12 +4,13 @@ function wp = apply_restrictions(wp, elev_ft, grad, lastGradFix, altMaxDefault, 
 %    The gradient (fraction, e.g. 0.055) is applied from the first fix up to
 %    lastGradFix; after it the previous minimum is held.
 %  - alt_max = altMaxDefault when the chart gives none.
-%  - ias_max = chart limit if any, else 250 kt below 10000 ft (else default).
+%  - ias_max = chart limit if any, else the IAS limit below FL100
+%    (data/ops_limits.csv) when below FL100, else default.
 % Input:  wp (with Total_dist in m and alt_chart/ias_chart), elev_ft = start
 %         elevation (ft), grad, lastGradFix = name of the last fix with
 %         gradient, altMaxDefault (ft), iasMaxDefault (kt)
 % Output: wp with alt_min, alt_max, ias_min, ias_max, slope
-m2ft = 1/0.3048;
+C = constants(); m2ft = C.M2FT; O = ops_limits();
 iLast = find(strcmp({wp.name}, lastGradFix), 1);
 raw = NaN;
 for i = 1:numel(wp)
@@ -26,8 +27,8 @@ for i = 1:numel(wp)
     wp(i).ias_min = 0;
     if ~isnan(wp(i).ias_chart)
         wp(i).ias_max = wp(i).ias_chart;
-    elseif wp(i).alt_min < 10000
-        wp(i).ias_max = 250;
+    elseif wp(i).alt_min < O.fl100_ft
+        wp(i).ias_max = O.ias_below_fl100_kt;
     else
         wp(i).ias_max = iasMaxDefault;
     end

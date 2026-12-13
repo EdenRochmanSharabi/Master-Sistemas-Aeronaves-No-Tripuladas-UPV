@@ -1,0 +1,10 @@
+nombre,valor,unidad,fuente
+enroute_tas_kt,450,kt,"Enunciado TNyCA-TA-2026-2 §3.2: fase en-ruta a una velocidad de crucero de 450 kt"
+ias_below_fl100_kt,250,kt,"Enunciado TNyCA-TA-2026-2 §3: IAS máxima genérica de 250 kt por debajo de 10000 ft"
+fl100_ft,10000,ft,"Enunciado TNyCA-TA-2026-2 §3: altitud bajo la que rige la IAS máxima genérica"
+h_thrred_aal_ft,1500,ft,"AIP España LEMD AD 2.21, atenuación de ruido en el despegue: empuje y flaps de despegue hasta 1500 ft sobre el aeródromo"
+h_acc_aal_ft,3000,ft,"AIP España LEMD AD 2.21: V2+10..20 kt hasta 3000 ft sobre el aeródromo; luego aceleración retrayendo flaps"
+v2_add_kt,20,kt,"Enunciado §6.2.1 (tramos C1-C2 a V2+20) dentro del V2+10..20 kt de LEMD AD 2.21"
+vfe_flap15_kt,200,kt,"Supuesta: placa de flaps habitual del 737NG; el TCDS EASA.IM.A.120 remite al AFM, no público"
+final_app_cat_d_min_kt,130,kt,"PANS-OPS Doc 8168 vol. II, tabla I-4-1-2 (enunciado fig. 21): aproximación final categoría D"
+final_app_cat_d_max_kt,185,kt,"PANS-OPS Doc 8168 vol. II, tabla I-4-1-2 (enunciado fig. 21): aproximación final categoría D"

@@ -3,7 +3,7 @@ function export_route_table(file, wp, w0)
 % Input:  file = name without extension, wp = struct array; optional w0 = the
 %         no-wind route: wp is then the wind case and sheet 'Comparación' is added
 DEC_COORD = 6; DEC_ANGLE = 1; DEC_NM = 2;
-m2NM = 1/1852;
+C = constants(); m2NM = C.M2NM;
 xlsx = [file '.xlsx'];
 if isfile(xlsx), delete(xlsx); end
 hdr = {'Número','Nombre','Latitud (°)','Longitud (°)','Altitud mínima (ft)','Altitud máxima (ft)', ...
@@ -23,7 +23,7 @@ end
 function write_comparison(xlsx, w0, w1)
 % Sheet 'Comparación': no-wind vs wind case (fields of route_time_wind), fix by fix.
 DEC_COORD = 6; DEC_ANGLE = 1; DEC_NM = 2;
-m2NM = 1/1852;
+C = constants(); m2NM = C.M2NM;
 hdr = {'Fijo','Distancia total sin viento (NM)','Tiempo sin viento (s)','Rumbo (°)', ...
        'Derrota real (°)','GS (kt)','Latitud real (°)','Longitud real (°)','Desviación (NM)', ...
        'Distancia total con viento (NM)','Tiempo con viento d/TAS (s)','Tiempo con viento d/GS (s)'};

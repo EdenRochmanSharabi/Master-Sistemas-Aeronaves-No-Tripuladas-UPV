@@ -14,7 +14,7 @@ function [GS, track, latD, lonD] = computeWT(lat1, lon1, lat2, lon2, windSpeed, 
 %   GS, track      = effective ground speed (kt) and track (deg)
 %   latD, lonD     = effective destination reached (deg)
 if nargin < 7, tas = 450; end
-NM2m = 1852;
+C = constants(); NM2m = C.NM2M;
 [d, head] = orto_distazi(lat1, lon1, lat2, lon2);   % d in m, head in deg
 windTo = windDir + 180;                             % LIDO gives "from"
 tasVec  = tas       * [cosd(head);   sind(head)];   % [North; East]
