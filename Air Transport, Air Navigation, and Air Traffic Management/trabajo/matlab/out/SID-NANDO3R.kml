@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>-3.330037,40.736916,0.000000</coordinates>
+			<coordinates>-3.330084,40.736943,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -44,46 +44,46 @@
 			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
 			-3.559381,40.532622,0.000000 
-			-3.559381,40.557641,0.000000 
+			-3.559381,40.560632,0.000000 
 			-3.538222,40.593639,0.000000 
-			-3.384579,40.731082,0.000000 
-			-3.382916,40.732479,0.000000 
-			-3.380311,40.734365,0.000000 
-			-3.377500,40.736072,0.000000 
-			-3.374503,40.737586,0.000000 
-			-3.371343,40.738897,0.000000 
-			-3.368044,40.739995,0.000000 
-			-3.364631,40.740870,0.000000 
-			-3.361131,40.741516,0.000000 
-			-3.357569,40.741928,0.000000 
-			-3.353974,40.742104,0.000000 
-			-3.350372,40.742042,0.000000 
-			-3.346791,40.741741,0.000000 
-			-3.343258,40.741206,0.000000 
-			-3.339800,40.740439,0.000000 
-			-3.336444,40.739446,0.000000 
-			-3.333215,40.738235,0.000000 
-			-3.330137,40.736816,0.000000 
-			-3.328118,40.735723,0.000000 
-			-3.284428,40.710511,0.000000 
-			-3.284118,40.710330,0.000000 
-			-3.280398,40.707947,0.000000 
-			-3.276966,40.705327,0.000000 
-			-3.273849,40.702489,0.000000 
-			-3.271070,40.699457,0.000000 
-			-3.268650,40.696252,0.000000 
-			-3.266609,40.692900,0.000000 
-			-3.266462,40.692626,0.000000 
+			-3.384538,40.731118,0.000000 
+			-3.382878,40.732512,0.000000 
+			-3.380278,40.734396,0.000000 
+			-3.377471,40.736100,0.000000 
+			-3.374479,40.737612,0.000000 
+			-3.371324,40.738921,0.000000 
+			-3.368030,40.740016,0.000000 
+			-3.364623,40.740890,0.000000 
+			-3.361128,40.741535,0.000000 
+			-3.357572,40.741947,0.000000 
+			-3.353982,40.742123,0.000000 
+			-3.350386,40.742060,0.000000 
+			-3.346810,40.741760,0.000000 
+			-3.343283,40.741225,0.000000 
+			-3.339831,40.740460,0.000000 
+			-3.336480,40.739469,0.000000 
+			-3.333256,40.738260,0.000000 
+			-3.330184,40.736843,0.000000 
+			-3.328167,40.735751,0.000000 
+			-3.284409,40.710499,0.000000 
+			-3.284099,40.710319,0.000000 
+			-3.280385,40.707940,0.000000 
+			-3.276959,40.705324,0.000000 
+			-3.273846,40.702491,0.000000 
+			-3.271072,40.699463,0.000000 
+			-3.268656,40.696264,0.000000 
+			-3.266617,40.692917,0.000000 
+			-3.266471,40.692643,0.000000 
 			-3.113722,40.402972,0.000000 
-			-2.824297,40.148202,0.000000 
-			-2.822833,40.146938,0.000000 
-			-2.817325,40.142688,0.000000 
-			-2.811354,40.138820,0.000000 
-			-2.804966,40.135365,0.000000 
-			-2.798208,40.132348,0.000000 
-			-2.791133,40.129793,0.000000 
-			-2.783793,40.127718,0.000000 
-			-2.781684,40.127222,0.000000 
+			-2.826640,40.150275,0.000000 
+			-2.824978,40.148841,0.000000 
+			-2.818723,40.144014,0.000000 
+			-2.811941,40.139621,0.000000 
+			-2.804686,40.135697,0.000000 
+			-2.797011,40.132271,0.000000 
+			-2.788976,40.129369,0.000000 
+			-2.780641,40.127012,0.000000 
+			-2.778246,40.126449,0.000000 
 			-2.174556,39.988861,0.000000 
 			</coordinates>
 		</LineString>
@@ -104,7 +104,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.559381,40.557641,0.000000 </coordinates>
+		<coordinates>-3.559381,40.560632,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -122,7 +122,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.384579,40.731082,0.000000 </coordinates>
+		<coordinates>-3.384538,40.731118,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -131,7 +131,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.382916,40.732479,0.000000 </coordinates>
+		<coordinates>-3.382878,40.732512,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -140,7 +140,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.380311,40.734365,0.000000 </coordinates>
+		<coordinates>-3.380278,40.734396,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -149,7 +149,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.377500,40.736072,0.000000 </coordinates>
+		<coordinates>-3.377471,40.736100,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -158,7 +158,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.374503,40.737586,0.000000 </coordinates>
+		<coordinates>-3.374479,40.737612,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -167,7 +167,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.371343,40.738897,0.000000 </coordinates>
+		<coordinates>-3.371324,40.738921,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -176,7 +176,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.368044,40.739995,0.000000 </coordinates>
+		<coordinates>-3.368030,40.740016,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -185,7 +185,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.364631,40.740870,0.000000 </coordinates>
+		<coordinates>-3.364623,40.740890,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -194,7 +194,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.361131,40.741516,0.000000 </coordinates>
+		<coordinates>-3.361128,40.741535,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -203,7 +203,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.357569,40.741928,0.000000 </coordinates>
+		<coordinates>-3.357572,40.741947,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -212,7 +212,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.353974,40.742104,0.000000 </coordinates>
+		<coordinates>-3.353982,40.742123,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -221,7 +221,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.350372,40.742042,0.000000 </coordinates>
+		<coordinates>-3.350386,40.742060,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -230,7 +230,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.346791,40.741741,0.000000 </coordinates>
+		<coordinates>-3.346810,40.741760,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -239,7 +239,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.343258,40.741206,0.000000 </coordinates>
+		<coordinates>-3.343283,40.741225,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -248,7 +248,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.339800,40.740439,0.000000 </coordinates>
+		<coordinates>-3.339831,40.740460,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -257,7 +257,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.336444,40.739446,0.000000 </coordinates>
+		<coordinates>-3.336480,40.739469,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -266,7 +266,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.333215,40.738235,0.000000 </coordinates>
+		<coordinates>-3.333256,40.738260,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -275,7 +275,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.330137,40.736816,0.000000 </coordinates>
+		<coordinates>-3.330184,40.736843,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -284,7 +284,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.328118,40.735723,0.000000 </coordinates>
+		<coordinates>-3.328167,40.735751,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -293,7 +293,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.284428,40.710511,0.000000 </coordinates>
+		<coordinates>-3.284409,40.710499,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -302,7 +302,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.284118,40.710330,0.000000 </coordinates>
+		<coordinates>-3.284099,40.710319,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -311,7 +311,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.280398,40.707947,0.000000 </coordinates>
+		<coordinates>-3.280385,40.707940,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -320,7 +320,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.276966,40.705327,0.000000 </coordinates>
+		<coordinates>-3.276959,40.705324,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -329,7 +329,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.273849,40.702489,0.000000 </coordinates>
+		<coordinates>-3.273846,40.702491,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -338,7 +338,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.271070,40.699457,0.000000 </coordinates>
+		<coordinates>-3.271072,40.699463,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -347,7 +347,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.268650,40.696252,0.000000 </coordinates>
+		<coordinates>-3.268656,40.696264,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -356,7 +356,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.266609,40.692900,0.000000 </coordinates>
+		<coordinates>-3.266617,40.692917,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -365,12 +365,12 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-3.266462,40.692626,0.000000 </coordinates>
+		<coordinates>-3.266471,40.692643,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>MD824</name>
-	<description>TF 158.0 (fin pend. mín. 5.5%)</description>
+	<description>TF 158.0 (fin pend. mín. 5.5%; después 3.3%, enunciado §4)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -383,7 +383,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.824297,40.148202,0.000000 </coordinates>
+		<coordinates>-2.826640,40.150275,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -392,7 +392,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.822833,40.146938,0.000000 </coordinates>
+		<coordinates>-2.824978,40.148841,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -401,7 +401,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.817325,40.142688,0.000000 </coordinates>
+		<coordinates>-2.818723,40.144014,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -410,16 +410,16 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.811354,40.138820,0.000000 </coordinates>
+		<coordinates>-2.811941,40.139621,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>MD922</name>
-	<description>TF 138.9; viraje de paso de 33° (r = 4.12 NM), punto medio del arco; fijo de carta: lat 40.132917, lon -2.807028</description>
+	<description>TF 138.9; viraje de paso de 33° (r = 4.68 NM), punto medio del arco; fijo de carta: lat 40.132917, lon -2.807028</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.804966,40.135365,0.000000 </coordinates>
+		<coordinates>-2.804686,40.135697,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -428,7 +428,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.798208,40.132348,0.000000 </coordinates>
+		<coordinates>-2.797011,40.132271,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -437,7 +437,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.791133,40.129793,0.000000 </coordinates>
+		<coordinates>-2.788976,40.129369,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -446,7 +446,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.783793,40.127718,0.000000 </coordinates>
+		<coordinates>-2.780641,40.127012,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -455,7 +455,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.781684,40.127222,0.000000 </coordinates>
+		<coordinates>-2.778246,40.126449,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

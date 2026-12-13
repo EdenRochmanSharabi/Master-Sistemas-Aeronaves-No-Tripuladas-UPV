@@ -24,6 +24,8 @@ if isempty(K)
     K.H_MAX_AP_FT = 8000;             % approach configuration below this altitude (3.5, 5.6)
     K.VMIN_CONFIG_MARGIN_KT = 10;     % configuration change at Vmin,CR + 10 kt (3.5)
     K.MIN_SUBLEG_NM = 0.1;            % a flap split shorter than this is not made (model choice)
+    K.TURN_BANK_DEG = 25;             % bank of every modelled turn (assumption, report section 2.4)
+    K.TURN_STEP_DEG = 5;              % deg between aux points of a turn or RF arc (assignment)
 end
 C = K;
 end

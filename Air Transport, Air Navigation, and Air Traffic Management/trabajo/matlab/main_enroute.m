@@ -31,6 +31,7 @@ kmlwrite_polyline(w0, fullfile(out,'enroute-sinviento.kml'), attr);
 attr.label = 'LEMD-LLBG en-ruta con viento (posiciones reales)'; attr.edgecolor = KML_COLOR_WIND;
 wreal = wp_viento;
 for i=1:numel(wreal), wreal(i).lat = wp_viento(i).lat_real; wreal(i).lon = wp_viento(i).lon_real; end
+for i=2:numel(wreal), wreal(i).name = [wreal(i).name ' (real)']; end   % position reached, not the fix
 kmlwrite_polyline(wreal, fullfile(out,'enroute-conviento.kml'), attr);
 export_route_table(fullfile(out,'enroute-sinviento'), w0);
 export_route_table(fullfile(out,'enroute-conviento'), wp_viento, w0);

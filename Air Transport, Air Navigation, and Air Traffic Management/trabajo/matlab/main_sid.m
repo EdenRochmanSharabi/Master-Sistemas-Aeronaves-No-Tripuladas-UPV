@@ -14,14 +14,17 @@ P = { ...
  'MD047',  '403537.1N',  '0033217.6W',  3000,  210, 'CF 015.3'; ...
  'MD048',  '404513.2N',  '0032133.3W',  7000,  220, 'TF 040.4'; ...
  'MD049',  '404212.4N',  '0031619.9W',  8000,  NaN, 'TF 127.1'; ...
- 'MD824',  '402410.7N',  '0030649.4W',  13000, 240, 'TF 158.0 (fin pend. mín. 5.5%)'; ...
+ 'MD824',  '402410.7N',  '0030649.4W',  13000, 240, 'TF 158.0 (fin pend. mín. 5.5%; después 3.3%, enunciado §4)'; ...
  'MD922',  '400758.5N',  '0024825.3W',  13000, NaN, 'TF 138.9'; ...
  'NANDO',  '395919.9N',  '0021028.4W',  13000, NaN, 'TF 106.3, sobrevuelo'};
-GRAD = 0.055; ELEV = 1998;   % min climb gradient 5.5% (chart); ARP elevation ft (AD 2 LEMD)
+GRAD = 0.055;   % min climb gradient 5.5% up to MD824 (chart)
+DER_ELEV_FT = 1922;   % THR 18L (AD 2.12 LEMD), 500 m from the DER 36R: nearest published elevation
+C = constants(); O = ops_limits(); FT2M = C.FT2M;
+ELEV = DER_ELEV_FT + O.pdg_origin_above_der_ft;   % origin of the minimum gradient (PANS-OPS)
 wp = build_procedure(P);
 
 % --- CA leg: climb on heading CA_HDG_DEG until CA_ALT_FT at the minimum gradient
-C = constants(); FT2M = C.FT2M; iDER = strcmp({wp.name}, 'DER36R'); iCA = strcmp({wp.name}, 'CA2500');
+iDER = strcmp({wp.name}, 'DER36R'); iCA = strcmp({wp.name}, 'CA2500');
 dCA = (CA_ALT_FT - ELEV) / GRAD * FT2M;            % metres from DER
 [wp(iCA).lat, wp(iCA).lon] = orto_reckon(wp(iDER).lat, wp(iDER).lon, dCA, CA_HDG_DEG);
 
@@ -29,14 +32,14 @@ dCA = (CA_ALT_FT - ELEV) / GRAD * FT2M;            % metres from DER
 NL = chart_no_limit(); ALT_MAX_DEFAULT = NL.alt_max_ft; IAS_MAX_DEFAULT = NL.ias_max_kt;
 apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
 IAS_CLIMB = apd.ias_kt(apd.fase == "climb_fl150");   % kt, where the chart sets none above FL100
-w0 = apply_restrictions(route_distances(wp), ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+w0 = apply_restrictions(route_distances(wp), ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT, O.sid_grad_default);
 tas = flyby_tas(w0, IAS_CLIMB, IAS_MAX_DEFAULT);
 tas(ismember({wp.name}, {'CA2500', 'NANDO'})) = NaN;   % end of the CA leg; NANDO is fly-over
 [wp, turns] = add_flyby_turns(wp, tas, [w0.ias_max]);
 writetable(turns, fullfile(out,'VIRAJES-SID.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 
 wp = route_distances(wp);
-wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+wp = apply_restrictions(wp, ELEV, GRAD, 'MD824', ALT_MAX_DEFAULT, IAS_MAX_DEFAULT, O.sid_grad_default);
 
 % --- Outputs ---------------------------------------------------------------
 KML_COLOR_SID = 'ffff8000';   % aabbggrr, opaque azure

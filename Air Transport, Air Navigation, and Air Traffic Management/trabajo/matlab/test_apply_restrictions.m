@@ -1,5 +1,6 @@
 % TEST_APPLY_RESTRICTIONS  Minimum altitude = max(chart, gradient altitude)
-% up to the last gradient fix, then held; maximum altitude = chart or the
+% up to the last gradient fix, then held or climbing at the gradient that
+% follows it (3.3 % default of the assignment); maximum altitude = chart or the
 % default; IAS = chart, else the FL100 limit of data/ops_limits.csv below
 % FL100, else the default; slope of each leg from the minima.
 % Run: matlab -batch "cd matlab; test_apply_restrictions"
@@ -26,4 +27,10 @@ assert(wp(4).alt_max == 13000 && wp(2).alt_max == ALT_MAX_DEF, 'chart maximum or
 assert(wp(2).ias_max == 210, 'chart IAS wins');
 assert(wp(1).ias_max == O.ias_below_fl100_kt && wp(3).ias_max == O.ias_below_fl100_kt, 'FL100 IAS limit below FL100');
 assert(wp(4).alt_min >= O.fl100_ft && wp(4).ias_max == IAS_MAX_DEF, 'no IAS limit at or above FL100');
+GRAD_AFTER = 0.033;   % default gradient of the assignment (§4) after the last gradient fix
+w3 = apply_restrictions(cell2struct(D, {'name', 'Total_dist', 'dist', 'alt_chart', 'alt_max_chart', 'ias_chart'}, 2)', ...
+                        ELEV, GRAD, 'D', ALT_MAX_DEF, IAS_MAX_DEF, GRAD_AFTER);
+assert(w3(5).alt_min == round(gradAlt(60*NM) + GRAD_AFTER*20*NM*C.M2FT), 'E: gradAfter from the minimum at D, got %d', w3(5).alt_min);
+assert(abs(w3(5).slope - GRAD_AFTER*100) < 1e-6, 'E: slope %.4f %%, expected %g %%', w3(5).slope, GRAD_AFTER*100);
+assert(isequal([w3(1:4).alt_min], [wp(1:4).alt_min]), 'gradAfter must not change the fixes up to D');
 fprintf('test_apply_restrictions: OK (B %d ft, D %d ft, IAS below FL100 %d kt)\n', wp(2).alt_min, wp(4).alt_min, O.ias_below_fl100_kt);

@@ -19,7 +19,7 @@ function [x, S, tr] = fly_leg(ac, x, L)
 % Output:
 %   x  = state at the end of the leg
 %   S  = summary of the leg (one row of the results table)
-%   tr = trace: arrays t, r, h, V, cas, M, Tr, hdot, Vdot, W (SI)
+%   tr = trace: arrays t, r, h, V, cas, M, Tr, Tr_idle, hdot, Vdot, W (SI)
 C = constants(); KTS2MPS = C.KTS2MPS; FT2M = C.FT2M; NM2M = C.NM2M;
 DT_DEFAULT_S = 1; N_STEPS_MAX = 200000; DT_MIN_S = 1e-3;
 H_STOP_TOL_M = 0.01; R_STOP_TOL_M = 1; V_STOP_TOL_MPS = 0.05;
@@ -28,13 +28,13 @@ if ~isfield(L, 'esf'), L.esf = []; end
 if ~isfield(L, 'FPA'), L.FPA = 0; end
 x.V = held_speed(x, L);
 n = 0; N = N_STEPS_MAX; done = false;
-tr = struct('t',zeros(1,0),'r',[],'h',[],'V',[],'cas',[],'M',[],'Tr',[],'hdot',[],'Vdot',[],'W',[]);
+tr = struct('t',zeros(1,0),'r',[],'h',[],'V',[],'cas',[],'M',[],'Tr',[],'Tr_idle',[],'hdot',[],'Vdot',[],'W',[]);
 while ~done
     n = n + 1; if n > N, error('fly_leg: leg %s does not reach its end condition', L.name); end
     cas = tas2cas(x.V, x.h);
-    [~, Tr, ~, ~, Wdot, hdot, Vdot, ~, M] = bada_leg(ac, x.W, x.h, cas, L.phase, L.type, L.FPA, L.known, L.value, L.hcross, L.esf);
+    [~, Tr, ~, ~, Wdot, hdot, Vdot, ~, M, Tr_idle] = bada_leg(ac, x.W, x.h, cas, L.phase, L.type, L.FPA, L.known, L.value, L.hcross, L.esf);
     tr.t(n) = x.t; tr.r(n) = x.r; tr.h(n) = x.h; tr.V(n) = x.V; tr.cas(n) = cas; tr.M(n) = M;
-    tr.Tr(n) = Tr; tr.hdot(n) = hdot; tr.Vdot(n) = Vdot; tr.W(n) = x.W;
+    tr.Tr(n) = Tr; tr.Tr_idle(n) = Tr_idle; tr.hdot(n) = hdot; tr.Vdot(n) = Vdot; tr.W(n) = x.W;
     % --- time to the end conditions ------------------------------------------
     gam = asin(max(-1, min(1, hdot / x.V)));
     dt = L.dt; tol = DT_MIN_S;
@@ -71,7 +71,7 @@ while ~done
     x.t = x.t + dt;
     x.V = held_speed(x, L);
 end
-S = summary(L, tr, ac);
+S = summary(L, tr);
 end
 
 function V = held_speed(x, L)
@@ -84,7 +84,7 @@ switch L.hold
 end
 end
 
-function S = summary(L, tr, ac)
+function S = summary(L, tr)
 % One table row with the parameters of the leg (units of the assignment)
 C = constants(); MPS2KTS = C.MPS2KTS; M2FT = C.M2FT; M2NM = C.M2NM; G = C.G;
 PCT = 100; EPS_DIV = 1e-9;
@@ -99,7 +99,7 @@ switch [L.type '/' L.known]
     otherwise,       S.subtipo = 'Tr fijo';    S.conocidas = 'FPA, Tr';                      S.incognitas = 'dV/dt';
 end
 CONFIG_ES = struct('takeoff', 'despegue', 'flap5', 'flap 5', 'initialclimb', 'ascenso inicial', 'climb', 'ascenso', ...
-    'cruise', 'crucero', 'descent', 'descenso', 'approach', 'aproximación', 'landing', 'aterrizaje');
+    'cruise', 'crucero', 'descent', 'descenso', 'approach', 'aproximación', 'approach_gear', 'aproximación y tren', 'landing', 'aterrizaje');
 S.config = CONFIG_ES.(L.phase);
 S.h_ini_ft = tr.h(1)*M2FT;      S.h_fin_ft = tr.h(end)*M2FT;
 S.cas_ini_kt = tr.cas(1)*MPS2KTS; S.cas_fin_kt = tr.cas(end)*MPS2KTS;
@@ -109,15 +109,15 @@ dtt = max(tr.t(end) - tr.t(1), EPS_DIV);
 S.vs_med_fpm = (tr.h(end) - tr.h(1)) / dtt * M2FT * C.S_PER_MIN;
 S.FPA_deg = atand((tr.h(end) - tr.h(1)) / max(tr.r(end) - tr.r(1), EPS_DIV));
 S.Tr_med_pct = PCT*mean(tr.Tr); S.Tr_min_pct = PCT*min(tr.Tr); S.Tr_max_pct = PCT*max(tr.Tr);
+S.Tr_idle_pct = PCT*mean(tr.Tr_idle);
 S.dist_NM = (tr.r(end) - tr.r(1)) * M2NM;
 S.dist_ini_NM = tr.r(1) * M2NM; S.dist_fin_NM = tr.r(end) * M2NM;
 S.t_min = dtt / C.S_PER_MIN;
 S.fuel_kg = (tr.W(1) - tr.W(end)) / G;
 S.masa_fin_kg = tr.W(end) / G;
 S.nota = '';
-if min(tr.h) < ac.enginethrust.h_des*C.FT2M, ct_idle = ac.enginethrust.Ctcdeslow; else, ct_idle = ac.enginethrust.Ctcdeshigh; end
-if strcmp(L.type, 'PTH') && min(tr.Tr) < ct_idle
-    S.nota = 'Tr requerido < ralentí BADA: aerofrenos o FPA menor'; end
+if strcmp(L.type, 'PTH') && any(tr.Tr < tr.Tr_idle)
+    S.nota = 'Tr requerido < ralentí BADA de la configuración'; end
 if min(tr.Tr) < 0, S.nota = 'Tr<0: aerofrenos / FPA menor'; end
 if max(tr.Tr) > 1, S.nota = 'Tr>1: empuje insuficiente'; end
 end

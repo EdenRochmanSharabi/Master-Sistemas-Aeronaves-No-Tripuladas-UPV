@@ -13,7 +13,8 @@ out = fullfile(here, 'out');
 C0 = constants(); O = ops_limits();
 
 % --- Aircraft: B737-800, BADA 3.14 ------------------------------------------
-ac = LoadAircraftBADA(fullfile(lib,'BADA_3.14','bada_314_96b6f733f5b65f32a5e7','B738__.OPF'));
+OPF = fullfile(lib,'BADA_3.14','bada_314_96b6f733f5b65f32a5e7','B738__.OPF');
+ac = LoadAircraftBADA(OPF); ac.aero.landing.Cd0_gear = bada_gear_cd0(OPF);
 
 % --- Route fixes and limits from the horizontal study ----------------------
 % (shared fixes NANDO, ZUKKO, TOPPU are kept once, with the limits of the
@@ -29,7 +30,8 @@ dof = @(n) fix(strcmp({fix.name}, n)).d;        % route distance of a fix (NM)
 % --- Parameters of the profile ----------------------------------------------
 fp = xml2struct(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'));
 P.m_tow = str2double(fp.OFP.weights.est_tow.Text);      % kg, SimBrief estimated TOW
-P.elev  = sid(strcmp({sid.name}, 'DER36R')).alt_min;   % ft, LEMD elevation: start of the SID gradient
+LEMD_ELEV_FT = 1998;   % ft, aerodrome elevation (AIP LEMD AD 2.2): start and AAL reference
+P.elev  = LEMD_ELEV_FT;
 P.v2    = round(C0.CVMIN_TO*ac.aero.takeoff.Vstall*sqrt(P.m_tow/ac.mass.m_ref)); % kt, BADA, mass-corrected
 P.h_thrred = O.h_thrred_aal_ft; P.h_acc = O.h_acc_aal_ft;   % ft AAL, LEMD AD 2.21 noise abatement
 P.tr_to = 1.0; P.tr_clb = NaN;                          % take-off Tr; climb Tr is computed (BADA 3.8 Cpow,red, Cred = 0.15)
@@ -48,7 +50,7 @@ P.sid = sid; P.dt = 1;
 % Vat (threshold) and Vapp = Vat + 5 are set in the landing-mass loop below
 FINAL_APP_CAT_D = [O.final_app_cat_d_min_kt O.final_app_cat_d_max_kt];
 IAS_BELOW_FL100 = O.ias_below_fl100_kt;
-IAS_GALGA = 185;                                        % kt, ILS chart maximum at HADAS and DEMOV
+IAS_GALGA = O.ias_galga_kt;                             % kt, ILS chart maximum at HADAS and DEMOV
 alt = @(n, col) fix(strcmp({fix.name}, n)).(col);       % ft, limit of a fix of the phase tables
 h_pikog = alt('PIKOG', 'alt_min');                      % NICFRA lower limit (enroute_limits.csv)
 h_zukko = alt('ZUKKO', 'alt_max'); h_konfo = alt('KONFO', 'alt_max'); h_konfo_min = alt('KONFO', 'alt_min');
@@ -63,8 +65,8 @@ D = {'PIKOG', h_pikog, P.cas_des, 'descent',  'D4',   sprintf('fin del descenso 
      'LEGOH', h_legoh, V1,        'descent',  'D2.2', sprintf('tramo plano a %g ft ERREZ-IVONA-RAPIV-ALIQA-LEGOH', h_legoh); ...
      'ANOZA', h_anoza, V1,        'descent',  'D2.3', sprintf('PTH LEGOH → ANOZA (mín. %g ft)', h_anoza); ...
      'TOPPU', h_toppu, V1,        'descent',  'D2.4', sprintf('PTH ANOZA → TOPPU (mín. %g ft)', h_toppu); ...
-     'GALGA', h_galga, IAS_GALGA, 'approach', 'D2.5', sprintf('PTH hasta GALGA (IF, %g ft) con flap 15, IAS ≤ %g kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)', h_galga, IAS_GALGA); ...
-     'BG074', h_fap,   NaN,       'approach', 'D2.6', sprintf('segmento intermedio a %g ft hasta el FAP, deceleración a Vapp = Vat + 5 kt', h_fap); ...
+     'GALGA', h_galga, IAS_GALGA, 'approach_gear', 'D2.5', sprintf('PTH hasta GALGA (IF, %g ft) con flap 15 y tren abajo, IAS ≤ %g kt (máximo de la carta ILS en HADAS y DEMOV, aproximaciones iniciales a GALGA)', h_galga, IAS_GALGA); ...
+     'BG074', h_fap,   NaN,       'approach_gear', 'D2.6', sprintf('segmento intermedio a %g ft hasta el FAP con flap 15 y tren abajo, deceleración a Vapp = Vat + 5 kt', h_fap); ...
      'THR21', h_thr,   NaN,       'landing',  'D1',   sprintf('senda ILS 3° hasta el umbral (%g ft), deceleración Vapp → Vat, flap 30', h_thr)};
 des0 = [D(:,1), cellfun(dof, D(:,1), 'UniformOutput', false), D(:,2:end)];
 % BADA 3.14 user manual 3.5 and 5.6: approach configuration below Hmax,AP and Vmin,CR + 10 kt
@@ -91,7 +93,14 @@ end
 chk = check_profile(tr, fix);
 
 % --- Outputs ------------------------------------------------------------------
-plot_vertical_profile(tr, fix, R, [sid(end).d, enr(end).d], ...
+isD = startsWith({legs.tramo}, 'D') & [legs.dist_ini_NM] >= enr(end).d;   % descent legs of the arrival panel
+V = struct('phase_titles', {{'Salida (SID NANDO3R)', 'En-ruta (NANDO–ZUKKO)', 'Llegada ERREZ1A + ILS 21'}}, ...
+    'zooms', {{'A', 'NANDO', 'LASPO', 2, 9; 'B', 'PLH', 'SIT', 2, 10; ...
+               'C', 'PIKOG', 'ZUKKO', 2, 11; 'D', 'DER36R', 'MD047', 1, 12}}, ...   % letter, first/last fix, phase, tile
+    'zoom_events', {{[], [], R.r_tod, []}}, ...                                      % TOD before PIKOG: zoom C
+    'xlabel', 'Distancia desde el DER 36R (NM)', 'title', 'Perfil vertical LEMD 36R – LLBG 21 (B738, BADA 3.14)', ...
+    'ias_titles', {{'IAS en la salida (SID)', 'IAS en la llegada y la ILS'}}, 'marks', [legs(isD).dist_ini_NM; legs(isD).h_ini_ft]);
+plot_vertical_profile(tr, fix, R, [sid(end).d, enr(end).d], V, ...
     fullfile(out,'VERTICAL-perfil-fases.png'), fullfile(out,'VERTICAL-perfil-completo.png'));
 MRC_FIG_IN = [4.8 3.0]; MRC_FONT_PT = 8;   % printed at 0.72 of the A4 text width
 f = figure('Visible','off', 'Theme','light', 'Units','inches', 'Position', [0 0 MRC_FIG_IN], 'DefaultAxesFontSize', MRC_FONT_PT);

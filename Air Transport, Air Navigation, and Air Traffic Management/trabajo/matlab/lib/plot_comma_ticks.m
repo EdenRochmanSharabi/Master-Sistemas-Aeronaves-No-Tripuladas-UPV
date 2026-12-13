@@ -3,7 +3,8 @@ function plot_comma_ticks(f)
 % comma (Spanish style), freezing those ticks. Call it once the limits are final.
 for ax = findall(f, 'Type', 'axes')'
     for r = [ax.XAxis(:); ax.YAxis(:)]'
-        n = nnz(contains(r.TickLabels, '.'));
+        r.Exponent = 0;
+        n =nnz(contains(r.TickLabels, '.'));
         if n == 0, continue; end
         r.TickValues = r.TickValues;
         r.TickLabels = strrep(r.TickLabels, '.', ',');

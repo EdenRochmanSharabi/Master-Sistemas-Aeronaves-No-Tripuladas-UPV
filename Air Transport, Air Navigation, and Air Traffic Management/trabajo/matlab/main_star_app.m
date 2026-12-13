@@ -42,8 +42,25 @@ for i=1:numel(cum), cum(i).alt_min = wp(i).alt_min; cum(i).alt_max = wp(i).alt_m
 
 fix = @(n) wpCum(strcmp({wpCum.name}, n));
 thr = fix('THR21');
-wp_missed = build_missed_approach(thr, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
-[wpR, cumR, turnsR] = build_rnp_y(fix('ANOZA'), fix('TOPPU'), thr, IAS_DESCENT, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+% Missed approach (IAC-21ILS-4): course 204°M (= final approach track, VAR 5E)
+% to 1000 ft at 4.5 %, LEFT turn at max 190 KIAS to GEMDA 5000 and hold
+MA = struct('grad', 0.045, 'turn_alt_ft', 1000, 'ias_kt', 190, 'left', true, 'hold_alt_ft', 5000, ...
+            'hold_fix', {{'GEMDA', '320326N', '0345948E'}}, 'crs_txt', '204°M');
+wp_missed = build_missed_approach(thr, MA, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+% RNP Y RWY 21 (IAC 21RNPY-3, AIRAC AMDT 001/2026) from GINTU (IAF, link from
+% TOPPU assumed); BG217 -> BG216 is an RF arc centred on BG999
+Y.P = { ...
+ 'GINTU', '320448N',   '0350958E',   6000, NaN, 'IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)', NaN; ...
+ 'RABIN', '320732N',   '0350721E',   4000, NaN, 'TF 320.8T',     NaN; ...
+ 'OFFIK', '321131.5N', '0350048.2E', 3500, NaN, 'TF 305.7T',     NaN; ...
+ 'VATAT', '321300.0N', '0345613.0E', 3500, 210, 'TF 290.7T',     NaN; ...
+ 'NAMIM', '320915N',   '0345609E',   2500, 185, 'IF, TF 180.9T', NaN; ...
+ 'BG217', '320503.8N', '0345610.0E', 1200, 185, 'TF 179.5T',     NaN; ...
+ 'BG216', '320350.7N', '0345547.7E', 1200, 185, 'FAF, arco RF der., r = 2.55 NM', NaN};
+Y.rf = struct('centre', {{'320504.6N', '0345310.0E'}}, 'r_nm', 2.55, 'from', 'BG217', 'to', 'BG216', 'right', true);
+Y.toppu_desc = 'TF 209.0T (carta: mín. %d; mín. %d para enlazar con GINTU, supuesto); DCT GINTU supuesto';
+Y.thr_desc = 'MAPt, TF 208.8T';
+[wpR, cumR, turnsR] = build_rnp_y(fix('ANOZA'), fix('TOPPU'), thr, Y, IAS_DESCENT, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
 
 % --- Outputs ------------------------------------------------------------------
 KML_COLOR_ARRIVAL  = 'ff0080ff';   % aabbggrr, opaque orange
@@ -71,6 +88,8 @@ build_complete_kml(out, {'SID-NANDO3R', 'enroute-sinviento', 'LLEGADA-ERREZ1A', 
 plot_vertical_limits(cum(1:iT),   'Llegada ERREZ1A – límites de altitud e IAS', fullfile(out,'LLEGADA-vertical.png'), 'ZUKKO');
 plot_vertical_limits(cum(iT:end), 'ILS 21 – límites de altitud e IAS',          fullfile(out,'APR-ILS21-vertical.png'), 'TOPPU');
 plot_vertical_limits(cumR,        'RNP Y 21 – límites de altitud e IAS',        fullfile(out,'APR-RNPY21-vertical.png'), 'TOPPU');
+misFix = wp_missed(cellfun(@isempty, regexp({wp_missed.name}, '^MAT\d+$', 'once')));   % turn aux points: no fix limits
+plot_vertical_limits(misFix, 'Frustrada ILS / RNP Y 21 – límites de altitud e IAS', fullfile(out,'FRUSTRADA-ILS21-vertical.png'), 'THR21');
 
 nm = @(m) m/C.NM2M;
 fprintf('Total ZUKKO->THR21: %.1f NM | llegada %.1f NM\n', nm(wpCum(end).Total_dist), nm(wpCum(iT).Total_dist));

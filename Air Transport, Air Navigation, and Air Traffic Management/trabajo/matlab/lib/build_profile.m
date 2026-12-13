@@ -1,6 +1,6 @@
 function [legs, tr, R] = build_profile(ac, P)
 % Vertical profile (climb - cruise - descent) of the whole route, section 6:
-%  - climb: C1/C2 at V2+20 with take-off flaps (noise abatement), C3
+%  - climb: C1/C2 at V2+20 with take-off flaps (LEMD AD 2.21), C3
 %    accelerations (flap 1 up to Vmin,CR + 10 kt, then clean) / speed-limited
 %    climbs imposed by the SID, C4 constant IAS to the crossover, C5 constant
 %    Mach to the cruise altitude. All SPD legs with fixed thrust. If a chart
@@ -32,9 +32,9 @@ base = struct('hcross', P.hcross_clb, 'dt', P.dt, 'esf', [], 'FPA', 0, 'hold', '
 % C1 / C2: V2+20 at take-off thrust up to the thrust reduction height, then
 % at climb thrust up to the acceleration height (noise abatement, AD 2.21)
 L = base; L.type = 'SPD'; L.known = 'Tr'; L.hold = 'cas'; L.cas = P.v2 + O.v2_add_kt;
-L.name = 'C1'; L.desc = sprintf('Ascenso inicial a V2+%d = %d kt, empuje de despegue, flap TO', O.v2_add_kt, L.cas);
+L.name = 'C1'; L.desc = sprintf('Ascenso inicial a V2+%d = %d kt, empuje máximo de ascenso BADA (sin modelo de despegue), flap TO', O.v2_add_kt, L.cas);
 L.phase = 'takeoff'; L.value = P.tr_to; L.stop = struct('h', P.elev + P.h_thrred); go(L);
-L.name = 'C2'; L.desc = sprintf('V2+%d con empuje de ascenso (reducción por ruido), flap TO', O.v2_add_kt);
+L.name = 'C2'; L.desc = sprintf('V2+%d con empuje de ascenso (potencia reducida BADA), flap TO', O.v2_add_kt);
 L.known = 'red'; L.value = 0; L.stop = struct('h', P.elev + P.h_acc); go(L);
 
 % C3 .. C5: driven by the SID limits (IAS max at fixes, IAS limit below FL100,

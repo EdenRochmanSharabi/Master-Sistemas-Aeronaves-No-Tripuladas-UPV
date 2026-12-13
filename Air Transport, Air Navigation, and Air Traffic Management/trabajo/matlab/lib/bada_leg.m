@@ -1,20 +1,25 @@
-function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M] = bada_leg(ac, W, h, cas, phase, leg_type, FPA, known, value, hcross, esf)
+function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M, Tr_idle] = bada_leg(ac, W, h, cas, phase, leg_type, FPA, known, value, hcross, esf)
 % One instant of a vertical leg with the BADA 3 Total Energy Model.
 % Adapted from kgbx-lib/bada/BADA_jet3.m (same equations, BADA 3 User
-% Manual 3.2, 3.5, 3.7, 3.8, 3.9) with these changes:
+% Manual 3.2, 3.5, 3.6, 3.7, 3.8, 3.9) with these changes:
 %   - no global variables; the crossover altitude is an input
-%   - known = 'idle': Tr = BADA descent thrust coefficient (idle descent)
+%   - known = 'idle': Tr = BADA descent thrust coefficient of the
+%     configuration (3.7.3: high / low clean, approach, landing)
+%   - landing configuration adds the gear drag CD0,LDG (3.6-4), read into
+%     ac.aero.landing.Cd0_gear by bada_gear_cd0
 %   - optional energy share factor (BADA: 0.3 for acceleration in climb)
-%   - PTH legs return the REQUIRED Tr without clamping (Tr < 0 means that
-%     speed brakes or a shallower FPA are needed, section 6.2.3)
+%   - PTH legs return the REQUIRED Tr without clamping (Tr below Tr_idle means
+%     that speed brakes or a shallower FPA are needed, section 6.2.3)
 %   - idle fuel flow (Cf3, Cf4) whenever Tr <= idle thrust (BADA 3.9-4);
-%     approach / landing configuration: max(nominal, idle) (BADA 3.9-5)
+%     approach / landing configuration: max(nominal, idle) (BADA 3.9-5), the
+%     nominal flow at no less than the descent thrust of the configuration
 % Input:
 %   ac       = aircraft struct from LoadAircraftBADA
 %   W        = weight (N);  h = altitude (m);  cas = calibrated airspeed (m/s)
 %   phase    = drag configuration: 'takeoff' (flap 5), 'initialclimb' (flap 1),
 %              'climb' (clean), 'cruise' (clean, cruise fuel correction),
-%              'descent' (clean, idle), 'flap5' (flap 5 in descent), 'approach' (flap 15), 'landing' (flap 30)
+%              'descent' (clean, idle), 'flap5' (flap 5 in descent), 'approach' (flap 15),
+%              'approach_gear' (flap 15, gear down), 'landing' (flap 30, gear down)
 %   leg_type = 'SPD' (constant CAS/Mach) or 'PTH' (constant flight path angle)
 %   FPA      = flight path angle (deg), PTH legs only (negative = descent)
 %   known    = second degree of freedom: 'Tr' (thrust ratio), 'idle', 'red' (BADA
@@ -26,7 +31,8 @@ function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M] = bada_leg(ac, W, h, cas, phase
 % Output:
 %   T = thrust (N); Tr = T/Tmax; D = drag (N); V = TAS (m/s);
 %   Wdot = fuel flow (N/s, negative); hdot = vertical speed (m/s);
-%   Vdot = dV/dt (m/s2); ESF = energy share factor; M = Mach
+%   Vdot = dV/dt (m/s2); ESF = energy share factor; M = Mach;
+%   Tr_idle = descent (idle) thrust ratio of the configuration at h
 C = constants();
 G = C.G; KTS2MPS = C.KTS2MPS; FT2M = C.FT2M; HTROP = C.HTROP_FT;
 kappa = C.KAPPA; R = C.R_AIR; Beta = C.BETA_T;
@@ -38,21 +44,22 @@ V = cas2tas(cas, h);
 M = V / a;
 
 % --- thrust / fuel coefficients and drag configuration (BADA 3.7, 3.9) ------
-if h > ac.enginethrust.h_des*FT2M, Ctidle = ac.enginethrust.Ctcdeshigh;
-else,                               Ctidle = ac.enginethrust.Ctcdeslow; end
 Cf = 1; cfg = 'cruise';
 switch phase
     case 'cruise',   Cf = ac.fuel.Cfcr;
     case 'descent'
     case 'climb'
-    case 'approach', cfg = 'approach';
+    case {'approach', 'approach_gear'}, cfg = 'approach';
     case 'flap5',    cfg = 'takeoff';                 % BADA TO aerodynamics are flap 5
     case 'landing',  cfg = 'landing';
     otherwise,       cfg = phase;                 % 'takeoff', 'initialclimb'
 end
 e = ac.enginethrust;
+Ctidle = descent_thrust_coef(e, h/FT2M, cfg); Tr_idle = Ctidle;
 Tmax = e.Ctc1 * (1 - h/(e.Ctc2*FT2M) + e.Ctc3/FT2M^2 * h^2);   % max climb thrust, ISA
-D = ac.aero.(cfg).Cd0 * 0.5*rho*V^2*ac.aero.S + 2*ac.aero.(cfg).Cd2 * W^2 / (rho*V^2*ac.aero.S);
+Cd0 = ac.aero.(cfg).Cd0;
+if any(strcmp(phase, {'landing', 'approach_gear'})), Cd0 = Cd0 + ac.aero.landing.Cd0_gear; end
+D = Cd0 * 0.5*rho*V^2*ac.aero.S + 2*ac.aero.(cfg).Cd2 * W^2 / (rho*V^2*ac.aero.S);
 
 % --- energy share factor (BADA 3.8) -----------------------------------------
 dT = temp - 288.15;
@@ -109,8 +116,19 @@ f = ac.fuel;
 eta  = f.Cf1*G/(C.S_PER_MIN*N_PER_KN) * (1 + V/(f.Cf2*KTS2MPS));    % N/(s*N)
 fnom = eta * T * Cf;
 fmin = f.Cf3*G/C.S_PER_MIN * (1 - h/(f.Cf4*FT2M));
-if any(strcmp(cfg, {'approach', 'landing'})), Wdot = -max(fnom, fmin);
+if any(strcmp(cfg, {'approach', 'landing'})), Wdot = -max(eta * max(T, Ctidle*Tmax) * Cf, fmin);
 elseif Tr > Ctidle,                         Wdot = -fnom;
 else,                                       Wdot = -fmin;
+end
+end
+
+function Ct = descent_thrust_coef(e, h_ft, cfg)
+% BADA 3.7.3: CTdes,high above Hp,des; below it CTdes,low (clean), app or ld.
+% Flap 1 / flap 5 have no BADA descent thrust: the clean value is used.
+if h_ft > e.h_des, Ct = e.Ctcdeshigh; return; end
+switch cfg
+    case 'approach', Ct = e.Ctcdesapp;
+    case 'landing',  Ct = e.Ctcdesld;
+    otherwise,       Ct = e.Ctcdeslow;
 end
 end

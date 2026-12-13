@@ -83,7 +83,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>FENXE</name>
+	<name>FENXE (real)</name>
 	<description>FENXE</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -92,7 +92,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MABUX</name>
+	<name>MABUX (real)</name>
 	<description>MABUX</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -101,7 +101,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>RETBA</name>
+	<name>RETBA (real)</name>
 	<description>RETBA</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -110,7 +110,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>MOPIR</name>
+	<name>MOPIR (real)</name>
 	<description>MOPIR</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -119,7 +119,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>LASPO</name>
+	<name>LASPO (real)</name>
 	<description>LASPO</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -128,7 +128,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>ORVUS</name>
+	<name>ORVUS (real)</name>
 	<description>ORVUS</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -137,7 +137,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>GODOX</name>
+	<name>GODOX (real)</name>
 	<description>GODOX</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -146,7 +146,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>EDULI</name>
+	<name>EDULI (real)</name>
 	<description>EDULI</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -155,7 +155,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>PTC</name>
+	<name>PTC (real)</name>
 	<description>PORTO COLOM</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -164,7 +164,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>SOTAX</name>
+	<name>SOTAX (real)</name>
 	<description>SOTAX</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -173,7 +173,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>RISEP</name>
+	<name>RISEP (real)</name>
 	<description>RISEP</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -182,7 +182,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>ETOIL</name>
+	<name>ETOIL (real)</name>
 	<description>ETOIL</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -191,7 +191,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>XATOS</name>
+	<name>XATOS (real)</name>
 	<description>XATOS</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -200,7 +200,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>IBREP</name>
+	<name>IBREP (real)</name>
 	<description>IBREP</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -209,7 +209,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>ADEXI</name>
+	<name>ADEXI (real)</name>
 	<description>ADEXI</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -218,7 +218,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>OLLEK</name>
+	<name>OLLEK (real)</name>
 	<description>OLLEK</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -227,7 +227,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>NEVIK</name>
+	<name>NEVIK (real)</name>
 	<description>NEVIK</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -236,7 +236,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>PLH</name>
+	<name>PLH (real)</name>
 	<description>PALEOCHORA</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -245,7 +245,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>TIPUS</name>
+	<name>TIPUS (real)</name>
 	<description>TIPUS</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -254,7 +254,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>OTREX</name>
+	<name>OTREX (real)</name>
 	<description>OTREX</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -263,7 +263,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>AMAXI</name>
+	<name>AMAXI (real)</name>
 	<description>AMAXI</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -272,7 +272,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>SIT</name>
+	<name>SIT (real)</name>
 	<description>SITIA</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -281,7 +281,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>VANZA</name>
+	<name>VANZA (real)</name>
 	<description>VANZA</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -290,7 +290,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>PIKOG</name>
+	<name>PIKOG (real)</name>
 	<description>PIKOG</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
@@ -299,7 +299,7 @@
 	</Point>
 </Placemark>
 <Placemark>
-	<name>ZUKKO</name>
+	<name>ZUKKO (real)</name>
 	<description>ZUKKO</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>

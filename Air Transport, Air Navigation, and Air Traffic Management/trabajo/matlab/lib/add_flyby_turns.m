@@ -11,8 +11,9 @@ function [out, T] = add_flyby_turns(wp, tasKt, iasKt)
 % Output: out = wp with the arcs inserted; T = one row per turn (delta, TAS, r,
 %         anticipation, aux points, saving 2a - r·delta against the vertex),
 %         Spanish headers with units, rounded for the VIRAJES-*.xlsx sheets
-FLYBY_MIN_TURN_DEG = 30; BANK_DEG = 25; ARC_STEP_DEG = 5;
+FLYBY_MIN_TURN_DEG = 30;
 C = constants(); G = C.G; KTS2MPS = C.KTS2MPS; M2NM = C.M2NM;
+BANK_DEG = C.TURN_BANK_DEG; ARC_STEP_DEG = C.TURN_STEP_DEG;
 DEC_DEG = 3; DEC_NM = 4; DEC_SAVED = 5;   % three more than the report prints
 n = numel(wp); dTrk = zeros(1, n); r = zeros(1, n); ant = zeros(1, n);
 for i = 2:n-1

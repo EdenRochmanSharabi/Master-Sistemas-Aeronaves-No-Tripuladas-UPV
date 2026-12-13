@@ -1,24 +1,27 @@
-function plot_vertical_profile(tr, F, R, dPhase, file1, file2)
+function plot_vertical_profile(tr, F, R, dPhase, V, file1, file2)
 % Plots the vertical profile: (1) altitude vs distance for each phase (SID,
 % en-route, arrival+approach) with the minimum / maximum altitudes of the
-% horizontal study; (2) whole route: altitude, speeds with the IAS limit of
-% each leg (that of the fix ending it), thrust ratio and vertical speed.
+% horizontal study and the zooms of V.zooms; (2) whole route: altitude,
+% speeds with the IAS limit of each leg (that of the fix ending it), thrust
+% ratio and vertical speed.
 % Input:  tr = trace (SI); F = fixes (d NM, alt_min, alt_max, ias_max); R = results
 %         (r_toc, r_tod); dPhase = [d end of SID, d end of en-route] (NM);
-%         file1, file2 = output PNG files
+%         V = route texts (main_vertical): phase_titles (3), zooms = rows {letter,
+%         first fix, last fix, phase, tile}, zoom_events (NM, one cell per zoom),
+%         xlabel, title, ias_titles (2), marks = [d (NM); h (ft)] of the leg
+%         starts marked in the last phase panel; file1, file2 = output PNG files
 C = constants(); M2FT = C.M2FT; M2NM = C.M2NM; MPS2KTS = C.MPS2KTS; MPS2FPM = C.MPS2FPM;
 X_PAD_FRAC = 0.02; Y_HEADROOM = 1.15; MACH_COLOR = [0 0.6 0]; IAS_LIM_COLOR = [0.45 0.2 0.7];
 NL = chart_no_limit();
 FIG_W_IN = 6.7; FONT_PT = 8; DPI = 300;    % printed at the full A4 text width
 FIG_OPTS = {'Visible', 'off', 'Theme', 'light', 'Units', 'inches', 'DefaultAxesFontSize', FONT_PT, 'DefaultTextFontSize', FONT_PT};
-XLBL = 'Distancia desde el DER 36R (NM)';
+XLBL = V.xlabel;
 r = tr.r*M2NM; h = tr.h*M2FT; d = [F.d];
-lim = [0, dPhase, max(d)]; ttl = {'Salida (SID NANDO3R)', 'En-ruta (NANDO–ZUKKO)', 'Llegada ERREZ1A + ILS 21'};
+lim = [0, dPhase, max(d)]; ttl = V.phase_titles;
 PHASE_TILES = [1 4; 5 4; 13 4];        % tile index and width (columns) of each phase panel
-ZOOMS = {'A', 'NANDO', 'LASPO', 2, 9; 'B', 'PLH', 'SIT', 2, 10; ...
-         'C', 'PIKOG', 'ZUKKO', 2, 11; 'D', 'DER36R', 'MD047', 1, 12};   % letter, first/last fix, phase, tile
-ZOOM_EVENT = {[], [], R.r_tod, []};    % TOD before PIKOG is part of zoom C
+ZOOMS = V.zooms; ZOOM_EVENT = V.zoom_events;
 ZOOM_PAD_FRAC = 0.08; FRAME_PAD_FRAC = 0.04; FIG_H_IN = 8.0;
+MARK_STYLE = {'kd', 'MarkerSize', 5, 'MarkerFaceColor', [1 0.85 0], 'LineStyle', 'none', 'DisplayName', 'Inicio de tramo'};
 names = {F.name}; amin = [F.alt_min]; amax = [F.alt_max];
 [zx, hidden] = zoom_ranges(ZOOMS, ZOOM_EVENT, names, d, ZOOM_PAD_FRAC);
 f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN FIG_H_IN]);
@@ -31,8 +34,14 @@ for k = 1:3
     [ax, hp] = draw_panel(t, PHASE_TILES(k,:), ttl{k}, x, r, h, R);
     if k == 3, xlabel(ax, XLBL); end
     a = amin(j); if k > EN_ROUTE, a(1) = NaN; end   % ZUKKO minimum: en-route leg, drawn in that panel
+    hm = gobjects(0);
+    if k == 3
+        mk = V.marks(:, V.marks(1,:) >= x(1) & V.marks(1,:) <= x(2));
+        hm = plot(ax, mk(1,:), mk(2,:), MARK_STYLE{:});
+    end
     plot_fix_limits(d(j), a, amax(j), shown(j), ...
-        @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1), k == EN_ROUTE);
+        @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1, MARK_STYLE), k == EN_ROUTE);
+    uistack([hp, hm], 'top');   % the profile above the limits it follows
 end
 for z = 1:size(ZOOMS, 1)
     x = zx(z,:); j = d >= x(1) & d <= x(2); shown = names; stepped = ZOOMS{z,4} == EN_ROUTE;
@@ -48,7 +57,7 @@ f = figure(FIG_OPTS{:}, 'Position', [0 0 FIG_W_IN 8.0]);
 t = tiledlayout(f, 5, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = nexttile(t, FULL); plot(r, h, 'b-', 'LineWidth', 1.5); grid on; hold on; ax.YAxis.Exponent = 0;
 mark_toc_tod(R, [0, max(r)]); ylim([0, Y_HEADROOM*max(h)]); ylabel('Altitud (ft)');
-title(t, 'Perfil vertical LEMD 36R – LLBG 21 (B738, BADA 3.14)', 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
+title(t, V.title, 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
 ias = [F.ias_max]; ias(ias >= NL.ias_max_kt) = NaN;
 [xs, ys] = leg_steps(d, ias);
 ax(2) = nexttile(t, FULL); hv = plot(r, tr.cas*MPS2KTS, 'b-', r, tr.V*MPS2KTS, 'r-', 'LineWidth', 1.2); grid on; hold on;
@@ -59,7 +68,7 @@ legend([hv; hl; hm], {'IAS (CAS)', 'TAS', 'IAS máx. (cartas, por tramo)', 'Mach
 ax(3) = nexttile(t, FULL); plot(r, 100*tr.Tr, 'b-', 'LineWidth', 1.2); grid on; ylabel('Empuje T/T_{max} (%)'); ylim([0, 100*Y_HEADROOM]);
 ax(4) = nexttile(t, FULL); plot(r, tr.hdot*MPS2FPM, 'r-', 'LineWidth', 1.2); grid on; ylabel('Vel. vertical (fpm)');
 linkaxes(ax, 'x'); xlim(ax(1), [0, max(r)]); xlabel(t, XLBL, 'FontSize', FONT_PT);
-ZOOM_TTL = {'IAS en la salida (SID)', 'IAS en la llegada y la ILS'};
+ZOOM_TTL = V.ias_titles;
 zx = {[0, lim(2)], [lim(3), lim(4)]};
 for z = 1:2
     nexttile(t); s = r >= zx{z}(1) & r <= zx{z}(2);
@@ -85,13 +94,15 @@ function [ax, hp] = draw_panel(t, tile, ttl, x, r, h, R)
 ax = nexttile(t, tile(1), [1 tile(2)]); hold on; grid on; ax.YAxis.Exponent = 0; title(ttl);
 if mod(tile(1) - 1, t.GridSize(2)) == 0, ylabel(ax, 'Altitud (ft)'); end
 s = r >= x(1) & r <= x(2);
-hp = plot(r(s), h(s), 'b-', 'LineWidth', 1.6);
+hp = plot(r(s), h(s), 'b-', 'LineWidth', 2.2);
 mark_toc_tod(R, x); xlim(x);
 end
 
-function on_phase_lines(ax, hp, hl, tags, zx, R, padFrac, withLegend)
+function on_phase_lines(ax, hp, hl, tags, zx, R, padFrac, withLegend, markStyle)
 % Frames of the zooms of a phase panel and, once, the common legend; both
-% before the fix labels so that these avoid them.
+% before the fix labels so that these avoid them. A tag that cannot go below
+% its frame goes above it, or inside its top right corner when a TOC/TOD
+% label (top of the axes, next to its line) is in the frame.
 for z = 1:numel(tags)
     x = zx(z,:); ev = [R.r_toc, R.r_tod]; ev = ev(ev >= x(1) & ev <= x(2));
     y = arrayfun(@(e) hp.YData(find(hp.XData >= e, 1)), ev);
@@ -99,10 +110,13 @@ for z = 1:numel(tags)
     y = [min(y), max(y)] + [-1 1]*padFrac*max(hp.YData);
     plot(ax, x([1 2 2 1 1]), y([1 1 2 2 1]), 'k-', 'LineWidth', 0.8, 'HandleVisibility', 'off');
     tx = text(ax, x(1), y(1), tags{z}, 'FontWeight', 'bold', 'VerticalAlignment', 'top', 'HorizontalAlignment', 'right');
-    if tx.Extent(2) < 0, tx.Position(2) = y(2); tx.VerticalAlignment = 'bottom'; end
+    if tx.Extent(2) >= 0, continue; end
+    if isempty(ev), tx.Position(2) = y(2); tx.VerticalAlignment = 'bottom';
+    else, tx.Position(1:2) = [x(2), y(2)]; end
 end
 if ~withLegend, return; end
-lg = legend(ax, [hp, hl], 'Perfil BADA', 'Altitud mínima', 'Altitud máxima', 'Orientation', 'horizontal');
+hk = plot(ax, NaN, NaN, markStyle{:});   % legend entry of the leg starts of the arrival panel
+lg = legend(ax, [hp, hl, hk], 'Perfil BADA', 'Altitud mínima', 'Altitud máxima', 'Inicio de tramo D', 'Orientation', 'horizontal');
 lg.Layout.Tile = 'south';
 end
 
