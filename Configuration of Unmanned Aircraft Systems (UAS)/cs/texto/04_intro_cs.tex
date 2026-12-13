@@ -1,0 +1,66 @@
+\section{Introducción a la especificación de certificación CS-BRISA}
+\label{sec:intro_cs}
+
+\subsection{Nombre, objeto y aplicabilidad}
+
+Esta sección presenta la especificación de certificación (CS, \emph{certification specification}) propuesta para BRISA, a la que se llama \textbf{CS-BRISA}: \emph{especificación de certificación para un sistema de aeronave no tripulada (UAS, \emph{unmanned aircraft system}) de ala fija eléctrico, perfilador autónomo de viento y cizalladura bajo \vTecho\etiqR\,m en la senda de aproximación de un aeropuerto}. Se aplica a una aeronave no tripulada (UA, \emph{unmanned aircraft}) de ala fija con masa máxima de despegue (MTOM, \emph{maximum take-off mass}) de \vMasaDespegue\etiqE\,kg, sin personas a bordo, operada de forma autónoma más allá del alcance visual (BVLOS, \emph{beyond visual line of sight}) en la categoría certificada, y a los elementos de tierra que forman el sistema: la unidad de control y supervisión (CMU, \emph{control and monitoring unit}), el enlace de mando y control (C2, \emph{command and control}) y la base automática de recarga.
+
+La Agencia de la Unión Europea para la Seguridad Aérea (EASA, \emph{European Union Aviation Safety Agency}) publica sus CS junto con medios aceptables de cumplimiento (AMC, \emph{acceptable means of compliance}) y material guía (GM, \emph{guidance material}) por mandato del artículo 76(3) del Reglamento (UE) 2018/1139 \citep{r83fcab99}. La Parte 21 permite que la base de certificación de tipo de un UAS se forme con la CS designada más condiciones especiales (SC, \emph{special conditions}) cuando el diseño es nuevo o el uso es poco convencional (puntos 21.B.75 y 21.B.80), y pide al solicitante que proponga esa base inicial (punto 21.A.15) \citep{r746a607e}. CS-BRISA se redacta con ese papel: es la propuesta de base de certificación del solicitante. El certificado es obligatorio porque la operación cae en la letra (d) del artículo 40(1) del Reglamento Delegado (UE) 2019/945 modificado \citep{r746a607e} y en el artículo 6(2) del Reglamento de Ejecución (UE) 2019/947 \citep{rb0b9cade}: el riesgo de volar BVLOS y de forma autónoma junto a las pistas no se mitiga sin certificar el UAS.
+
+\subsection{Estructura heredada de las CS de EASA}
+
+CS-BRISA respeta la estructura de la CS-23, enmienda 6, de EASA (aviones de categoría normal), que es la CS vigente más cercana a un ala fija ligera \citep{r705e0bb7}. Sus siete subpartes se mantienen con su título y su bloque de numeración; la Subparte G conserva el título de la enmienda 6 (\emph{Flight crew interface and other information}) y no el de la enmienda 4 (\emph{Operating limitations and information}). A esas siete se añaden dos subpartes propias de un UAS: la H, enlace C2, tomada de la condición especial para UAS ligeros (SC Light-UAS) \citep{r3cd78c16}, y la I, detección y evitación (DAA, \emph{detect and avoid}) y equipos auxiliares, que siguen las subpartes H e I de la recomendación CS-LUAS y la subparte H de la recomendación CS-UAS de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS, \emph{Joint Authorities for Rulemaking on Unmanned Systems}) \citep{r90350443,r9fe53a16}. Las instrucciones de aeronavegabilidad continuada (ICA, \emph{instructions for continued airworthiness}) van en el apéndice~A. La correspondencia con las unidades del curso es directa: la clasificación de sistemas de la UD3 (vehículo aéreo, estación de control, enlace de comunicaciones y seguridad) se reparte entre las subpartes B a F, G, H e I; la propulsión eléctrica de la UD5 ocupa la Subparte E; la morfología de ala fija de la UD2 fija las subpartes B y C, y la clasificación de la UD4 justifica la Subparte A.
+
+\begin{itemize}
+  \item \textbf{Subparte A, General} (BRISA.2000 a 2010): aplicabilidad, definiciones, escenario operacional y medios de cumplimiento.
+  \item \textbf{Subparte B, Flight} (BRISA.2100 a 2180): masa, prestaciones, cualidades de vuelo, limitaciones y envolvente meteorológica certificada.
+  \item \textbf{Subparte C, Structures} (BRISA.2200 a 2270): cargas, ráfagas, factor de seguridad y durabilidad.
+  \item \textbf{Subparte D, Design and Construction} (BRISA.2300 a 2380): tren, rayo, impacto, carga útil, sensores y base automática.
+  \item \textbf{Subparte E, Powerplant} (BRISA.2400 a 2445): planta eléctrica, batería, reserva de energía y cambio de batería.
+  \item \textbf{Subparte F, Systems and Equipment} (BRISA.2500 a 2575): seguridad de sistemas, contención, terminación de vuelo, navegación y sensores.
+  \item \textbf{Subparte G, Flight crew interface and other information} (BRISA.2600 a 2625): CMU, instrumentos, manual de vuelo e ICA.
+  \item \textbf{Subparte H, enlace C2} (BRISA.2700 a 2730): arquitectura, prestaciones, pérdida y seguridad del enlace.
+  \item \textbf{Subparte I, DAA y equipos auxiliares} (BRISA.2800 a 2855): detección de tráfico, alertas y base automática de lanzamiento y recuperación.
+  \item \textbf{Apéndice A}: ICA y sección de limitaciones de aeronavegabilidad.
+\end{itemize}
+
+\subsection{Nomenclatura, formato y acciones}
+
+Cada artículo se numera BRISA.2xxx. Cuando el artículo corresponde a uno de la CS-23 o de la SC Light-UAS, conserva su número (BRISA.2110 corresponde a CS~23.2110 y BRISA.2715 a Light-UAS.2715), de modo que la traza es inmediata. Un artículo creado toma un número libre dentro del bloque de su subparte (por ejemplo, BRISA.2180 en la Subparte B). Los apartados de un artículo se señalan con letras: (a), (b).
+
+Un requisito se presenta en un recuadro con cuatro partes: número y título; el texto obligatorio, redactado con «debe» y con las cifras de la aeronave tomadas de la ficha de diseño (con su etiqueta (R) requisito, (E) decisión de escenario, (D) derivado o (C) citado); la \emph{base}, con los documentos de los que sale y la razón ligada a la misión, y la \emph{acción}. Los AMC llevan el prefijo AMC y describen un medio de cumplimiento aceptado, que no es el único posible; los GM llevan el prefijo GM, explican y no obligan \citep{r705e0bb7}.
+
+La acción dice qué se hizo con el documento base:
+\begin{itemize}
+  \item \textbf{Copia}: se conserva el alcance y el contenido del requisito original. El texto se redacta con palabras propias y se cita: no se transcribe, porque CS-LUAS prohíbe copiar su texto sin permiso de JARUS \citep{r90350443} y porque el documento está en español.
+  \item \textbf{Adapta}: se cambia el alcance, el sujeto o el valor para un UA eléctrico, sin ocupantes y autónomo, o para la misión en la senda de aproximación.
+  \item \textbf{Crea}: no hay requisito equivalente en los documentos base y se redacta uno nuevo, justificado con el criterio de nivel de seguridad equivalente que la Parte 21 exige a las condiciones especiales \citep{rebba41cd}.
+\end{itemize}
+
+Los documentos base son de cuatro familias: CS y SC de EASA (CS-23 enmiendas 4 y 6, CS-VLA, SC Light-UAS de riesgo medio y alto, SC-VTOL y CS-27); recomendaciones de JARUS (CS-LUAS, CS-UAS, SORA y AMC RPAS.1309); reglamentos de la Unión (2018/1139, 2019/945, 2019/947, 2024/1107, 2024/1108, 2024/1110 y la Parte 21), y documentos de otros organismos: criterios de la Administración Federal de Aviación de Estados Unidos (FAA, \emph{Federal Aviation Administration}) y normas de consenso de ASTM International, RTCA y la Organización Europea para el Equipamiento de la Aviación Civil (EUROCAE, \emph{European Organisation for Civil Aviation Equipment}). La \cref{tab:trazabilidad} resume, por apartado, qué documentos se usan, la acción y su razón. Los artículos de la Subparte B de la CS-23 que no tienen fila propia en la base de datos normativa se citan por su número dentro de la CS-23 enmienda 6, tal como los recoge la propuesta de subpartes.
+
+\begin{table}[p]
+\centering
+\caption{Trazabilidad de CS-BRISA: apartado, documentos base, acción y razón}
+\label{tab:trazabilidad}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Apartado & Documentos base & Acción & Razón \\
+\midrule
+A General (2000 a 2010) & SC Light-UAS 2000, 2005 y 2010 \citep{r3cd78c16}; CS 23.2010 \citep{r705e0bb7}; CS-UAS 1.4 \citep{r9fe53a16}; SORA 2.5 \citep{r7e1f7d04}; Reglamentos 2019/945, 2019/947, 2024/1108 y 2024/1110 \citep{r1a57f9e2,rb0b9cade,r746a607e,r4dee252c} & Copia la estructura; adapta la aplicabilidad; crea definiciones & La SC Light-UAS es de la categoría específica; BRISA está en la certificada y define misión, base y envolvente meteorológica \\ \addlinespace[2pt]
+B Flight (2100 a 2180) & CS 23.2100 a 23.2160 \citep{r705e0bb7}; Light-UAS.2102, 2105, 2135 y 2160 \citep{r3cd78c16}; CS-UAS.2102 \citep{r9fe53a16}; CS-LUAS.333 y 1490 \citep{r90350443}; criterios FAA del Wingcopter 198 \citep{rcab6b8ec} & Copia 2100, 2110, 2135 y 2160; adapta despegue, aterrizaje y limitaciones; crea 2180 & La CS-23 trata el viento fuerte y la cizalladura como condición adversa que se evita, y BRISA vuela dentro de ellas para medirlas \\ \addlinespace[2pt]
+C Structures (2200 a 2270) & CS 23.2200, 2215 y 2230 \citep{r705e0bb7}; CS-23 enmienda 4, 23.333, 337 y 341 \citep{r78f67b98}; CS-LUAS.337 y 341 \citep{r90350443}; CS-VLA \citep{r6850b63e} & Copia el factor 1,5; adapta la envolvente V-n y las ráfagas; crea fatiga por ráfaga & La carga alar baja hace que la ráfaga dimensione el ala; la operación repetida en turbulencia acumula ciclos \\ \addlinespace[2pt]
+D Design and Construction (2300 a 2380) & Light-UAS.2305, 2325, 2335, 2350, 2375 y 2380 \citep{r3cd78c16}; CS 23.2335 \citep{r705e0bb7}; CS 27.610 \citep{r89011830} & Copia 2300, 2350, 2375; adapta 2305, 2325, 2335, 2380; quita 23.2310-23.2320; crea 2376 & Sin ocupantes no hay salidas ni asientos; los sensores deben medir fuera de la estela de la hélice \\ \addlinespace[2pt]
+E Powerplant (2400 a 2445) & Light-UAS.2400 a 2430 \citep{r3cd78c16}; CS 23.2430 \citep{r705e0bb7}; SC-VTOL 2430 y 2440 \citep{r2f3f617e}; CS 27.1353 \citep{r89011830}; AC 20-184 \citep{rdff132b5}; IATA \citep{r717fb5c8} & Copia 2400 a 2430; adapta 2431 (reserva) y 2440; crea 2432 y 2445 & La propulsión es eléctrica (UD5): la energía no cambia la masa y el riesgo propio es la batería de ion de litio \\ \addlinespace[2pt]
+F Systems and Equipment (2500 a 2575) & SC Light-UAS de riesgo medio y alto \citep{r3cd78c16,r0edd0d06}; MOC Light-UAS High Risk.2510-01 \citep{rd7375401}; CS-LUAS.1412 y 1413 \citep{r90350443}; AMC RPAS.1309 \citep{reff8329c}; AC 20-115D y 20-152A \citep{r3ef3807f,rb45653eb}; ASTM F3322 \citep{r2402232b} & Copia 2510, 2528, 2529 y 2575; adapta 2511, 2512, 2515 y 2520; crea 2560 y 2565 & Categoría certificada con objetivos cuantitativos; la contención y el HIRF pesan más junto a un aeropuerto \\ \addlinespace[2pt]
+G Flight crew interface (2600 a 2625) & CS 23.2600 a 23.2625 \citep{r705e0bb7}; Light-UAS.2600 a 2625 \citep{r3cd78c16}; CS-LUAS.1700 \citep{r90350443} & Copia 2610, 2615 y 2625; adapta 2600, 2605 y 2620 & La cabina pasa a ser la CMU y el manual debe fijar la envolvente meteorológica certificada \\ \addlinespace[2pt]
+H Enlace C2 (2700 a 2730) & Light-UAS.2715 y 2730 \citep{r3cd78c16}; concepto RLP de JARUS \citep{r54e5bfec}; TSO-C213a con DO-362A \citep{rc1b1e4d8}; CS-LUAS.1413 \citep{r90350443} & Copia 2715 y 2730; adapta 2720; crea 2700 y 2710 & La CS-23 no tiene enlace C2; una UA autónoma en espacio controlado lo necesita \\ \addlinespace[2pt]
+I DAA y equipos auxiliares (2800 a 2855) & CS-LUAS subparte H reservada \citep{r90350443}; CS-UAS subparte H \citep{r9fe53a16}; DO-365C \citep{r07ebf870}; ED-271A \citep{r394c07e7}; ASTM F3442 \citep{r5558c9f9}; ASTM F3298 \citep{rdce16181} & Crea & EASA y JARUS no fijan prestaciones de DAA; la senda concentra tráfico tripulado \\ \addlinespace[2pt]
+Apéndice A, ICA & CS 23.2625 \citep{r705e0bb7}; CS-27 apéndice A \citep{r89011830}; Reglamento 2024/1107 \citep{r04f6f555} & Copia el formato; adapta a CMU, C2 y base; crea límites de batería & Un UAS certificado se mantiene según Part-ML.UAS \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\scriptsize\raggedright Siglas: SORA, evaluación de riesgo de operaciones específicas; HIRF, campos radiados de alta intensidad; MOC, medio de cumplimiento; RLP, prestación requerida del enlace; AC, circular de asesoramiento de la FAA; TSO, orden de norma técnica de la FAA; IATA, Asociación Internacional de Transporte Aéreo. Fuente: elaboración propia a partir de la propuesta de subpartes de la base de datos normativa y de los documentos citados.\par}
+\end{table}

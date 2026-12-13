@@ -1,0 +1,258 @@
+\section{Subparte D. Design and Construction}
+\label{sec:cs_d}
+
+La Subparte D trata el diseño y la construcción de la aeronave no tripulada (UA) y de los equipos de tierra que forman parte del diseño de tipo. Toma los artículos de la condición especial para sistemas de aeronave no tripulada (UAS) ligeros (SC Light-UAS) de la Agencia de la Unión Europea para la Seguridad Aérea (EASA) \citep{r3cd78c16}. Los artículos 23.2310 a 23.2320 de la CS-23 (ocupantes, salidas y asientos) se eliminan porque no hay personas a bordo. Los materiales y la estructura siguen la UD3 del curso: ala y fuselaje de material compuesto de fibra de carbono y de vidrio.
+
+\requisito{BRISA.2300}{Diseño y construcción}
+{(a) El solicitante debe demostrar con ensayos o con análisis respaldados por ensayos que cada pieza cuyo fallo afecte a la seguridad cumple su función en las condiciones del escenario operacional. (b) Los materiales compuestos deben tener propiedades de diseño obtenidas por ensayo, con el efecto de la temperatura, la humedad y el envejecimiento. (c) La UA y sus equipos de tierra deben diseñarse para un montaje correcto y para inspeccionar las piezas críticas.}
+{Light-UAS.2300 \citep{r3cd78c16}. Razón: la UA se carga y descarga en la base automática cada vuelo y vuela en aire húmedo cerca del suelo; el compuesto pierde propiedades con humedad y temperatura (UD3).}
+{Copia}
+
+\requisito{BRISA.2305}{Tren de aterrizaje}
+{(a) El tren o los patines deben soportar las cargas de despegue, rodaje y aterrizaje en franja o pista, con el viento de costado máximo de la envolvente meteorológica certificada. (b) La UA debe absorber la energía cinética del aterrizaje sin daño que impida el vuelo siguiente, incluido un aterrizaje duro tras una ráfaga en la recogida.}
+{Light-UAS.2305(b) \citep{r3cd78c16}. Razón: la aproximación final cruza la capa con más cizalladura y la recogida se hace sin piloto que corrija; el aterrizaje duro es un caso de diseño.}
+{Adapta}
+
+\requisito{BRISA.2325}{Protección contra incendios}
+{(a) Los compartimentos de batería, de controladores electrónicos de velocidad (ESC) y de equipos eléctricos de potencia deben diseñarse para que un incendio o un sobrecalentamiento no alcance las piezas críticas para el vuelo antes de que la UA aterrice o termine el vuelo. (b) Los materiales cercanos a esos compartimentos deben ser autoextinguibles.}
+{Light-UAS.2325 \citep{r3cd78c16}; SC-VTOL.2440, que pide aislar y mitigar el incendio de la planta \citep{r2f3f617e}. Razón: la fuente de incendio de BRISA es la batería de ion de litio (UD5); el riesgo para terceros está junto a una pista.}
+{Adapta}
+
+\requisito{BRISA.2335}{Protección contra el rayo}
+{(a) Si la operación prevista no excluye la exposición al rayo, la UA, la unidad de control y supervisión (CMU) y el enlace de mando y control (C2) deben protegerse contra sus efectos catastróficos, con atención a las piezas de material compuesto no conductor. (b) Si la excluye, el manual de vuelo debe prohibir el despegue, el vuelo y el aterrizaje cuando la exposición al rayo sea probable.}
+{Light-UAS.2335 \citep{r3cd78c16}; CS 23.2335 \citep{r705e0bb7}; CS 27.610(c) para piezas no metálicas \citep{r89011830}; criterios de la Administración Federal de Aviación de Estados Unidos (FAA) del Wingcopter 198, D\&R.125 \citep{rcab6b8ec}. Razón: BRISA mide cizalladura, a menudo asociada a convección; se elige la opción (b) con detección de tormenta en la base.}
+{Adapta}
+
+\requisito{BRISA.2350}{Aterrizaje forzoso o impacto}
+{La UA debe diseñarse con medios propios de contención que reduzcan los restos, el fuego o la explosión fuera del área del aterrizaje forzoso o del impacto. La batería debe quedar retenida en su alojamiento en un impacto previsible.}
+{Light-UAS.2350(a) \citep{r3cd78c16}. Razón: un resto en la franja o en la pista es un peligro para el tráfico tripulado; una batería suelta y dañada puede arder después del impacto.}
+{Copia}
+
+\requisito{BRISA.2375}{Carga útil}
+{La instalación de la carga útil debe reducir al mínimo los peligros para la UA y para terceros. Su fallo, su desprendimiento o un fallo eléctrico en ella no debe afectar al vuelo ni a la energía de la planta propulsora.}
+{Light-UAS.2375 \citep{r3cd78c16}. Razón: la carga útil de \vCargaUtil\etiqE\,kg son los sensores de viento, temperatura y humedad; se alimenta del mismo bus que la aviónica, con carga fija de \vCargaFija\etiqE\,W.}
+{Copia}
+
+\requisito{BRISA.2376}{Integración de los sensores meteorológicos}
+{(a) Los sensores de viento, temperatura y humedad deben instalarse donde la estela de la hélice, el flujo inducido por el ala y el calor de los equipos no alteren la medida, o el solicitante debe demostrar la corrección aplicada. (b) La instalación no debe alterar las cualidades de vuelo ni los datos de aire usados por el piloto automático. (c) La instalación debe permitir la calibración en servicio.}
+{Crea; parte de Light-UAS.2375, que solo pide que la carga útil no sea un peligro \citep{r3cd78c16}. Razón: la misión es la medida (UD3, carga fija); un sensor mal situado mide la aeronave y no la atmósfera. Ningún documento base trata la calidad de un sensor que no se usa para el control.}
+{Crea}
+
+\requisito{BRISA.2380}{Equipos auxiliares}
+{Los equipos no instalados en la UA y necesarios para la operación segura forman parte del diseño de tipo y deben especificarse en él. La base automática de recarga y cambio de batería es uno de ellos y cumple la Subparte I.}
+{Light-UAS.2380 \citep{r3cd78c16}; la recomendación CS-UAS de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS) incluye los equipos de lanzamiento y recuperación \citep{r9fe53a16}. Razón: la operación sin personas en el aeropuerto depende de la base.}
+{Adapta}
+
+\section{Subparte E. Powerplant}
+\label{sec:cs_e}
+
+La Subparte E cubre la planta propulsora eléctrica: motor sin escobillas, controlador electrónico de velocidad, hélice y batería de ion de litio, según la UD5 del curso. Los artículos de la SC Light-UAS son neutros respecto a la fuente de energía y se copian \citep{r3cd78c16}; la reserva de energía de la CS-23 se adapta y se crean los artículos propios de la batería. En un avión eléctrico la masa no cambia al gastar energía, y la autonomía la limitan la energía utilizable y el estado de la batería.
+
+\requisito{BRISA.2400}{Instalación de la planta propulsora}
+{(a) La planta propulsora comprende motores, controladores electrónicos de velocidad, hélices, batería, distribución eléctrica y su gestión. (b) Cada componente debe instalarse según las limitaciones de su fabricante y del certificado de tipo. (c) El solicitante debe demostrar que la instalación cumple en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada.}
+{Light-UAS.2400 \citep{r3cd78c16}. Razón: la UD5 describe la planta eléctrica como un lazo acoplado de batería, controlador, motor y hélice; se certifica como conjunto.}
+{Copia}
+
+\requisito{BRISA.2405}{Integridad de la planta propulsora}
+{El solicitante debe demostrar que la planta no sufre un fallo peligroso por sobrevelocidad de la hélice, sobrecorriente del controlador, sobretemperatura del motor o vibración, en todo el intervalo de potencias de la operación.}
+{Light-UAS.2405 y su medio de cumplimiento (MOC) publicado por EASA \citep{r3cd78c16,r1a4f9893}. Razón: los virajes y las ráfagas cambian la carga de la hélice de forma brusca; la potencia de ascenso es \vPotenciaAscenso\etiqD\,W frente a \vPotenciaTramos\etiqD\,W en crucero.}
+{Copia}
+
+\requisito{BRISA.2410}{Durabilidad de la planta propulsora}
+{El solicitante debe demostrar con ensayos de resistencia la durabilidad del motor, el controlador y la hélice durante el intervalo de mantenimiento declarado, con ciclos de potencia representativos de la misión.}
+{Light-UAS.2410 y su MOC \citep{r3cd78c16,r1a4f9893}. Razón: la operación repetida desde la base acumula ciclos de despegue y ascenso; los intervalos entran en las instrucciones de aeronavegabilidad continuada (ICA).}
+{Copia}
+
+\requisito{BRISA.2415}{Regímenes de potencia}
+{El solicitante debe declarar los regímenes de la planta (despegue, máximo continuo y, si existe, emergencia), con su duración y sus límites de corriente y de temperatura, y la CMU debe mostrar el régimen en uso.}
+{Light-UAS.2415, con su nota sobre los regímenes \citep{r3cd78c16}. Razón: el régimen de despegue de \vDuracionDespegue\etiqD\,min y el de ascenso se fijan en el balance de energía; el de emergencia sirve para escapar de una corriente descendente (BRISA.2120).}
+{Copia}
+
+\requisito{BRISA.2430}{Almacenamiento y distribución de energía}
+{(a) El sistema debe dar energía a la planta y a la aviónica con margen suficiente en toda la operación, e informar a la CMU de los modos normal y degradado y de la energía restante. (b) Debe haber independencia entre la alimentación de la planta y la de los sistemas críticos de vuelo. (c) Debe ser posible aislar de forma segura la energía almacenada. (d) No deben acumularse gases explosivos, tóxicos o corrosivos en cantidad peligrosa.}
+{Light-UAS.2430 \citep{r3cd78c16}; CS 23.2430(a) \citep{r705e0bb7}; SC-VTOL.2430(a)(1) \citep{r2f3f617e}. Razón: la batería de \vMasaBateria\etiqD\,kg y \vEnergiaBateria\etiqD\,Wh alimenta motor, aviónica, C2 y sensores.}
+{Copia}
+
+\requisito{BRISA.2431}{Reserva de energía}
+{(a) Cada vuelo debe planificarse para aterrizar con una reserva de energía no inferior a la necesaria para volar \vReserva\etiqE\,min a potencia de crucero. (b) La energía utilizable se calcula con una profundidad de descarga máxima de \vProfundidadDescarga\etiqC\,\%. (c) La UA debe volver a la base o a un área predefinida cuando la energía estimada llegue a la reserva.}
+{CS 23.2430(b)(4), que pide media hora a potencia máxima continua para un avión tripulado \citep{r705e0bb7}. Razón: sin ocupantes y con áreas de aterrizaje cerca, una reserva en tiempo de crucero, comprobada por el sistema de gestión de la batería, es proporcionada. La energía necesaria de la misión, \vEnergiaNecesaria\etiqD\,Wh, cabe en la utilizable, \vEnergiaUtilizable\etiqD\,Wh, con margen del \vMargenEnergia\etiqD\,\%.}
+{Adapta}
+
+\requisito{BRISA.2432}{Estado y vida de la batería}
+{(a) La batería debe tener un sistema de gestión que mida tensión, corriente y temperatura de cada grupo de celdas y estime el estado de carga y el estado de salud. (b) El solicitante debe declarar el estado de salud mínimo y el número máximo de ciclos con los que una batería puede volar. (c) La UA no debe despegar con una batería fuera de esos límites.}
+{Crea a partir de la circular de asesoramiento AC 20-184 de la FAA, que trata la vigilancia del estado de las baterías de litio \citep{rdff132b5}, y de CS 27.1353(b) \citep{r89011830}. Razón: la reserva de BRISA.2431 solo es real si la capacidad de la batería es la supuesta; la capacidad cae con los ciclos (UD5).}
+{Crea}
+
+\requisito{BRISA.2440}{Fuga térmica de la batería}
+{(a) Debe haber medios para aislar y mitigar los peligros de un incendio o sobrecalentamiento de la batería en vuelo, en tierra y durante la recarga. (b) La fuga térmica de una celda no debe propagarse al resto del paquete, o su efecto debe quedar contenido hasta un aterrizaje o una terminación de vuelo seguros. (c) Recarga y descarga no deben producir un aumento de temperatura sin control.}
+{SC-VTOL.2440 y su MOC sobre fuga térmica, que toma la norma RTCA DO-311A como base de ensayo \citep{r2f3f617e}; CS 27.1353(b) \citep{r89011830}. Razón: la batería es el mayor peligro propio de una UA eléctrica junto a una pista y dentro de una base sin personal.}
+{Adapta}
+
+\requisito{BRISA.2445}{Recarga y cambio de batería en la base automática}
+{(a) La base debe impedir una recarga incorrecta y conectar solo baterías del tipo aprobado. (b) El cambio automático debe verificar la fijación mecánica y la conexión eléctrica antes de autorizar el despegue. (c) La base debe vigilar la temperatura de las baterías en carga y almacenadas, y aislar una batería en fuga térmica. (d) El almacenaje y el transporte de baterías siguen las instrucciones del fabricante.}
+{Light-UAS.2430(b)(4) \citep{r3cd78c16}; CS 23.2430(c)(1) \citep{r705e0bb7}; la guía de la Asociación Internacional de Transporte Aéreo (IATA) limita el estado de carga a 30\,\% en transporte \citep{r717fb5c8}. Razón: la base opera sin personal.}
+{Crea}
+
+\section{Subparte F. Systems and Equipment}
+\label{sec:cs_f}
+
+La Subparte F cubre la aviónica, la navegación, la contención, la terminación de vuelo y la carga útil (UD3: navegación y control, seguridad y prevención de accidentes). Por estar en la categoría certificada, el objetivo de seguridad de sistemas es cuantitativo: se toma la versión de riesgo alto de la SC Light-UAS \citep{r0edd0d06}, igual en redacción a CS 23.2510 \citep{r705e0bb7}.
+
+\requisito{BRISA.2500}{Sistemas y equipos: generalidades}
+{(a) Esta subparte se aplica a los sistemas y equipos instalados en la UA y en la CMU, y a los de la base automática necesarios para la seguridad. (b) Los sistemas deben cumplir su función en las condiciones del escenario operacional. (c) El solicitante debe evaluar la ciberseguridad de los sistemas que puedan ser objeto de una interferencia intencionada.}
+{Light-UAS.2500 y su nota que remite a AMC 20-42 para la ciberseguridad \citep{r3cd78c16}. Razón: la UA depende de datos externos (navegación por satélite, C2, alertas de tráfico) en un entorno, el aeropuerto, donde la interferencia es probable.}
+{Copia}
+
+\requisito{BRISA.2510}{Equipos, sistemas e instalaciones}
+{Los sistemas y equipos deben diseñarse e instalarse de modo que (1) cada condición de fallo catastrófica sea extremadamente improbable y no resulte de un fallo único; (2) cada condición de fallo peligrosa sea extremadamente remota, y (3) cada condición de fallo mayor sea remota. Los efectos se valoran sobre terceros en tierra y en el aire.}
+{Light-UAS.2510 de riesgo alto \citep{r0edd0d06}; CS 23.2510 \citep{r705e0bb7}; AMC RPAS.1309 de JARUS, que valora los fallos por su efecto sobre terceros \citep{reff8329c}. Razón: sin ocupantes, el daño posible es a personas en tierra y a aeronaves en la aproximación.}
+{Copia}
+
+\amc{BRISA.2510}{Objetivos cuantitativos de seguridad}
+{Se aceptan los objetivos por hora de vuelo de la columna más exigente, nivel de garantía e integridad específico (SAIL) VI, del MOC Light-UAS High Risk.2510-01: condición mayor $\leq 10^{-4}$, peligrosa $\leq 10^{-6}$ y catastrófica $\leq 10^{-8}$, con niveles de garantía de desarrollo funcional D, C y B, y sin fallo único que lleve a una condición catastrófica. La evaluación sigue ED-135/ARP4761A.}
+{MOC Light-UAS High Risk.2510-01, tabla 1 \citep{rd7375401}. Razón: la columna SAIL VI es la mayor exigencia de la SC; la categoría certificada no puede quedar por debajo.}
+
+\requisito{BRISA.2511}{Contención}
+{(a) Ningún fallo probable de la UA o de un sistema externo que apoye la operación debe llevarla fuera del volumen de operación. (b) Las superficies protegidas del aeropuerto (pistas y sendas en uso fuera del volumen de medida) se tratan como zona que no se debe invadir. (c) El software y el hardware que puedan sacar a la UA del volumen deben desarrollarse con una norma aceptada por EASA.}
+{Light-UAS.2511(a) y (b)(3) \citep{r3cd78c16}; MOC Light-UAS.2511-01 \citep{r1a4f9893}. Razón: una salida del volumen de medida en la senda de aproximación es un conflicto con el tráfico tripulado.}
+{Adapta}
+
+\requisito{BRISA.2512}{Terminación de vuelo y recuperación de emergencia}
+{(a) El UAS debe tener una capacidad de recuperación de emergencia: un procedimiento automático hacia un área de aterrizaje predefinida y, si falla, una terminación de vuelo. (b) La detección de fallos críticos, la activación y el funcionamiento de esa capacidad deben ser independientes de los sistemas cuyo fallo cubren. (c) Debe protegerse contra una activación inadvertida o no autorizada.}
+{CS-LUAS.1412 \citep{r90350443}; Light-UAS.2512 \citep{r3cd78c16}; ASTM F3322 para paracaídas de UA \citep{r2402232b}. Razón: cerca de pistas, las áreas predefinidas fuera de la franja reducen el riesgo; un paracaídas limita la energía del impacto de \vMasaDespegue\etiqE\,kg.}
+{Adapta}
+
+\requisito{BRISA.2515}{Efectos indirectos del rayo en los sistemas}
+{Si la operación no excluye el rayo, los sistemas cuyo fallo sea catastrófico o peligroso deben seguir funcionando tras sus efectos indirectos, tanto en la UA como en la CMU y en el enlace C2. Si lo excluye, se aplica la limitación de BRISA.2335(b).}
+{Light-UAS.2515, cuya nota extiende la protección a UA, unidad de mando y enlace C2 \citep{r3cd78c16}. Razón: coherencia con la opción de limitación elegida en la Subparte D.}
+{Adapta}
+
+\requisito{BRISA.2520}{Campos radiados de alta intensidad (HIRF)}
+{Los sistemas cuyo fallo sea catastrófico o peligroso deben funcionar sin degradación peligrosa en el entorno de campos radiados de alta intensidad (HIRF) del escenario operacional. El solicitante debe definir ese entorno con los radares y emisores del aeropuerto y demostrarlo por ensayo o análisis.}
+{Light-UAS.2520, que admite un entorno HIRF propio de la operación \citep{r3cd78c16}. Razón: BRISA vuela junto a radares de vigilancia y de aproximación y a emisores de comunicaciones, a corta distancia.}
+{Adapta}
+
+\requisito{BRISA.2528}{Protección de la envolvente}
+{El UAS debe mantener la UA dentro de la envolvente de vuelo límite en las condiciones previsibles de operación, incluidas las ráfagas y la cizalladura de la envolvente meteorológica certificada.}
+{Light-UAS.2528(a) \citep{r3cd78c16}; GM-UAS.2200(c) de CS-UAS, que solo da crédito estructural a la protección de envolvente si se cumple la interacción entre sistemas y estructura \citep{r9fe53a16}. Razón: con crucero de \vVelocidadCrucero\etiqE\,m/s y pérdida limpia de \vPerdidaLimpiaMar\etiqD\,m/s, la protección contra la pérdida es crítica.}
+{Copia}
+
+\requisito{BRISA.2529}{Navegación}
+{El UAS debe mantener la UA dentro de los límites espaciales aplicables y en la trayectoria prevista en todas las fases de vuelo, con una precisión de navegación declarada y compatible con el volumen de operación. La pérdida de la navegación por satélite debe detectarse y llevar a un procedimiento de contingencia.}
+{Light-UAS.2529 \citep{r3cd78c16}. Razón: los tramos de \vLongitudTramo\etiqE\,km a \vNivelBajo\etiqE, \vNivelMedio\etiqE\ y \vNivelAlto\etiqE\,m van alineados con la senda; la UD3 cita la navegación sin satélite y las geocercas como funciones de seguridad.}
+{Copia}
+
+\requisito{BRISA.2530}{Luces exteriores}
+{La UA debe llevar luces de navegación y anticolisión que la hagan visible para el tráfico tripulado, de día y de noche, cuando las reglas del aire del espacio aéreo lo exijan.}
+{Light-UAS.2530 \citep{r3cd78c16}; el Reglamento 2019/947 somete la categoría certificada a las reglas del aire del Reglamento 923/2012 \citep{rb0b9cade}. Razón: BRISA comparte espacio con aeronaves en aproximación.}
+{Adapta}
+
+\requisito{BRISA.2560}{Sensores de carga útil meteorológica}
+{(a) Si un dato de la carga útil se usa para el control, la navegación o la protección de la envolvente, el sensor debe cumplir BRISA.2510 como parte de ese sistema. (b) Si no se usa, su fallo no debe afectar a la seguridad (BRISA.2375). (c) La precisión de la medida queda fuera de la aeronavegabilidad, salvo los datos que se entregan al control de tránsito aéreo como aviso de cizalladura.}
+{Crea; parte de Light-UAS.2375 \citep{r3cd78c16} y del objetivo de BRISA.2510 \citep{r0edd0d06}: la calidad de la medida no es aeronavegabilidad salvo si el dato entra en el control. Razón: BRISA puede usar su propio viento medido para detectar la salida de la envolvente (BRISA.2180).}
+{Crea}
+
+\requisito{BRISA.2565}{Software y hardware electrónico complejo}
+{El software y el hardware electrónico complejo del piloto automático, la navegación, la contención y la terminación de vuelo deben desarrollarse con un nivel de garantía acorde con la clasificación de sus condiciones de fallo. El software debe ser determinista.}
+{AC 20-115D (ED-12C/DO-178C) \citep{r3ef3807f}; AC 20-152A (ED-80/DO-254) \citep{rb45653eb}; ASTM F3201 para software de menor criticidad \citep{r7f8806a4}; CS-UAS excluye los sistemas no deterministas \citep{r9fe53a16}. Razón: la operación es autónoma y su seguridad está en el software.}
+{Crea}
+
+\requisito{BRISA.2575}{Contingencia de mando, control y comunicación}
+{El UAS debe iniciar procedimientos de contingencia adecuados tras la pérdida o la degradación de una función de mando, control o comunicación, y alertar a la tripulación remota. Los detalles para el enlace C2 están en BRISA.2720.}
+{Light-UAS.2575(a) \citep{r3cd78c16}; CS-LUAS.1413(a) \citep{r90350443}. Razón: el UAS autónomo debe actuar solo ante la pérdida de comunicación con el control de tránsito aéreo o con la CMU.}
+{Copia}
+
+\section{Subparte G. Flight crew interface and other information}
+\label{sec:cs_g}
+
+La Subparte G conserva el título de la CS-23, enmienda 6 \citep{r705e0bb7}. La cabina se sustituye por la CMU y la estación de control en tierra de la UD3, y el manual de vuelo recoge las limitaciones de la envolvente meteorológica certificada.
+
+\requisito{BRISA.2600}{Interfaz de la tripulación remota}
+{(a) La CMU debe permitir a la tripulación remota supervisar la UA, conocer su estado y el de la misión, y ordenar las maniobras de contingencia sin carga de trabajo excesiva. (b) Debe permitir la comunicación bidireccional con el control de tránsito aéreo en el espacio aéreo que lo exija. (c) Las alertas deben distinguirse por su urgencia.}
+{CS 23.2600 \citep{r705e0bb7}; Light-UAS.2600 y 2602 \citep{r3cd78c16}; CS-LUAS.1700(b) \citep{r90350443}. Razón: la UD3 describe la estación de control como planificación, supervisión y mando; en el aeropuerto el control de tránsito aéreo debe poder hablar con quien responde de la UA.}
+{Adapta}
+
+\requisito{BRISA.2605}{Número de UA por tripulación remota}
+{El solicitante debe declarar el número máximo de UA que una tripulación remota supervisa a la vez y demostrar que la carga de trabajo es aceptable en condiciones normales, anormales y de emergencia, incluida la emergencia simultánea en dos UA.}
+{Light-UAS.2605(a) \citep{r3cd78c16}; anexo B de CS-UAS sobre operación simultánea de varias UA \citep{r66098c92}; el Wingcopter 198 llega a 20 UA por piloto \citep{rcab6b8ec}. Razón: el perfilado continuo puede alternar varias UA desde la base.}
+{Adapta}
+
+\requisito{BRISA.2610}{Indicaciones, marcas y rótulos}
+{Las indicaciones de la CMU deben mostrar los límites de cada parámetro y las marcas y rótulos de la UA y de la base deben identificar los puntos de manejo, de conexión de batería y de peligro.}
+{Light-UAS.2610 \citep{r3cd78c16}. Razón: el personal del aeropuerto puede encontrar la UA en la franja tras un aterrizaje de emergencia.}
+{Copia}
+
+\requisito{BRISA.2615}{Información de vuelo, navegación y planta}
+{La CMU debe mostrar al menos: posición respecto al volumen de operación y a la senda, altura, velocidad, actitud, estado del enlace C2, tráfico detectado, energía restante y reserva, potencia y temperaturas de la planta, y viento medido frente a los límites de la envolvente meteorológica certificada.}
+{Light-UAS.2615 y su MOC \citep{r3cd78c16,r1a4f9893}. Razón: la tripulación supervisa una operación autónoma y necesita ver los márgenes que la UA gestiona sola.}
+{Copia}
+
+\requisito{BRISA.2620}{Manual de vuelo}
+{El solicitante debe dar un manual de vuelo con: (a) limitaciones y procedimientos de operación; (b) prestaciones; (c) carga y cambio de batería; (d) transporte, reconfiguración y almacenaje; (e) marcas y rótulos, y (f) la envolvente meteorológica certificada con sus valores máximos, la prohibición de volar con rayo probable o engelamiento, y los procedimientos de salida de la envolvente.}
+{Light-UAS.2620 \citep{r3cd78c16}; la FAA lleva al manual las limitaciones por viento y tiempo adverso \citep{rcab6b8ec}. Razón: el apartado (f) es propio: es donde la envolvente de BRISA.2180 se hace obligatoria para el operador.}
+{Adapta}
+
+\requisito{BRISA.2625}{Instrucciones de aeronavegabilidad continuada}
+{(a) El solicitante debe preparar ICA de la UA, la CMU, el enlace C2 y la base automática según el apéndice~A. (b) Deben contener una sección de limitaciones de aeronavegabilidad separada y aprobada, con tiempos de sustitución obligatoria, intervalos de inspección estructural y límites de vida de la batería. (c) El solicitante debe prever procedimientos contra la degradación de la resistencia por causas previsibles.}
+{CS 23.2625 \citep{r705e0bb7}; Light-UAS.2625(b) \citep{r3cd78c16}; el Reglamento 2024/1107 deriva el programa de mantenimiento de las ICA \citep{r04f6f555}. Razón: la fatiga por ráfaga y el envejecimiento de la batería fijan el mantenimiento.}
+{Copia}
+
+\section{Subparte H. Enlace de mando y control (C2)}
+\label{sec:cs_h}
+
+La CS-23 no tiene subparte de enlace C2 porque el piloto va a bordo. Esta subparte sigue la subparte H de la SC Light-UAS \citep{r3cd78c16} y la UD3 del curso, que separa el canal de mando y control del de telemetría y carga útil y recomienda un canal principal y otro de respaldo.
+
+\requisito{BRISA.2700}{Generalidades del enlace C2}
+{Esta subparte se aplica al enlace de datos entre la UA y la CMU para gestionar el vuelo, incluidos los equipos de la UA, de la CMU y de la base que lo soportan. El uso del espectro radioeléctrico no se aprueba con el certificado de tipo.}
+{Definición de enlace C2 del Reglamento 2024/1110 \citep{r4dee252c}; nota de Light-UAS.2715 sobre el espectro \citep{r3cd78c16}. Razón: delimita qué parte del sistema certifica esta subparte.}
+{Crea}
+
+\requisito{BRISA.2710}{Arquitectura del enlace C2}
+{(a) El enlace C2 debe tener al menos dos canales independientes, de modo que un fallo único no deje la UA sin enlace. (b) El enlace C2 debe estar separado del canal de datos de la carga útil, cuyo fallo no debe degradarlo.}
+{UD3 (canal principal y canal de respaldo; separación de mando y datos); objetivo de BRISA.2510 \citep{r0edd0d06}. Razón: la pérdida simultánea de mando junto a una pista es una condición peligrosa.}
+{Crea}
+
+\requisito{BRISA.2715}{Prestaciones del enlace C2}
+{Las prestaciones del enlace C2 deben bastar para la operación segura en todo el volumen de operación y protegerse de la interferencia externa. El solicitante debe declarar y demostrar alcance efectivo, latencia, disponibilidad, continuidad e integridad para cada fase de vuelo.}
+{Light-UAS.2715(a) y su nota \citep{r3cd78c16}; concepto de prestación requerida del enlace (RLP) de JARUS \citep{r54e5bfec}; orden de norma técnica TSO-C213a de la FAA, que remite a RTCA DO-362A \citep{rc1b1e4d8}. Razón: la UA vuela baja, a varios kilómetros de la CMU y entre edificios del aeropuerto.}
+{Copia}
+
+\requisito{BRISA.2720}{Pérdida y degradación del enlace C2}
+{(a) Tras la pérdida o degradación del enlace C2, la UA debe iniciar un procedimiento de contingencia predefinido: salir de la senda, mantener una ruta conocida por el control de tránsito aéreo y aterrizar en la base o en un área predefinida. (b) El tiempo hasta iniciar la contingencia debe declararse. (c) La tripulación remota debe recibir una alerta clara.}
+{CS-LUAS.1413(a), (b) y (c) \citep{r90350443}; Light-UAS.2575 \citep{r3cd78c16}. Razón: el control de tránsito aéreo necesita saber qué hará la UA sin enlace para separar al tráfico en aproximación.}
+{Adapta}
+
+\requisito{BRISA.2730}{Seguridad del enlace C2}
+{El intercambio de información entre la CMU y la UA por el enlace C2 debe protegerse contra la interferencia no autorizada, con autenticación de las órdenes y detección de intentos de suplantación.}
+{Light-UAS.2730(a) \citep{r3cd78c16}; nota de Light-UAS.2500 que remite a AMC 20-42 \citep{r3cd78c16}. Razón: un aeropuerto es un objetivo de interferencia y la UA ejecuta órdenes sin piloto a la vista.}
+{Copia}
+
+\section{Subparte I. Detección y evitación (DAA) y equipos auxiliares}
+\label{sec:cs_i}
+
+Ningún documento de EASA o de JARUS fija prestaciones de detección y evitación (DAA): CS-LUAS deja su subparte H reservada \citep{r90350443} y CS-UAS excluye esas prestaciones \citep{r9fe53a16}. Esta subparte se crea con normas de consenso de RTCA, de la Organización Europea para el Equipamiento de la Aviación Civil (EUROCAE) y de ASTM International, y recoge los equipos de lanzamiento y recuperación de CS-UAS. Corresponde a la seguridad y prevención de accidentes de la UD3.
+
+\requisito{BRISA.2800}{Generalidades}
+{Esta subparte se aplica a la función DAA de la UA y la CMU y a los equipos auxiliares de lanzamiento, recuperación, recarga y cambio de batería.}
+{CS-UAS 1.4(c), que incluye equipos de lanzamiento y recuperación \citep{r9fe53a16}; ASTM F3298, que incluye esos equipos en el UAS \citep{rdce16181}. Razón: ambas funciones son propias de un UAS y la CS-23 no las trata.}
+{Crea}
+
+\requisito{BRISA.2805}{Detección y evitación del tráfico}
+{(a) El UAS debe detectar el tráfico cooperativo y no cooperativo en el volumen de operación con tiempo suficiente para mantenerse bien separado y evitar la colisión. (b) Las maniobras y alertas deben ser compatibles con los sistemas anticolisión del tráfico tripulado. (c) El solicitante debe demostrar las prestaciones con una norma aceptada, considerando la densidad de tráfico en la senda de aproximación.}
+{RTCA DO-365C \citep{r07ebf870}; EUROCAE ED-271A \citep{r394c07e7}; ASTM F3442, para UA de hasta 25\,ft y menos de 100\,kt, que supone encuentros poco frecuentes \citep{r5558c9f9}; el Reglamento 2019/947 remite al Reglamento 1332/2011 \citep{rb0b9cade}. Razón: la hipótesis de F3442 no se cumple en la senda: se exige además DO-365C o ED-271A.}
+{Crea}
+
+\requisito{BRISA.2810}{Alertas y modos de la función DAA}
+{(a) La CMU debe mostrar el tráfico detectado, las alertas de separación y la maniobra que va a ejecutar la UA. (b) Si la función DAA falla o se degrada, la UA debe salir del volumen de medida por la ruta de contingencia y la tripulación debe ser alertada.}
+{ED-271A \citep{r394c07e7}; DO-365C \citep{r07ebf870}. Razón: con operación autónoma, la tripulación supervisa y coordina con el control de tránsito aéreo; debe conocer la maniobra antes que el controlador.}
+{Crea}
+
+\requisito{BRISA.2850}{Base automática de lanzamiento y recuperación}
+{(a) La base forma parte del diseño de tipo (BRISA.2380) y su fallo no debe provocar una condición peligrosa para la UA ni para terceros. (b) Debe resistir las condiciones de la envolvente meteorológica certificada y proteger la UA del viento en tierra. (c) Debe impedir el despegue si falla una comprobación previa de la UA, de la batería o del enlace C2.}
+{CS-UAS, subparte H de sistemas auxiliares \citep{r9fe53a16}; Light-UAS.2380 \citep{r3cd78c16}; ASTM F3298 \citep{rdce16181}. Razón: sin personal en el aeropuerto, las comprobaciones antes del vuelo las hace la base.}
+{Crea}
+
+\requisito{BRISA.2855}{Seguridad de la base en el aeropuerto}
+{La base debe estar protegida contra el acceso no autorizado, mantener la batería en carga dentro de BRISA.2445 y comunicar su estado y sus alarmas a la CMU.}
+{Light-UAS.2430(b)(4) para la recarga y el cambio \citep{r3cd78c16}; nota de ciberseguridad de Light-UAS.2500 \citep{r3cd78c16}. Razón: la base es un punto fijo en el lado aire del aeropuerto, con baterías en carga.}
+{Crea}

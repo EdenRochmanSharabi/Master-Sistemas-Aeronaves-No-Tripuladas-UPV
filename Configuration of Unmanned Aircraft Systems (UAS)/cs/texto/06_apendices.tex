@@ -1,0 +1,171 @@
+\section{Apéndice A. Instrucciones de aeronavegabilidad continuada}
+\label{sec:apendice_a}
+
+Este apéndice desarrolla BRISA.2625. La especificación de certificación (CS, \emph{certification specification}) CS-23, enmienda 6, de la Agencia de la Unión Europea para la Seguridad Aérea (EASA, \emph{European Union Aviation Safety Agency}) fija el contenido mínimo de las instrucciones de aeronavegabilidad continuada (ICA, \emph{instructions for continued airworthiness}) en su artículo 23.2625 y no tiene apéndice de formato \citep{r705e0bb7}; el formato se toma del apéndice A de la CS-27, apartados A27.1 a A27.4 \citep{r89011830}. El contenido se amplía a los elementos propios de un sistema de aeronave no tripulada (UAS, \emph{unmanned aircraft system}): la unidad de control y supervisión (CMU, \emph{control and monitoring unit}), el enlace de mando y control (C2, \emph{command and control}), la base automática, la batería y los sensores. El marco de uso es el Reglamento Delegado (UE) 2024/1107, que somete la aeronavegabilidad continuada de los UAS certificados a su anexo I (Part-ML.UAS) y a organizaciones según su anexo II (Part-CAO.UAS) \citep{r04f6f555}.
+
+\requisito{BRISA A1}{Generalidades}
+{(a) Las ICA cubren la aeronave no tripulada (UA, \emph{unmanned aircraft}), la CMU, el enlace C2, la base automática y cada equipo que exige esta especificación: motores, controladores electrónicos de velocidad (ESC, \emph{electronic speed controllers}), hélices, batería, paracaídas y sensores. (b) Las instrucciones de los fabricantes de esos equipos se integran o se referencian de forma inequívoca. (c) Se entregan con el primer UAS al operador y a su organización Part-CAO.UAS, y se revisan cuando cambie el diseño o lo pida la experiencia en servicio.}
+{CS-27, A27.1(b), que incluye las ICA de cada equipo exigido \citep{r89011830}; CS 23.2625(a) \citep{r705e0bb7}. Razón: en un UAS la CMU y la base forman parte del diseño de tipo (BRISA.2380) y su mantenimiento es tan crítico como el de la UA.}
+{Adapta}
+
+\requisito{BRISA A2}{Formato}
+{(a) Las ICA se presentan como uno o varios manuales con control de revisiones: mantenimiento de la UA; mantenimiento de la CMU y del enlace C2; mantenimiento de la base automática, y catálogo ilustrado de piezas. (b) La sección de limitaciones de aeronavegabilidad va separada y se distingue con claridad del resto.}
+{CS-27, A27.2 y A27.4 \citep{r89011830}; Light-UAS.2625(b) \citep{r3cd78c16}. Razón: la organización de mantenimiento trabaja con tres equipos distintos, y la parte aprobada debe poder identificarse sin ambigüedad.}
+{Copia}
+
+\requisito{BRISA A3}{Contenido}
+{Las ICA deben contener al menos las partes A3.1 a A3.7. La sección de limitaciones de aeronavegabilidad (A3.3) se aprueba por EASA y cada cambio en ella también. Las demás partes pueden revisarse por el titular del diseño con su procedimiento de control.}
+{CS 23.2625(c), que pide en esa sección los tiempos de sustitución obligatoria y los intervalos e inspecciones estructurales \citep{r705e0bb7}; Light-UAS.2625(b) \citep{r3cd78c16}; CS-27, A27.4 \citep{r89011830}; Reglamento 2024/1107, ML.UAS.302, ML.UAS.520 y ML.UAS.901 \citep{r04f6f555}. Razón: se añaden la CMU, el enlace C2, la base y los sensores, y se crean los límites de la batería.}
+{Adapta y crea}
+
+\begin{itemize}
+  \item \textbf{A3.1 Manual de mantenimiento.} Descripción de la UA, la CMU, el enlace C2 y la base; servicio; localización de averías; desmontaje y montaje con sus pares de apriete; reparaciones admitidas del compuesto con procesos cualificados (BRISA.2260); pesaje y centro de gravedad tras una reparación o un cambio de equipo.
+  \item \textbf{A3.2 Programa de mantenimiento.} Tareas e intervalos (\cref{tab:programa_mantenimiento}). Es la base del programa de mantenimiento del UAS que aprueba la organización Part-CAO.UAS, que debe cumplir la sección de limitaciones y las ICA del titular del diseño y revisarse al menos una vez al año \citep{r04f6f555}.
+  \item \textbf{A3.3 Limitaciones de aeronavegabilidad.} Vida límite del ala, la cola y sus uniones según el ensayo de fatiga, e inspección obligatoria tras una superación registrada del factor límite (BRISA.2240); límites de retirada de la batería por estado de salud y por ciclos (BRISA.2432), con el valor de referencia derivado en el AMC BRISA.2431 de este apéndice; calibración obligatoria de los sensores de datos de aire y de actitud que usa la protección de envolvente (BRISA.2205 y 2528); vida y repliegue del paracaídas del sistema de terminación de vuelo (BRISA.2512).
+  \item \textbf{A3.4 CMU y enlace C2.} Configuración de equipos y de software, comprobación de antenas, cables y conectores, y prestaciones del enlace (BRISA.2715). Los componentes críticos de la CMU se instalan solo con certificado EASA Form 1 o equivalente \citep{r04f6f555}.
+  \item \textbf{A3.5 Base automática.} Mecanismo de cambio de batería, conectores de recarga, detección y aislamiento de una batería en fuga térmica, protección contra el acceso no autorizado y actualizaciones de software (BRISA.2445, 2850 y 2855).
+  \item \textbf{A3.6 Baterías fuera de la UA.} Almacenamiento con el estado de carga y la temperatura que indique el fabricante \citep{rdff132b5}; transporte de repuestos con un estado de carga no superior al 30\,\% de la capacidad nominal y con el ensayo UN 38.3 superado \citep{r717fb5c8}.
+  \item \textbf{A3.7 Registros.} Datos de vuelo que el mantenimiento necesita: factor de carga y ciclos de ráfaga, energía consumida, estado de salud y ciclos de cada batería, alertas de la planta y del enlace. Sirven a la revisión de la aeronavegabilidad, tras la cual se emite el certificado de revisión de la aeronavegabilidad (ARC, \emph{airworthiness review certificate}) EASA Form 15d, válido un año \citep{r04f6f555}.
+\end{itemize}
+
+\section{Apéndice B. Medios aceptables de cumplimiento y material guía}
+\label{sec:apendice_b}
+
+Este apéndice reúne tres textos: el medio aceptable de cumplimiento (AMC, \emph{acceptable means of compliance}) de las cargas por ráfaga, con el ejemplo trabajado de principio a fin para BRISA, que es el aspecto más relevante de esta especificación; el material guía (GM, \emph{guidance material}) sobre el crédito estructural por la protección de envolvente, y el AMC de la energía y la reserva de la misión. Como en toda CS de EASA, un AMC describe un medio aceptado y no el único posible, y un GM explica sin obligar \citep{r705e0bb7}.
+
+\subsection{AMC BRISA.2215. Cargas por ráfaga}
+\label{sec:amc_rafaga}
+
+\amc{BRISA.2215}{Cargas por ráfaga}
+{Se acepta como medio de cumplimiento de BRISA.2215(b) y (c) el cálculo cuasiestático de los factores de ráfaga del apartado 23.341(c) de la CS-23, enmienda 4, en unidades del sistema internacional, con las velocidades de ráfaga de diseño del apartado 23.333(c) y variación lineal de los factores entre $V_C$ y $V_D$. El factor límite de diseño es el mayor de los de maniobra y de ráfaga; la carga última es \vFactorSeguridad\ veces la límite y se demuestra por ensayo estático según BRISA.2235. Un análisis dinámico de la respuesta a la turbulencia puede sustituir la fórmula si EASA lo acepta como más racional.}
+{AMC2 de CS 23.2215 \citep{r705e0bb7}; CS-23 enmienda 4, 23.333(c), 23.335 y 23.341 \citep{r78f67b98}; AMC LUAS.341 de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS), que remite a ESDU 04024 para la deducción de la fórmula \citep{r90350443}; CS-VLA 341 \citep{r6850b63e}; diagrama V-n y ráfagas en Leishman \citep{r227f915e}.}
+
+\subsubsection*{Entradas}
+
+La \cref{tab:entradas_rafaga} reúne las entradas. Todas salen de la ficha de diseño y de la geometría (\cref{tab:geometria}), de la atmósfera estándar internacional o de la CS-23. Las velocidades de ráfaga de diseño son 50\,ft/s a $V_C$ y 25\,ft/s a $V_D$ entre el nivel del mar y 6096\,m (20\,000\,ft) \citep{r78f67b98}, de modo que se aplican enteras en toda la altura de la misión. La ráfaga a la velocidad de máxima intensidad, $V_B$, solo es obligatoria en la categoría de transporte regional (\emph{commuter}) y no se considera. La densidad $\rho$ que entra en la relación másica es la del techo de \vTecho\,m: a menor densidad, mayor relación másica, mayor factor de alivio y mayor factor de ráfaga, así que es el caso más desfavorable de la misión.
+
+\begin{table}[tbp]
+\centering
+\caption{Entradas del ejemplo trabajado de cargas por ráfaga}
+\label{tab:entradas_rafaga}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l r l >{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+Entrada & Símbolo & Valor & Unidad & Origen \\
+\midrule
+Masa máxima de despegue & $m$ & \vMasaDespegue\etiqE & kg & ficha de diseño \\
+Peso & $W = m\,g$ & \vPeso\etiqD & N & $m\,g$ \\
+Superficie alar & $S$ & \vSuperficieAlar\etiqD & m\textsuperscript{2} & masa entre carga alar \\
+Carga alar & $W/S$ & \vCargaAlarPeso\etiqD & N/m\textsuperscript{2} & \vCargaAlarLibras\,lb/ft\textsuperscript{2} \\
+Cuerda media geométrica & $\bar{c}$ & \vCuerdaMedia\etiqD & m & $S/b$ \\
+Pendiente de sustentación del ala & $a$ & \vPendienteSustentacion\etiqD & rad$^{-1}$ & ala finita de Prandtl \citep{r01b5f93e} \\
+Densidad a nivel del mar & $\rho_0$ & \vDensidadNivelMar\etiqC & kg/m\textsuperscript{3} & atmósfera estándar \\
+Densidad a \vTecho\,m & $\rho$ & \vDensidadTecho\etiqD & kg/m\textsuperscript{3} & atmósfera estándar \\
+Gravedad & $g$ & \vGravedad\etiqC & m/s\textsuperscript{2} & atmósfera estándar \\
+Ráfaga de diseño a $V_C$ & $U_{de}$ & \vRafagaVc\etiqC & m/s & CS 23.333(c) \citep{r78f67b98} \\
+Ráfaga de diseño a $V_D$ & $U_{de}$ & \vRafagaVd\etiqC & m/s & CS 23.333(c) \citep{r78f67b98} \\
+Pérdida con ala limpia & $V_S$ & \vPerdidaLimpiaMar\etiqD & m/s & $C_{L,\max}$ = \vClMaxLimpio\etiqC \\
+Factor de maniobra positivo & $n_1$ & \vFactorManiobraPositivo\etiqD & & CS-LUAS.337 \citep{r90350443} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. $b$ es la envergadura, \vEnvergadura\,m. La pendiente es la del ala sola, que CS 23.341(c) admite cuando la ráfaga se aplica solo al ala y la cola se trata aparte. La fórmula de maniobra $\vManiobraBase + \vManiobraCoeficiente/(m + \vManiobraMasaReferencia)$, con $m$ en kg, da \vFactorManiobraFormula\ y se limita a \vManiobraMaximo. Fuente: elaboración propia a partir de \citep{r78f67b98,r90350443,r01b5f93e}.\par}
+\end{table}
+
+\subsubsection*{Fórmula}
+
+El factor de carga por ráfaga en vuelo nivelado es
+\begin{equation}
+n = 1 \pm \frac{\rho_0\,V\,a\,K_g\,U_{de}}{2\,(W/S)}
+\label{eq:rafaga}
+\end{equation}
+con el factor de alivio de ráfaga $K_g$ y la relación másica $\mu_g$
+\begin{equation}
+K_g = \frac{\vAlivioNumerador\,\mu_g}{\vAlivioConstante + \mu_g},
+\qquad
+\mu_g = \frac{2\,(W/S)}{\rho\,\bar{c}\,a\,g}
+\label{eq:alivio}
+\end{equation}
+donde $V$ es la velocidad equivalente de la UA y el resto de símbolos son los de la \cref{tab:entradas_rafaga}; $\bar{c}$ es la $C$ de CS 23.341(c) \citep{r78f67b98}. CS-VLA 341 escribe la misma fórmula con la masa por unidad de superficie en kg/m\textsuperscript{2} \citep{r6850b63e}. El factor $K_g$ recoge que la ráfaga real no es un escalón: tiene forma de coseno con una longitud de 25 cuerdas medias \citep{r78f67b98} y la UA empieza a subir antes de alcanzar la velocidad máxima de la ráfaga. Cuanto menor es la carga alar, mayor es el término de la ráfaga en \eqref{eq:rafaga}: por eso manda en una UA ligera.
+
+\subsubsection*{Cálculo}
+
+Primero, la relación másica y el factor de alivio, comunes a los dos casos:
+\begin{align*}
+\mu_g &= \frac{2 \cdot \vCargaAlarPeso}{\vDensidadTecho \cdot \vCuerdaMedia \cdot \vPendienteSustentacion \cdot \vGravedad} = \vRelacionMasica,\\
+K_g &= \frac{\vAlivioNumerador \cdot \vRelacionMasica}{\vAlivioConstante + \vRelacionMasica} = \vAlivioRafaga .
+\end{align*}
+
+\emph{Caso 1: $V_C$ operativa.} CS-LUAS.335(a)(1) deja $V_C$ a los requisitos de la operación \citep{r90350443}; se toma la velocidad de crucero y de medida, $V_C$ = \vVcOperativa\,m/s, y $V_D$ = \vFactorVdVc\,$V_C$ = \vVdOperativa\,m/s. La velocidad de maniobra de diseño $V_A = V_S\sqrt{n_1}$ supera a $V_C$ y se limita a $V_A$ = \vVaOperativa\,m/s, como permite CS 23.335(c) \citep{r78f67b98}. Con \eqref{eq:rafaga}:
+\begin{align*}
+n(V_C) &= 1 \pm \frac{\vDensidadNivelMar \cdot \vVcOperativa \cdot \vPendienteSustentacion \cdot \vAlivioRafaga \cdot \vRafagaVc}{2 \cdot \vCargaAlarPeso}\\
+&= \vFactorRafagaVcPositivoOperativa \quad\text{y}\quad \text{\vFactorRafagaVcNegativoOperativa},\\
+n(V_D) &= 1 \pm \frac{\vDensidadNivelMar \cdot \vVdOperativa \cdot \vPendienteSustentacion \cdot \vAlivioRafaga \cdot \vRafagaVd}{2 \cdot \vCargaAlarPeso}\\
+&= \vFactorRafagaVdPositivoOperativa \quad\text{y}\quad \text{\vFactorRafagaVdNegativoOperativa}.
+\end{align*}
+
+\emph{Caso 2: $V_C$ mínima de CS-23.} CS 23.335(a) pide $V_C \geq \vCoeficienteVcMinima\sqrt{W/S}$ en nudos con $W/S$ en lb/ft\textsuperscript{2} \citep{r78f67b98}: $\vCoeficienteVcMinima\sqrt{\vCargaAlarLibras}$ = \vVcMinimaNormativaKt\,kt, es decir, $V_C$ = \vVcNormativa\,m/s, y $V_D$ = \vFactorVdVcMinima\,$V_{C,\min}$ = \vVdNormativa\,m/s. Ahora $V_A = V_S\sqrt{n_1}$ = \vVaNormativa\,m/s. Con la misma fórmula:
+\begin{align*}
+n(V_C) &= 1 \pm \frac{\vDensidadNivelMar \cdot \vVcNormativa \cdot \vPendienteSustentacion \cdot \vAlivioRafaga \cdot \vRafagaVc}{2 \cdot \vCargaAlarPeso}\\
+&= \vFactorRafagaVcPositivoNormativa \quad\text{y}\quad \text{\vFactorRafagaVcNegativoNormativa},\\
+n(V_D) &= 1 \pm \frac{\vDensidadNivelMar \cdot \vVdNormativa \cdot \vPendienteSustentacion \cdot \vAlivioRafaga \cdot \vRafagaVd}{2 \cdot \vCargaAlarPeso}\\
+&= \vFactorRafagaVdPositivoNormativa \quad\text{y}\quad \text{\vFactorRafagaVdNegativoNormativa}.
+\end{align*}
+
+\emph{Factores de diseño.} El factor límite positivo es el mayor de maniobra y de ráfaga, y el negativo el menor. En el caso 1:
+\begin{align*}
+n_{\lim}^{+} &= \max\left(\vFactorManiobraPositivo;\ \vFactorRafagaVcPositivoOperativa;\ \vFactorRafagaVdPositivoOperativa\right) = \vFactorLimitePositivoOperativa,\\
+n_{\lim}^{-} &= \min\left(\text{\vFactorManiobraNegativo};\ \text{\vFactorRafagaVcNegativoOperativa};\ \text{\vFactorRafagaVdNegativoOperativa}\right) = \text{\vFactorLimiteNegativoOperativa},
+\end{align*}
+y el factor último es $n_{ult} = \vFactorSeguridad \cdot \vFactorLimitePositivoOperativa = \vFactorUltimoOperativa$. Sobre el ala, la carga límite es $n_{\lim}^{+}\,W$ = \vCargaLimiteOperativa\,N y la última \vCargaUltimaOperativa\,N. En el caso 2 el límite positivo es \vFactorLimitePositivoNormativa, el negativo \vFactorLimiteNegativoNormativa, el último \vFactorUltimoNormativa\ y las cargas sobre el ala \vCargaLimiteNormativa\,N y \vCargaUltimaNormativa\,N. En los dos casos manda la ráfaga a $V_C$. La \cref{tab:rafaga} resume los dos casos y la \cref{fig:vn} dibuja sus diagramas V-n.
+
+\input{tablas/rafaga}
+
+\input{figuras/vn}
+
+\subsubsection*{Criterio de cumplimiento}
+
+\begin{enumerate}
+  \item \textbf{Factor límite.} La estructura se diseña para $n_{\lim}^{+}$ y $n_{\lim}^{-}$ del caso de $V_C$ que el solicitante justifique según BRISA.2200 y BRISA.2205. Con la $V_C$ operativa son \vFactorLimitePositivoOperativa\ y \vFactorLimiteNegativoOperativa; ambos superan a los de maniobra de CS-LUAS.337, así que la ráfaga dimensiona el ala.
+  \item \textbf{Carga última.} El ala soporta en ensayo estático la carga última, \vFactorSeguridad\ veces la límite, durante al menos 3\,s sin rotura, y la carga límite sin deformación permanente perjudicial \citep{r78f67b98,r90350443}. Los valores de ensayo del compuesto se corrigen a la temperatura y la humedad más desfavorables (BRISA.2260).
+  \item \textbf{Margen frente a la pérdida.} El mayor factor que el ala limpia puede dar en vuelo cuasiestacionario a $V_C$ es $(V_C/V_S)^2$ = $(\vVcOperativa/\vPerdidaLimpiaMar)^2$ = \vFactorPerdidaVcOperativa\ en el caso 1 y \vFactorPerdidaVcNormativa\ en el caso 2, por debajo del factor de ráfaga de la fórmula en ambos. La fórmula queda como cota conservadora: el ala entraría en pérdida antes de alcanzarla en régimen cuasiestacionario. Rebajar el diseño a ese límite exige el análisis más racional que admite CS 23.341(c), con la respuesta no estacionaria, aceptado por EASA.
+  \item \textbf{Coherencia con la operación.} Las ráfagas de la envolvente meteorológica certificada (BRISA.2180) no superan las de diseño, y la UA registra el factor de carga para que una superación del límite dispare la inspección de las ICA (BRISA.2240 y apéndice~A).
+\end{enumerate}
+
+\subsubsection*{Lectura de los dos casos}
+
+El caso 1 usa lo que CS-LUAS permite: una $V_C$ fijada por la operación. Da un factor límite de \vFactorLimitePositivoOperativa, apenas por encima del de maniobra, y un ala ligera. El caso 2 aplica la cota de CS 23.335(a), escrita para aviones tripulados de categoría normal: $V_C$ pasa de \vVcOperativa\ a \vVcNormativa\,m/s, el factor límite a \vFactorLimitePositivoNormativa\ y la carga última sobre el ala de \vCargaUltimaOperativa\ a \vCargaUltimaNormativa\,N, con el peso estructural que eso supone en un ala de alargamiento \vAlargamiento.
+
+El caso 1 solo es admisible si algo impide que la UA supere $V_D$ = \vVdOperativa\,m/s. Las velocidades de diseño son las que la estructura tolera, y una UA sin piloto puede superarlas en un picado de recuperación, en una corriente descendente o con un fallo del sensor de velocidad. En BRISA ese algo es el limitador de envolvente del piloto automático: si demuestra lo que pide BRISA.2205 (que actúa dentro de la envolvente meteorológica certificada, que su fallo está clasificado y cubierto según BRISA.2510 y que la UA sigue segura con él fallado), se aplica el caso 1, como admite el GM-UAS.2200(c) de CS-UAS \citep{r9fe53a16}. Si no lo demuestra, no hay base para una $V_C$ menor que la de la fórmula de la CS-23, y se aplica el caso 2. En ninguno de los dos se reduce la velocidad de ráfaga: la ráfaga llega antes de que el control responda.
+
+\subsection{GM BRISA.2200. Crédito por la protección de envolvente}
+\label{sec:gm_envolvente}
+
+\gm{BRISA.2200}{Crédito estructural por la protección de envolvente}
+{(1) El crédito admitido es fijar $V_C$ y $V_D$ por la operación, por debajo del mínimo de CS 23.335(a), cuando el limitador mantiene la velocidad equivalente por debajo de $V_C$ en la operación normal y por debajo de $V_D$ ante las perturbaciones previsibles. (2) CS-LUAS.337(c) admitiría además factores de maniobra menores si el diseño hace imposible superarlos \citep{r90350443}; BRISA no lo usa y conserva $n_1$ = \vFactorManiobraPositivo. (3) No se admite crédito sobre $U_{de}$ ni sobre el factor de seguridad.}
+{GM-UAS.2200(c) de CS-UAS \citep{r9fe53a16}; CS-LUAS.335(a)(1) y 337(c) \citep{r90350443}; CS 23.2200(a)(2) \citep{r705e0bb7}.}
+
+Las pruebas que se esperan para ese crédito son cuatro. Primera, un análisis de seguridad de la función de limitación de velocidad según BRISA.2510, que trate su pérdida y su actuación errónea, con medida de velocidad del aire redundante y vigilada. Segunda, simulaciones de la UA con su piloto automático en las ráfagas y la cizalladura declaradas en BRISA.2180, que den la mayor velocidad equivalente alcanzada en cada fase. Tercera, ensayos en vuelo que registren esa velocidad con el viento medido por la propia carga útil, en la línea de la demostración de durabilidad y fiabilidad que la Administración Federal de Aviación de Estados Unidos (FAA) pidió al Wingcopter 198 \citep{rcab6b8ec}. Cuarta, la demostración del vuelo y aterrizaje seguros continuados con el limitador fallado, que puede apoyarse en la terminación de vuelo de BRISA.2512. La velocidad límite de operación que el limitador impone se publica en el manual de vuelo, y la calibración de sus sensores entra en la sección de limitaciones de aeronavegabilidad (apéndice~A).
+
+\subsection{AMC BRISA.2431. Energía y reserva}
+\label{sec:amc_energia}
+
+\amc{BRISA.2431}{Comprobación de la energía de la misión y de la reserva}
+{Se acepta como medio de cumplimiento de BRISA.2431 un balance de energía por segmentos de la misión tipo más la reserva,
+\[
+E_{nec} = \sum_i P_i\,t_i + P_{cru}\,t_{res} \;\leq\; E_{util} = p_d\,E_{bat},
+\qquad
+P_{cru} = \frac{m\,g\,V}{(L/D)\,\eta} + P_{fija},
+\]
+con la batería en el estado de salud mínimo de su sección de limitaciones. $P_i$ y $t_i$ son la potencia eléctrica y la duración de cada segmento; $t_{res}$ el tiempo de reserva; $p_d$ la profundidad de descarga máxima; $E_{bat}$ la energía nominal; $L/D$ la finura, $\eta$ el rendimiento total de la planta y $P_{fija}$ la carga eléctrica de aviónica, enlace C2 y sensores. El planificador recalcula el balance antes de cada vuelo con el viento previsto.}
+{Ecuaciones 2 y 6 de Hepperle para el vuelo eléctrico \citep{r4abe1fae}; CS 23.2430 \citep{r705e0bb7}; profundidad de descarga de Biczyski y otros \citep{re091c89f}.}
+
+\emph{Aplicación a BRISA.} La energía nominal es la masa de batería por la energía específica del paquete, \vMasaBateria\,kg por \vEnergiaEspecifica\,Wh/kg, es decir \vEnergiaBateria\,Wh, y la utilizable, con $p_d$ = \vProfundidadDescarga\,\%, es \vEnergiaUtilizable\,Wh. En crucero, $P_{cru}$ es la potencia propulsiva de \vPotenciaPropulsivaCrucero\,W, con $(L/D)\,\eta$ = \vProductoEfectivo, más la carga fija de \vCargaFija\,W: \vPotenciaTramos\,W. La misión tipo consume \vEnergiaVuelo\,Wh en \vDuracionVuelo\,min, y la reserva de \vReserva\,min a \vPotenciaReserva\,W suma \vEnergiaReserva\,Wh (\cref{tab:balance_energia}). La energía necesaria es \vEnergiaNecesaria\,Wh, el \vFraccionNecesaria\,\% de la utilizable, y el margen es del \vMargenEnergia\,\%. El criterio se cumple.
+
+\input{tablas/balance_energia}
+
+\emph{Sensibilidad.} El dato más incierto es el producto $(L/D)\,\eta$. La \cref{tab:sensibilidad} repite el balance con el producto implícito de dos aeronaves eléctricas publicadas: con el de la Pipistrel Velis Electro, \vSensProductoVelis, la energía necesaria sube a \vSensEnergiaVelis\,Wh y el margen baja al \vSensMargenVelis\,\%, todavía positivo; con el del Penguin BE el margen sube al \vSensMargenPenguin\,\%. Frente a esas dos aeronaves el modelo queda del lado seguro: su autonomía calculada difiere de la publicada en \vPenguinError\,\% y \vVelisError\,\%, es decir, la subestima (\cref{tab:validacion}).
+
+\emph{Límite de retirada de la batería.} Si la capacidad cae a una fracción $s$ de la nominal con la misma profundidad de descarga, la energía utilizable cae en la misma proporción, y el criterio se cumple mientras $s \geq E_{nec}/E_{util}$. Con el producto de diseño eso da un estado de salud mínimo del \vFraccionNecesaria\,\%\etiqD, que es el valor de referencia del límite de retirada de BRISA.2432 en la sección de limitaciones de aeronavegabilidad (apéndice~A). Con el producto pesimista de la Velis el margen es solo del \vSensMargenVelis\,\% y el estado de salud mínimo se acerca a la capacidad nominal; por eso el solicitante fija el valor definitivo con la potencia medida en ensayo en vuelo. En vuelo, la UA inicia el regreso cuando la energía estimada iguala la reserva de \vEnergiaReserva\,Wh más la del tramo de vuelta (BRISA.2431(c)).
+
+\emph{Viento.} La \cref{tab:balance_energia} supone aire en calma. En los tramos de ida y vuelta de \vLongitudTramo\,km, el viento alarga el tramo en contra más de lo que acorta el tramo a favor, así que la energía crece con el viento; el planificador lo incluye con el viento previsto y con el medido en el vuelo anterior.

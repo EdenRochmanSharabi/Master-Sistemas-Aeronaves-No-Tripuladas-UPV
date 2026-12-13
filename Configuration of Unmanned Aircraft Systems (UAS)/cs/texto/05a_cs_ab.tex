@@ -1,0 +1,123 @@
+\section{Subparte A. General}
+\label{sec:cs_a}
+
+La Subparte A fija a qué se aplica la especificación de certificación CS-BRISA, el vocabulario y la vía de cumplimiento. Sigue la estructura de los artículos 2000, 2005 y 2010 de la condición especial para sistemas de aeronave no tripulada ligeros (SC Light-UAS) de la Agencia de la Unión Europea para la Seguridad Aérea (EASA) \citep{r3cd78c16} y cambia la categoría específica de riesgo medio por la categoría certificada. Corresponde a la clasificación de la UD4 del curso.
+
+\requisito{BRISA.2000}{Aplicabilidad}
+{(a) Esta especificación fija las normas de aeronavegabilidad para el certificado de tipo de un sistema de aeronave no tripulada (UAS) formado por: una aeronave no tripulada (UA) de ala fija con propulsión eléctrica, masa máxima de despegue (MTOM) no superior a \vMasaDespegue\etiqE\,kg, sin personas a bordo y operada de forma autónoma; su unidad de control y supervisión (CMU); su enlace de mando y control (C2), y su base automática. (b) Se aplica a operaciones en la categoría certificada más allá del alcance visual (BVLOS), en el entorno de un aeropuerto, bajo \vTecho\etiqR\,m sobre el terreno y fuera de condiciones de engelamiento conocidas.}
+{SC Light-UAS.2000(a) \citep{r3cd78c16}; CS-UAS 1.3 y 1.4 de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS), recomendación pensada para la categoría certificada \citep{r9fe53a16}; CS-LUAS.1, que excluye el vuelo en engelamiento conocido \citep{r90350443}. Razón: la SC Light-UAS cubre hasta 600\,kg en la categoría específica; BRISA necesita certificado de tipo por el artículo 40(1)(d) del Reglamento 2019/945 modificado \citep{r746a607e}.}
+{Adapta}
+
+Definiciones (BRISA.2000(c)). A efectos de esta especificación:
+\begin{itemize}
+  \item \textbf{Aeronave no tripulada (UA)}: aeronave que opera, o está diseñada para operar, de forma autónoma o pilotada a distancia sin piloto a bordo \citep{r83fcab99}.
+  \item \textbf{Ala fija}: UA cuya sustentación en todas las fases de vuelo la produce un ala sin movimiento relativo respecto al fuselaje, con despegue y aterrizaje en franja o pista y sin capacidad de vuelo estacionario (morfología de la UD2).
+  \item \textbf{MTOM}: masa máxima de la UA, con carga útil y fuente de energía, definida por el fabricante, con la que puede operar \citep{r1a57f9e2}. En BRISA incluye la batería, cuya masa no varía en vuelo.
+  \item \textbf{CMU}: equipo que permite controlar y supervisar la UA a distancia \citep{r4dee252c}.
+  \item \textbf{Enlace C2}: enlace de datos entre la UA y la CMU para gestionar el vuelo \citep{r4dee252c}.
+  \item \textbf{Operación autónoma}: operación en la que la UA vuela sin que el piloto remoto pueda intervenir \citep{rb0b9cade}. En BRISA la tripulación remota supervisa y puede ordenar maniobras de contingencia.
+  \item \textbf{Base automática}: equipo de tierra no instalado en la UA que la recibe, la recarga o le cambia la batería y la prepara para el despegue; es un equipo auxiliar en el sentido de Light-UAS.2380 \citep{r3cd78c16}.
+  \item \textbf{Envolventes normal, operacional y límite}: la normal es la de la operación rutinaria; la operacional es la asociada al inicio de los avisos, y la límite la fijan los límites de diseño de la UA \citep{r3cd78c16}.
+  \item \textbf{Envolvente meteorológica certificada}: conjunto de valores máximos de viento medio, ráfaga, cizalladura y turbulencia bajo \vTecho\etiqR\,m que el solicitante declara y demuestra según BRISA.2180, dentro del cual la UA puede despegar, medir y aterrizar.
+  \item \textbf{Vuelo y aterrizaje seguros continuados}: capacidad de la UA de mantener el vuelo controlado y aterrizar en la franja prevista o en un área de aterrizaje predefinida, con procedimientos de emergencia si hace falta y sin exigir a la tripulación remota una actuación excepcional (adaptación de la definición de CS 23.2000) \citep{r705e0bb7}.
+\end{itemize}
+
+\requisito{BRISA.2005}{Escenario operacional}
+{(a) El solicitante debe describir el escenario operacional que respalda el diseño: misión de perfilado de viento, cizalladura y turbulencia en la senda de aproximación; volumen de operación y zona de contención; clase de espacio aéreo y servicio de control; áreas de aterrizaje predefinidas; número de UA por tripulación remota y uso de la base automática. (b) El escenario debe justificar el paso a la categoría certificada con la evaluación de riesgo de la operación. (c) Las limitaciones que resulten forman parte del manual de vuelo (BRISA.2620).}
+{SC Light-UAS.2005 \citep{r3cd78c16}; Reglamento 2019/947, art. 6(2) \citep{rb0b9cade}; evaluación de riesgo de operaciones específicas (SORA, \emph{Specific Operations Risk Assessment}) 2.5 de JARUS: una clase final de riesgo en tierra mayor que 7 queda fuera de la SORA y se trata en la categoría certificada \citep{r7e1f7d04}. Razón: la misión vuela junto a las pistas y bajo el tráfico en aproximación, y su riesgo no se mitiga solo con medidas operacionales.}
+{Adapta}
+
+\requisito{BRISA.2010}{Medios de cumplimiento aceptados}
+{(a) El solicitante debe demostrar el cumplimiento con los medios aceptables de cumplimiento (AMC) de EASA o con otro medio aceptado expresamente por EASA, que puede ser una norma de consenso de ASTM International, RTCA u otra organización. (b) Los AMC y el material guía (GM) de esta especificación muestran un medio, no el único. (c) Cuando una norma de consenso supone piloto a bordo o un tamaño distinto, el solicitante debe justificar su validez para BRISA.}
+{CS 23.2010 y su GM2 \citep{r705e0bb7}; Light-UAS.2010 \citep{r3cd78c16}. Razón: las normas ASTM F38 y F44 y los documentos de RTCA y de la Organización Europea para el Equipamiento de la Aviación Civil (EUROCAE) dan el detalle que falta en las CS para el enlace C2 y la detección y evitación (DAA).}
+{Copia}
+
+\section{Subparte B. Flight}
+\label{sec:cs_b}
+
+La Subparte B trata las cualidades de vuelo y las prestaciones de la UA. Toma los artículos objetivos de la CS-23, enmienda 6 \citep{r705e0bb7}, y los adapta a un ala fija que vuela con piloto automático y sin piloto a bordo (UD2 y UD3). Su artículo propio es BRISA.2180: la CS-23 considera el viento fuerte, la cizalladura y la turbulencia condiciones adversas que se evitan, y BRISA vuela dentro de ellas porque son lo que mide.
+
+\requisito{BRISA.2100}{Masa y centro de gravedad}
+{(a) El solicitante debe fijar las masas máxima y mínima de operación y los límites del centro de gravedad (CG) para cada configuración de carga útil. (b) Debe demostrar el cumplimiento de esta subparte en las combinaciones de masa y CG más desfavorables. (c) El manual de vuelo debe dar el procedimiento de carga, incluido el cambio de batería en la base automática, que debe dejar el CG dentro de sus límites.}
+{CS 23.2100 \citep{r705e0bb7}. Razón: con MTOM de \vMasaDespegue\etiqE\,kg, la batería de \vMasaBateria\etiqD\,kg y la carga útil de \vCargaUtil\etiqE\,kg son las masas que cambian entre vuelos; la batería no se consume, así que el CG solo varía con la carga útil y con el cambio de batería.}
+{Copia}
+
+\requisito{BRISA.2102}{Envolvente de vuelo aprobada}
+{(a) El solicitante debe determinar las envolventes de vuelo normal, operacional y límite de cada configuración y demostrar dentro de ellas el vuelo seguro en condiciones normales, anormales y de emergencia. (b) La envolvente demostrada debe guardar un margen de seguridad acordado con EASA. (c) Debe haber un medio que impida salir de la envolvente aprobada (BRISA.2528).}
+{Light-UAS.2102(a) \citep{r3cd78c16}; CS-UAS.2102(a), (c) y (d) \citep{r9fe53a16}. Razón: en una UA autónoma el piloto automático es quien respeta la envolvente; la misión exige que esa protección funcione en turbulencia.}
+{Adapta}
+
+\requisito{BRISA.2105}{Prestaciones}
+{(a) El solicitante debe determinar las prestaciones de la UA en el intervalo de masas, altitudes y temperaturas del escenario operacional: velocidad de crucero y de medida, velocidad vertical de los perfiles, potencia necesaria y autonomía. (b) Las prestaciones deben tener en cuenta las pérdidas por condiciones atmosféricas, refrigeración e instalación, y el estado de la batería al final de su vida útil declarada (BRISA.2432).}
+{CS 23.2105 \citep{r705e0bb7}; Light-UAS.2105(e) \citep{r3cd78c16}. Razón: la ficha de diseño da crucero de \vVelocidadCrucero\etiqE\,m/s, perfiles a \vVelocidadVertical\etiqE\,m/s y potencia de crucero de \vPotenciaTramos\etiqD\,W; una batería envejecida reduce la autonomía de \vAutonomiaCrucero\etiqD\,min y debe estar cubierta.}
+{Adapta}
+
+\requisito{BRISA.2110}{Velocidad de pérdida}
+{El solicitante debe determinar la velocidad de pérdida, o la velocidad mínima de vuelo estable, en cada configuración de la operación normal: despegue, ascenso, crucero y medida, descenso, aproximación y aterrizaje. La determinación debe considerar las condiciones más desfavorables de cada configuración, incluida la masa máxima y la altitud de \vTecho\etiqR\,m.}
+{CS 23.2110 \citep{r705e0bb7}. Razón: la UA mide en crucero lento para no perturbar el aire. Con ala limpia la pérdida a nivel del mar es \vPerdidaLimpiaMar\etiqD\,m/s y a \vTecho\,m es \vPerdidaLimpiaTecho\etiqD\,m/s; con flaps, \vPerdidaFlapsMar\etiqD\,m/s y \vPerdidaFlapsTecho\etiqD\,m/s. La relación crucero sobre pérdida limpia es \vRelacionCruceroPerdida\etiqD, pequeña frente a una ráfaga: BRISA.2180 y BRISA.2528 la vigilan.}
+{Copia}
+
+\amc{BRISA.2110}{Cálculo de la velocidad de pérdida}
+{La velocidad de pérdida en vuelo horizontal a factor de carga unidad se estima con
+\[ V_S = \sqrt{\frac{2\,m\,g}{\rho\,S\,C_{L,\max}}} \]
+donde $m$ es la masa (\vMasaDespegue\,kg), $g$ la gravedad (\vGravedad\,m/s$^2$), $\rho$ la densidad del aire (\vDensidadNivelMar\,kg/m$^3$ a nivel del mar y \vDensidadTecho\,kg/m$^3$ a \vTecho\,m), $S$ la superficie alar (\vSuperficieAlar\,m$^2$) y $C_{L,\max}$ el coeficiente de sustentación máximo (\vClMaxLimpio\ con ala limpia y \vClMaxFlaps\ con flaps). El cálculo se confirma con ensayo en vuelo a masa máxima y CG adelantado.}
+{Ecuación de la velocidad de pérdida de Leishman \citep{r8c84eb1c}; AMC2 de CS 23.2110, que acepta CS-23 enmienda 4, 23.49 \citep{r705e0bb7}.}
+
+\requisito{BRISA.2115}{Despegue automático}
+{(a) El solicitante debe determinar la distancia de despegue en franja o pista, para la masa, la altitud, la temperatura y el viento de cara y de costado máximos declarados. (b) El despegue debe ser automático, con criterios de interrupción definidos (fallo de motor, de navegación o del enlace C2) y una trayectoria de salida que no requiera intervención de la tripulación remota.}
+{CS 23.2115 \citep{r705e0bb7}; CS-LUAS.1490 sobre despegue y aterrizaje automáticos \citep{r90350443}. Razón: la operación es autónoma y la base automática lanza la UA sin piloto a la vista, junto a una pista en servicio.}
+{Adapta}
+
+\requisito{BRISA.2120}{Ascenso}
+{La UA debe mantener, a masa máxima y con la potencia máxima continua declarada, una velocidad vertical que permita (a) seguir los perfiles de medida, (b) salir de la senda de aproximación cuando lo ordene el control de tránsito aéreo y (c) escapar de una corriente descendente dentro de la envolvente meteorológica certificada.}
+{CS 23.2120 \citep{r705e0bb7}. Razón: el perfil de diseño sube a \vVelocidadVertical\etiqE\,m/s con \vPotenciaAscenso\etiqD\,W; la reserva de ascenso es la defensa ante una microrráfaga, que la Administración Federal de Aviación de Estados Unidos (FAA) considera parte del vuelo normal de un UAS \citep{rcab6b8ec}.}
+{Adapta}
+
+\requisito{BRISA.2125}{Información de ascenso}
+{El solicitante debe determinar y publicar en el manual de vuelo la velocidad vertical y el gradiente de ascenso en función de la masa, la altitud, la temperatura y el estado de carga de la batería.}
+{CS 23.2125 \citep{r705e0bb7}. Razón: la tensión de una batería de ion de litio baja con la descarga y con ella la potencia disponible (UD5); el planificador de misión necesita el ascenso al final del vuelo, no solo al inicio.}
+{Adapta}
+
+\requisito{BRISA.2130}{Aterrizaje automático}
+{(a) El solicitante debe determinar la distancia de aterrizaje en franja o pista y la velocidad de aproximación para la masa, la altitud y el viento máximos declarados. (b) El aterrizaje debe ser automático, con criterios de motor y al aire y la posibilidad de desviarse a un área de aterrizaje predefinida. (c) La energía del aterrizaje debe ser absorbida según BRISA.2305.}
+{CS 23.2130 \citep{r705e0bb7}; CS-LUAS.1490 \citep{r90350443}. Razón: la aproximación final atraviesa la capa más cizallada; con flaps la pérdida es \vPerdidaFlapsMar\etiqD\,m/s y la aproximación dura \vDuracionAproximacion\etiqD\,min en el balance de energía.}
+{Adapta}
+
+\requisito{BRISA.2135}{Controlabilidad y maniobrabilidad}
+{(a) La UA debe ser controlable y maniobrable por su sistema de control de vuelo en todas las fases y configuraciones, en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada, sin superar las autoridades de los mandos. (b) Debe ser posible pasar de una configuración a otra sin pérdida de control, también tras un fallo probable de un actuador o de un sensor de datos de aire.}
+{CS 23.2135 \citep{r705e0bb7}; Light-UAS.2135 \citep{r3cd78c16}. Razón: los virajes de 180\textdegree{} entre tramos se hacen a \vAnguloAlabeo\etiqE\textdegree{} de alabeo (factor de carga \vFactorCargaViraje\etiqD) dentro de la turbulencia que se mide.}
+{Copia}
+
+\requisito{BRISA.2140}{Compensación}
+{La UA debe poder compensarse en vuelo estabilizado en todas las configuraciones normales, de modo que el piloto automático no mantenga de forma continuada un mando cerca de su límite ni un actuador cerca de su saturación.}
+{CS 23.2140 \citep{r705e0bb7}. Razón: sin piloto a bordo, un mando saturado deja al control sin margen para corregir la ráfaga siguiente; el margen de mando es una condición de seguridad y de calidad de la medida.}
+{Adapta}
+
+\requisito{BRISA.2145}{Estabilidad}
+{(a) La UA, con su sistema de control de vuelo, debe ser estable en los ejes longitudinal, lateral y direccional en todas las configuraciones de la operación normal. (b) El solicitante debe demostrar márgenes de estabilidad del lazo cerrado y el comportamiento tras la pérdida de un sensor no redundante. (c) La respuesta a la turbulencia no debe introducir oscilaciones que comprometan el control.}
+{CS 23.2145 \citep{r705e0bb7}. Razón: el ala fija es una plataforma estable para medir viento (UD2), pero el piloto automático es parte de esa estabilidad y debe certificarse con ella.}
+{Adapta}
+
+\requisito{BRISA.2150}{Características de pérdida y aviso}
+{(a) La UA debe tener un comportamiento de pérdida sin tendencia incontrolable al alabeo ni a la barrena. (b) La CMU debe recibir un aviso claro cuando la UA se acerque a la pérdida. (c) El sistema de protección de envolvente debe impedir la pérdida en la operación normal, también con ráfagas dentro de la envolvente meteorológica certificada.}
+{CS 23.2150 \citep{r705e0bb7}; Light-UAS.2528, con su nota sobre el diseño resistente a la pérdida \citep{r3cd78c16}. Razón: el aviso al piloto pasa a ser una alerta en la CMU y la prevención la hace el piloto automático.}
+{Adapta}
+
+\requisito{BRISA.2160}{Vibración y bataneo}
+{La UA no debe presentar vibración ni bataneo que dañe la estructura, degrade los sistemas o perturbe los sensores de navegación y de carga útil, en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada. No debe haber vibraciones aeroelásticas inestables dentro de la envolvente límite.}
+{CS 23.2160 \citep{r705e0bb7}; Light-UAS.2160 \citep{r3cd78c16}. Razón: el ala de alargamiento \vAlargamiento\etiqE\ y envergadura \vEnvergadura\etiqD\,m es flexible, y la vibración contamina las medidas de turbulencia de la carga útil.}
+{Copia}
+
+\requisito{BRISA.2170}{Limitaciones operativas}
+{El solicitante debe establecer las limitaciones operativas de la UA: masas y CG, velocidades, factores de carga, altura máxima de \vTecho\etiqR\,m, temperaturas, energía mínima al aterrizar, envolvente meteorológica certificada y exclusión del engelamiento y del rayo. El sistema debe impedir por medios técnicos que se superen las que afectan al vuelo, y todas deben figurar en el manual de vuelo.}
+{Número del artículo tomado de la propuesta de subpartes sobre la CS-23 \citep{r705e0bb7}; contenido de CS-UAS.2102(b) y GM-UAS.2005, que lista viento, temperatura, humedad y lluvia como limitaciones y admite impedir su superación con protección de envolvente \citep{r9fe53a16}; Light-UAS.2620(a) \citep{r3cd78c16}.}
+{Adapta}
+
+\requisito{BRISA.2180}{Envolvente meteorológica certificada}
+{(a) El solicitante debe declarar los valores máximos, bajo \vTecho\etiqR\,m, de viento medio, ráfaga, cizalladura vertical del viento horizontal e intensidad de turbulencia en los que la UA despega, mide y aterriza. (b) Debe demostrar, por análisis y ensayo en vuelo, el vuelo y aterrizaje seguros continuados en esos valores con el margen de BRISA.2102(b). (c) Las ráfagas declaradas no deben superar las de diseño de la Subparte C. (d) La UA debe detectar que sale de la envolvente y volver a su base o a un área predefinida.}
+{Crea a partir de Light-UAS.2102(c), que pide limitaciones o medios para salir de condiciones adversas no aprobadas \citep{r3cd78c16}; CS-LUAS.333, ráfagas de diseño \citep{r90350443}; criterios FAA del Wingcopter 198: viento, cizalladura a baja altura y microrráfaga son vuelo normal, cubierto con ensayo en vuelo y limitaciones en el manual \citep{rcab6b8ec}. Ningún documento fija valores para un UAS: los declara el solicitante.}
+{Crea}
+
+\gm{BRISA.2180}{Demostración de la envolvente meteorológica}
+{La envolvente se demuestra por tres vías que se complementan: (1) análisis de la respuesta a ráfaga y cizalladura con el modelo de la UA y su piloto automático; (2) campañas de ensayo en vuelo en las condiciones declaradas, registrando el viento con la propia carga útil, en la línea del programa de durabilidad y fiabilidad que la FAA exige al Wingcopter 198 \citep{rcab6b8ec}; (3) coherencia con las ráfagas de diseño estructural, cuyo ejemplo trabajado está en el apéndice~B. El viento medio máximo debe dejar velocidad respecto al suelo positiva en todos los rumbos a la velocidad de crucero de \vVelocidadCrucero\etiqE\,m/s.}
+{CS-UAS.2102(d) \citep{r9fe53a16}; criterios FAA del Wingcopter 198, artículo de durabilidad y fiabilidad D\&R.300(b)(9) \citep{rcab6b8ec}.}

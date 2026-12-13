@@ -1,0 +1,82 @@
+% Preambulo del white paper BRISA; el documento principal fija clase, papel y cuerpo.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\spanishplainpercent
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+
+\definecolor{upvgris}{HTML}{5B6770}
+\definecolor{upvgrisosc}{HTML}{424A50}
+\definecolor{upvrojo}{HTML}{D73333}
+\definecolor{upvcian}{HTML}{0098D0}
+\definecolor{upvgrismed}{HTML}{CFCFCF}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+  ejeBrisa/.style={
+    width=\linewidth,
+    scale only axis=false,
+    axis line style={upvgris},
+    tick style={upvgris},
+    tick label style={font=\footnotesize},
+    label style={font=\footnotesize},
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1, legend cell align=left},
+    major grid style={upvgrismed, thin},
+    xmajorgrids, ymajorgrids,
+    /pgf/number format/use comma,
+    /pgf/number format/1000 sep={},
+  },
+  barraDeclarada/.style={xbar, bar shift=0pt, bar width=6pt, fill=upvgrismed, draw=upvgris},
+  barraMedida/.style={xbar, bar shift=0pt, bar width=6pt, fill=upvgrisosc, draw=upvgrisosc},
+  barraEstimada/.style={xbar, bar shift=0pt, bar width=6pt, fill=white, draw=upvrojo, thick},
+  marcaIntervalo/.style={only marks, mark=*, mark size=1.8pt, color=black, mark options={fill=white},
+    error bars/.cd, x dir=both, x explicit, error bar style={black, line width=0.8pt}},
+  serieA/.style={upvrojo, line width=1.2pt, solid, mark=none},
+  serieBRoja/.style={upvrojo, line width=1.2pt, dashed, mark=none},
+  serieB/.style={upvgrisosc, line width=1.2pt, dashed, mark=none},
+  curvaT/.style={upvgris, line width=1pt, solid, mark=none},
+  curvaHR/.style={upvgrisosc, line width=1pt, dashed, mark=none},
+  curvaHRpeor/.style={upvgrisosc, line width=1pt, densely dotted, mark=none},
+  lineaBin/.style={black, line width=0.8pt, dash dot, mark=none},
+  puntoSimilar/.style={only marks, mark=square*, mark size=2.2pt, upvgris},
+  puntoBrisa/.style={only marks, mark=*, mark size=2.6pt, upvrojo},
+  bandaTramo/.style={fill=upvgrismed, draw=none, area legend},
+  bloqueA/.style={area legend, fill=upvrojo, draw=none},
+  bloqueB/.style={area legend, fill=upvgrisosc, draw=none},
+  bloqueUso/.style={area legend, fill=upvgris, draw=none},
+  bloqueCarga/.style={area legend, fill=upvgrismed, draw=none},
+  cajaCota/.style={fill=upvgrismed, draw=upvgris},
+  cajaRango/.style={fill=upvgrisosc, draw=upvgrisosc},
+  marcaValor/.style={only marks, mark=diamond*, mark size=3.2pt, black},
+  lineaTecho/.style={upvrojo, line width=1.6pt, solid, mark=none},
+  lineaNivel/.style={upvgris, line width=0.8pt, dashed, mark=none},
+  zonaTMA/.style={fill=upvgrismed!55, draw=none},
+  zonaUrbana/.style={fill=none, draw=upvgrisosc, dashed, line width=0.8pt},
+  zonaAbierta/.style={fill=upvgrismed!80, draw=none},
+  zonaPuerto/.style={fill=upvgrisosc, draw=none},
+}
+\tikzset{
+  marcaDisparo/.style={black, dashed, line width=0.8pt},
+  lineaCosta/.style={upvgrisosc, densely dotted, line width=1pt},
+  lineaTechoZona/.style={upvrojo, dashed, line width=1.4pt},
+  perfilBrisa/.style={upvrojo, line width=2pt},
+}
+
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[spanish,noabbrev]{cleveref}
+\usepackage{xurl}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}

@@ -1,0 +1,81 @@
+\section{Subparte C. Structures}
+\label{sec:cs_c}
+
+La Subparte C fija las cargas, la resistencia y la durabilidad de la estructura de la aeronave no tripulada (UA, \emph{unmanned aircraft}). Conserva la numeración 2200 a 2270 de la especificación de certificación (CS, \emph{certification specification}) CS-23, enmienda 6, de la Agencia de la Unión Europea para la Seguridad Aérea (EASA, \emph{European Union Aviation Safety Agency}) \citep{r705e0bb7}. Esos artículos son objetivos y aceptan como medio aceptable de cumplimiento (AMC, \emph{acceptable means of compliance}) los apartados de la CS-23 enmienda 4 \citep{r78f67b98}. La condición especial para sistemas de aeronave no tripulada (UAS, \emph{unmanned aircraft system}) ligeros, SC Light-UAS, solo contiene en su Subparte C los artículos 2235, 2240, 2250 y 2260, sin ráfagas ni factor de seguridad \citep{r3cd78c16}; esas cifras se toman de la recomendación CS-LUAS de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS, \emph{Joint Authorities for Rulemaking on Unmanned Systems}) \citep{r90350443}.
+
+Dos rasgos de la misión mandan en esta subparte. La carga alar de \vCargaAlar\etiqE\,kg/m\textsuperscript{2} es baja, de modo que la ráfaga dimensiona el ala antes que la maniobra; el ejemplo trabajado está en el AMC BRISA.2215 del apéndice~B (\cref{sec:amc_rafaga}). Y la UA vuela a propósito dentro de la turbulencia que mide, de modo que acumula ciclos de ráfaga en cada vuelo: de ahí el requisito de durabilidad que se crea en BRISA.2240.
+
+\requisito{BRISA.2200}{Envolvente de diseño estructural}
+{(a) El solicitante debe determinar la envolvente de diseño estructural: masas y centros de gravedad, altitudes hasta \vTecho\etiqR\,m y el diagrama de velocidad equivalente y factor de carga (V-n) de maniobra y de ráfaga. (b) La velocidad de crucero de diseño $V_C$ la fija el solicitante según los requisitos de la operación; no debe ser menor que la mayor velocidad de crucero o de medida prevista, \vVelocidadCrucero\etiqE\,m/s, y debe justificarse frente al mínimo de CS 23.335(a), \vVcMinimaNormativa\etiqD\,m/s. (c) La velocidad de picado de diseño cumple $V_D \geq \vFactorVdVc\,V_C$. (d) Los factores de maniobra límite no deben ser menores que $n_1$ = \vFactorManiobraPositivo\etiqD\ y $n_2$ = \vFactorManiobraNegativo\etiqD. (e) Una $V_C$ menor que ese mínimo exige cumplir BRISA.2205; si no se cumple, se usa el mínimo.}
+{CS 23.2200(a), que pide velocidades de diseño suficientemente mayores que la de pérdida y con margen para las limitaciones operativas \citep{r705e0bb7}; CS-23 enmienda 4, 23.335 \citep{r78f67b98}; CS-LUAS.335(a)(1), que deja $V_C$ a los requisitos de operación, y CS-LUAS.337 \citep{r90350443}; GM-UAS.2200(a)(1) de CS-UAS \citep{r9fe53a16}. Razón: el mínimo de la CS-23 casi duplica la velocidad que la misión necesita; el apéndice~B compara los dos casos.}
+{Adapta}
+
+\requisito{BRISA.2205}{Interacción de sistemas y estructura}
+{(a) Las cargas deben incluir el efecto del piloto automático, de la protección de envolvente (BRISA.2528) y de las maniobras automáticas de evitación, contingencia y recuperación, que pueden ordenar más que un piloto. (b) Si el solicitante toma crédito por un limitador de envolvente para fijar $V_C$, $V_D$ o los factores de maniobra, debe demostrar que el limitador actúa en las ráfagas y la cizalladura de la envolvente meteorológica certificada, clasificar su fallo según BRISA.2510 y demostrar el vuelo y aterrizaje seguros continuados con el limitador fallado. (c) No se toma crédito sobre la velocidad de ráfaga de diseño.}
+{GM-UAS.2200(c) de CS-UAS, que admite crédito por un sistema automático de protección de envolvente si se cumple CS-UAS.2205 \citep{r9fe53a16}; apéndice C de CS-LUAS, interacción de sistemas y estructuras \citep{r90350443}; el medio de cumplimiento (MOC, \emph{means of compliance}) VTOL.2215 pide sumar las cargas de automatismos y de la detección y evitación (DAA, \emph{detect and avoid}) cuando superan las del piloto \citep{r2f3f617e}. Razón: sin piloto, la velocidad solo la limita el software, y la ráfaga actúa antes de que el control responda.}
+{Adapta}
+
+\requisito{BRISA.2210}{Cargas de diseño estructural}
+{(a) El solicitante debe determinar las cargas de diseño debidas a presiones, fuerzas y momentos que puedan darse en vuelo y en tierra, en todas las combinaciones críticas de parámetros dentro y en el borde de la envolvente de BRISA.2200. (b) La magnitud y la distribución de las cargas deben basarse en principios físicos establecidos. (c) Se incluyen las cargas de sujeción, manejo y cambio de batería en la base automática.}
+{CS 23.2210(a) \citep{r705e0bb7}. Razón: se quitan las cargas en agua, que no aplican a una UA que opera desde franja o pista, y se añade la base automática, que sujeta y manipula la UA en cada vuelo; ese caso de tierra no existe en la CS-23.}
+{Adapta}
+
+\requisito{BRISA.2215}{Condiciones de carga en vuelo}
+{(a) Las cargas críticas de vuelo deben establecerse, simétricas y asimétricas, para todas las combinaciones de velocidad y factor de carga en el borde y dentro de las envolventes de maniobra y de ráfaga. (b) La UA debe soportar en vuelo nivelado ráfagas verticales, hacia arriba y hacia abajo, y laterales, con velocidad de ráfaga de diseño $U_{de}$ de \vRafagaVc\etiqC\,m/s a $V_C$ y de \vRafagaVd\etiqC\,m/s a $V_D$, con variación lineal entre ambas. (c) Los factores de ráfaga se calculan con la fórmula de CS 23.341(c), enmienda 4, o con un análisis más racional aceptado (AMC BRISA.2215, apéndice~B). (d) Se incluyen las cargas tras un fallo probable de un sistema, un componente o el motor.}
+{CS 23.2215(a) y (c), cuyo AMC2 remite a 23.333(c) de la enmienda 4 \citep{r705e0bb7,r78f67b98}; CS-LUAS.333(c), que añade las ráfagas laterales, y AMC LUAS.341 \citep{r90350443}; CS-VLA 341, misma fórmula en unidades del sistema internacional \citep{r6850b63e}. Razón: la SC Light-UAS no tiene artículo de ráfaga \citep{r3cd78c16}, y con la carga alar de BRISA la ráfaga a $V_C$ supera a la maniobra.}
+{Adapta}
+
+\requisito{BRISA.2220}{Cargas en tierra}
+{(a) El solicitante debe determinar las cargas del despegue, el rodaje y el aterrizaje automáticos en franja o pista con la masa máxima, la velocidad vertical de contacto máxima que declare y el viento de costado máximo de la envolvente meteorológica certificada. (b) Se incluyen el aterrizaje duro tras una ráfaga en la recogida, con contacto en un solo apoyo, y las cargas de lanzamiento y recuperación en la base automática. (c) La velocidad de contacto declarada se confirma en el ensayo del aterrizaje automático (BRISA.2130). Estas cargas son las que usa BRISA.2305 para el tren.}
+{Light-UAS.2305(b), que pide absorber la energía cinética del aterrizaje \citep{r3cd78c16}; apéndice H de CS-LUAS, sobre el tren de aterrizaje \citep{r90350443}. Razón: el aterrizaje es convencional y automático, sin piloto que corrija, y la capa más cizallada está junto al suelo.}
+{Adapta}
+
+\requisito{BRISA.2225}{Cargas de componentes}
+{(a) El solicitante debe determinar las cargas de las superficies de mando y sus actuadores, de los estabilizadores horizontal y vertical con la ráfaga lateral, de la bancada del motor y la hélice, del alojamiento de la batería y de los soportes de los sensores de la carga útil. (b) Las cargas de mando incluyen las órdenes máximas del piloto automático y el bloqueo de un actuador. (c) La bancada debe soportar el par máximo del motor combinado con el factor de carga límite.}
+{Apéndices F, criterios simplificados de cargas para aeronaves convencionales, y G, cargas en superficies de mando, de CS-LUAS \citep{r90350443}; CS 23.2210 \citep{r705e0bb7}. Razón: los sensores de viento van en soportes fuera de la estela de la hélice (BRISA.2376) y reciben la misma ráfaga que el ala; la batería de \vMasaBateria\etiqD\,kg es la mayor masa concentrada.}
+{Adapta}
+
+\requisito{BRISA.2230}{Cargas límite y últimas}
+{(a) Las cargas límite son iguales a las cargas de diseño estructural. (b) Las cargas últimas son las límite multiplicadas por un factor de seguridad de \vFactorSeguridad\etiqC, salvo que esta especificación disponga otra cosa. (c) El factor límite positivo de diseño es el mayor de los de maniobra y de ráfaga a $V_C$ y a $V_D$, y el negativo, el menor. (d) La ausencia de personas a bordo no reduce el factor de seguridad.}
+{CS 23.2230(a) \citep{r705e0bb7}; CS-LUAS.303 \citep{r90350443}; CS-UAS.2230 \citep{r9fe53a16}. Razón: JARUS mantiene \vFactorSeguridad\ para las UA de ala fija, y el riesgo de una rotura en vuelo junto a la pista recae en terceros. Con la $V_C$ operativa el factor límite es \vFactorLimitePositivoOperativa\etiqD\ y el último \vFactorUltimoOperativa\etiqD\ (\cref{tab:rafaga}).}
+{Copia}
+
+\requisito{BRISA.2235}{Resistencia estructural}
+{(a) La estructura debe soportar las cargas límite sin deformación permanente perjudicial ni interferencia con la operación segura, y las cargas últimas sin rotura durante al menos 3\,s. (b) El cumplimiento se demuestra en toda la envolvente límite con el margen que exigen los objetivos de seguridad. (c) Se consideran los efectos del entorno de operación: temperatura, humedad, radiación solar y cargas repetidas. (d) La estructura primaria se demuestra por ensayo estático, o por análisis validado con ensayo.}
+{Light-UAS.2235(a) a (c) \citep{r3cd78c16}; CS-23 enmienda 4, 23.305 \citep{r78f67b98}; CS-LUAS.305(b), que fija los 3\,s \citep{r90350443}. Razón: el material compuesto de fibra de carbono y de vidrio (UD3) pierde resistencia con la temperatura y la humedad, y la UA pasa su vida a la intemperie entre la base y la pista.}
+{Copia}
+
+\requisito{BRISA.2240}{Durabilidad y fatiga por ciclos de ráfaga}
+{(a) El solicitante debe definir el espectro de cargas de la operación: ráfagas por hora de vuelo según su intensidad bajo \vTecho\etiqR\,m, medidas con la propia carga útil o con datos de la zona, y ciclos de despegue, aterrizaje y manejo en la base. (b) Debe demostrar por ensayo de fatiga del ala y de sus uniones, con un factor de dispersión justificado, que la estructura alcanza la vida de servicio declarada y mantiene después la carga límite. (c) La UA debe registrar el factor de carga en vuelo, contar los ciclos reales y señalar cada superación del factor límite. (d) Las inspecciones y la vida límite van a la sección de limitaciones de aeronavegabilidad de las instrucciones de aeronavegabilidad continuada (ICA).}
+{Light-UAS.2240, que lleva las inspecciones a las ICA \citep{r3cd78c16}; CS 23.2625(d), procedimientos contra la degradación de la resistencia \citep{r705e0bb7}; demostración de durabilidad en vuelo del Wingcopter 198 de la Administración Federal de Aviación de Estados Unidos (FAA), D\&R.300 \citep{rcab6b8ec}; ASTM F3478 \citep{r3347915f}. Razón: la CS-23 supone un avión que evita la turbulencia; BRISA la busca en cada vuelo y su espectro de ráfagas es el de la misión.}
+{Crea}
+
+\requisito{BRISA.2245}{Aeroelasticidad}
+{La UA debe estar libre de flameo, divergencia e inversión de mando en toda la envolvente de diseño hasta $V_D$, con un margen que el solicitante justifique, con el piloto automático acoplado y con los fallos probables de actuadores y de rigidez de las uniones. El cumplimiento se demuestra por análisis con los modos de vibración medidos en ensayo en tierra y por ensayo en vuelo.}
+{CS 23.2200, que incluye la aeroelasticidad entre los parámetros de la envolvente de diseño \citep{r705e0bb7}; complementa BRISA.2160 (vibración). Razón: el ala de alargamiento \vAlargamiento\etiqE\ y envergadura \vEnvergadura\etiqD\,m es flexible, y el lazo del piloto automático puede acoplarse con sus modos propios.}
+{Adapta}
+
+\requisito{BRISA.2250}{Principios de diseño y construcción}
+{(a) Cada elemento estructural primario debe tener un camino de carga identificado y accesible a la inspección de las ICA. (b) Las uniones desmontables del ala, la cola y la bancada deben impedir un montaje incorrecto y conservar su resistencia tras el número de montajes que declare el solicitante. (c) Las piezas estructurales cuyo fallo sea catastrófico se identifican como piezas críticas, con control de su fabricación y de su sustitución.}
+{Light-UAS.2250, artículo de la Subparte C de la SC \citep{r3cd78c16}; número de CS 23.2250 \citep{r705e0bb7}. Razón: la UA se desmonta para transporte y mantenimiento y la base la manipula a diario; las uniones son el punto débil de una estructura de compuesto.}
+{Adapta}
+
+\requisito{BRISA.2255}{Protección de la estructura}
+{La estructura debe protegerse contra la degradación por humedad, lluvia, radiación ultravioleta, erosión del borde de ataque y de la hélice, calor de los controladores y de la batería, y electrolito de una celda dañada. Debe tener drenaje y acceso a las zonas que requieran inspección.}
+{Light-UAS.2235(c), que pide considerar el entorno de operación \citep{r3cd78c16}; número de CS 23.2255 \citep{r705e0bb7}. Razón: la UA vive en el lado aire del aeropuerto, vuela en el aire húmedo próximo al suelo y lleva una batería de ion de litio junto a la estructura.}
+{Adapta}
+
+\requisito{BRISA.2260}{Materiales y procesos}
+{(a) Los materiales y los procesos deben estar especificados y controlados para producir estructuras de propiedades constantes. (b) Los valores de diseño del compuesto se obtienen con base estadística en las condiciones de temperatura y humedad más desfavorables del escenario (BRISA.2300(b)). (c) Los procesos de reparación de las ICA deben estar cualificados igual que los de fabricación.}
+{Light-UAS.2260 \citep{r3cd78c16}; CS 23.2260 \citep{r705e0bb7}. Razón: las propiedades de la fibra de carbono y de vidrio (UD3) dependen del curado, y una reparación en servicio debe recuperarlas.}
+{Copia}
+
+\requisito{BRISA.2265}{Factores especiales de seguridad}
+{El solicitante debe aplicar factores especiales, además del de BRISA.2230, donde la resistencia sea incierta o pueda degradarse en servicio antes de la sustitución: uniones encoladas, insertos en el compuesto, herrajes del ala y de la bancada y alojamiento de la batería. Sus valores se justifican con ensayo y figuran en los datos de diseño.}
+{CS-23 enmienda 4, 23.303, cuyo factor se aplica salvo disposición en contrario \citep{r78f67b98}; número de CS 23.2265 \citep{r705e0bb7}. Razón: en el compuesto las uniones concentran la variabilidad de fabricación y el daño no visible.}
+{Adapta}
+
+\requisito{BRISA.2270}{Impacto, contención y cargas de emergencia}
+{(a) La batería, la carga útil y las masas concentradas deben quedar retenidas bajo las cargas de inercia del impacto previsible que declare el solicitante. (b) La estructura debe soportar las cargas de apertura del paracaídas del sistema de terminación de vuelo a la mayor velocidad a la que pueda activarse. (c) Una salida de pista o un aterrizaje forzoso fuera de las áreas previstas no debe desprender fragmentos fuera del área del impacto. Complementa BRISA.2350.}
+{Sustituye a CS 23.2270 \citep{r705e0bb7}; Light-UAS.2350(a) \citep{r3cd78c16}; CS-LUAS.1412 \citep{r90350443}; ASTM F3322 para paracaídas de UA \citep{r2402232b}; como referencia, CS 27.561 fija 16\,g hacia delante para retener a los ocupantes de un helicóptero \citep{r89011830}. Razón: sin personas a bordo el riesgo es para terceros: un resto en la franja o una batería suelta que arde.}
+{Adapta}
