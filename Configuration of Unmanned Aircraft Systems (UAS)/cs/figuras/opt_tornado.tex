@@ -1,0 +1,16 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{brisaazul}{HTML}{2F68B0}
+\begin{tikzpicture}
+\begin{axis}[ejeBrisa, xbar, bar width=4pt, width=0.8\linewidth, height=7cm, xlabel={Variación de la energía de la misión (\%)}, legend style={at={(0.5,-0.16)}, anchor=north, legend columns=2}, ymajorgrids=false, ytick={1,...,8}, yticklabels={{$W/S$},{$A$},{$\lambda$},{$t/c$},{$V$},{$c_{HT}$},{$c_{VT}$},{$l_t/L$}}]
+\addplot[fill=upvgris, draw=none, area legend] coordinates {(3.57666,1) (1.13814,2) (0.0182571,3) (-0.0734538,4) (-10.6225,5) (-0.339745,6) (-0.370439,7) (0.072333,8)};
+\addlegendentry{Variable un 10 por ciento menor}
+\addplot[fill=brisaazul, draw=none, area legend] coordinates {(-2.76545,1) (-0.792946,2) (0.0201063,3) (0.173753,4) (13.7987,5) (0.340426,6) (0.370089,7) (0.0672537,8)};
+\addlegendentry{Variable un 10 por ciento mayor}
+\end{axis}
+\end{tikzpicture}
+\caption{Sensibilidad de la energía de la misión a cada variable alrededor del diseño elegido: variación al cambiar cada una un 10 por ciento hacia abajo y hacia arriba}
+\label{fig:opt_tornado}
+\par\smallskip
+{\footnotesize\raggedright Fuente: elaboración propia a partir de \citep{rc4adbe7a}.\par}
+\end{figure}

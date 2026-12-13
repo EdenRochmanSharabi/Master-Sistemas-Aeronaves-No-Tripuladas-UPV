@@ -12,21 +12,19 @@ Alargamiento $A$ & \mbox{9\textsuperscript{(E)}} & \mbox{18\textsuperscript{(E)}
 Estrechamiento $\lambda$ & \mbox{0{,}3\textsuperscript{(E)}} & \mbox{1{,}0\textsuperscript{(E)}} & \mbox{0{,}50\textsuperscript{(D)}} \\
 Espesor relativo del ala $t/c$ & \mbox{0{,}09\textsuperscript{(E)}} & \mbox{0{,}18\textsuperscript{(E)}} & \mbox{0{,}120\textsuperscript{(D)}} \\
 Velocidad de medida $V$ (m/s) & \mbox{18\textsuperscript{(E)}} & \mbox{32\textsuperscript{(E)}} & \mbox{25{,}0\textsuperscript{(D)}} \\
-Fracción de batería $m_b/m_0$ & \mbox{0{,}18\textsuperscript{(E)}} & \mbox{0{,}35\textsuperscript{(E)}} & \mbox{0{,}250\textsuperscript{(D)}} \\
 Coeficiente de volumen horizontal $c_{HT}$ & \mbox{0{,}35\textsuperscript{(E)}} & \mbox{0{,}70\textsuperscript{(C)}} & \mbox{0{,}50\textsuperscript{(D)}} \\
 Coeficiente de volumen vertical $c_{VT}$ & \mbox{0{,}025\textsuperscript{(E)}} & \mbox{0{,}050\textsuperscript{(E)}} & \mbox{0{,}040\textsuperscript{(D)}} \\
 Brazo de cola entre longitud de referencia & \mbox{0{,}45\textsuperscript{(E)}} & \mbox{0{,}65\textsuperscript{(E)}} & \mbox{0{,}60\textsuperscript{(D)}} \\
-Fin del flap en fracción de la semienvergadura & \mbox{0{,}40\textsuperscript{(E)}} & \mbox{0{,}70\textsuperscript{(E)}} & \mbox{0{,}60\textsuperscript{(D)}} \\
 \midrule
 Pérdida con flaps a la altura de techo (m/s) &  & \mbox{18\textsuperscript{(E)}} & \mbox{17{,}6\textsuperscript{(D)}} \\
 Velocidad de medida entre la de pérdida limpia a la altura de techo & \mbox{1{,}3\textsuperscript{(C)}} &  & \mbox{1{,}21\textsuperscript{(D)}} \\
-Margen de energía con la reserva (\%) & \mbox{0\textsuperscript{(E)}} &  & \mbox{37{,}4\textsuperscript{(D)}} \\
+Margen de energía con la reserva (\%) & \mbox{20\textsuperscript{(E)}} &  & \mbox{45{,}7\textsuperscript{(D)}} \\
 Margen estático en las cuatro esquinas de carga (\%) & \mbox{5\textsuperscript{(C)}} & \mbox{20\textsuperscript{(E)}} & \mbox{6{,}6\textsuperscript{(D)}} / \mbox{18{,}1\textsuperscript{(D)}} \\
 Envergadura (m) &  & \mbox{5{,}0\textsuperscript{(E)}} & \mbox{4{,}44\textsuperscript{(D)}} \\
 Holgura de masa sobre la masa en vacío (\%) & \mbox{20\textsuperscript{(C)}} &  & \mbox{36{,}5\textsuperscript{(D)}} \\
-Fin del flap ante el inicio del alerón &  & \mbox{0{,}62\textsuperscript{(E)}} & \mbox{0{,}60\textsuperscript{(D)}} \\
+Momento flector último en la raíz y admisible del larguero (N\,m) &  & \mbox{180\textsuperscript{(C)}} & \mbox{1316\textsuperscript{(D)}} / \mbox{4629\textsuperscript{(D)}} \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Non-dominated Sorting Genetic Algorithm II (NSGA-II) trabaja con las variables normalizadas entre sus cotas. El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola. Margen estático: menor y mayor de las cuatro esquinas. Fuente: elaboración propia a partir de \citep{rc4adbe7a,rf718fef8,r5469a710,rbaae7d7b,red278c69,r46fd347e,r1fdc6bf9,rb72d2b8c}.\par}
+{\footnotesize\raggedright Non-dominated Sorting Genetic Algorithm II (NSGA-II) trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector se da como resistencia a compresión del carbono en ksi (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola. Margen estático: menor y mayor de las cuatro esquinas. Fuente: elaboración propia a partir de \citep{rc4adbe7a,rf718fef8,r5469a710,rbaae7d7b,r46fd347e,r1fdc6bf9}.\par}
 \end{table}

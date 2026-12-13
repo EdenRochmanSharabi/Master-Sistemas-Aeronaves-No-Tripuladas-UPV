@@ -1,0 +1,18 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{brisaazul}{HTML}{2F68B0}
+\begin{tikzpicture}
+\begin{axis}[ejeBrisa, width=0.85\linewidth, height=6cm, xlabel={Velocidad (m/s)}, ylabel={Finura $L/D$}, legend style={at={(0.98,0.02)}, anchor=south east}]
+\addplot[upvgrisosc, line width=1.1pt, dashed] coordinates {(18,15.65) (18.4828,15.9086) (18.9655,16.1247) (19.4483,16.2988) (19.931,16.4318) (20.4138,16.5251) (20.8966,16.5804) (21.3793,16.5996) (21.8621,16.585) (22.3448,16.5388) (22.8276,16.4634) (23.3103,16.3615) (23.7931,16.2355) (24.2759,16.0878) (24.7586,15.9209) (25.2414,15.7371) (25.7241,15.5386) (26.2069,15.3275) (26.6897,15.1056) (27.1724,14.8749) (27.6552,14.6369) (28.1379,14.3933) (28.6207,14.1453) (29.1034,13.8942) (29.5862,13.6412) (30.069,13.3872) (30.5517,13.1332) (31.0345,12.8798) (31.5172,12.6278) (32,12.3778)};
+\addlegendentry{Diseño actual}
+\addplot[only marks, mark=diamond*, mark size=3pt, upvgrisosc, forget plot] coordinates {(25,15.831)};
+\addplot[brisaazul, line width=1.4pt] coordinates {(18,17.6818) (18.4828,17.7833) (18.9655,17.8349) (19.4483,17.8398) (19.931,17.8011) (20.4138,17.7226) (20.8966,17.6077) (21.3793,17.4603) (21.8621,17.284) (22.3448,17.0822) (22.8276,16.8585) (23.3103,16.6161) (23.7931,16.3579) (24.2759,16.0867) (24.7586,15.805) (25.2414,15.5153) (25.7241,15.2195) (26.2069,14.9195) (26.6897,14.617) (27.1724,14.3134) (27.6552,14.01) (28.1379,13.7079) (28.6207,13.4081) (29.1034,13.1113) (29.5862,12.8182) (30.069,12.5295) (30.5517,12.2455) (31.0345,11.9666) (31.5172,11.6932) (32,11.4255)};
+\addlegendentry{Diseño elegido}
+\addplot[only marks, mark=*, mark size=2.6pt, brisaazul, forget plot] coordinates {(23.3752,16.5822)};
+\end{axis}
+\end{tikzpicture}
+\caption{Finura frente a velocidad a nivel del mar con la masa de vuelo, de la polar parabólica calibrada: diseño actual y diseño elegido, con su velocidad de medida marcada}
+\label{fig:opt_polar}
+\par\smallskip
+{\footnotesize\raggedright Fuente: elaboración propia a partir de \citep{r5469a710,rc4adbe7a}.\par}
+\end{figure}

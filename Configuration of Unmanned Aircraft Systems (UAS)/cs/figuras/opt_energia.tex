@@ -1,0 +1,16 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{brisaazul}{HTML}{2F68B0}
+\begin{tikzpicture}
+\begin{axis}[ejeBrisa, xbar, bar width=4pt, width=0.75\linewidth, height=7cm, xlabel={Energía (Wh)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}, ytick={1,...,7}, yticklabels={{Despegue},{Ascensos},{Tramos de medida},{Virajes},{Descensos},{Aproximación},{Reserva}}]
+\addplot[fill=upvgris, draw=none, area legend] coordinates {(39.5638,1) (131.879,2) (318.586,3) (25.5482,4) (3.33333,5) (31.8586,6) (318.586,7)};
+\addlegendentry{Diseño actual}
+\addplot[fill=brisaazul, draw=none, area legend] coordinates {(35.8647,1) (119.549,2) (290.28,3) (20.3188,4) (3.33333,5) (27.1414,6) (271.414,7)};
+\addlegendentry{Diseño elegido}
+\end{axis}
+\end{tikzpicture}
+\caption{Desglose de la energía de la misión con reserva por segmentos en el diseño actual y en el elegido, a su masa de vuelo}
+\label{fig:opt_energia}
+\par\smallskip
+{\footnotesize\raggedright Fuente: elaboración propia a partir de \citep{rc4adbe7a}.\par}
+\end{figure}

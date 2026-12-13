@@ -1,0 +1,16 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{brisaazul}{HTML}{2F68B0}
+\begin{tikzpicture}
+\begin{axis}[ejeBrisa, xbar, bar width=4pt, width=0.75\linewidth, height=8cm, xlabel={Masa (kg)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}, ytick={1,...,11}, yticklabels={{Ala},{Cola en V},{Góndola},{Botalones},{Tren},{Motor},{Controlador, hélice y aviónica},{Paracaídas},{Batería},{Carga útil},{Holgura hasta la MTOM}}]
+\addplot[fill=upvgris, draw=none, area legend] coordinates {(7.38347,1) (0.434212,2) (1.01969,3) (1.34841,4) (5.80696,5) (0.437679,6) (4.41,7) (2.23198,8) (12.5,9) (6,10) (8.4276,11)};
+\addlegendentry{Diseño actual}
+\addplot[fill=brisaazul, draw=none, area legend] coordinates {(9.91994,1) (0.400355,2) (0.991303,3) (1.5378,4) (5.80696,5) (0.416974,6) (4.41,7) (2.23198,8) (7.49904,9) (6,10) (10.7856,11)};
+\addlegendentry{Diseño elegido}
+\end{axis}
+\end{tikzpicture}
+\caption{Desglose de la masa máxima de despegue en el diseño actual y en el elegido: grupos de Raymer calibrados, sistemas, batería, carga útil y holgura Siglas: MTOM, maximum take-off mass.}
+\label{fig:opt_masas}
+\par\smallskip
+{\footnotesize\raggedright Fuente: elaboración propia a partir de \citep{rc4adbe7a}.\par}
+\end{figure}
