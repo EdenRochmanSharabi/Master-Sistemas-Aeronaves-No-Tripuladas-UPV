@@ -5,9 +5,12 @@ function [wp, turns] = build_enroute(xmlfile, firstFix, lastFix, limitsFile, tas
 % Output: wp struct array (read_enroute_wp fields, alt_min/alt_max ft, track, dist, Total_dist)
 wp = read_enroute_wp(xmlfile, firstFix, lastFix);
 [wp, turns] = add_flyby_turns(wp, repmat(tasKt, 1, numel(wp)), NaN(1, numel(wp)));
-owner = {wp.name}; aux = is_aux_point(owner);
+owner = {wp.name};
+aux = is_aux_point(owner);
 for i = numel(wp)-1:-1:1
-    if aux(i), owner{i} = owner{i+1}; end
+    if aux(i)
+        owner{i} = owner{i+1};
+    end
 end
 L = readtable(limitsFile, 'TextType', 'string');
 [found, k] = ismember(string(owner), L.fijo);
@@ -15,7 +18,9 @@ assert(all(found), 'build_enroute: %s lacks fixes: %s', limitsFile, strjoin(owne
 for i = 1:numel(wp)
     wp(i).alt_min = L.alt_min_ft(k(i));
     wp(i).alt_max = L.alt_max_ft(k(i));
-    wp(i).time = 0; wp(i).GS = 0; wp(i).Total_dist = 0;
+    wp(i).time = 0;
+    wp(i).GS = 0;
+    wp(i).Total_dist = 0;
 end
 wp = route_distances(wp);
 end

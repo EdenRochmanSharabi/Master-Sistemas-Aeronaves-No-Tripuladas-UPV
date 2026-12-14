@@ -8,12 +8,22 @@ function wp = apply_chart_limits(wp, altMaxDefault, iasMaxDefault)
 % Output: wp with alt_min, alt_max, ias_min, ias_max
 O = ops_limits();
 for i = 1:numel(wp)
-    wp(i).alt_min = wp(i).alt_chart; if isnan(wp(i).alt_min), wp(i).alt_min = 0; end
-    wp(i).alt_max = wp(i).alt_max_chart; if isnan(wp(i).alt_max), wp(i).alt_max = altMaxDefault; end
+    wp(i).alt_min = wp(i).alt_chart;
+    if isnan(wp(i).alt_min)
+        wp(i).alt_min = 0;
+    end
+    wp(i).alt_max = wp(i).alt_max_chart;
+    if isnan(wp(i).alt_max)
+        wp(i).alt_max = altMaxDefault;
+    end
     wp(i).ias_min = 0;
-    if ~isnan(wp(i).ias_chart),   wp(i).ias_max = wp(i).ias_chart;
+    if ~isnan(wp(i).ias_chart)
+        wp(i).ias_max = wp(i).ias_chart;
     elseif wp(i).alt_min < O.fl100_ft && ~(isnan(wp(i).alt_chart) && wp(i).alt_max_chart >= O.fl100_ft)
-        wp(i).ias_max = O.ias_below_fl100_kt;   % (no min altitude but max >= FL100, e.g. ZUKKO: no limit)
-    else,                         wp(i).ias_max = iasMaxDefault; end
+        % (no min altitude but max >= FL100, e.g. ZUKKO: no limit)
+        wp(i).ias_max = O.ias_below_fl100_kt;
+    else
+        wp(i).ias_max = iasMaxDefault;
+    end
 end
 end

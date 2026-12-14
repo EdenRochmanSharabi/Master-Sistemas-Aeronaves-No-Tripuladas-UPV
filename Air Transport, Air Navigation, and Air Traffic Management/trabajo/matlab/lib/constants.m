@@ -8,11 +8,15 @@ if isempty(K)
     K.KAPPA = 1.4;                    % air adiabatic index (BADA 3.1)
     K.R_AIR = 287.05287;              % J/(kg K), air gas constant (BADA 3.1)
     K.BETA_T = -0.0065;               % K/m, ISA temperature gradient below the tropopause
-    K.FT2M = 0.3048;   K.M2FT = 1/0.3048;
-    K.NM2M = 1852;     K.M2NM = 1/1852;
-    K.KTS2MPS = 1852/3600; K.MPS2KTS = 3600/1852;
+    K.FT2M = 0.3048;
+    K.M2FT = 1/0.3048;
+    K.NM2M = 1852;
+    K.M2NM = 1/1852;
+    K.KTS2MPS = 1852/3600;
+    K.MPS2KTS = 3600/1852;
     K.MPS2FPM = 60/0.3048;
-    K.S_PER_H = 3600;  K.S_PER_MIN = 60;
+    K.S_PER_H = 3600;
+    K.S_PER_MIN = 60;
     % BADA 3.14 user manual (section in brackets)
     K.HTROP_FT = 36000;               % tropopause used for the energy share factor (3.2)
     K.ESF_ACC_CLIMB = 0.3;            % energy share factor of an acceleration in climb (3.2)

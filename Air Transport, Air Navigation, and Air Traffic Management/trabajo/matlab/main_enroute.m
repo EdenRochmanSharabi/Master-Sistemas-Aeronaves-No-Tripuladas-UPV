@@ -1,18 +1,21 @@
 % MAIN_ENROUTE  En-route phase NANDO -> ZUKKO, without and with wind.
-clear; clc;
+clear;
+clc;
 here = fileparts(mfilename('fullpath'));
 root = fullfile(here, '..');
 lib  = fullfile(root, 'Bada-matlab-Fatzip');
 addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), ...
         fullfile(here,'lib','xml2struct_r2026'), fullfile(lib,'simbrief-flightplan-example'));
 out = fullfile(here,'out');
-C = constants(); O = ops_limits();
+C = constants();
+O = ops_limits();
 TAS = O.enroute_tas_kt;   % kt, cruise speed required by the assignment
 
 % --- Horizontal profile from the SimBrief LIDO plan, fly-by turns at TAS ----
 [wp, turns] = build_enroute(fullfile(root,'simbrief','LEMDLLBG_XML_1793965869.xml'), 'NANDO', 'ZUKKO', ...
                             fullfile(here,'data','enroute_limits.csv'), TAS);
-NL = chart_no_limit(); turns.('IAS máxima (kt)')(:) = NL.ias_max_kt;   % en-route: no IAS limit
+NL = chart_no_limit();
+turns.('IAS máxima (kt)')(:) = NL.ias_max_kt;   % en-route: no IAS limit
 writetable(turns, fullfile(out,'VIRAJES-ENRUTA.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 
 % --- Case 1: no wind -------------------------------------------------------
@@ -26,12 +29,20 @@ wp_viento = route_time_wind(wp_fijos, TAS);
 % --- Outputs ----------------------------------------------------------------
 KML_COLOR_NOWIND = 'ff0000ff';   % aabbggrr, opaque red
 KML_COLOR_WIND   = 'ffffff00';   % opaque cyan
-attr = create_attr(); attr.label = 'LEMD-LLBG en-ruta'; attr.edgecolor = KML_COLOR_NOWIND;
+attr = create_attr();
+attr.label = 'LEMD-LLBG en-ruta';
+attr.edgecolor = KML_COLOR_NOWIND;
 kmlwrite_polyline(w0, fullfile(out,'enroute-sinviento.kml'), attr);
-attr.label = 'LEMD-LLBG en-ruta con viento (posiciones reales)'; attr.edgecolor = KML_COLOR_WIND;
+attr.label = 'LEMD-LLBG en-ruta con viento (posiciones reales)';
+attr.edgecolor = KML_COLOR_WIND;
 wreal = wp_viento;
-for i=1:numel(wreal), wreal(i).lat = wp_viento(i).lat_real; wreal(i).lon = wp_viento(i).lon_real; end
-for i=2:numel(wreal), wreal(i).name = [wreal(i).name ' (real)']; end   % position reached, not the fix
+for i=1:numel(wreal)
+    wreal(i).lat = wp_viento(i).lat_real;
+    wreal(i).lon = wp_viento(i).lon_real;
+end
+for i=2:numel(wreal)
+    wreal(i).name = [wreal(i).name ' (real)'];   % position reached, not the fix
+end
 kmlwrite_polyline(wreal, fullfile(out,'enroute-conviento.kml'), attr);
 export_route_table(fullfile(out,'enroute-sinviento'), w0);
 export_route_table(fullfile(out,'enroute-conviento'), wp_viento, w0);

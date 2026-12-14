@@ -420,7 +420,7 @@
 </Placemark>
 <Placemark>
 	<name>GEMDA</name>
-	<description>DF, aprox. frustrada, espera a 5000 ft</description>
+	<description>DF @5000, aprox. frustrada, espera a 5000 ft</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

@@ -36,7 +36,7 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>-3.330084,40.736943,0.000000</coordinates>
+			<coordinates>-3.328067,40.735851,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
@@ -74,16 +74,17 @@
 			-3.268656,40.696264,0.000000 
 			-3.266617,40.692917,0.000000 
 			-3.266471,40.692643,0.000000 
+			-3.171069,40.512041,0.000000 
 			-3.113722,40.402972,0.000000 
-			-2.826640,40.150275,0.000000 
-			-2.824978,40.148841,0.000000 
-			-2.818723,40.144014,0.000000 
-			-2.811941,40.139621,0.000000 
-			-2.804686,40.135697,0.000000 
-			-2.797011,40.132271,0.000000 
-			-2.788976,40.129369,0.000000 
-			-2.780641,40.127012,0.000000 
-			-2.778246,40.126449,0.000000 
+			-2.822992,40.147047,0.000000 
+			-2.821639,40.145879,0.000000 
+			-2.816547,40.141950,0.000000 
+			-2.811027,40.138375,0.000000 
+			-2.805121,40.135180,0.000000 
+			-2.798874,40.132391,0.000000 
+			-2.792333,40.130029,0.000000 
+			-2.785548,40.128111,0.000000 
+			-2.783598,40.127652,0.000000 
 			-2.174556,39.988861,0.000000 
 			</coordinates>
 		</LineString>
@@ -369,6 +370,15 @@
 	</Point>
 </Placemark>
 <Placemark>
+	<name>A13000</name>
+	<description>Aux.: la pendiente de 5.5% alcanza 13000 ft (calculado)</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>-3.171069,40.512041,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
 	<name>MD824</name>
 	<description>TF 158.0 (fin pend. mín. 5.5%; después 3.3%, enunciado §4)</description>
 	<styleUrl>#inline1</styleUrl>
@@ -383,7 +393,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.826640,40.150275,0.000000 </coordinates>
+		<coordinates>-2.822992,40.147047,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -392,7 +402,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.824978,40.148841,0.000000 </coordinates>
+		<coordinates>-2.821639,40.145879,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -401,7 +411,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.818723,40.144014,0.000000 </coordinates>
+		<coordinates>-2.816547,40.141950,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -410,16 +420,16 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.811941,40.139621,0.000000 </coordinates>
+		<coordinates>-2.811027,40.138375,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>MD922</name>
-	<description>TF 138.9; viraje de paso de 33° (r = 4.68 NM), punto medio del arco; fijo de carta: lat 40.132917, lon -2.807028</description>
+	<description>TF 138.9; viraje de paso de 33° (r = 3.81 NM), punto medio del arco; fijo de carta: lat 40.132917, lon -2.807028</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.804686,40.135697,0.000000 </coordinates>
+		<coordinates>-2.805121,40.135180,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -428,7 +438,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.797011,40.132271,0.000000 </coordinates>
+		<coordinates>-2.798874,40.132391,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -437,7 +447,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.788976,40.129369,0.000000 </coordinates>
+		<coordinates>-2.792333,40.130029,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -446,7 +456,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.780641,40.127012,0.000000 </coordinates>
+		<coordinates>-2.785548,40.128111,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
@@ -455,7 +465,7 @@
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>-2.778246,40.126449,0.000000 </coordinates>
+		<coordinates>-2.783598,40.127652,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

@@ -3,17 +3,29 @@ function export_route_table(file, wp, w0)
 % Input:  file = name without extension, wp = struct array; optional w0 = the
 %         no-wind route: wp is then the wind case (wind columns: the wind of the
 %         leg arriving at the fix, route_time_wind) and sheet 'Comparación' is added
-DEC_COORD = 6; DEC_ANGLE = 1; DEC_NM = 2;
-C = constants(); m2NM = C.M2NM;
+DEC_COORD = 6;
+DEC_ANGLE = 1;
+DEC_NM = 2;
+C = constants();
+m2NM = C.M2NM;
 xlsx = [file '.xlsx'];
-if isfile(xlsx), delete(xlsx); end
+if isfile(xlsx)
+    delete(xlsx);
+end
 hdr = {'Número','Nombre','Latitud (°)','Longitud (°)','Altitud mínima (ft)','Altitud máxima (ft)', ...
        'Derrota (°)','Distancia (NM)','Distancia total (NM)','Dirección del viento (°)', ...
        'Velocidad del viento (kt)','GS (kt)','Tiempo total (s)'};
-wdir = {wp.wdir}; wind = {wp.wind};
+wdir = {wp.wdir};
+wind = {wp.wind};
 if nargin == 3   % wind case: the wind used on the leg arriving at each fix, row by row
     hdr(10:11) = {'Dirección del viento del tramo (°)', 'Velocidad del viento del tramo (kt)'};
-    wdir = {wp.wdir_leg}; wind = {wp.wind_leg}; wdir{1} = ''; wind{1} = '';
+    hdr(3:4) = {'Latitud del fijo planificado (°)', 'Longitud del fijo planificado (°)'};
+    hdr(7:9) = {'Derrota real desde la posición real (°)', 'Distancia desde la posición real (NM)', ...
+                'Distancia total desde las posiciones reales (NM)'};
+    wdir = {wp.wdir_leg};
+    wind = {wp.wind_leg};
+    wdir{1} = '';
+    wind{1} = '';
 end
 c = [hdr; cell(numel(wp), numel(hdr))];
 for i = 1:numel(wp)
@@ -23,17 +35,24 @@ for i = 1:numel(wp)
         round_num(wdir{i}), round_num(wind{i}), round(wp(i).GS), round(wp(i).time)};
 end
 writecell(c, xlsx, 'Sheet', 'Ruta');
-if nargin == 3, write_comparison(xlsx, w0, wp); end
+if nargin == 3
+    write_comparison(xlsx, w0, wp);
+end
 end
 
 function v = round_num(v)
-if isnumeric(v), v = round(v); end
+if isnumeric(v)
+    v = round(v);
+end
 end
 
 function write_comparison(xlsx, w0, w1)
 % Sheet 'Comparación': no-wind vs wind case (fields of route_time_wind), fix by fix.
-DEC_COORD = 6; DEC_ANGLE = 1; DEC_NM = 2;
-C = constants(); m2NM = C.M2NM;
+DEC_COORD = 6;
+DEC_ANGLE = 1;
+DEC_NM = 2;
+C = constants();
+m2NM = C.M2NM;
 hdr = {'Fijo','Distancia total sin viento (NM)','Tiempo sin viento (s)','Rumbo (°)', ...
        'Derrota real (°)','GS (kt)','Latitud real (°)','Longitud real (°)','Desviación (NM)', ...
        'Distancia total con viento (NM)','Tiempo con viento d/TAS (s)','Tiempo con viento d/GS (s)'};

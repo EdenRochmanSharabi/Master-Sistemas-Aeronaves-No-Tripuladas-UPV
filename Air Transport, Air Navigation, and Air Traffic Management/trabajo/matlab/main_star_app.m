@@ -1,11 +1,15 @@
 % MAIN_STAR_APP  Arrival ERREZ1A (ZUKKO -> TOPPU), ILS RWY 21 with its missed
 % approach and RNP Y RWY 21 at LLBG, and the KML of the whole route
 % (AIP Israel eAIP AIRAC 001/2026: TRANS 21-26 of 18 MAY 23, IAC-21ILS-4 of 31 OCT 24).
-clear; clc;
+clear;
+clc;
 here = fileparts(mfilename('fullpath'));
 lib  = fullfile(here, '..', 'Bada-matlab-Fatzip');
-addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), fullfile(lib,'kgbx-lib','bada'));
-NL = chart_no_limit(); ALT_MAX_DEFAULT = NL.alt_max_ft; IAS_MAX_DEFAULT = NL.ias_max_kt;
+addpath(fullfile(here,'lib'), fullfile(lib,'kgbx-lib','geo'), fullfile(lib,'kgbx-lib','kml'), ...
+        fullfile(lib,'kgbx-lib','bada'));
+NL = chart_no_limit();
+ALT_MAX_DEFAULT = NL.alt_max_ft;
+IAS_MAX_DEFAULT = NL.ias_max_kt;
 apd = readtable(fullfile(here,'data','apd_b738.csv'), 'TextType','string');
 IAS_DESCENT = apd.ias_kt(apd.fase == "descent");   % kt, fly-by turns where the chart sets none above FL100
 out = fullfile(here,'out');
@@ -34,11 +38,17 @@ wp = route_distances(wp);                 % distance flown along the whole path
 wpCum = wp;                               % keep "flown" distance for the plots
 wp = to_remaining_dist(wp);               % tables: distance remaining to THR21
 wp = apply_chart_limits(wp, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+ILS_GP_DEG = 3;                           % glide path printed on IAC-21ILS-4 ("GP 3°")
+wp = chart_slopes(wp, ILS_GP_DEG);
 iT = find(strcmp({wp.name},'TOPPU'));
 wp_llegada = wp(1:iT);                    % STAR/transition phase
 wp_apr     = wp(iT:end);                  % approach phase (from TOPPU)
 cum = wpCum;
-for i=1:numel(cum), cum(i).alt_min = wp(i).alt_min; cum(i).alt_max = wp(i).alt_max; cum(i).ias_max = wp(i).ias_max; end
+for i=1:numel(cum)
+    cum(i).alt_min = wp(i).alt_min;
+    cum(i).alt_max = wp(i).alt_max;
+    cum(i).ias_max = wp(i).ias_max;
+end
 
 fix = @(n) wpCum(strcmp({wpCum.name}, n));
 thr = fix('THR21');
@@ -60,7 +70,10 @@ Y.P = { ...
 Y.rf = struct('centre', {{'320504.6N', '0345310.0E'}}, 'r_nm', 2.55, 'from', 'BG217', 'to', 'BG216', 'right', true);
 Y.toppu_desc = 'TF 209.0T (carta: mín. %d; mín. %d para enlazar con GINTU, supuesto); DCT GINTU supuesto';
 Y.thr_desc = 'MAPt, TF 208.8T';
+Y.thr_ias_kt = 190;                       % "-190" coded at the MAPt (THR21) of the RNP Y chart
+Y.vpa_deg = 3.0;                          % "VPA 3.0°" of the RNP Y chart
 [wpR, cumR, turnsR] = build_rnp_y(fix('ANOZA'), fix('TOPPU'), thr, Y, IAS_DESCENT, ALT_MAX_DEFAULT, IAS_MAX_DEFAULT);
+wpR = chart_slopes(wpR, Y.vpa_deg);
 
 % --- Outputs ------------------------------------------------------------------
 KML_COLOR_ARRIVAL  = 'ff0080ff';   % aabbggrr, opaque orange
@@ -69,35 +82,57 @@ KML_COLOR_MISSED   = 'ffff00ff';   % opaque magenta
 KML_COLOR_RNP      = 'ffffff00';   % opaque cyan
 KML_COLOR_COMPLETE = 'ff0000ff';   % opaque red, as the no-wind en-route
 attr = create_attr();
-attr.label = 'LEMD-LLBG llegada ERREZ1A'; attr.edgecolor = KML_COLOR_ARRIVAL;
+attr.label = 'LEMD-LLBG llegada ERREZ1A';
+attr.edgecolor = KML_COLOR_ARRIVAL;
 kmlwrite_polyline(wp_llegada, fullfile(out,'LEMD-LLBG-llegada.kml'), attr);
-attr.label = 'LLBG ILS 21 aproximación';  attr.edgecolor = KML_COLOR_ILS;
+attr.label = 'LLBG ILS 21 aproximación';
+attr.edgecolor = KML_COLOR_ILS;
 kmlwrite_polyline(wp_apr,     fullfile(out,'LEMD-LLBG-apr-ILS21.kml'), attr);
-attr.label = 'LLBG ILS 21 frustrada';     attr.edgecolor = KML_COLOR_MISSED;
+attr.label = 'LLBG ILS 21 frustrada';
+attr.edgecolor = KML_COLOR_MISSED;
 kmlwrite_polyline(wp_missed,  fullfile(out,'LEMD-LLBG-frustrada-ILS21.kml'), attr);
-attr.label = 'LLBG RNP Y 21 aproximación'; attr.edgecolor = KML_COLOR_RNP;
+attr.label = 'LLBG RNP Y 21 aproximación';
+attr.edgecolor = KML_COLOR_RNP;
 kmlwrite_polyline(wpR, fullfile(out,'LEMD-LLBG-apr-RNPY21.kml'), attr);
-export_proc_table(fullfile(out,'LLEGADA-ERREZ1A'), wp_llegada, 'Distancia restante a THR21 (NM)');
-export_proc_table(fullfile(out,'APR-ILS21'),       wp_apr,     'Distancia restante a THR21 (NM)');
+REST = 'Distancia restante a THR21 (NM)';
+SLOPE_APP = 'Pendiente entre altitudes mínimas (%)';
+export_proc_table(fullfile(out,'LLEGADA-ERREZ1A'), wp_llegada, REST, SLOPE_APP);
+export_proc_table(fullfile(out,'APR-ILS21'),       wp_apr,     REST, SLOPE_APP);
 export_proc_table(fullfile(out,'FRUSTRADA-ILS21'), wp_missed,  'Distancia total desde THR21 (NM)');
-export_proc_table(fullfile(out,'APR-RNPY21'),      wpR,        'Distancia restante a THR21 (NM)');
+export_proc_table(fullfile(out,'APR-RNPY21'),      wpR,        REST, SLOPE_APP);
 writetable(turnsR, fullfile(out,'VIRAJES-RNPY21.xlsx'), 'Sheet', 'Virajes', 'WriteMode', 'replacefile');
 build_complete_kml(out, {'SID-NANDO3R', 'enroute-sinviento', 'LLEGADA-ERREZ1A', 'APR-ILS21'}, ...
-    fullfile(out, 'LEMD-LLBG-completa.kml'), 'LEMD-LLBG ruta completa (SID NANDO3R, en-ruta, ERREZ1A, ILS 21)', KML_COLOR_COMPLETE);
+    fullfile(out, 'LEMD-LLBG-completa.kml'), ...
+    'LEMD-LLBG ruta completa (SID NANDO3R, en-ruta, ERREZ1A, ILS 21)', KML_COLOR_COMPLETE);
 
-plot_vertical_limits(cum(1:iT),   'Llegada ERREZ1A – límites de altitud e IAS', fullfile(out,'LLEGADA-vertical.png'), 'ZUKKO');
-plot_vertical_limits(cum(iT:end), 'ILS 21 – límites de altitud e IAS',          fullfile(out,'APR-ILS21-vertical.png'), 'TOPPU');
-plot_vertical_limits(cumR,        'RNP Y 21 – límites de altitud e IAS',        fullfile(out,'APR-RNPY21-vertical.png'), 'TOPPU');
-misFix = wp_missed(cellfun(@isempty, regexp({wp_missed.name}, '^MAT\d+$', 'once')));   % turn aux points: no fix limits
-plot_vertical_limits(misFix, 'Frustrada ILS / RNP Y 21 – límites de altitud e IAS', fullfile(out,'FRUSTRADA-ILS21-vertical.png'), 'THR21');
+plot_vertical_limits(cum(1:iT),   'Llegada ERREZ1A – límites de altitud e IAS', ...
+                     fullfile(out,'LLEGADA-vertical.png'), 'ZUKKO');
+plot_vertical_limits(cum(iT:end), 'ILS 21 – límites de altitud e IAS', ...
+                     fullfile(out,'APR-ILS21-vertical.png'), 'TOPPU');
+plot_vertical_limits(cumR,        'RNP Y 21 – límites de altitud e IAS', ...
+                     fullfile(out,'APR-RNPY21-vertical.png'), 'TOPPU');
+% turn aux points: no fix limits
+misFix = wp_missed(cellfun(@isempty, regexp({wp_missed.name}, '^MAT\d+$', 'once')));
+plot_vertical_limits(misFix, 'Frustrada ILS / RNP Y 21 – límites de altitud e IAS', ...
+                     fullfile(out,'FRUSTRADA-ILS21-vertical.png'), 'THR21');
 
 nm = @(m) m/C.NM2M;
 fprintf('Total ZUKKO->THR21: %.1f NM | llegada %.1f NM\n', nm(wpCum(end).Total_dist), nm(wpCum(iT).Total_dist));
-for i=1:numel(wp), fprintf('%-6s trk %6.1f  d %5.1f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
-   wp(i).name, wp(i).track, nm(wp(i).dist), nm(wp(i).Total_dist), wp(i).alt_min, wp(i).alt_max, wp(i).ias_max); end
+for i=1:numel(wp)
+    fprintf('%-6s trk %6.1f  d %5.1f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
+        wp(i).name, wp(i).track, nm(wp(i).dist), nm(wp(i).Total_dist), ...
+        wp(i).alt_min, wp(i).alt_max, wp(i).ias_max);
+end
 fprintf('Frustrada THR21->GEMDA: %.1f NM\n', nm(wp_missed(end).Total_dist));
-for i=1:numel(wp_missed), fprintf('%-6s trk %6.1f  d %5.2f NM  tot %5.2f  alt %5d  IAS<=%d\n', wp_missed(i).name, ...
-   wp_missed(i).track, nm(wp_missed(i).dist), nm(wp_missed(i).Total_dist), wp_missed(i).alt_min, wp_missed(i).ias_max); end
-fprintf('\nRNP Y 21 desde TOPPU: %d puntos, %.1f NM (ILS 21 desde TOPPU: %.1f NM)\n', numel(wpR), nm(cumR(end).Total_dist), nm(wp(iT).Total_dist));
-for i=1:numel(wpR), fprintf('%-6s trk %6.1f  d %5.2f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
-   wpR(i).name, wpR(i).track, nm(wpR(i).dist), nm(wpR(i).Total_dist), wpR(i).alt_min, wpR(i).alt_max, wpR(i).ias_max); end
+for i=1:numel(wp_missed)
+    fprintf('%-6s trk %6.1f  d %5.2f NM  tot %5.2f  alt %5d  IAS<=%d\n', wp_missed(i).name, ...
+        wp_missed(i).track, nm(wp_missed(i).dist), nm(wp_missed(i).Total_dist), ...
+        wp_missed(i).alt_min, wp_missed(i).ias_max);
+end
+fprintf('\nRNP Y 21 desde TOPPU: %d puntos, %.1f NM (ILS 21 desde TOPPU: %.1f NM)\n', ...
+        numel(wpR), nm(cumR(end).Total_dist), nm(wp(iT).Total_dist));
+for i=1:numel(wpR)
+    fprintf('%-6s trk %6.1f  d %5.2f NM  rest %5.1f  alt %5d-%5d  IAS<=%d\n', ...
+        wpR(i).name, wpR(i).track, nm(wpR(i).dist), nm(wpR(i).Total_dist), ...
+        wpR(i).alt_min, wpR(i).alt_max, wpR(i).ias_max);
+end

@@ -1,4 +1,5 @@
-function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M, Tr_idle] = bada_leg(ac, W, h, cas, phase, leg_type, FPA, known, value, hcross, esf)
+function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M, Tr_idle] = bada_leg(ac, W, h, cas, phase, leg_type, ...
+                                                                       FPA, known, value, hcross, esf)
 % One instant of a vertical leg with the BADA 3 Total Energy Model.
 % Adapted from kgbx-lib/bada/BADA_jet3.m (same equations, BADA 3 User
 % Manual 3.2, 3.5, 3.6, 3.7, 3.8, 3.9) with these changes:
@@ -34,31 +35,48 @@ function [T, Tr, D, V, Wdot, hdot, Vdot, ESF, M, Tr_idle] = bada_leg(ac, W, h, c
 %   Vdot = dV/dt (m/s2); ESF = energy share factor; M = Mach;
 %   Tr_idle = descent (idle) thrust ratio of the configuration at h
 C = constants();
-G = C.G; KTS2MPS = C.KTS2MPS; FT2M = C.FT2M; HTROP = C.HTROP_FT;
-kappa = C.KAPPA; R = C.R_AIR; Beta = C.BETA_T;
-N_PER_KN = 1000; THRUST_EQ_TOL_N = 1;
-if nargin < 11, esf = []; end
+G = C.G;
+KTS2MPS = C.KTS2MPS;
+FT2M = C.FT2M;
+HTROP = C.HTROP_FT;
+kappa = C.KAPPA;
+R = C.R_AIR;
+Beta = C.BETA_T;
+N_PER_KN = 1000;
+THRUST_EQ_TOL_N = 1;
+if nargin < 11
+    esf = [];
+end
 
 V = cas2tas(cas, h);
 [rho, ~, temp, a] = getAtmosphericData(h);
 M = V / a;
 
 % --- thrust / fuel coefficients and drag configuration (BADA 3.7, 3.9) ------
-Cf = 1; cfg = 'cruise';
+Cf = 1;
+cfg = 'cruise';
 switch phase
-    case 'cruise',   Cf = ac.fuel.Cfcr;
+    case 'cruise'
+        Cf = ac.fuel.Cfcr;
     case 'descent'
     case 'climb'
-    case {'approach', 'approach_gear'}, cfg = 'approach';
-    case 'flap5',    cfg = 'takeoff';                 % BADA TO aerodynamics are flap 5
-    case 'landing',  cfg = 'landing';
-    otherwise,       cfg = phase;                 % 'takeoff', 'initialclimb'
+    case {'approach', 'approach_gear'}
+        cfg = 'approach';
+    case 'flap5'
+        cfg = 'takeoff';                 % BADA TO aerodynamics are flap 5
+    case 'landing'
+        cfg = 'landing';
+    otherwise
+        cfg = phase;                 % 'takeoff', 'initialclimb'
 end
 e = ac.enginethrust;
-Ctidle = descent_thrust_coef(e, h/FT2M, cfg); Tr_idle = Ctidle;
+Ctidle = descent_thrust_coef(e, h/FT2M, cfg);
+Tr_idle = Ctidle;
 Tmax = e.Ctc1 * (1 - h/(e.Ctc2*FT2M) + e.Ctc3/FT2M^2 * h^2);   % max climb thrust, ISA
 Cd0 = ac.aero.(cfg).Cd0;
-if any(strcmp(phase, {'landing', 'approach_gear'})), Cd0 = Cd0 + ac.aero.landing.Cd0_gear; end
+if any(strcmp(phase, {'landing', 'approach_gear'}))
+    Cd0 = Cd0 + ac.aero.landing.Cd0_gear;
+end
 D = Cd0 * 0.5*rho*V^2*ac.aero.S + 2*ac.aero.(cfg).Cd2 * W^2 / (rho*V^2*ac.aero.S);
 
 % --- energy share factor (BADA 3.8) -----------------------------------------
@@ -80,14 +98,20 @@ end
 switch leg_type
     case 'SPD'
         switch known
-            case 'Tr',   Tr = value;
-            case 'idle', Tr = Ctidle;
+            case 'Tr'
+                Tr = value;
+            case 'idle'
+                Tr = Ctidle;
             case 'red'    % BADA 3.8 reduced climb power: Cpow,red multiplies the excess power
                 Cred = C.CRED_JET;
-                if h >= C.CRED_HMAX_FRAC*ac.envelope.hmax*FT2M, Cpow = 1;
-                else, Cpow = 1 - Cred*(ac.mass.m_max - W/G)/(ac.mass.m_max - ac.mass.m_min); end
+                if h >= C.CRED_HMAX_FRAC*ac.envelope.hmax*FT2M
+                    Cpow = 1;
+                else
+                    Cpow = 1 - Cred*(ac.mass.m_max - W/G)/(ac.mass.m_max - ac.mass.m_min);
+                end
                 Tr = (D + Cpow*(Tmax - D)) / Tmax;             % thrust giving (T-D) = Cpow (Tmax-D)
-            otherwise,   error('bada_leg: SPD legs need known = Tr, idle or red');
+            otherwise
+                error('bada_leg: SPD legs need known = Tr, idle or red');
         end
         T = Tr * Tmax;
         Vdot = (1 - ESF) * (T - D) * G / W;
@@ -96,16 +120,25 @@ switch leg_type
         hdot = V * sind(FPA);
         switch known
             case {'Tr', 'idle'}
-                if strcmp(known, 'Tr'), Tr = value; else, Tr = Ctidle; end
+                if strcmp(known, 'Tr')
+                    Tr = value;
+                else
+                    Tr = Ctidle;
+                end
                 T = Tr * Tmax;
                 Vdot = G * ((T - D)/W - sind(FPA));
             case 'dVdr'
                 Vdot = value * V * cosd(FPA);
                 T = D + W*sind(FPA) + W/G*Vdot;
                 Tr = T / Tmax;
-            otherwise, error('bada_leg: PTH legs need known = Tr, idle or dVdr');
+            otherwise
+                error('bada_leg: PTH legs need known = Tr, idle or dVdr');
         end
-        if abs(T - D) < THRUST_EQ_TOL_N, ESF = 0; else, ESF = W*sind(FPA)/(T - D); end
+        if abs(T - D) < THRUST_EQ_TOL_N
+            ESF = 0;
+        else
+            ESF = W*sind(FPA)/(T - D);
+        end
     otherwise
         error('bada_leg: leg type must be SPD or PTH');
 end
@@ -116,19 +149,28 @@ f = ac.fuel;
 eta  = f.Cf1*G/(C.S_PER_MIN*N_PER_KN) * (1 + V/(f.Cf2*KTS2MPS));    % N/(s*N)
 fnom = eta * T * Cf;
 fmin = f.Cf3*G/C.S_PER_MIN * (1 - h/(f.Cf4*FT2M));
-if any(strcmp(cfg, {'approach', 'landing'})), Wdot = -max(eta * max(T, Ctidle*Tmax) * Cf, fmin);
-elseif Tr > Ctidle,                         Wdot = -fnom;
-else,                                       Wdot = -fmin;
+if any(strcmp(cfg, {'approach', 'landing'}))
+    Wdot = -max(eta * max(T, Ctidle*Tmax) * Cf, fmin);
+elseif Tr > Ctidle
+    Wdot = -fnom;
+else
+    Wdot = -fmin;
 end
 end
 
 function Ct = descent_thrust_coef(e, h_ft, cfg)
 % BADA 3.7.3: CTdes,high above Hp,des; below it CTdes,low (clean), app or ld.
 % Flap 1 / flap 5 have no BADA descent thrust: the clean value is used.
-if h_ft > e.h_des, Ct = e.Ctcdeshigh; return; end
+if h_ft > e.h_des
+    Ct = e.Ctcdeshigh;
+    return;
+end
 switch cfg
-    case 'approach', Ct = e.Ctcdesapp;
-    case 'landing',  Ct = e.Ctcdesld;
-    otherwise,       Ct = e.Ctcdeslow;
+    case 'approach'
+        Ct = e.Ctcdesapp;
+    case 'landing'
+        Ct = e.Ctcdesld;
+    otherwise
+        Ct = e.Ctcdeslow;
 end
 end

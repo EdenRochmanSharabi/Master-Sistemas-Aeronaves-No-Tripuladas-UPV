@@ -14,3 +14,4 @@ ias_galga_kt,185,kt,"AIP Israel AD 2 LLBG IAC-21ILS-4: IAS máx. 185 kt en HADAS
 lemd_elev_ft,1998,ft,"AIP España LEMD AD 2.2: elevación del aeródromo; referencia de las alturas sobre el aeródromo de AD 2.21"
 der36r_elev_ft,1922,ft,"AIP España LEMD AD 2.12: elevación del umbral 18L, a 500 m del DER 36R (el AIP no publica la del DER; es el punto publicado más próximo)"
 der_screen_height_ft,35,ft,"EASA CS-25.113: la distancia de despegue termina con el avión a 35 ft (altura de pantalla) sobre la superficie; se supone en el DER"
+sid_final_alt_ft,13000,ft,"AIP España AD 2-LEMD SID 7.3: AUTORIZACIÓN INICIAL ATC mantener 13000 ft; SID 7.4: +13000 en MD824, MD922 y NANDO (altitud final de la NANDO3R)"
