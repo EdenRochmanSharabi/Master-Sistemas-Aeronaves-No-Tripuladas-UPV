@@ -12,7 +12,8 @@
   "modelo3d": "cs/modelo3d/dimensiones_fusion.csv",
   "parametros_optimizacion": "cs/datos/parametros_optimizacion.csv",
   "resultado_optimizacion": "cs/datos/resultado_optimizacion.csv",
-  "animacion_optimizacion": "cs/datos/animacion_nsga2.csv"
+  "animacion_optimizacion": "cs/datos/animacion_nsga2.csv",
+  "matriz_decision": "cs/datos/matriz_decision.csv"
  },
  "perfil_naca": {
   "factor_espesor": 5,
@@ -23,7 +24,8 @@
  "textos": {
   "fuente": "Fuente: elaboración propia a partir de",
   "siglas": "Siglas:",
-  "siglas_nombre_propio": "Nombre propio"
+  "siglas_nombre_propio": "Nombre propio",
+  "siglas_espanol": {"MTOM": "masa máxima de despegue", "MAC": "cuerda media aerodinámica", "CG": "centro de gravedad"}
  },
  "tablas": {
   "ficha_diseno": {
@@ -231,7 +233,7 @@
     {"id": "carga_ultima", "titulo": "Carga última sobre el ala (N)"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $C$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de la Joint Authorities for Rulemaking on Unmanned Systems (JARUS) deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora."
+   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $C$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de la Joint Authorities for Rulemaking on Unmanned Systems (JARUS) deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora. Esta tabla es a la masa máxima; el factor último de diseño es el mayor de las masas de vuelo, \\vOptEnvolventeMasasFactorUltimoDiseno{} a \\vOptEnvolventeMasasMasaCritica\\,kg (\\cref{tab:rafaga_masas})."
   },
   "cotas": {
    "titulo": "Cotas del dibujo de tres vistas y del modelo tridimensional (3D) de la bibiga propulsora BRISA",
@@ -526,8 +528,11 @@
     "maniobra": {"estilo": "upvgrisosc, line width=1.2pt", "leyenda": "Maniobra: pérdida, $n_1$ y $n_2$"},
     "rafaga_vc": {"estilo": "upvrojo, line width=0.8pt, dashed", "leyenda": "Ráfaga de \\vRafagaVc\\,m/s"},
     "rafaga_vd": {"estilo": "upvrojo, line width=0.8pt, densely dotted", "leyenda": "Ráfaga de \\vRafagaVd\\,m/s"},
-    "rafaga_envolvente": {"estilo": "upvrojo, line width=1.4pt", "leyenda": "Envolvente de ráfaga de $V_C$ a $V_D$"}
+    "rafaga_envolvente": {"estilo": "upvrojo, line width=1.4pt", "leyenda": "Envolvente de ráfaga de $V_C$ a $V_D$"},
+    "rafaga_masa": {"estilo": "brisaazul, line width=1.1pt, dashdotted", "leyenda": "Ráfagas a la masa de vuelo crítica, {masa}\\,kg"}
    },
+   "decimales_masa": 1,
+   "color": {"nombre": "brisaazul", "html": "2F68B0"},
    "citas": ["carga_ultima_operativa", "carga_ultima_normativa", "va_operativa", "va_normativa"]
   },
   "tres_vistas": {
@@ -581,10 +586,20 @@
   },
   "vista_3d": {
    "tipo": "imagen",
-   "imagen": "modelo3d/vistas/ala_fija_BRISA_isometrica_iso_top_right.png",
-   "opciones": "width=0.85\\linewidth",
-   "titulo": "Modelo tridimensional (3D) de la aeronave BRISA generado en Autodesk Fusion con las cotas de la tabla de cotas (\\cref{tab:cotas}): vista isométrica",
-   "fuente": "Fuente: elaboración propia."
+   "imagenes": [
+    {"imagen": "modelo3d/v2/vistas/blender_tres_cuartos.png", "opciones": "width=0.85\\linewidth", "fuente": "Fuente: elaboración propia, render en Blender del modelo de Autodesk Fusion."},
+    {"imagen": "modelo3d/v2/vistas/ala_fija_BRISA_v2_render_ambiental.png", "opciones": "width=0.85\\linewidth", "fuente": "Fuente: elaboración propia, render del modelo de Autodesk Fusion."}
+   ],
+   "titulo": "Modelo de la bibiga con cotas de la tabla de cotas (\\cref{tab:cotas}), azul y blanco"
+  },
+  "vista_corte": {
+   "tipo": "imagen",
+   "imagenes": [
+    {"imagen": "modelo3d/v2/vistas/blender_corte.png", "opciones": "width=\\linewidth", "fuente": "Fuente: elaboración propia, render en Blender del modelo de Autodesk Fusion."},
+    {"imagen": "modelo3d/v2/vistas/ala_fija_BRISA_v2_corte_longitudinal.png", "opciones": "width=\\linewidth, trim=0 520 0 500, clip", "fuente": "Fuente: elaboración propia, modelo de Autodesk Fusion."}
+   ],
+   "titulo": "Corte longitudinal de la bibiga por el plano de simetría con los equipos interiores en su posición de centrado",
+   "nota": "Equipos por color: batería en amarillo, carga útil en verde, aviónica en morado, paracaídas en naranja, controlador en rojo y motor en marrón. Exterior blanco, con morro, compuertas, botalones y mandos en azul, y hélice, patas y antenas en gris oscuro."
   }
  },
  "modelo3d": {
@@ -643,6 +658,37 @@
   "semilla_registro": 0,
   "generaciones_guardadas": [1, 10, 50, 100, 200],
   "umbral_activa": 0.01,
+  "sensibilidad_modelo": ["rendimiento_helice", "factor_resistencia", "energia_especifica", "factor_masa"],
+  "bloques_verificacion": {
+   "rafaga_masas": {"masa_despegue": {"unidad": "kg", "decimales": 1}, "relacion_masica": {"decimales": 1}, "alivio_rafaga": {"decimales": 3},
+                    "incremento_rafaga": {"decimales": 2}, "factor_limite_positivo_operativa": {"decimales": 2}, "factor_ultimo_operativa": {"decimales": 2},
+                    "carga_ultima_operativa": {"unidad": "N", "decimales": 0}},
+   "envolvente": {"factor_ultimo_diseno": {"decimales": 2}, "masa_critica": {"unidad": "kg", "decimales": 1}, "violacion": {"decimales": 3},
+                  "energia_necesaria": {"unidad": "Wh", "decimales": 0}, "variacion_energia_necesaria": {"unidad": "%", "decimales": 1},
+                  "masa_vacio_calculada": {"unidad": "kg", "decimales": 2}, "masa_bateria": {"unidad": "kg", "decimales": 2},
+                  "momento_raiz": {"unidad": "N m", "decimales": 0}, "momento_admisible": {"unidad": "N m", "decimales": 0},
+                  "restriccion_flector": {"decimales": 3}, "restriccion_masa": {"decimales": 3}, "restriccion_energia": {"decimales": 3}},
+   "restricciones": {"restriccion_bodega_delantera": {"decimales": 3}, "restriccion_bodega_trasera": {"decimales": 3}},
+   "sensibilidad_modelo": {"valor": {"decimales": 2, "por_indice": {"energia_especifica_bajo": 0, "energia_especifica_alto": 0}},
+                           "variacion_parametro": {"unidad": "%", "decimales": 1}, "energia_necesaria": {"unidad": "Wh", "decimales": 0},
+                           "margen_energia": {"unidad": "%", "decimales": 1}, "masa_vuelo": {"unidad": "kg", "decimales": 2}}
+  },
+  "matriz_decision": {
+   "candidatos": ["A", "B", "C", "D", "E"],
+   "columna_peso": "peso",
+   "decimales_total": 2,
+   "titulo_total": "Total ponderado",
+   "tabla": {
+    "titulo": "Matriz de decisión de la configuración: pesos de los criterios sobre 100, puntuaciones de 1 a 5 y total ponderado de cada candidato",
+    "tamano": "\\small",
+    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X>{\\centering\\arraybackslash}p{0.9cm}*{5}{>{\\centering\\arraybackslash}p{0.95cm}}@{}",
+    "cabecera_filas": "Criterio (requisito que protege)",
+    "columnas": [{"id": "peso", "titulo": "Peso"}, {"id": "a", "titulo": "A"}, {"id": "b", "titulo": "B"}, {"id": "c", "titulo": "C"}, {"id": "d", "titulo": "D"}, {"id": "e", "titulo": "E"}],
+    "marcar_etiquetas": false,
+    "sin_siglas": ["C2"],
+    "nota": "Pesos y puntuaciones: decisión del autor\\etiqE{} razonada con las referencias del texto. Total: suma de peso por puntuación dividida entre la suma de los pesos\\etiqD. Candidatos: A, tractora convencional; B, propulsora en la cola; C, bibiga propulsora; D, ala volante; E, canard propulsora."
+   }
+  },
   "criterio_eleccion": "mínima energía necesaria de la misión con reserva entre los diseños factibles del frente conjunto de las semillas (con la batería justa para el margen de energía mínimo y la pérdida con flaps a la altura de techo no mayor que la objetivo)",
   "magnitudes": {
    "carga_alar": {"unidad": "kg/m2", "decimales": 1},
@@ -757,10 +803,59 @@
      {"id": "margen", "titulo": "Margen estático en las cuatro esquinas de carga (\\%)", "celdas": {"minimo": "margen_estatico_minimo", "maximo": "margen_estatico_maximo", "actual": ["opt_margen_estatico_menor_actual", "opt_margen_estatico_mayor_actual"]}},
      {"id": "envergadura", "titulo": "Envergadura (m)", "celdas": {"minimo": "", "maximo": "envergadura_maxima", "actual": "opt_envergadura_actual"}},
      {"id": "holgura", "titulo": "Holgura de masa sobre la masa en vacío (\\%)", "celdas": {"minimo": "fraccion_crecimiento_masa", "maximo": "", "actual": "opt_holgura_masa_relativa_actual"}},
-     {"id": "flector", "titulo": "Momento flector último en la raíz y admisible del larguero (N\\,m)", "celdas": {"minimo": "", "maximo": "resistencia_compresion_carbono", "actual": ["opt_momento_raiz_actual", "opt_momento_admisible_actual"]}}
+     {"id": "bodega", "titulo": "Holgura del cartucho de batería a los extremos de su bodega, delante y detrás (fracción de la longitud de la góndola)", "celdas": {"minimo": {"literal": "0"}, "maximo": "", "actual": ["opt_restricciones_actual_restriccion_bodega_delantera", "opt_restricciones_actual_restriccion_bodega_trasera"]}},
+     {"id": "flector", "titulo": "Momento flector último en la raíz (N\\,m)", "celdas": {"minimo": "", "maximo": "opt_momento_admisible_actual", "actual": "opt_momento_raiz_actual"}}
     ],
     "marcar_etiquetas": true,
-    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector se da como resistencia a compresión del carbono en ksi (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola. Margen estático: menor y mayor de las cuatro esquinas."
+    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \\vResistenciaCompresionCarbono\\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas."
+   },
+   "rafaga_masas": {
+    "titulo": "Ráfaga a $V_C$ operativa del diseño elegido a la masa máxima, a la masa de vuelo y a la masa mínima de vuelo, y factor de carga último de diseño",
+    "tamano": "\\small",
+    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X*{7}{>{\\centering\\arraybackslash}p{1.2cm}}@{}",
+    "cabecera_filas": "Caso",
+    "columnas": [{"id": "masa", "titulo": "Masa (kg)"}, {"id": "mu", "titulo": "$\\mu_g$"}, {"id": "kg", "titulo": "$K_g$"}, {"id": "dn", "titulo": "$\\Delta n$"},
+                 {"id": "limite", "titulo": "$n$ límite"}, {"id": "ultimo", "titulo": "$n$ último"}, {"id": "carga", "titulo": "$n\\,m\\,g$ último (N)"}],
+    "filas": [
+     {"id": "maxima", "titulo": "Masa máxima de despegue", "celdas": {"masa": "opt_rafaga_masas_maxima_masa_despegue", "mu": "opt_rafaga_masas_maxima_relacion_masica", "kg": "opt_rafaga_masas_maxima_alivio_rafaga", "dn": "opt_rafaga_masas_maxima_incremento_rafaga", "limite": "opt_rafaga_masas_maxima_factor_limite_positivo_operativa", "ultimo": "opt_rafaga_masas_maxima_factor_ultimo_operativa", "carga": "opt_rafaga_masas_maxima_carga_ultima_operativa"}},
+     {"id": "vuelo", "titulo": "Masa de vuelo: vacío, batería justa y carga útil", "celdas": {"masa": "opt_rafaga_masas_vuelo_masa_despegue", "mu": "opt_rafaga_masas_vuelo_relacion_masica", "kg": "opt_rafaga_masas_vuelo_alivio_rafaga", "dn": "opt_rafaga_masas_vuelo_incremento_rafaga", "limite": "opt_rafaga_masas_vuelo_factor_limite_positivo_operativa", "ultimo": "opt_rafaga_masas_vuelo_factor_ultimo_operativa", "carga": "opt_rafaga_masas_vuelo_carga_ultima_operativa"}},
+     {"id": "minima", "titulo": "Masa mínima de vuelo: vacío y batería justa, sin carga útil", "celdas": {"masa": "opt_rafaga_masas_minima_masa_despegue", "mu": "opt_rafaga_masas_minima_relacion_masica", "kg": "opt_rafaga_masas_minima_alivio_rafaga", "dn": "opt_rafaga_masas_minima_incremento_rafaga", "limite": "opt_rafaga_masas_minima_factor_limite_positivo_operativa", "ultimo": "opt_rafaga_masas_minima_factor_ultimo_operativa", "carga": "opt_rafaga_masas_minima_carga_ultima_operativa"}},
+     {"id": "diseno", "titulo": "Diseño: mayor factor último de los tres casos", "separador": true, "celdas": {"masa": "opt_envolvente_masas_masa_critica", "mu": "", "kg": "", "dn": "", "limite": "", "ultimo": "opt_envolvente_masas_factor_ultimo_diseno", "carga": ""}}
+    ],
+    "marcar_etiquetas": false,
+    "citas": ["alivio_numerador", "rafaga_vc", "factor_seguridad"],
+    "nota": "Ráfaga del apartado 23.341(c) de CS-23 de \\vRafagaVc\\,m/s a la $V_C$ operativa, con la superficie, la cuerda y la pendiente del ala del elegido y la densidad a la altura de techo: $\\mu_g = 2(W/S)/(\\rho\\,C\\,a\\,g)$ y $K_g = \\vAlivioNumerador\\,\\mu_g/(\\vAlivioConstante + \\mu_g)$. Al bajar la masa, $W/S$ baja más deprisa que $K_g$ y el incremento $\\Delta n$ crece. Factor último: \\vFactorSeguridad{} veces el límite, que es el mayor de maniobra y ráfaga. La carga última $n\\,m\\,g$, que es la que entra en el momento flector de la raíz y en las ecuaciones de pesos de Raymer, {carga}. {envolvente}",
+    "veredictos": [
+     {"marca": "{carga}", "bloque": "envolvente", "indice": "masas", "magnitud": "carga_ultima_maxima_en_mtom",
+      "textos": {"1": "es mayor a la masa máxima: la restricción del flector y las masas del optimizador, evaluadas a la masa máxima, no cambian, y el diseño elegido tampoco", "0": "es mayor a una masa menor que la máxima: la restricción del optimizador debería evaluarse a esa masa"}},
+     {"marca": "{envolvente}", "bloque": "envolvente", "indice": "masas", "magnitud": "factible",
+      "textos": {"1": "Comprobación conservadora: con el factor último de diseño aplicado a la masa máxima y la batería justa recalculada (\\vOptEnvolventeMasasMasaBateria\\,kg), el elegido cumple todas las restricciones, con un momento en la raíz de \\vOptEnvolventeMasasMomentoRaiz\\,N\\,m frente a \\vOptEnvolventeMasasMomentoAdmisible\\,N\\,m admisibles y una energía de la misión un \\vOptEnvolventeMasasVariacionEnergiaNecesaria\\,\\% mayor.", "0": "Comprobación conservadora: con el factor último de diseño aplicado a la masa máxima y la batería justa recalculada, el elegido incumple alguna restricción (violación total de \\vOptEnvolventeMasasViolacion)."}}
+    ]
+   },
+   "sensibilidad_modelo": {
+    "titulo": "Sensibilidad de la energía de la misión y del margen de energía del diseño elegido a cuatro parámetros del modelo, con su batería fija",
+    "tamano": "\\small",
+    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X*{4}{>{\\centering\\arraybackslash}p{1.7cm}}@{}",
+    "cabecera_filas": "Caso",
+    "columnas": [{"id": "valor", "titulo": "Valor"}, {"id": "variacion", "titulo": "Variación (\\%)"}, {"id": "energia", "titulo": "Energía necesaria (Wh)"}, {"id": "margen", "titulo": "Margen de energía (\\%)"}],
+    "filas": [
+     {"id": "base", "titulo": "Diseño elegido con el modelo de referencia", "celdas": {"valor": "", "variacion": "", "energia": "opt_sensibilidad_modelo_base_energia_necesaria", "margen": "opt_sensibilidad_modelo_base_margen_energia"}},
+     {"id": "helice_bajo", "titulo": "Rendimiento de hélice $\\eta_p$ bajo", "separador": true, "celdas": {"valor": "opt_sensibilidad_modelo_rendimiento_helice_bajo_valor", "variacion": "opt_sensibilidad_modelo_rendimiento_helice_bajo_variacion_parametro", "energia": "opt_sensibilidad_modelo_rendimiento_helice_bajo_energia_necesaria", "margen": "opt_sensibilidad_modelo_rendimiento_helice_bajo_margen_energia"}},
+     {"id": "helice_alto", "titulo": "Rendimiento de hélice $\\eta_p$ alto", "celdas": {"valor": "opt_sensibilidad_modelo_rendimiento_helice_alto_valor", "variacion": "opt_sensibilidad_modelo_rendimiento_helice_alto_variacion_parametro", "energia": "opt_sensibilidad_modelo_rendimiento_helice_alto_energia_necesaria", "margen": "opt_sensibilidad_modelo_rendimiento_helice_alto_margen_energia"}},
+     {"id": "resistencia_bajo", "titulo": "Factor de calibración de la resistencia parásita bajo", "separador": true, "celdas": {"valor": "opt_sensibilidad_modelo_factor_resistencia_bajo_valor", "variacion": "opt_sensibilidad_modelo_factor_resistencia_bajo_variacion_parametro", "energia": "opt_sensibilidad_modelo_factor_resistencia_bajo_energia_necesaria", "margen": "opt_sensibilidad_modelo_factor_resistencia_bajo_margen_energia"}},
+     {"id": "resistencia_alto", "titulo": "Factor de calibración de la resistencia parásita alto", "celdas": {"valor": "opt_sensibilidad_modelo_factor_resistencia_alto_valor", "variacion": "opt_sensibilidad_modelo_factor_resistencia_alto_variacion_parametro", "energia": "opt_sensibilidad_modelo_factor_resistencia_alto_energia_necesaria", "margen": "opt_sensibilidad_modelo_factor_resistencia_alto_margen_energia"}},
+     {"id": "especifica_bajo", "titulo": "Energía específica de la batería (Wh/kg) baja", "separador": true, "celdas": {"valor": "opt_sensibilidad_modelo_energia_especifica_bajo_valor", "variacion": "opt_sensibilidad_modelo_energia_especifica_bajo_variacion_parametro", "energia": "opt_sensibilidad_modelo_energia_especifica_bajo_energia_necesaria", "margen": "opt_sensibilidad_modelo_energia_especifica_bajo_margen_energia"}},
+     {"id": "especifica_alto", "titulo": "Energía específica de la batería (Wh/kg) alta", "celdas": {"valor": "opt_sensibilidad_modelo_energia_especifica_alto_valor", "variacion": "opt_sensibilidad_modelo_energia_especifica_alto_variacion_parametro", "energia": "opt_sensibilidad_modelo_energia_especifica_alto_energia_necesaria", "margen": "opt_sensibilidad_modelo_energia_especifica_alto_margen_energia"}},
+     {"id": "masa_bajo", "titulo": "Factor de calibración de la masa de la estructura bajo", "separador": true, "celdas": {"valor": "opt_sensibilidad_modelo_factor_masa_bajo_valor", "variacion": "opt_sensibilidad_modelo_factor_masa_bajo_variacion_parametro", "energia": "opt_sensibilidad_modelo_factor_masa_bajo_energia_necesaria", "margen": "opt_sensibilidad_modelo_factor_masa_bajo_margen_energia"}},
+     {"id": "masa_alto", "titulo": "Factor de calibración de la masa de la estructura alto", "celdas": {"valor": "opt_sensibilidad_modelo_factor_masa_alto_valor", "variacion": "opt_sensibilidad_modelo_factor_masa_alto_variacion_parametro", "energia": "opt_sensibilidad_modelo_factor_masa_alto_energia_necesaria", "margen": "opt_sensibilidad_modelo_factor_masa_alto_margen_energia"}}
+    ],
+    "marcar_etiquetas": false,
+    "citas": ["rendimiento_helice", "energia_especifica"],
+    "nota": "Batería del elegido fija (\\vOptMasaBateriaElegido\\,kg) y misión con reserva a su masa de vuelo; cada parámetro se cambia solo. Rendimiento de hélice entre \\vSensibilidadRendimientoHeliceMinimo{} y \\vSensibilidadRendimientoHeliceMaximo{}, porque la hélice de 15 pulgadas está limitada por la pata del tren y \\vRendimientoHelice{} puede ser optimista; factores de calibración de la resistencia parásita y de la masa de la estructura a $\\pm$\\vSensibilidadFactorResistenciaPaso\\,\\% y $\\pm$\\vSensibilidadFactorMasaPaso\\,\\%; energía específica de la batería a $\\pm$\\vSensibilidadEnergiaEspecificaPaso\\,\\%. El margen de diseño de \\vMargenEnergiaMinimo\\,\\% es la holgura frente a estos errores del modelo: {peor}",
+    "veredictos": [
+     {"marca": "{peor}", "bloque": "sensibilidad_modelo", "indice": "peor", "magnitud": "cumple",
+      "textos": {"1": "en el caso más desfavorable queda un margen de \\vOptSensibilidadModeloPeorMargenEnergia\\,\\%, no negativo, y la misión con su reserva se completa.", "0": "en el caso más desfavorable el margen queda en \\vOptSensibilidadModeloPeorMargenEnergia\\,\\%, negativo: la misión con su reserva no se completaría."}}
+    ]
    },
    "opt_comparacion": {
     "titulo": "Diseño actual y diseño elegido en el frente de Pareto, evaluados con el mismo modelo de la bibiga propulsora: variables, geometría, polar, energía, cargas, estabilidad y masas",
@@ -927,6 +1022,20 @@
     "etiquetas": {"energia_despegue": "Despegue", "energia_ascenso": "Ascensos", "energia_tramos": "Tramos de medida", "energia_virajes": "Virajes",
                   "energia_descenso": "Descensos", "energia_aproximacion": "Aproximación", "energia_reserva": "Reserva"},
     "citas": ["rendimiento_motor", "rendimiento_helice"]
+   },
+   "opt_sensibilidad_modelo": {
+    "tipo": "sensibilidad_modelo",
+    "titulo": "Margen de energía del diseño elegido, con su batería, al llevar cada parámetro del modelo a su valor bajo y alto",
+    "nota": "Línea vertical: margen nulo, en el que la misión con reserva gasta toda la energía utilizable. Valores de cada caso en la tabla de sensibilidad del modelo (\\cref{tab:sensibilidad_modelo}).",
+    "color": {"nombre": "brisaazul", "html": "2F68B0"},
+    "eje": "ejeBrisa, xbar, bar width=5pt, width=0.75\\linewidth, height=6cm, xlabel={Margen de energía (\\%)}, ymajorgrids=false, extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={upvgrisosc, thick}}, legend style={at={(0.5,-0.24)}, anchor=north, legend columns=2}",
+    "magnitud": "margen_energia",
+    "series": {
+     "bajo": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Valor bajo"},
+     "alto": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Valor alto"}
+    },
+    "etiquetas": {"rendimiento_helice": "Rendimiento de hélice", "factor_resistencia": "Factor de resistencia", "energia_especifica": "Energía específica", "factor_masa": "Factor de masa"},
+    "citas": ["rendimiento_helice", "energia_especifica"]
    }
   }
  }

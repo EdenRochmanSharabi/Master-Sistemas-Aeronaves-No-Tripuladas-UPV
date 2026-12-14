@@ -13,6 +13,11 @@ zdt_aceptacion_hipervolumen,0.99,,E,Fracción mínima del hipervolumen exacto qu
 zdt_aceptacion_distancia,0.001,,E,Distancia generacional media máxima al frente analítico de ZDT1,
 hv_referencia_relativa,1.1,,E,Punto de referencia del hipervolumen de la aeronave en múltiplos de los objetivos del diseño actual,Zitzler y Thiele 1999 (hipervolumen)|metrica
 sensibilidad_paso,10,%,E,Variación de cada variable alrededor del diseño elegido en el estudio de sensibilidad,
+sensibilidad_rendimiento_helice_minimo,0.70,,E,Rendimiento de hélice pesimista de la sensibilidad del modelo: la hélice de 15 pulgadas está limitada por la pata del tren,
+sensibilidad_rendimiento_helice_maximo,0.85,,E,Rendimiento de hélice optimista de la sensibilidad del modelo,
+sensibilidad_factor_resistencia_paso,20,%,E,Variación del factor de calibración de la resistencia parásita en la sensibilidad del modelo,
+sensibilidad_energia_especifica_paso,10,%,E,Variación de la energía específica de la batería en la sensibilidad del modelo,
+sensibilidad_factor_masa_paso,20,%,E,Variación del factor de calibración de la masa de la estructura en la sensibilidad del modelo,
 carga_alar_minimo,25,kg/m2,E,Cota inferior de la carga alar (Penguin BE 27.2; velero 30 en la tabla 5.5 de Raymer),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5"
 carga_alar_maximo,45,kg/m2,E,Cota superior de la carga alar (Elektra One 46.9),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 5, p. 124, Tabla 5.5"
 alargamiento_minimo,9,,E,Cota inferior del alargamiento (Velis Electro 12; Penguin BE 13.8),Penguin BE (UAV Factory / Edge Autonomy)|alargamiento

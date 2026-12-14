@@ -11,9 +11,10 @@ from core.estudio import Estudio
 from core.nsga2 import Ajustes
 from core.optimizacion import MAGNITUDES_DE_CALCULO, Modelo, ProblemaAeronave, entradas_de
 from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor, con_referencia, leer_filas
+from core.verificacion import Verificacion
 from output.latex import leer_spec
 from output.optimizacion_tex import SalidasOptimizacion
-from output.resultado import escribir_animacion, escribir_resultado, filas_resultado, leer_resultado
+from output.resultado import escribir_animacion, escribir_resultado, filas_resultado, leer_resultado, reemplazar_bloques
 from output.salidas import Generador
 from output.siglas import Siglas
 
@@ -57,11 +58,44 @@ def cargar(ruta_config):
     return config, raiz, fuente, diseno
 
 
+def _siglas(config, raiz):
+    textos = config["textos"]
+    return Siglas.desde_archivo(raiz / config["rutas"]["siglas"], textos["siglas"], textos["siglas_nombre_propio"], textos["siglas_espanol"])
+
+
+def _verificacion(config, raiz, referencia):
+    """Verificacion, problema y elegido del CSV de resultado; None si aun no hay resultado."""
+    ruta = raiz / config["rutas"]["resultado_optimizacion"]
+    print(f"{time.strftime('%H:%M:%S')} [devlog] cli._verificacion resultado={ruta.exists()}", file=sys.stderr)
+    if not ruta.exists():
+        return None, None, None
+    _, entradas, problema = cargar_optimizacion(config, raiz, referencia)
+    elegido = leer_resultado(ruta)["elegido"]["elegido"]
+    return Verificacion(problema, {m: float(elegido[m]) for m in problema.variables}, entradas), problema, elegido
+
+
+def verificar(ruta_config):
+    """Rafaga a cada masa, carga envolvente, restricciones y sensibilidad del modelo del elegido, escritas en el CSV de resultado."""
+    config, raiz, _, referencia = cargar_referencia(ruta_config)
+    verificacion, problema, elegido = _verificacion(config, raiz, referencia)
+    if verificacion is None:
+        return None
+    opt = config["optimizacion"]
+    disenos = {"actual": {v: referencia.numero(v) for v in [*problema.variables, *opt["fijos_actual"]]},
+               "elegido": {m: float(elegido[m]) for m in problema.variables}}
+    bloques = verificacion.bloques(opt["sensibilidad_modelo"], float(elegido["fraccion_bateria"]), disenos)
+    reemplazar_bloques(raiz / config["rutas"]["resultado_optimizacion"], bloques)
+    return {b: bloques[b] for b in ("rafaga_masas", "envolvente", "sensibilidad_modelo")}
+
+
 def construir(ruta_config):
     config, raiz, fuente, diseno = cargar(ruta_config)
     spec = leer_spec(raiz / config["rutas"]["tablas_spec"])
-    siglas = Siglas.desde_archivo(raiz / config["rutas"]["siglas"], config["textos"]["siglas"], config["textos"]["siglas_nombre_propio"])
-    return Generador(raiz, config, fuente, diseno, spec, siglas)
+    verificacion, _, _ = _verificacion(config, raiz, cargar_referencia(ruta_config)[3])
+    rafaga = verificacion.rafaga_masas()
+    critica = Verificacion.critica(rafaga)
+    ligero = None if critica == "maxima" else verificacion.diseno_a_masa(rafaga[critica]["masa_despegue"])
+    return Generador(raiz, config, fuente, diseno, spec, _siglas(config, raiz), ligero)
 
 
 def cargar_optimizacion(config, raiz, referencia):
@@ -120,8 +154,8 @@ def salidas_optimizacion(ruta_config):
         print(f"{time.strftime('%H:%M:%S')} [devlog] cli.salidas_optimizacion sin_resultado=True", file=sys.stderr)
         return []
     fuente, entradas, _ = cargar_optimizacion(config, raiz, diseno)
-    siglas = Siglas.desde_archivo(raiz / config["rutas"]["siglas"], config["textos"]["siglas"], config["textos"]["siglas_nombre_propio"])
-    return SalidasOptimizacion(raiz, config, fuente, entradas, leer_resultado(ruta), siglas).ejecutar()
+    matriz = leer_filas(raiz / config["rutas"]["matriz_decision"])
+    return SalidasOptimizacion(raiz, config, fuente, entradas, leer_resultado(ruta), _siglas(config, raiz), matriz).ejecutar()
 
 
 def main(argv=None):
@@ -131,9 +165,11 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="resumen en JSON")
     args = parser.parse_args(argv)
     estudio = optimizar(args.config) if args.orden == "optimizar" else None
+    verificado = verificar(args.config)
     resumen = construir(args.config).ejecutar()
     resumen["archivos"] += salidas_optimizacion(args.config)
     resumen["total"] = len(resumen["archivos"])
+    resumen["verificacion"] = verificado
     if estudio is not None:
         resumen["optimizacion"] = estudio
     print(f"{time.strftime('%H:%M:%S')} [devlog] cli.main json={args.json} archivos={resumen['total']}", file=sys.stderr)

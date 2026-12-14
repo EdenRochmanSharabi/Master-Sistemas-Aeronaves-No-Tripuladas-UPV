@@ -73,6 +73,16 @@ def escribir_resultado(ruta, filas):
     print(f"{time.strftime('%H:%M:%S')} [devlog] resultado.escribir_resultado ruta={ruta.name} filas={len(filas)}", file=sys.stderr)
 
 
+def reemplazar_bloques(ruta, bloques):
+    """Sustituye en el CSV los bloques dados ({bloque: {indice: {magnitud: valor}}}) y conserva los demas."""
+    with ruta.open(encoding="utf-8", newline="") as archivo:
+        filas = [tuple(f) for f in csv.reader(archivo)][1:]
+    conservadas = [f for f in filas if f[0] not in bloques]
+    nuevas = [(b, i, m, n) for b, indices in bloques.items() for i, datos in indices.items() for m, n in datos.items()]
+    print(f"{time.strftime('%H:%M:%S')} [devlog] resultado.reemplazar_bloques conservadas={len(conservadas)} nuevas={len(nuevas)}", file=sys.stderr)
+    escribir_resultado(ruta, conservadas + nuevas)
+
+
 def escribir_animacion(ruta, objetivos, poblaciones):
     """Poblacion de cada generacion de la semilla de registro: generacion, individuo, objetivos y factibilidad."""
     filas = [(g, i, *obj, int(factible)) for g, pob in enumerate(poblaciones, start=1) for i, (*obj, factible) in enumerate(pob)]

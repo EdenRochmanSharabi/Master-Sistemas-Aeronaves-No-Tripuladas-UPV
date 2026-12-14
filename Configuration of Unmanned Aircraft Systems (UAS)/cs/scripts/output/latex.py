@@ -127,6 +127,10 @@ class LectorCeldas:
             return self._parte_diseno(entrada["parametro"], entrada["formato"], marcar)
         return self._parte_csv(entrada["sistema"], entrada["parametro"], entrada["formato"])
 
+    def claves(self, idents):
+        """Claves de cita de los respaldos de valores del diseno dados por nombre."""
+        return claves_diseno(self._fuente, self._diseno, idents)
+
     def celda(self, entradas, marcar):
         """Texto y claves de una celda; None si solo pedia elementos opcionales ausentes."""
         partes, marcas, formatos, claves = [], [], [], []
@@ -206,12 +210,13 @@ class EscritorTabla:
             celdas[(fila["fila"], fila["columna"])].append(fila)
         construir = self._ficha if config.get("formato") == FORMATO_FICHA else self._matriz
         cuerpo, claves = construir(ident, config, celdas)
+        claves += self._lector.claves(config.get("citas", []))
         if celdas:
             print(f"{time.strftime('%H:%M:%S')} [devlog] latex.EscritorTabla.texto huerfanas={len(celdas)} tabla={ident}", file=sys.stderr)
             raise ValueError(f"celdas de {ident} sin fila o columna en la configuracion: {sorted(celdas)}")
         print(f"{time.strftime('%H:%M:%S')} [devlog] latex.EscritorTabla.texto tabla={ident} filas={len(config['filas'])} claves={len(set(claves))}", file=sys.stderr)
         cabecera = " & ".join([config["cabecera_filas"], *(c["titulo"] for c in config["columnas"])]) + r" \\"
-        nota = self._siglas.completar(config.get("nota", ""), "\n".join([cabecera, *cuerpo]))
+        nota = self._siglas.completar(config.get("nota", ""), "\n".join([cabecera, *cuerpo]), excluir=config.get("sin_siglas", ()))
         pie = " ".join(filter(None, [nota, self._textos["fuente"], citas(claves) + "."]))
         return "\n".join([
             r"\begin{table}[tbp]", r"\centering", rf"\caption{{{self._siglas.desarrollar(config['titulo'])}}}", rf"\label{{tab:{ident}}}",

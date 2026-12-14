@@ -20,8 +20,8 @@ def coordenadas(puntos):
 class FiguraVn:
     """Cuerpo tikz de la figura V-n con un eje por caso de VC; la leyenda va en el ultimo eje."""
 
-    def __init__(self, diseno, fuente, config):
-        self._diseno, self._fuente, self._config = diseno, fuente, config
+    def __init__(self, diseno, fuente, config, ligero=None):
+        self._diseno, self._fuente, self._config, self._ligero = diseno, fuente, config, ligero
 
     def _velocidades(self, envolvente):
         marcas, exactas = {}, {}
@@ -34,18 +34,26 @@ class FiguraVn:
         textos = ",".join("{" + SEPARADOR_VELOCIDADES.join(e) + "}" for e in marcas.values())
         return f"extra x ticks={{{posiciones}}}, extra x tick labels={{{textos}}}, extra x tick style={{{self._config['estilo_velocidades']}}}"
 
-    def _series(self, envolvente):
+    def _series(self, envolvente, caso):
         cfg = self._config["series"]
         series = [(cfg["maniobra"], envolvente.maniobra_positiva()), (cfg["maniobra"], envolvente.maniobra_negativa())]
         for signo in SIGNOS:
             series += [(cfg["rafaga_vc"], envolvente.rafaga_radial("vc", signo)), (cfg["rafaga_vd"], envolvente.rafaga_radial("vd", signo)),
                        (cfg["rafaga_envolvente"], envolvente.rafaga_envolvente(signo))]
+        print(f"{time.strftime('%H:%M:%S')} [devlog] figuras.FiguraVn._series caso={caso} ligero={self._ligero is not None}", file=sys.stderr)
+        if self._ligero is None:
+            return series
+        ligera = Envolvente(self._ligero.numero, caso)
+        masa = numero_tex(self._ligero.numero("masa_despegue"), self._config["decimales_masa"])
+        serie = {**cfg["rafaga_masa"], "leyenda": cfg["rafaga_masa"]["leyenda"].format(masa=masa)}
+        for signo in SIGNOS:
+            series += [(serie, ligera.rafaga_radial("vc", signo)), (serie, ligera.rafaga_envolvente(signo)), (serie, ligera.rafaga_radial("vd", signo))]
         return series
 
     def _eje(self, caso, indice, ultimo):
         cfg = self._config
         envolvente = Envolvente(self._diseno.numero, caso["caso"])
-        series = self._series(envolvente)
+        series = self._series(envolvente, caso["caso"])
         factores = [n for _, puntos in series for _, n in puntos]
         vd = envolvente.velocidades()["vd"]
         titulo = caso["titulo"].format(vc=numero_tex(self._diseno.numero(f"vc_{caso['caso']}"), cfg["decimales_vc"]))
@@ -67,12 +75,24 @@ class FiguraVn:
 
     def cuerpo(self):
         casos = self._config["casos"]
-        lineas = [r"\begin{tikzpicture}"]
+        color = self._config["color"]
+        lineas = [rf"\definecolor{{{color['nombre']}}}{{HTML}}{{{color['html']}}}"] if self._ligero else []
+        lineas.append(r"\begin{tikzpicture}")
         for indice, caso in enumerate(casos):
             lineas += self._eje(caso, indice, indice == len(casos) - 1)
         claves = claves_diseno(self._fuente, self._diseno, self._config["citas"])
         print(f"{time.strftime('%H:%M:%S')} [devlog] figuras.FiguraVn.cuerpo ejes={len(casos)} claves={len(claves)}", file=sys.stderr)
         return lineas + [r"\end{tikzpicture}"], claves
+
+
+def imagen_disponible(config, carpeta):
+    """Configuracion con la primera imagen candidata que existe en la carpeta del documento (su ruta, opciones, fuente y nota)."""
+    for candidata in config["imagenes"]:
+        existe = (carpeta / candidata["imagen"]).is_file()
+        print(f"{time.strftime('%H:%M:%S')} [devlog] figuras.imagen_disponible imagen={candidata['imagen']} existe={existe}", file=sys.stderr)
+        if existe:
+            return {**config, **candidata}
+    raise FileNotFoundError(f"ninguna imagen candidata existe en {carpeta}: {[c['imagen'] for c in config['imagenes']]}")
 
 
 class FiguraImagen:
@@ -94,8 +114,9 @@ class EscritorFigura:
 
     def texto(self, ident, config, cuerpo, claves):
         fuente = config.get("fuente") or f"{self._textos['fuente']} {citas(claves)}."
-        pie = " ".join(filter(None, [config.get("nota"), fuente]))
-        titulo = self._siglas.completar(config["titulo"], "\n".join(cuerpo))
+        titulo = self._siglas.desarrollar(config["titulo"])
+        nota = self._siglas.completar(config.get("nota", ""), "\n".join(cuerpo), titulo)
+        pie = " ".join(filter(None, [nota, fuente]))
         print(f"{time.strftime('%H:%M:%S')} [devlog] figuras.EscritorFigura.texto ident={ident} fuente_propia={'fuente' in config} nota={'nota' in config}", file=sys.stderr)
         return "\n".join([r"\begin{figure}[tbp]", r"\centering", *cuerpo,
                           rf"\caption{{{titulo}}}", rf"\label{{fig:{ident}}}", r"\par\smallskip", rf"{{\footnotesize\raggedright {pie}\par}}", r"\end{figure}", ""])

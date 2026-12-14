@@ -55,18 +55,25 @@ class FigurasOptimizacion:
         cuerpo = [rf"\addplot[{cfg['exacto']['estilo']}] {{{cfg['exacto']['expresion']}}};", rf"\addlegendentry{{{cfg['exacto']['leyenda']}}}"]
         return self._eje(cfg, cuerpo + _addplot(cfg["obtenido"]["estilo"], puntos, cfg["obtenido"]["leyenda"]))
 
-    def _barras(self, cfg, series):
+    def _barras(self, cfg, series, extra=""):
         etiquetas = ",".join("{" + e + "}" for e in cfg["etiquetas"].values())
         cuerpo = []
         for estilo, leyenda, valores in series:
             cuerpo += _addplot(estilo, [(v, k) for k, v in enumerate(valores, start=1)], leyenda)
-        return self._eje(cfg, cuerpo, f", ytick={{1,...,{len(cfg['etiquetas'])}}}, yticklabels={{{etiquetas}}}")
+        return self._eje(cfg, cuerpo, f", ytick={{1,...,{len(cfg['etiquetas'])}}}, yticklabels={{{etiquetas}}}{extra}")
 
     def tornado(self, cfg):
         magnitud = cfg["magnitud"]
         series = [(s["estilo"], s["leyenda"], [self._b["sensibilidad"][f"{v}_{signo}"][magnitud] for v in cfg["etiquetas"]])
                   for signo, s in cfg["series"].items()]
         return self._barras(cfg, series)
+
+    def sensibilidad_modelo(self, cfg):
+        """Barras por parametro del modelo con su valor bajo y alto, de la magnitud configurada."""
+        bloque = self._b["sensibilidad_modelo"]
+        series = [(s["estilo"], s["leyenda"], [bloque[f"{p}_{lado}"][cfg["magnitud"]] for p in cfg["etiquetas"]]) for lado, s in cfg["series"].items()]
+        menor = min(0, *(v for _, _, valores in series for v in valores))
+        return self._barras(cfg, series, f", xmin={c(menor)}")
 
     def restricciones(self, cfg):
         elegido = self._elegido_frente()

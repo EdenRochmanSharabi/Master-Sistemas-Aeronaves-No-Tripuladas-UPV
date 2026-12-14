@@ -89,9 +89,10 @@ class FiguraYTabla(unittest.TestCase):
         self.assertGreater(max(z for _, z in curvado), -min(z for _, z in curvado))
 
     def test_imagen_de_la_vista_3d_existe(self):
-        imagen = self.config["figuras"]["vista_3d"]["imagen"]
-        self.assertTrue((self.raiz / self.config["rutas"]["documento"] / imagen).is_file())
-        self.assertNotIn(" ", imagen)
+        for figura in ("vista_3d", "vista_corte"):
+            reserva = self.config["figuras"][figura]["imagenes"][-1]["imagen"]
+            self.assertTrue((self.raiz / self.config["rutas"]["documento"] / reserva).is_file())
+            self.assertTrue(all(" " not in c["imagen"] for c in self.config["figuras"][figura]["imagenes"]))
 
 
 class ArchivoDeFusion(unittest.TestCase):

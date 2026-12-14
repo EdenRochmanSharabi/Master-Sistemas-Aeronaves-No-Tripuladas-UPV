@@ -1,0 +1,11 @@
+criterio,titulo,peso,A,B,C,D,E,etiqueta,fuente,respaldo_csv
+C1,C1 Aire limpio para las sondas (BRISA.2376),20,2,5,5,5,4,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 23, p. 847||MASC-3 (Univ. Tubingen)|disposicion||ALADINA (Carolo P360; TU Braunschweig)|disposicion||BOREAL (empresa BOREAL)|disposicion"
+C2,C2 Acceso a la batería para el cambio automático (BRISA.2445),10,4,4,5,3,3,E,"base_optimizacion.md, apartados 2.2 y 2.3","Penguin BE (UAV Factory / Edge Autonomy)|cambio_bateria||Raymer 2018 (Aircraft Design, 6th ed.)|Cap 8, p. 257"
+C3,C3 Despegue y aterrizaje en franja; holgura de hélice (BRISA.2305),10,4,2,3,2,2,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 10, p. 314||Raymer 2018 (Aircraft Design, 6th ed.)|Cap 11, p. 339-340"
+C4,C4 Hélice y bridas del paracaídas (BRISA.2512),10,4,2,3,3,2,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 23, p. 861-862"
+C5,C5 Margen de pérdida y respuesta a ráfagas (BRISA.2150 y BRISA.2215),10,4,4,4,2,4,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 16, p. 605, Ec. (16.29)||Raymer 2018 (Aircraft Design, 6th ed.)|Cap 23, p. 836"
+C6,C6 Rango de centrado con carga útil y batería (BRISA.2100),10,4,3,4,1,2,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 10, p. 313-314, Fig. 10.25||Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 104-106, Fig. 4.35"
+C7,C7 Precedentes de certificación,10,5,3,3,1,2,E,"base_optimizacion.md, apartados 2.2 y 2.3","Aerosonde Mk 4.4 (NASA Airborne Science)|disposicion"
+C8,C8 Facilidad de fabricación,5,5,3,3,3,3,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 101"
+C9,C9 Supervivencia ante fallo de motor,5,4,3,3,3,3,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 8, p. 216"
+C10,C10 Eficiencia aerodinámica y propulsiva (BRISA.2431),10,3,4,3,4,3,E,"base_optimizacion.md, apartados 2.2 y 2.3","Raymer 2018 (Aircraft Design, 6th ed.)|Cap 13, p. 487, Ec. (13.21)||Raymer 2018 (Aircraft Design, 6th ed.)|Cap 8, p. 214"

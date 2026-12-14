@@ -5,7 +5,7 @@ import time
 from core.contornos import Contornos
 from core.equipos import Equipos
 from core.geometria import PerfilNaca
-from output.figuras import EscritorFigura, FiguraImagen, FiguraVn
+from output.figuras import EscritorFigura, FiguraImagen, FiguraVn, imagen_disponible
 from output.latex import EscritorTabla, EscritorValores, LectorCeldas
 from output.modelo3d import DimensionesFusion
 from output.tres_vistas import FiguraTresVistas
@@ -14,9 +14,10 @@ from output.tres_vistas import FiguraTresVistas
 class Generador:
     """Escribe cada salida LaTeX a partir de un diseno, una fuente, la especificacion de tablas y las siglas."""
 
-    def __init__(self, raiz, config, fuente, diseno, spec, siglas):
+    def __init__(self, raiz, config, fuente, diseno, spec, siglas, ligero=None):
+        """ligero: el mismo diseno a la masa de vuelo cuya rafaga es critica, si no es la MTOM."""
         self._raiz, self._config, self._fuente, self._diseno = raiz, config, fuente, diseno
-        self._spec, self._siglas = spec, siglas
+        self._spec, self._siglas, self._ligero = spec, siglas, ligero
 
     def _escribir(self, relativa, texto, **conteos):
         ruta = self._raiz / relativa
@@ -43,7 +44,7 @@ class Generador:
     def _figura(self, cfg):
         print(f"{time.strftime('%H:%M:%S')} [devlog] salidas.Generador._figura tipo={cfg['tipo']}", file=sys.stderr)
         if cfg["tipo"] == "vn":
-            return FiguraVn(self._diseno, self._fuente, cfg)
+            return FiguraVn(self._diseno, self._fuente, cfg, self._ligero)
         if cfg["tipo"] == "tres_vistas":
             perfil = PerfilNaca(**self._config["perfil_naca"])
             contornos = Contornos(self._diseno.numero, perfil)
@@ -54,6 +55,8 @@ class Generador:
         escritor = EscritorFigura(self._config["textos"], self._siglas)
         escritos = []
         for ident, cfg in self._config["figuras"].items():
+            if "imagenes" in cfg:
+                cfg = imagen_disponible(cfg, self._raiz / self._config["rutas"]["documento"])
             cuerpo, claves = self._figura(cfg).cuerpo()
             texto = escritor.texto(ident, cfg, cuerpo, claves)
             escritos.append(self._escribir(f"{self._config['rutas']['figuras']}/{ident}.tex", texto, siglas_sin_desarrollo=self._siglas.candidatas(texto)))

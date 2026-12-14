@@ -17,43 +17,59 @@ def _patron(sigla):
     return re.compile(rf"(?<![\w\\-]){re.escape(sigla)}(?![\w-])")
 
 
+def _patron_fuera_de_subindice(sigla):
+    return re.compile(rf"(?<![\w\\-])(?<!_\{{){re.escape(sigla)}(?![\w-])")
+
+
 class Siglas:
     """Desarrolla el primer uso de cada sigla de un texto y lista las que solo aparecen fuera de el."""
 
-    def __init__(self, desarrollos, rotulo):
+    def __init__(self, desarrollos, rotulo, espanol=None):
         self._desarrollos = {s: d for s, d in desarrollos.items() if len(s) >= LONGITUD_MINIMA}
         self._rotulo = rotulo
+        self._espanol = espanol or {}
 
     @classmethod
-    def desde_archivo(cls, ruta, rotulo, marca_nombre_propio):
-        """Lee siglas.csv; las filas de nombre propio sin desarrollo no se desarrollan."""
+    def desde_archivo(cls, ruta, rotulo, marca_nombre_propio, espanol=None):
+        """Lee siglas.csv; las filas de nombre propio sin desarrollo no se desarrollan; espanol traduce las inglesas."""
         with ruta.open(encoding="utf-8", newline="") as archivo:
             filas = list(csv.DictReader(archivo))
         validas = [f for f in filas if not f["desarrollo"].strip().startswith(marca_nombre_propio)]
         print(f"{time.strftime('%H:%M:%S')} [devlog] siglas.Siglas.desde_archivo filas={len(filas)} nombres_propios={len(filas) - len(validas)}", file=sys.stderr)
-        return cls({f["sigla"].strip(): texto_tex(PARENTESIS_FINAL.sub("", f["desarrollo"].strip())) for f in validas}, rotulo)
+        return cls({f["sigla"].strip(): texto_tex(PARENTESIS_FINAL.sub("", f["desarrollo"].strip())) for f in validas}, rotulo, espanol)
 
     def presentes(self, texto):
         posiciones = {s: m.start() for s in self._desarrollos if (m := _patron(s).search(texto))}
         return sorted(posiciones, key=posiciones.get)
 
+    def _en_texto(self, sigla):
+        if sigla in self._espanol:
+            return rf"{self._espanol[sigla]} ({sigla}, \emph{{{self._desarrollos[sigla]}}})"
+        return f"{self._desarrollos[sigla]} ({sigla})"
+
+    def _en_lista(self, sigla):
+        if sigla in self._espanol:
+            return rf"{sigla}, {self._espanol[sigla]} (\emph{{{self._desarrollos[sigla]}}})"
+        return f"{sigla}, {self._desarrollos[sigla]}"
+
     def desarrollar(self, texto):
         for sigla in self.presentes(texto):
-            if f"({sigla})" in texto:
+            if f"({sigla})" in texto or f"({sigla}," in texto:
                 continue
-            texto = _patron(sigla).sub(lambda _: f"{self._desarrollos[sigla]} ({sigla})", texto, count=1)
+            texto = _patron_fuera_de_subindice(sigla).sub(lambda _: self._en_texto(sigla), texto, count=1)
         return texto
 
-    def completar(self, nota, otros):
-        """Nota con sus siglas desarrolladas y una lista de las que solo aparecen en otros textos."""
+    def completar(self, nota, otros, ya="", excluir=()):
+        """Nota con sus siglas desarrolladas y lista de las que solo salen en otros (no en ya ni en excluir, que no son siglas ahi)."""
         nota = self.desarrollar(nota)
-        propias = set(self.presentes(nota))
+        propias = set(self.presentes(nota)) | set(self.presentes(ya)) | set(excluir)
         faltan = [s for s in self.presentes(otros) if s not in propias]
         print(f"{time.strftime('%H:%M:%S')} [devlog] siglas.Siglas.completar propias={len(propias)} listadas={len(faltan)}", file=sys.stderr)
         if not faltan:
             return nota
-        lista = "; ".join(f"{s}, {self._desarrollos[s]}" for s in faltan)
-        return f"{nota} {self._rotulo} {lista}.".strip()
+        punto = "" if not nota or nota.rstrip().endswith(".") else "."
+        lista = "; ".join(self._en_lista(s) for s in faltan)
+        return f"{nota}{punto} {self._rotulo} {lista}.".strip()
 
     def candidatas(self, texto):
         """Palabras con aspecto de sigla que siglas.csv no desarrolla."""
