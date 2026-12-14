@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
-\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.95cm}}
-\caption{Aproximación frustrada ILS RWY 21 (\texttt{FRUSTRADA-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. CA1000: CA 204°M hasta 1\,000~ft (4,5\,\%), viraje izq. (derrota verdadera en la columna «Derrota»); MATEND: fin del viraje a la izquierda a 190~kt, cuyos puntos auxiliares MAT1--MAT34, cada 5°, solo figuran en el Excel (la $d$ de MATEND es la longitud del arco desde CA1000); MATEND $\rightarrow$ GEMDA: directo al fijo de espera (suposición~\ref{sup:frustrada}). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:frustrada}\\
+\begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.6cm}}
+\caption{Aproximación frustrada ILS RWY 21 (\texttt{FRUSTRADA-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}), común a la RNP Y 21. $D$: distancia acumulada desde THR21. Los auxiliares MAT1--MAT34 del viraje (cada 5°) solo figuran en el Excel; la $d$ de MATEND es la longitud del arco desde CA1000. GEMDA: «@5\,000» de la carta. Pend.: pendiente mínima del tramo deducida de las altitudes mínimas. -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:frustrada}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D$\\(NM)} & \makecell{Pend.\\(\%)} & Descripción (carta)\\
 \midrule
@@ -18,6 +18,6 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 1 & THR21 & 32,0181 & 34,9002 & 183 & -- & 250 & 0,0 & 0,00 & 0,00 & -- & MAPt\\
 2 & CA1000 & 31,9745 & 34,8720 & 1\,000 & -- & 250 & 208,7 & 2,99 & 2,99 & 4,50 & CA 204°M hasta 1\,000~ft (4,5\,\%), viraje izq.\\
 37 & MATEND & 31,9545 & 34,9094 & 1\,931 & -- & 190 & 37,2 & 3,40 & 6,39 & 4,50 & Fin del viraje izq., DF a GEMDA; omitidos 34 aux. MAT1 a MAT34\\
-38 & GEMDA & 32,0572 & 34,9967 & 4\,010 & 5\,000 & 190 & 35,7 & 7,60 & 14,00 & 4,50 & DF, aprox. frustrada, espera a 5\,000~ft\\
+38 & GEMDA & 32,0572 & 34,9967 & 5\,000 & 5\,000 & 190 & 35,7 & 7,60 & 14,00 & 6,64 & DF @5\,000, aprox. frustrada, espera a 5\,000~ft\\
 \end{longtable}
 \endgroup

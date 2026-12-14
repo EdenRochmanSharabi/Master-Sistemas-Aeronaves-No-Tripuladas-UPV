@@ -1,4 +1,4 @@
-"Número","Nombre","Latitud (°)","Longitud (°)","Altitud mínima (ft)","Altitud máxima (ft)","Derrota (°)","Distancia (NM)","Distancia total (NM)","Dirección del viento del tramo (°)","Velocidad del viento del tramo (kt)","GS (kt)","Tiempo total (s)"
+"Número","Nombre","Latitud del fijo planificado (°)","Longitud del fijo planificado (°)","Altitud mínima (ft)","Altitud máxima (ft)","Derrota real desde la posición real (°)","Distancia desde la posición real (NM)","Distancia total desde las posiciones reales (NM)","Dirección del viento del tramo (°)","Velocidad del viento del tramo (kt)","GS (kt)","Tiempo total (s)"
 1,"NANDO",39.988861,-2.174556,,,0,0,0,,,450,0
 2,"FENXE",39.722222,-1.548889,15500,66000,117.4,32.98,32.98,281,40,488,264
 3,"MABUX",39.549194,-1.14975,15500,66000,119.9,18.41,51.39,276,43,489,411
