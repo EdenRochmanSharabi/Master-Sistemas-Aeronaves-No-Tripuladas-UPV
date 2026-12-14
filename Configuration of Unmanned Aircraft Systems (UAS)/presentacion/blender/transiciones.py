@@ -132,7 +132,7 @@ def nubes():
         colocadas += 1
     nube(rng, Vector((0, c["pared"], 0)), c, mat, radio=c["pared_radio"])
     print(f"{time.strftime('%H:%M:%S')} [devlog] transiciones.nubes.fin objetos={len(bpy.data.objects)}", file=sys.stderr)
-    mundo("maqueta")
+    mundo("escena")
     cam = camara(c["camara"], c["mirada"])
     for f in range(sc.frame_start, sc.frame_end + 1):
         cam.location.y = c["recorrido"] * progreso(sc, f)

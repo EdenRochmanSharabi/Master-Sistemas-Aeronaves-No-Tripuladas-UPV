@@ -1,8 +1,11 @@
 {
  "rutas": {
   "valores": "../../cs/tablas/valores.tex",
-  "stl": "../../cs/modelo3d/ala_fija_BRISA.stl",
+  "stl": "../../cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.stl",
+  "propiedades": "../../cs/modelo3d/v2/ala_fija_BRISA_v2_propiedades.json",
+  "dimensiones": "../../cs/modelo3d/dimensiones_fusion.csv",
   "salida": "../assets/3d",
+  "vistas": "../../cs/modelo3d/v2/vistas",
   "blender": "blender",
   "ffmpeg": "ffmpeg",
   "nice": 10
@@ -23,17 +26,53 @@
    "LongitudTotal": "x"
   }
  },
- "partes": {
-  "Ala": "cuerpo",
-  "Fuselaje": "cuerpo",
-  "EstabilizadorHorizontal": "cuerpo",
-  "Deriva": "cuerpo",
-  "Helice": "acento",
-  "Tren": "acento"
+ "dron": {
+  "tolerancia_emparejado_m": 0.25,
+  "angulo_suavizado_deg": 35,
+  "zonas": {
+   "morro_azul_m": 0.1,
+   "normal_tapa": 0.9,
+   "fuente": "morro azul de 0,10 m (E) de cs/modelo3d/v2/LEEME_v2.md; normal_tapa separa la tapa plana de la compuerta de paracaídas de los redondeos del carenado dorsal"
+  },
+  "materiales": {
+   "pintura": {"tono": "blanco_pintura", "rugosidad": 0.22, "barniz": 0.5},
+   "azul": {"tono": "azul", "rugosidad": 0.25, "barniz": 0.5},
+   "oscuro": {"tono": "oscuro", "rugosidad": 0.45},
+   "neumatico": {"tono": "neumatico", "rugosidad": 0.8},
+   "metal": {"tono": "metal", "rugosidad": 0.3, "metalico": 1.0}
+  },
+  "luces": {
+   "fuerza": 2.0,
+   "halo_factor": 3.2,
+   "halo_fuerza": 1.6,
+   "halo_potencia": 2.5,
+   "tonos": {"luz_roja": "luz_babor", "luz_verde": "luz_estribor", "luz_blanca": "luz_cola"}
+  },
+  "partes": {
+   "Gondola": "pintura", "Compuerta_bateria": "azul", "Compuerta_carga_util": "azul", "Compuerta_avionica": "azul",
+   "Ala": "pintura", "Flap_interior_izq": "azul", "Flap_exterior_izq": "azul", "Aleron_izq": "azul",
+   "Flap_interior_der": "azul", "Flap_exterior_der": "azul", "Aleron_der": "azul",
+   "Botalon_izq": "azul", "Botalon_der": "azul", "Cola_V": "pintura", "Timon_cola_izq": "azul", "Timon_cola_der": "azul",
+   "Carenado_motor": "pintura", "Pilon_motor": "pintura", "Toma_refrigeracion": "oscuro", "Helice": "oscuro",
+   "Mastil_sondas": "azul", "Sonda_cinco_orificios": "metal", "Sonda_T_HR": "metal",
+   "Pata_delantera": "oscuro", "Rueda_delantera": "neumatico", "Carenado_rueda_delantera": "pintura",
+   "Pata_principal_izq": "oscuro", "Rueda_principal_izq": "neumatico", "Carenado_rueda_principal_izq": "pintura",
+   "Pata_principal_der": "oscuro", "Rueda_principal_der": "neumatico", "Carenado_rueda_principal_der": "pintura",
+   "Antena_GNSS": "oscuro", "Antena_enlace_C2_superior": "oscuro", "Antena_enlace_C2_inferior": "oscuro", "Antena_ADS_B": "oscuro",
+   "Luz_navegacion_roja_izq": "luz_roja", "Luz_navegacion_verde_der": "luz_verde", "Luz_cola_blanca": "luz_blanca",
+   "Luz_anticolision": "luz_roja", "Carenado_dorsal": "pintura", "Compuerta_paracaidas": "azul", "Ojiva": "oscuro",
+   "Punta_ala_izq": "azul", "Punta_ala_der": "azul", "Morro_azul": "azul"
+  },
+  "interior": {
+   "piel": "interior",
+   "controlador_m": [0.07, 0.05, 0.03],
+   "fuente_controlador": "controlador de 70 x 50 x 30 mm (E) de cs/modelo3d/v2/LEEME_v2.md",
+   "tonos": {"Bateria": "bateria", "Carga_util_perfilador": "carga_util", "Avionica": "avionica",
+             "Paracaidas": "paracaidas", "Controlador": "controlador", "Motor": "motor"}
+  }
  },
  "material": {
   "rugosidad": 0.62,
-  "rugosidad_acento": 0.5,
   "especular": 0.3
  },
  "paleta": {
@@ -55,32 +94,44 @@
   "luz_babor": "#E5554F",
   "luz_estribor": "#39B77A",
   "luz_cola": "#FFFFFF",
-  "fondo": "#F4F4F3"
+  "fondo": "#F4F4F3",
+  "azul": "#2F68B0",
+  "blanco_pintura": "#F1F2F4",
+  "oscuro": "#2B2F34",
+  "neumatico": "#1A1C1F",
+  "metal": "#A3A9AF",
+  "interior": "#9AA0A6",
+  "bateria": "#D9A92B",
+  "carga_util": "#3E9150",
+  "avionica": "#6A3F94",
+  "paracaidas": "#E06A2A",
+  "controlador": "#C0282E",
+  "motor": "#B87333"
  },
  "estilos": {
   "upv": {
-   "cuerpo": "gris",
-   "acento": "rojo",
    "sol": "sol_claro",
-   "sol_fuerza": 2.6,
+   "sol_fuerza": 1.1,
+   "ambiente": "ambiente_claro",
+   "ambiente_fuerza": 0.4
+  },
+  "maqueta": {
+   "sol": "sol_claro",
+   "sol_fuerza": 0.8,
    "ambiente": "ambiente_claro",
    "ambiente_fuerza": 0.55
   },
-  "maqueta": {
-   "cuerpo": "maqueta",
-   "acento": "rojo",
+  "escena": {
    "sol": "sol_claro",
    "sol_fuerza": 3.2,
    "ambiente": "ambiente_claro",
    "ambiente_fuerza": 0.6
   },
   "cristal": {
-   "cuerpo": "cristal_cuerpo",
-   "acento": "rojo_noche",
    "sol": "sol_noche",
-   "sol_fuerza": 2.4,
+   "sol_fuerza": 0.5,
    "ambiente": "ambiente_noche",
-   "ambiente_fuerza": 0.35
+   "ambiente_fuerza": 0.12
   }
  },
  "luz": {
@@ -119,7 +170,7 @@
    "azimut": 228,
    "elevacion": 20,
    "fov": 30,
-   "margen": 1.12,
+   "margen": 0.9,
    "objetivo_z": 0.0
   }
  },
@@ -254,7 +305,7 @@
   },
   "suavizado_m": 300,
   "suavizado_muestras": 9,
-  "estilo_luz": "maqueta",
+  "estilo_luz": "escena",
   "cierre_s": 1
  },
  "transiciones": {
@@ -353,7 +404,10 @@
  "video": {
   "codec": "libx264",
   "pix_fmt": "yuv420p",
-  "crf": 20,
+  "crf": 22,
+  "ancho": 1280,
+  "calidad_webp": 82,
+  "extensiones_ligeras": [".mp4", ".webm", ".webp", ".svg"],
   "fondo": "fondo",
   "crf_webm": 32,
   "codec_webm": "libvpx-vp9",
@@ -373,13 +427,26 @@
    "distancia": 10,
    "fov": 30
   },
-  "tolerancia_punta_m": 0.002,
   "luz_radio_m": 0.03,
   "xmlns": "http://www.w3.org/2000/svg",
   "luces": {
-   "babor": "luz_babor",
-   "estribor": "luz_estribor",
-   "cola": "luz_cola"
+   "babor": {"parte": "Luz_navegacion_roja_izq", "tono": "luz_babor"},
+   "estribor": {"parte": "Luz_navegacion_verde_der", "tono": "luz_estribor"},
+   "cola": {"parte": "Luz_cola_blanca", "tono": "luz_cola"}
+  }
+ },
+ "papel": {
+  "resolucion": [2400, 1350],
+  "muestras": 96,
+  "sol_angulo_deg": 12,
+  "suelo_m": 40,
+  "tres_cuartos": {
+   "camara": {"azimut": 232, "elevacion": 26, "fov": 30, "margen": 0.92, "objetivo_z": 0.0}
+  },
+  "corte": {
+   "enteras": ["Mastil_sondas", "Sonda_cinco_orificios", "Sonda_T_HR", "Pata_delantera", "Rueda_delantera", "Carenado_rueda_delantera",
+               "Helice", "Antena_GNSS", "Antena_enlace_C2_superior", "Antena_enlace_C2_inferior", "Antena_ADS_B", "Luz_cola_blanca", "Luz_anticolision"],
+   "camara": {"azimut": -24, "elevacion": 16, "fov": 30, "margen": 1.0, "objetivo_csv": [0.42, 0, 0.0], "radio_m": 1.45}
   }
  },
  "producir": {

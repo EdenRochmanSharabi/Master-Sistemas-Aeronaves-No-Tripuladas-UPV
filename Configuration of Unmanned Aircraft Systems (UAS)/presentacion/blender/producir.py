@@ -24,6 +24,7 @@ TAREAS = {
     "cruce": (("transiciones.py", "cruce"),),
     "corrientes": (("transiciones.py", "corrientes"),),
     "nubes": (("transiciones.py", "nubes"),),
+    "papel": (("dron.py", "papel", "tres_cuartos"), ("dron.py", "papel", "corte")),
 }
 VIDEOS = {"giro": ("giro", "giro"), "aproximacion": ("aproximacion", "aproximacion"),
           "cruce": ("transiciones/cruce", "transicion_cruce"), "corrientes": ("transiciones/corrientes", "transicion_corrientes"),
@@ -42,12 +43,14 @@ def ejecutar(orden):
 
 
 def videos(carpeta, nombre, ancho, alto):
+    """MP4 sobre el fondo de las diapositivas y WebM con alfa, los dos reducidos a video.ancho px para la versión ligera."""
     entrada = os.path.join(SALIDA, carpeta, "frame_%04d.png")
     fps, fondo = str(CFG["render"]["fps"]), CFG["paleta"][V["fondo"]].replace("#", "0x")
+    escala = f"scale={V['ancho']}:-2:flags=lanczos"
     mp4 = [R["ffmpeg"], "-y", "-loglevel", "error", "-framerate", fps, "-i", entrada, "-filter_complex",
-           f"color=c={fondo}:s={ancho}x{alto}:r={fps}[f];[f][0:v]overlay=shortest=1,format={V['pix_fmt']}",
+           f"color=c={fondo}:s={ancho}x{alto}:r={fps}[f];[f][0:v]overlay=shortest=1,{escala},format={V['pix_fmt']}",
            "-c:v", V["codec"], "-crf", str(V["crf"]), "-movflags", "+faststart", "-an", os.path.join(SALIDA, f"{nombre}.mp4")]
-    webm = [R["ffmpeg"], "-y", "-loglevel", "error", "-framerate", fps, "-i", entrada, "-c:v", V["codec_webm"],
+    webm = [R["ffmpeg"], "-y", "-loglevel", "error", "-framerate", fps, "-i", entrada, "-vf", escala, "-c:v", V["codec_webm"],
             "-pix_fmt", V["pix_fmt_alfa"], "-b:v", "0", "-crf", str(V["crf_webm"]), "-an", os.path.join(SALIDA, f"{nombre}.webm")]
     for orden in (mp4, webm):
         t0 = time.perf_counter()
@@ -75,7 +78,17 @@ def producir(tarea):
                       "ordenes": [" ".join(blender + [g, "--", *r]) for g, *r in TAREAS[tarea]]}, ensure_ascii=False))
 
 
+def webp():
+    """Copia WebP de cada fija PNG de la salida (versión ligera) y peso de los recursos finales."""
+    pngs = sorted(os.path.join(SALIDA, f) for f in os.listdir(SALIDA) if f.endswith(".png"))
+    print(f"{time.strftime('%H:%M:%S')} [devlog] producir.webp.pngs n={len(pngs)}", file=sys.stderr)
+    ejecutar(["nice", "-n", str(R["nice"]), R["blender"], "-b", "-P", "dron.py", "--", "webp", *pngs])
+    ligeros = sorted(f for f in os.listdir(SALIDA) if os.path.splitext(f)[1] in V["extensiones_ligeras"])
+    pesos = {f: os.path.getsize(os.path.join(SALIDA, f)) for f in ligeros}
+    print(json.dumps({"salida": "webp", "ligeros_bytes": pesos, "total_bytes": sum(pesos.values())}, ensure_ascii=False))
+
+
 pedidas = sys.argv[1:] or ["verificar"]
-for t in (list(TAREAS) if pedidas == ["todo"] else pedidas):
+for t in (list(TAREAS) + ["webp"] if pedidas == ["todo"] else pedidas):
     print(f"{time.strftime('%H:%M:%S')} [devlog] producir.main.tarea {t}", file=sys.stderr)
-    producir(t)
+    webp() if t == "webp" else producir(t)
