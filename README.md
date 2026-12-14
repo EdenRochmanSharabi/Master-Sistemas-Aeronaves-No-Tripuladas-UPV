@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-14 · [tab_sid.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_sid.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-14 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-14 · [ge-ruta-completa.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-completa.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [VERTICAL-perfil-completo.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-completo.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [VERTICAL-MRC.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-MRC.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [SID-NANDO3R-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/SID-NANDO3R-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [LLEGADA-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/LLEGADA-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [FRUSTRADA-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/FRUSTRADA-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [ENRUTA-mercator.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ENRUTA-mercator.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [APR-RNPY21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-RNPY21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [APR-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [SID-NANDO3R.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/SID-NANDO3R.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
-- 2026-12-14 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
+- 2026-12-14 · [tema_aire.css](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire/tema_aire.css>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire
+- 2026-12-14 · [motivos.json](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire/motivos.json>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire
+- 2026-12-14 · [fondos.js](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire/fondos.js>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire
+- 2026-12-14 · [LEEME.md](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire/LEEME.md>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/temas/aire
+- 2026-12-14 · [index.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/Configuration%20of%20Unmanned%20Aircraft%20Systems%20%28UAS%29/presentacion/index.html) (se abre en el navegador) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion
+- 2026-12-14 · [generar_autonomo.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/generar_autonomo.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion
+- 2026-12-14 · [GUION.md](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/final/GUION.md>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/final
+- 2026-12-14 · [CS_BRISA_presentacion.pdf](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/final/CS_BRISA_presentacion.pdf>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/final
+- 2026-12-14 · [CS_BRISA_presentacion.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/Configuration%20of%20Unmanned%20Aircraft%20Systems%20%28UAS%29/presentacion/final/CS_BRISA_presentacion.html) (se abre en el navegador) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/final
+- 2026-12-14 · [exportar_pdf.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/exportar_pdf.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion
+- 2026-12-14 · [preparar_datos.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos/preparar_datos.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos
+- 2026-12-14 · [datos.js](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos/datos.js>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos
+- 2026-12-14 · [claves.json](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos/claves.json>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/datos
+- 2026-12-14 · [capturas.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/capturas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion
+- 2026-12-14 · [marca_UPV_principal_color.svg](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/logos/marca_UPV_principal_color.svg>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/logos
 
 ## Asignaturas
 
