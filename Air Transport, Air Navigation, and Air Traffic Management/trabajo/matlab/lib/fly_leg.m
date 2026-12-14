@@ -120,7 +120,7 @@ while ~done
     x.t = x.t + dt;
     x.V = held_speed(x, L);
 end
-S = summary(L, tr, ac.enginethrust.Ctcdeslow);
+S = summary(L, tr, ac.enginethrust);
 end
 
 function V = held_speed(x, L)
@@ -138,9 +138,9 @@ switch L.hold
 end
 end
 
-function S = summary(L, tr, ctDesLow)
+function S = summary(L, tr, e)
 % One table row with the parameters of the leg (units of the assignment).
-% Note of a PTH leg: speed brakes only below the clean idle CTdes,low.
+% PTH note: speed brakes below the clean idle at the altitude (BADA 3.7.3).
 C = constants();
 MPS2KTS = C.MPS2KTS;
 M2FT = C.M2FT;
@@ -202,10 +202,11 @@ S.t_min = dtt / C.S_PER_MIN;
 S.fuel_kg = (tr.W(1) - tr.W(end)) / G;
 S.masa_fin_kg = tr.W(end) / G;
 S.nota = '';
-if strcmp(L.type, 'PTH') && min(tr.Tr) < ctDesLow
-    S.nota = 'Tr < CTdes,low (ralentí limpio): aerofrenos';
+cleanIdle = e.Ctcdeslow + (tr.h*M2FT > e.h_des)*(e.Ctcdeshigh - e.Ctcdeslow);
+if strcmp(L.type, 'PTH') && any(tr.Tr < cleanIdle)
+    S.nota = 'Tr < ralentí limpio a su altitud (CTdes,high o CTdes,low): aerofrenos';
 elseif strcmp(L.type, 'PTH') && any(tr.Tr < tr.Tr_idle)
-    S.nota = 'Tr entre CTdes,low y el CTdes de la configuración: sin medida';
+    S.nota = 'Tr entre el ralentí limpio y el CTdes de la configuración: sin medida';
 end
 if max(tr.Tr) > 1
     S.nota = 'Tr>1: empuje insuficiente';

@@ -387,7 +387,10 @@ N.update(vFPAAmmos=f(leg('D2.1')[FPA], 2), vTrAmmos=f(leg('D2.1')[TRM], 1), vFPA
          vSlopeTadov=slope(leg('D2.4')), vLenTadov=f(leg('D2.4')[DIST], 1), vFPABetyo=f(leg('D2.5')[FPA], 2), vTrBetyo=f(leg('D2.5')[TRM], 1),
          vSlopeBetyo=slope(leg('D2.5')), vSlopeFlap=slope(leg('D2.6')),
          vTrGalga=f(leg('D2.7')[TRM], 1), vLenGalga=f(leg('D2.7')[DIST], 1), vTrFap=f(leg('D2.8')[TRM], 1), vLenFap=f(leg('D2.8')[DIST], 1))
-N.update(vIdleLow=f(leg('D2.4')[IDLE], 2), vIdleApp=f(leg('D2.6')[IDLE], 2), vIdleLd=f(leg('D1')[IDLE], 2),
+TRMIN = 'Tr mínimo (%)'
+N.update(vIdleHigh=f(leg('D4.3')[IDLE], 2), vTrDIVIIImin=f(leg('D4.3')[TRMIN], 2),
+         vDIVIIIdef=f(num(leg('D4.3')[IDLE]) - num(leg('D4.3')[TRMIN]), 2))
+N.update(vIdleLow=f(leg('D2.4')[IDLE], 2),vIdleApp=f(leg('D2.6')[IDLE], 2), vIdleLd=f(leg('D1')[IDLE], 2),
          vTrDI=f(leg('D1')[TRM], 1), vDIdef=f(num(leg('D1')[IDLE]) - num(leg('D1')[TRM]), 1),
          vNbelow=sum(1 for r in tr if r['Nota'].strip()), vBelow=', '.join(r['Tramo'] for r in tr if r['Nota'].strip()))
 
@@ -426,23 +429,28 @@ N.update(yN=len(ty), yLegs=', '.join(r['Tramo'] for r in ty), yDist=f(dsum(ty), 
          yChkN=len(cy), yChkOK=sum(1 for r in cy if r['Cumple'] == 'Sí'))
 
 BELOW_IDLE_MEASURE = {   # KeyError if a new leg falls below idle: it needs its own measure
-    'D4.3': r'Ninguna. Sobre $h_{des}$ el ralentí es C$_{Tdes,high}$; $T_r$ queda bajo él, pero por encima de C$_{Tdes,low}$, el mismo ralentí de BADA bajo $h_{des}$: la diferencia está dentro de la dispersión del modelo de ralentí. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.',
+    'D4.3': r'Uso ligero de aerofrenos. Sobre $h_{des}$ el ralentí limpio es C$_{Tdes,high}$ (' + N['vIdleHigh'] + r'\,\%) y $T_r$ baja hasta ' + N['vTrDIVIIImin'] + r'\,\%, ' + N['vDIVIIIdef'] + r' puntos menos. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.',
     'D2.6': r'Ninguna. BETYO y HADAS son mínimos de la carta y el tramo, el más pronunciado del descenso, decelera de la VFE de flap~15 a la IAS máxima de HADAS. $T_r$ queda por encima del ralentí limpio; C$_{Tdes,app}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí.',
     'D1': r'Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí; la diferencia está dentro de ese calibrado.',
     'Y2.6': r'Ninguna, como en D2.6: VATAT y NAMIM son mínimos de la carta y entre ellos se decelera de la VFE de flap~15 a la IAS máxima de NAMIM.',
     'Y2.7': r'Ninguna: senda NAMIM--BG217 entre dos mínimos de la carta, con flap~15 y tren arriba; $T_r$ por encima del ralentí limpio.',
     'Y2.8': r'Ninguna: tramo nivelado del arco RF en que se baja el tren y se decelera hasta $V_{app}$; C$_{Tdes,app}$ no es un ralentí (D2.6).',
     'Y1': r'Ninguna, como en D1: senda de la carta (VPA) hasta el umbral.'}
-assert not any('aerofrenos' in r['Nota'] for r in tr + ty), 'a leg needs speed brakes: caption of tab_ralenti'
+CLEAN_CONFIGS = ('crucero', 'descenso', 'flap 5')   # their ralentí column is the clean idle at the altitude
+clean_idle = lambda r: num(r[IDLE]) if r['Configuración'] in CLEAN_CONFIGS else num(leg('D2.4')[IDLE])
+brakes = [r['Tramo'] for r in tr + ty if 'aerofrenos' in r['Nota']]
+assert brakes == [r['Tramo'] for r in tr + ty if r['Tipo'] == 'PTH' and num(r[TRMIN]) < clean_idle(r)], 'speed-brake note off the rule'
+assert brakes == ['D4.3'],'speed brakes in %s: texts on D4.3 (tab_ralenti, sec:aerofrenos)' % brakes
 rows = [[tex(r['Tramo']), tex(es(r['Configuración'])), f(r[TRM], 1), f(r[IDLE], 1), BELOW_IDLE_MEASURE[r['Tramo']]]
         for r in tr + ty if r['Nota'].strip()]
 write('tab_ralenti', tabular(['Tramo', 'Config.', r'\makecell{$T_r$ req.\\(\%)}', r'\makecell{Ralentí\\(\%)}', 'Medida y justificación'],
     r'llrr>{\raggedright\arraybackslash}p{9.6cm}', rows,
-    'Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15, con o sin tren, C$_{Tdes,ld}$ con flap 30). Ninguno baja del ralentí limpio C$_{Tdes,low}$ = ' + N['vIdleLow'] + r'\,\%, el criterio de aerofrenos (sección~\ref{sec:aerofrenos}): ninguno necesita aerofrenos. ' + 'Tramos D de la ILS (\\texttt{VERTICAL-tramos.xlsx}, tabla~\\ref{tab:vnum}) e Y de la RNP~Y (\\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\\ref{tab:rnpvnum}).',
+    'Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15, con o sin tren, C$_{Tdes,ld}$ con flap 30). ' + r'Criterio de aerofrenos (sección~\ref{sec:aerofrenos}): $T_r$ por debajo del ralentí limpio a la altitud del tramo, C$_{Tdes,high}$ = ' + N['vIdleHigh'] + r'\,\% sobre $h_{des}$ y C$_{Tdes,low}$ = ' + N['vIdleLow'] + r'\,\% debajo; solo D4.3 lo cumple y necesita un uso ligero de aerofrenos. ' +'Tramos D de la ILS (\\texttt{VERTICAL-tramos.xlsx}, tabla~\\ref{tab:vnum}) e Y de la RNP~Y (\\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\\ref{tab:rnpvnum}).',
     'tab:ralenti', pos='!htbp'))
 fl = leg('D2.6')
 N.update(vFlapIAS=i0(leg('D2.5')['IAS final (kt)']), vTrDIIV=f(fl['Tr medio (%)'], 1), vLenDIIV=f(fl['Distancia (NM)'], 1),
          vFPADIIV=f(fl['Ángulo de trayectoria (°)'], 2), vLenBetyo=f(leg('D2.5')[DIST], 1),
+         vFlapXVDist=f(num(tr[-1]['Distancia final (NM)']) - num(fl['Distancia inicial (NM)']), 1),
          vApBada=re.search(r'Vmin,CR \+ \d+ = (\d+) kt \(mínima limpia BADA\)', leg('D2.4')['Descripción']).group(1),
          vClean=next(m.group(1) for r in clb for m in [re.search(r'Vmin,CR \+ \d+ = (\d+) kt', r['Descripción'])] if m))
 

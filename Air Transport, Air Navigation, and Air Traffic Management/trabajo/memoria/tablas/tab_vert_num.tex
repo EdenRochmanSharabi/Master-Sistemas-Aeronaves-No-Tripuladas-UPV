@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{longtable}{lrrr@{\hspace{4\tabcolsep}}rrrrrrrrr}
-\caption{Parámetros de cada tramo (\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de 1\,957~ft, 172~kt IAS y 177~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\max}$ (en los PTH, el requerido), empuje de descenso BADA (ralentí) de la configuración $T_{r,\mathrm{ral}}$ (C$_{Tdes,high}$ por encima de $h_{des}$; debajo, C$_{Tdes,low}$ en limpio y con flaps de despegue, C$_{Tdes,app}$ en aproximación y C$_{Tdes,ld}$ en aterrizaje; tabla~\ref{tab:bada}), distancia, duración, combustible y masa final. $^{\dagger}$\,$T\sb{r}$ entre C$\sb{Tdes,low}$ y el C$\sb{Tdes}$ de la configuración: sin medida.}\label{tab:vnum}\\
+\caption{Parámetros de cada tramo (\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de 1\,957~ft, 172~kt IAS y 177~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\max}$ (en los PTH, el requerido), empuje de descenso BADA (ralentí) de la configuración $T_{r,\mathrm{ral}}$ (C$_{Tdes,high}$ por encima de $h_{des}$; debajo, C$_{Tdes,low}$ en limpio y con flaps de despegue, C$_{Tdes,app}$ en aproximación y C$_{Tdes,ld}$ en aterrizaje; tabla~\ref{tab:bada}), distancia, duración, combustible y masa final. $^{\dagger}$\,$T\sb{r}$ < ralentí limpio a su altitud (C$\sb{Tdes,high}$ o C$\sb{Tdes,low}$): aerofrenos. $^{\ddagger}$\,$T\sb{r}$ entre el ralentí limpio y el C$\sb{Tdes}$ de la configuración: sin medida.}\label{tab:vnum}\\
 \toprule
 Tramo & $h_f$ (ft) & \makecell{IAS$_f$\\(kt)} & \makecell{TAS$_f$\\(kt)} & $M_f$ & VS (fpm) & FPA (°) & $T_r$ (\%) & \makecell{$T_{r,\mathrm{ral}}$\\(\%)} & $d$ (NM) & $t$ (min) & Comb. (kg) & $m_f$ (kg)\\
 \midrule
@@ -36,9 +36,9 @@ D2.2 & 8\,000 & 250 & 280 & 0,436 & $-$455 & $-$0,91 & 26,0 & 7,6 & 10,3 & 2,2 &
 D2.3 & 8\,000 & 230 & 258 & 0,401 & 0 & 0,00 & 26,5 & 7,6 & 6,4 & 1,4 & 41 & 64\,473\\
 D2.4 & 5\,000 & 202 & 217 & 0,334 & $-$828 & $-$1,98 & 8,6 & 7,6 & 14,3 & 3,6 & 35 & 64\,439\\
 D2.5 & 4\,000 & 200 & 212 & 0,325 & $-$565 & $-$1,49 & 23,6 & 7,6 & 6,3 & 1,8 & 47 & 64\,392\\
-D2.6$^{\dagger}$ & 2\,600 & 185 & 192 & 0,293 & $-$1\,215 & $-$3,41 & 9,0 & 19,4 & 3,9 & 1,2 & 26 & 64\,366\\
+D2.6$^{\ddagger}$ & 2\,600 & 185 & 192 & 0,293 & $-$1\,215 & $-$3,41 & 9,0 & 19,4 & 3,9 & 1,2 & 26 & 64\,366\\
 D2.7 & 2\,600 & 185 & 192 & 0,293 & 0 & 0,00 & 41,9 & 19,4 & 2,7 & 0,8 & 40 & 64\,326\\
 D2.8 & 2\,600 & 143 & 149 & 0,227 & 0 & 0,00 & 27,9 & 19,4 & 2,0 & 0,7 & 23 & 64\,303\\
-D1$^{\dagger}$ & 183 & 138 & 138 & 0,209 & $-$774 & $-$3,06 & 29,6 & 30,6 & 7,5 & 3,1 & 108 & 64\,195\\
+D1$^{\ddagger}$ & 183 & 138 & 138 & 0,209 & $-$774 & $-$3,06 & 29,6 & 30,6 & 7,5 & 3,1 & 108 & 64\,195\\
 \end{longtable}
 \endgroup

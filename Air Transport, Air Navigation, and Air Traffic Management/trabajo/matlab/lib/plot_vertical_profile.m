@@ -39,7 +39,8 @@ ZOOM_EVENT = V.zoom_events;
 ZOOM_PAD_FRAC = 0.08;
 FRAME_PAD_FRAC = 0.04;
 FIG_H_IN = 8.0;
-MARK_STYLE = {'kd', 'MarkerSize', 5, 'MarkerFaceColor', [1 0.85 0], 'LineStyle', 'none', ...
+MARK_STYLE = {'d', 'MarkerSize', 7, 'MarkerFaceColor', [1 0.85 0], 'MarkerEdgeColor', [0.2 0.2 0.2], ...
+              'LineWidth', 0.5, 'LineStyle', 'none', ...
               'DisplayName', 'Inicio de tramo'};
 names = {F.name};
 amin = [F.alt_min];
@@ -64,11 +65,14 @@ for k = 1:3
     end
     if k == 3
         mk = V.marks(:, V.marks(1,:) >= x(1) & V.marks(1,:) <= x(2));
-        plot(ax, mk(1,:), mk(2,:), MARK_STYLE{:});
+        hm = plot(ax, mk(1,:), mk(2,:), MARK_STYLE{:});
     end
     plot_fix_limits(d(j), a, amax(j), shown(j), ...
         @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1, ...
                              MARK_STYLE), k == EN_ROUTE);
+    if k == 3
+        uistack(hm, 'top');   % leg starts over the limit markers they sit on
+    end
 end
 for z = 1:size(ZOOMS, 1)
     x = zx(z,:);

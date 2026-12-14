@@ -3,7 +3,8 @@
 % route is met, no leg needs more than the maximum thrust, the take-off
 % legs keep take-off flaps and the trip fuel stays within 5 % of the
 % SimBrief en-route burn of the same flight. The RNP Y 21 branch meets the
-% limits of its chart. Speed brakes only below CTdes,low, and none from TADOV.
+% limits of its chart. Speed brakes only below the clean idle at the leg
+% altitude: D4.3 alone.
 % Run: matlab -batch "cd matlab; test_profile"  (after main_sid, main_enroute, main_star_app)
 main_vertical;
 SIMBRIEF_TOL_FRAC = 0.05;   % tolerance, BADA vs SimBrief (scenario parameter)
@@ -24,12 +25,20 @@ assert(all([legsY.Tr_max_pct] <= 100 + TR_TOL_PCT), 'an RNP Y leg needs more tha
 fuelToTadov = @(L) sum([L([L.dist_fin_NM] <= d_tadov + BRANCH_TOL_NM).fuel_kg]);
 assert(fuelToTadov(legsY) == fuelToTadov(legs), 'RNP Y profile differs from the ILS one before TADOV');
 fprintf('test_profile: RNP Y 21 OK (%d/%d fixes)\n', nnz([chkY.ok]), numel(chkY));
-% Speed brakes: one rule (Tr below the clean idle CTdes,low), none from TADOV on
-ctLowPct = 100*ac.enginethrust.Ctcdeslow;
+% Speed brakes, every leg: PTH and Tr below the clean idle at its altitude
+% (CTdes,high above Hp,des, CTdes,low below). Only D4.3 (PIKOG-ZUKKO) needs them.
+e = ac.enginethrust;
 for L = {legs, legsY}
     s = L{1};
+    hLo = min([s.h_ini_ft], [s.h_fin_ft]);
+    hHi = max([s.h_ini_ft], [s.h_fin_ft]);
+    above = hLo > e.h_des;
+    below = hHi <= e.h_des;
+    assert(all(above | below | [s.Tr_min_pct] >= 100*e.Ctcdeshigh), 'leg across Hp,des near idle');
+    cleanPct = 100*(e.Ctcdeslow + above*(e.Ctcdeshigh - e.Ctcdeslow));
     brakes = contains({s.nota}, 'aerofrenos');
-    assert(isequal(brakes, strcmp({s.tipo}, 'PTH') & [s.Tr_min_pct] < ctLowPct), 'speed-brake note off the rule');
-    assert(~any(brakes([s.dist_ini_NM] >= d_tadov - BRANCH_TOL_NM)), 'approach leg with speed brakes');
+    assert(isequal(brakes, strcmp({s.tipo}, 'PTH') & [s.Tr_min_pct] < cleanPct), 'speed-brake note off the rule');
+    assert(isequal({s(brakes).tramo}, {'D4.3'}), 'speed brakes in: %s', strjoin({s(brakes).tramo}, ', '));
 end
-fprintf('test_profile: no speed brakes from TADOV (CTdes,low %.2f %%)\n', ctLowPct);
+fprintf('test_profile: speed brakes only in D4.3 (CTdes,high %.2f %%, CTdes,low %.2f %%)\n', ...
+        100*e.Ctcdeshigh, 100*e.Ctcdeslow);

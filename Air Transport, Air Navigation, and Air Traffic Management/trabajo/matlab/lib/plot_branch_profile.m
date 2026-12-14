@@ -16,7 +16,8 @@ X_PAD_FRAC = 0.03;
 X_PAD_RIGHT_FRAC = 0.1;   % room for the threshold label beside its point
 START_TOL_NM = 0.01;   % the first leg may start up to 1 m short of F(1)
 IAS_LIM_STYLE = {'--', 'Color', [0.85 0 0.85], 'LineWidth', 2.0};
-MARK_STYLE = {'kd', 'MarkerSize', 5, 'MarkerFaceColor', [1 0.85 0], 'LineStyle', 'none', ...
+MARK_STYLE = {'d', 'MarkerSize', 7, 'MarkerFaceColor', [1 0.85 0], 'MarkerEdgeColor', [0.2 0.2 0.2], ...
+              'LineWidth', 0.5, 'LineStyle', 'none', ...
               'DisplayName', 'Inicio de tramo'};
 d = [F.d] - d0;
 r = tr.r*K.M2NM - d0;
@@ -39,6 +40,7 @@ names = {F.name};
 names(~cellfun(@isempty, regexp(names, '^ARC\d+$', 'once'))) = {''};   % RF arc points: no label
 plot_fix_limits(d, [F.alt_min], [F.alt_max], names, ...
     @(h) legend(axA, [hp, h, hm], 'Location', 'northeast'));
+uistack(hm, 'top');   % leg starts over the limit markers they sit on
 
 axI = nexttile(t, ALT_ROWS + 1);
 hold(axI, 'on');
