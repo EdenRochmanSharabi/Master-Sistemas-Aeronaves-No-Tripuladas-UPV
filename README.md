@@ -6,6 +6,14 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-14 · [08_anexo_optimizador.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/08_anexo_optimizador.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-14 · [06_apendices.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/06_apendices.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-14 · [05c_cs_c.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/05c_cs_c.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-14 · [05a_cs_ab.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/05a_cs_ab.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-14 · [03_diseno.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/texto/03_diseno.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/texto
+- 2026-12-14 · [CS_BRISA_borrador.pdf](<Configuration of Unmanned Aircraft Systems (UAS)/cs/CS_BRISA_borrador.pdf>) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-14 · [CS_BRISA_borrador.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/Configuration%20of%20Unmanned%20Aircraft%20Systems%20%28UAS%29/cs/CS_BRISA_borrador.html) (se abre en el navegador) · Configuration of Unmanned Aircraft Systems (UAS)/cs
+- 2026-12-14 · [BITACORA.md](<Configuration of Unmanned Aircraft Systems (UAS)/BITACORA.md>) · Configuration of Unmanned Aircraft Systems (UAS)
 - 2026-12-14 · [transiciones.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/transiciones.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
 - 2026-12-14 · [producir.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/producir.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
 - 2026-12-14 · [estilos.json](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/estilos.json>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
@@ -13,14 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-14 · [comun.py](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/comun.py>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
 - 2026-12-14 · [LEEME.md](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender/LEEME.md>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/blender
 - 2026-12-14 · [transicion_nubes_fija.webp](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes_fija.webp>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_nubes_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_nubes.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_nubes.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_nubes.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_cruce_fija.webp](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce_fija.webp>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_cruce_fija.png](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce_fija.png>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_cruce.webm](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.webm>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_cruce.mp4](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_cruce.mp4>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
-- 2026-12-14 · [transicion_corrientes_fija.webp](<Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d/transicion_corrientes_fija.webp>) · Configuration of Unmanned Aircraft Systems (UAS)/presentacion/assets/3d
 
 ## Asignaturas
 
