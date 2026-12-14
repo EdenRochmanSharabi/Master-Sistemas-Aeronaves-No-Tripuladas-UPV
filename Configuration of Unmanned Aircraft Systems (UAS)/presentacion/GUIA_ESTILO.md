@@ -226,7 +226,7 @@ Entornos: `~/.venvs/sora-pdf` tiene Playwright y Chromium (para `capturas.py` y 
 - [ ] Todas las abreviaturas desarrolladas en su primer uso; claves del mapa al día.
 - [ ] Figuras regeneradas con los valores vigentes y 0 solapes en `guardar()`.
 - [ ] Antetítulos con la numeración de la guía; anexos con las letras del informe.
-- [ ] Sin «—», «–», «--» ni guiones separadores; sin menciones a IA.
+- [ ] Sin «—», «–», «--» ni guiones separadores; sin menciones a las herramientas de redacción.
 - [ ] PDF, guion y HTML autónomo reexportados y copiados a `final/` y `final/draft/`.
 
 ## 13. Temas: adaptar el lenguaje a cada presentación
