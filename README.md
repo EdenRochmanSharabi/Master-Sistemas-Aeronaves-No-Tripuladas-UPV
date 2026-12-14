@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-14 · [tab_virajes.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_virajes.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_vert_num.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_vert_num.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
 - 2026-12-14 · [tab_sid.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_sid.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_rnp.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_rnp.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_llegada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_llegada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_ils.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_ils.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_frustrada.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_frustrada.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_enr_sinviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_sinviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_enr_conviento.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_enr_conviento.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_consumo.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_consumo.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [tab_comprobacion.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/tab_comprobacion.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
-- 2026-12-14 · [nums.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas/nums.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/tablas
 - 2026-12-14 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
 - 2026-12-14 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-14 · [gen_tablas.py](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/gen_tablas.py>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-14 · [ge-ruta-completa.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-completa.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [VERTICAL-perfil-completo.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-perfil-completo.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [VERTICAL-MRC.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/VERTICAL-MRC.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [SID-NANDO3R-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/SID-NANDO3R-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [LLEGADA-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/LLEGADA-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [FRUSTRADA-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/FRUSTRADA-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [ENRUTA-mercator.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ENRUTA-mercator.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [APR-RNPY21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-RNPY21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [APR-ILS21-vertical.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/APR-ILS21-vertical.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
+- 2026-12-14 · [SID-NANDO3R.csv](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv/SID-NANDO3R.csv>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/csv
+- 2026-12-14 · [VERTICAL-perfil-fases.png](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out/VERTICAL-perfil-fases.png>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/matlab/out
 
 ## Asignaturas
 
