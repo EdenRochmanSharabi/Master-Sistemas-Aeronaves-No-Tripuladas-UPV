@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-14 · [test_verificacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_verificacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
-- 2026-12-14 · [test_optimizacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_optimizacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
-- 2026-12-14 · [test_dimensionado.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_dimensionado.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
-- 2026-12-14 · [valores.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/valores.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [validacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/validacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [sensibilidad_modelo.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sensibilidad_modelo.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [sensibilidad.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sensibilidad.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [rafaga_masas.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/rafaga_masas.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [rafaga.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/rafaga.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [opt_formulacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_formulacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [opt_comparacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_comparacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [matriz_sensibilidad.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/matriz_sensibilidad.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [mandos.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/mandos.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [geometria.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/geometria.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
-- 2026-12-14 · [ficha_diseno.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/ficha_diseno.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_trasero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_trasero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_delantero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_delantero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_render_ambiental.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_render_ambiental.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_planta.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_planta.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_inferior.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_inferior.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_frontal.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_frontal.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_corte_tres_cuartos.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_corte_tres_cuartos.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_corte_longitudinal.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_corte_longitudinal.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_alzado.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_alzado.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
+- 2026-12-14 · [ala_fija_BRISA_v2_propiedades.json](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_propiedades.json>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [ala_fija_BRISA_v2_exterior.stl](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.stl>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [ala_fija_BRISA_v2_exterior.step](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.step>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [ala_fija_BRISA_v2_conjunto.step](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_conjunto.step>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [LEEME_v2.md](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/LEEME_v2.md>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [BITACORA.md](<Configuration of Unmanned Aircraft Systems (UAS)/BITACORA.md>) · Configuration of Unmanned Aircraft Systems (UAS)
 
 ## Asignaturas
 
