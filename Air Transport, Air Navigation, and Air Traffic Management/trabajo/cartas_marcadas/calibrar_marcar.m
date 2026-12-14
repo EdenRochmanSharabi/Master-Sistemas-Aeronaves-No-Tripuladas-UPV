@@ -15,6 +15,11 @@ sid = rd('SID-NANDO3R.xlsx');  lle = rd('LLEGADA-AMMOS1B.xlsx');
 ils = rd('APR-ILS21.xlsx');    rnp = rd('APR-RNPY21.xlsx');
 fru = rd('FRUSTRADA-ILS21.xlsx');
 ruta = @(T, nombres, estilo) struct('estilo', estilo, 'nombres', {nombres}, 'll', coords(T, nombres));
+% tabla de codificacion: pagina, titulo de la seccion, palabra de la columna izquierda
+% que abre cada fila, fijos de la ruta que deben estar en las filas, max. filas, etiqueta
+tabla = @(pag, titulo, ancla, T, nmax, etiqueta) struct('pag', pag, 'titulo', titulo, 'ancla', ancla, ...
+                    'nombres', {T.Nombre}, 'nmax', nmax, 'etiqueta', etiqueta);
+LLBG = '^(RNAV1|RNP)$';
 
 C = {};
 % ---------- SID NANDO3R (LEMD SID 7, p.1; A3 apaisada 1191 x 842) ----------
@@ -30,6 +35,7 @@ c.circ   = fijos(sid);
 c.carta  = fijos_carta(sid);
 c.etiq   = {{'CA2500', 'CA 2500 ft', 'west', 6, 8}};
 c.leyenda = {735, 83, 'west'};
+c.tablas = tabla(4, 'NANDO3R:', '^\d{3}$', sid, Inf, 'Usada en el trabajo: SID NANDO3R (filas 001-007)');
 % recuadro "NANDO3R, PINAR4R, RBO4R, VTB2R" (~1:500 000, otra escala y origen): se calibra con los
 % simbolos de sus fijos; 'aprox' = centro aproximado (bp) de cada simbolo, afinado sobre la imagen.
 fi = {'MD047'; 'MD048'; 'MD049'};
@@ -45,6 +51,7 @@ c.circ   = fijos(lle);
 c.carta  = fijos_carta(lle);
 c.etiq   = {};
 c.leyenda = {95, 809, 'west'};
+c.tablas = tabla(2, 'AMMOS1B STAR', LLBG, lle, Inf, 'Usada en el trabajo: STAR AMMOS1B');
 C{end+1} = c;
 
 % ---------- ILS 21 (IAC 21-4, p.1; A4 vertical) ----------
@@ -55,6 +62,8 @@ c.circ   = [fijos(ils); {'CA1000'; 'GEMDA'}];
 c.carta  = fijos_carta(ils);
 c.etiq   = {{'CA1000', 'CA 1000 ft', 'west', 10, 14}};
 c.leyenda = {95, 814, 'west'};
+c.tablas = [tabla(2, 'ILS RWY 21 (from TADOV)', LLBG, ils, Inf, 'Usada en el trabajo: ILS 21 desde TADOV'), ...
+            tabla(2, 'STANDARD MISSED APPROACH', LLBG, fru, 2, 'Usada: frustrada CA + DF GEMDA (HM no)')];
 C{end+1} = c;
 
 % ---------- RNP Y 21 (IAC RNPY21, p.1; A4 vertical) ----------
@@ -65,6 +74,8 @@ c.circ   = fijos(rnp);
 c.carta  = fijos_carta(rnp);
 c.etiq   = {};
 c.leyenda = {95, 821, 'west'};
+c.tablas = [tabla(2, 'RNP Y RWY 21 (FROM TADOV)', LLBG, rnp, Inf, 'Usada en el trabajo: RNP Y 21 desde TADOV'), ...
+            tabla(2, 'Standard missed approach', LLBG, fru, 2, 'Usada: frustrada CA + DF GEMDA (HM no)')];
 c.sin_lineas = true;   % esta carta solo dibuja las lineas de 32N y 35E; el resto son marcas del borde
 C{end+1} = c;
 
@@ -101,7 +112,9 @@ for k = 1:numel(C)
         [MI, res] = calibrar_inset(dk, pxpt, c.inset);
         pr('  recuadro: semejanza con %d fijos (%s), residuo por fijo [mm]: %s\n', numel(c.inset.fijos), strjoin(c.inset.fijos', ','), mat2str(res*MM, 2));
     end
-    escribir_tex(fullfile(build, [c.id '.tex']), c, M, MI);
+    T = marcar_tablas(c, build);
+    cellfun(@(s) pr('  tabla %s\n', s), [T.log], 'UniformOutput', false);
+    escribir_tex(fullfile(build, [c.id '.tex']), c, M, MI, T);
 end
 fclose(fid);
 end
@@ -326,7 +339,7 @@ xy = [xy0(1) + dx(j), xy0(2) + dy(j)];
 end
 
 % ======================= TikZ =======================
-function escribir_tex(file, c, M, MI)
+function escribir_tex(file, c, M, MI, T)
 f = fopen(file, 'w');
 fprintf(f, '%% Generado por calibrar_marcar.m: %s con la ruta calculada encima.\n', c.id);
 fprintf(f, '\\documentclass{article}\n\\usepackage[paperwidth=%.3fbp,paperheight=%.3fbp,margin=0pt]{geometry}\n', c.W, c.H);
@@ -337,8 +350,27 @@ dibujar(f, c, M, c.clip);
 if ~isempty(MI), ci = c; ci.etiq = {}; dibujar(f, ci, MI, c.inset.clip); end   % el recuadro lleva su propia rotulacion
 fprintf(f, '\\node[red,font=\\sffamily\\fontsize{6}{7}\\selectfont,anchor=%s,inner sep=2pt,draw=red,line width=0.3pt,fill=white] at ([shift={(%.2f,%.2f)}]current page.south west) {Ruta marcada por el alumno -- trabajo TNyCA -- la l\\''inea roja es la ruta calculada};\n', ...
         c.leyenda{3}, c.leyenda{1}, c.H - c.leyenda{2});
-fprintf(f, '\\end{tikzpicture}\n\\end{document}\n');
+fprintf(f, '\\end{tikzpicture}\n');
+for p = T, escribir_tabla(f, c.pdf, p); end
+fprintf(f, '\\end{document}\n');
 fclose(f);
+end
+
+function escribir_tabla(f, pdf, p)
+% Pagina de la tabla de codificacion con su propio tamano y las filas usadas en amarillo.
+fprintf(f, '\\newpage\\paperwidth=%.3fbp\\paperheight=%.3fbp\\pdfpagewidth=\\paperwidth\\pdfpageheight=\\paperheight\\noindent\n', p.W, p.H);
+fprintf(f, '\\begin{tikzpicture}[remember picture,overlay,x=1bp,y=1bp]\n');
+fprintf(f, '\\node[anchor=south west,inner sep=0pt] at (current page.south west) {\\includegraphics[page=%d]{%s}};\n', p.pag, pdf);
+fprintf(f, '\\begin{scope}[shift={(current page.south west)}]\n');
+for k = 1:size(p.cajas, 1)
+    b = p.cajas(k,:);
+    fprintf(f, '\\fill[yellow,fill opacity=0.35] (%.2f,%.2f) rectangle (%.2f,%.2f);\n', b(1), p.H-b(2), b(3), p.H-b(4));
+end
+for e = p.etiq
+    e = e{1};
+    fprintf(f, '\\node[red,font=\\sffamily\\fontsize{6}{7}\\selectfont,anchor=east,inner sep=1.5pt,draw=red,line width=0.3pt,fill=white] at (%.2f,%.2f) {%s};\n', e{1}, p.H-e{2}, e{3});
+end
+fprintf(f, '\\end{scope}\n\\end{tikzpicture}\n');
 end
 
 function dibujar(f, c, M, clip)

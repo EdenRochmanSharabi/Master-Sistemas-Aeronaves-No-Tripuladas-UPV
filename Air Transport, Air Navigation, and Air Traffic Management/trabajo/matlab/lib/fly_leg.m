@@ -120,7 +120,7 @@ while ~done
     x.t = x.t + dt;
     x.V = held_speed(x, L);
 end
-S = summary(L, tr);
+S = summary(L, tr, ac.enginethrust.Ctcdeslow);
 end
 
 function V = held_speed(x, L)
@@ -138,8 +138,9 @@ switch L.hold
 end
 end
 
-function S = summary(L, tr)
-% One table row with the parameters of the leg (units of the assignment)
+function S = summary(L, tr, ctDesLow)
+% One table row with the parameters of the leg (units of the assignment).
+% Note of a PTH leg: speed brakes only below the clean idle CTdes,low.
 C = constants();
 MPS2KTS = C.MPS2KTS;
 M2FT = C.M2FT;
@@ -201,11 +202,10 @@ S.t_min = dtt / C.S_PER_MIN;
 S.fuel_kg = (tr.W(1) - tr.W(end)) / G;
 S.masa_fin_kg = tr.W(end) / G;
 S.nota = '';
-if strcmp(L.type, 'PTH') && any(tr.Tr < tr.Tr_idle)
-    S.nota = 'Tr requerido < ralentí BADA de la configuración';
-end
-if min(tr.Tr) < 0
-    S.nota = 'Tr<0: aerofrenos / FPA menor';
+if strcmp(L.type, 'PTH') && min(tr.Tr) < ctDesLow
+    S.nota = 'Tr < CTdes,low (ralentí limpio): aerofrenos';
+elseif strcmp(L.type, 'PTH') && any(tr.Tr < tr.Tr_idle)
+    S.nota = 'Tr entre CTdes,low y el CTdes de la configuración: sin medida';
 end
 if max(tr.Tr) > 1
     S.nota = 'Tr>1: empuje insuficiente';

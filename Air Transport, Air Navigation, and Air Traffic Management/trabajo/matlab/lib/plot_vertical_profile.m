@@ -62,15 +62,13 @@ for k = 1:3
     if k > EN_ROUTE
         a(1) = NaN;   % ZUKKO minimum: en-route leg, drawn in that panel
     end
-    hm = gobjects(0);
     if k == 3
         mk = V.marks(:, V.marks(1,:) >= x(1) & V.marks(1,:) <= x(2));
-        hm = plot(ax, mk(1,:), mk(2,:), MARK_STYLE{:});
+        plot(ax, mk(1,:), mk(2,:), MARK_STYLE{:});
     end
     plot_fix_limits(d(j), a, amax(j), shown(j), ...
         @(hl) on_phase_lines(ax, hp, hl, ZOOMS(z,1), zx(z,:), R, FRAME_PAD_FRAC, k == 1, ...
                              MARK_STYLE), k == EN_ROUTE);
-    uistack([hp, hm], 'top');   % the profile above the limits it follows
 end
 for z = 1:size(ZOOMS, 1)
     x = zx(z,:);

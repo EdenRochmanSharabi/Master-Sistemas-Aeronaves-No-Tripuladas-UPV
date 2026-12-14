@@ -233,6 +233,7 @@ write('tab_rnp', proc_table('APR-RNPY21', 'tab:rnp',
     'Distancia restante a THR21 (NM)'))
 MIS = {r['Nombre']: r for r in rd('FRUSTRADA-ILS21')}
 MIS_CAPTION = ('Aproximación frustrada ILS RWY 21 (\\texttt{FRUSTRADA-ILS21.xlsx}; carta~\\cite[\\cILS]{aip_il}), común a la RNP Y 21. '
+    'Límites de IAS de la codificación ILS, sin velocidad en el CA; por la RNP~Y, $-$190~kt desde el MAPt (texto). '
     '$D$: distancia acumulada desde THR21. Los auxiliares ' + MAT_TXT + ' del viraje (cada ' + MAT_STEP + '°) solo figuran en el Excel; '
     'la $d$ de MATEND es la longitud del arco desde CA1000. GEMDA: «@5\\,000» de la carta. '
     'Pend.: pendiente mínima del tramo deducida de las altitudes mínimas. ' + NO_LIMIT_TXT + '.')
@@ -282,6 +283,9 @@ mis = MIS
 N.update(misCAtrk=f(mis['CA1000']['Derrota (°)'], 1), misCAdist=f(mis['CA1000']['Distancia (NM)'], 2),
          misTurn=f(num(mis['MATEND']['Distancia total desde THR21 (NM)']) - num(mis['CA1000']['Distancia total desde THR21 (NM)']), 2),
          misDF=f(mis['GEMDA']['Distancia (NM)'], 2))
+MIS_CA_TRUE_CHART_DEG = 208.9   # CA de la frustrada, «204 (208.9)»: IAC-21ILS-4 e IAC 21RNPY-3, pág. 2
+ca_off_nm = num(mis['CA1000']['Distancia (NM)']) * abs(math.sin(math.radians(MIS_CA_TRUE_CHART_DEG - num(mis['CA1000']['Derrota (°)']))))
+N.update(misCAtrkChart=f(MIS_CA_TRUE_CHART_DEG, 1), misCAoffM=i0(ca_off_nm * NM_M), misCAoff=f(ca_off_nm, 2))
 N.update(sidDist=f(sid[-1]['Distancia total (NM)'], 1), sidN=sum(not aux(r) for r in sid), sidCA=f(by(sid, 'CA2500')['Distancia (NM)'], 2),
          sidMDVIIIIIIValt=i0(by(sid, 'MD824')['Altitud mínima (ft)']), sidMDOIVVIIalt=i0(by(sid, 'MD047')['Altitud mínima (ft)']),
          sidMDOIVVIIIalt=i0(by(sid, 'MD048')['Altitud mínima (ft)']), sidMDOIVIXalt=i0(by(sid, 'MD049')['Altitud mínima (ft)']),
@@ -334,13 +338,15 @@ VNUM_COLS = ['Tramo', '$h_f$ (ft)', r'\makecell{IAS$_f$\\(kt)}', r'\makecell{TAS
              r'\makecell{$T_{r,\mathrm{ral}}$\\(\%)}', '$d$ (NM)', '$t$ (min)', 'Comb. (kg)', '$m_f$ (kg)']
 VNUM_ALIGN = r'lrrr@{\hspace{4\tabcolsep}}rrrrrrrrr'
 
+NOTE_NUMBER = {}   # shared by every table: one mark, one meaning
+
 def vnum_rows(legs):
     """Filas de la tabla de parámetros por tramo y pie con las notas de los tramos marcados."""
     rows = []; notes = {}
     for r in legs:
         nota = r['Nota'].strip(); mark = ''
         if nota:
-            notes.setdefault(nota, len(notes) + 1); mark = r'$^{%s}$' % NOTE_MARKS[notes[nota]-1]
+            notes[nota] = NOTE_NUMBER.setdefault(nota, len(NOTE_NUMBER) + 1); mark = r'$^{%s}$' % NOTE_MARKS[notes[nota]-1]
         rows.append([tex(r['Tramo']) + mark, i0(r['Altitud final (ft)']), i0(r['IAS final (kt)']), i0(r['TAS final (kt)']), f(r['Mach final'], 3),
                      i0(r['Velocidad vertical media (ft/min)']), f(r['Ángulo de trayectoria (°)'], 2), f(r['Tr medio (%)'], 1), f(r[IDLE], 1),
                      f(r['Distancia (NM)'], 1), f(r['Tiempo (min)'], 1), i0(r['Combustible (kg)']), i0(r['Masa final (kg)'])])
@@ -379,9 +385,9 @@ slope = lambda r: f(100*math.tan(math.radians(-num(r[FPA]))), 1)
 N.update(vFPAAmmos=f(leg('D2.1')[FPA], 2), vTrAmmos=f(leg('D2.1')[TRM], 1), vFPAVetek=f(leg('D2.2')[FPA], 2), vTrVetek=f(leg('D2.2')[TRM], 1),
          vTrBagag=f(leg('D2.3')[TRM], 1), vLenBagag=f(leg('D2.3')[DIST], 1), vFPATadov=f(leg('D2.4')[FPA], 2), vTrTadov=f(leg('D2.4')[TRM], 1),
          vSlopeTadov=slope(leg('D2.4')), vLenTadov=f(leg('D2.4')[DIST], 1), vFPABetyo=f(leg('D2.5')[FPA], 2), vTrBetyo=f(leg('D2.5')[TRM], 1),
-         vSlopeBetyo=slope(leg('D2.5')), vSlopeFlap=slope(leg('D2.6a')),
+         vSlopeBetyo=slope(leg('D2.5')), vSlopeFlap=slope(leg('D2.6')),
          vTrGalga=f(leg('D2.7')[TRM], 1), vLenGalga=f(leg('D2.7')[DIST], 1), vTrFap=f(leg('D2.8')[TRM], 1), vLenFap=f(leg('D2.8')[DIST], 1))
-N.update(vIdleLow=f(leg('D2.4')[IDLE], 2), vIdleApp=f(leg('D2.6b')[IDLE], 2), vIdleLd=f(leg('D1')[IDLE], 2),
+N.update(vIdleLow=f(leg('D2.4')[IDLE], 2), vIdleApp=f(leg('D2.6')[IDLE], 2), vIdleLd=f(leg('D1')[IDLE], 2),
          vTrDI=f(leg('D1')[TRM], 1), vDIdef=f(num(leg('D1')[IDLE]) - num(leg('D1')[TRM]), 1),
          vNbelow=sum(1 for r in tr if r['Nota'].strip()), vBelow=', '.join(r['Tramo'] for r in tr if r['Nota'].strip()))
 
@@ -412,8 +418,7 @@ N.update(yN=len(ty), yLegs=', '.join(r['Tramo'] for r in ty), yDist=f(dsum(ty), 
          ilsTDist=f(dsum(ilsT), 1), ilsTTime=f(tmin(ilsT), 1), ilsTFuel=i0(fuel(ilsT)), yFuelTot=i0(fuelY), yTimeTot=hms(tY*60),
          yDiffFuel=i0(fuel(ilsT) - fuel(ty)), yMldg=i0(ty[-1]['Masa final (kg)']),
          yFPAVatat=f(legY('Y2.5')[FPA], 2), yTrVatat=f(legY('Y2.5')[TRM], 1), yIASVatat=i0(legY('Y2.5')['IAS final (kt)']),
-         yFlapH=i0(legY('Y2.6a')['Altitud final (ft)']), yFPAFlap=f(legY('Y2.6a')[FPA], 2), yTrFlapA=f(legY('Y2.6a')[TRM], 1),
-         yTrFlapB=f(legY('Y2.6b')[TRM], 1), yFPABg=f(legY('Y2.7')[FPA], 2), yTrBg=f(legY('Y2.7')[TRM], 1),
+         yIASVatatIn=i0(legY('Y2.5')['IAS inicial (kt)']), yFPAFlap=f(legY('Y2.6')[FPA], 2), yTrFlap=f(legY('Y2.6')[TRM], 1), yFPABg=f(legY('Y2.7')[FPA], 2), yTrBg=f(legY('Y2.7')[TRM], 1),
          yTrArc=f(legY('Y2.8')[TRM], 1), yArcLen=f(legY('Y2.8')[DIST], 2), yArcFrom=i0(legY('Y2.8')['IAS inicial (kt)']),
          yFPAFin=f(legY('Y1')[FPA], 1), yTrFin=f(legY('Y1')[TRM], 1), yThrH=i0(legY('Y1')['Altitud final (ft)']),
          yThrMin=i0(fy('THR21')['Altitud mínima (ft)']), yFafH=i0(legY('Y1')['Altitud inicial (ft)']),
@@ -421,24 +426,24 @@ N.update(yN=len(ty), yLegs=', '.join(r['Tramo'] for r in ty), yDist=f(dsum(ty), 
          yChkN=len(cy), yChkOK=sum(1 for r in cy if r['Cumple'] == 'Sí'))
 
 BELOW_IDLE_MEASURE = {   # KeyError if a new leg falls below idle: it needs its own measure
-    'D4.3': r'Aerofrenos. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.',
-    'D2.6a': r'Aerofrenos ($T_r$ negativo). BETYO y HADAS son mínimos de la carta y entre ellos se decelera hasta la IAS máxima de HADAS; el flap 15 no puede adelantarse (VFE). Cruzar HADAS por encima de su mínimo suavizaría el tramo, pero el programa sigue la envolvente inferior de los límites (suposición~\ref{sup:descenso}).',
-    'D2.6b': r'Aerofrenos, como en D2.6a: es la misma senda, más pronunciada que la de 3° para la que BADA calibra C$_{Tdes,app}$~\cite[§6.4.6]{bada_manual}, y con deceleración.',
-    'D1': r'Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí físico; la diferencia está dentro de ese calibrado.',
-    'Y2.6a': r'Aerofrenos ($T_r$ negativo), como en D2.6a: VATAT y NAMIM son mínimos de la carta y entre ellos se decelera hasta la IAS máxima de NAMIM.',
-    'Y2.6b': r'Aerofrenos, como en D2.6b (misma senda que Y2.6a).',
-    'Y2.8': r'Ninguna en el modelo: tramo nivelado del arco RF en que se decelera hasta $V_{app}$; C$_{Tdes,app}$ no es un ralentí físico (D2.6b). Parte de la deceleración podría adelantarse a Y2.7, que queda por encima de ese empuje.',
+    'D4.3': r'Ninguna. Sobre $h_{des}$ el ralentí es C$_{Tdes,high}$; $T_r$ queda bajo él, pero por encima de C$_{Tdes,low}$, el mismo ralentí de BADA bajo $h_{des}$: la diferencia está dentro de la dispersión del modelo de ralentí. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.',
+    'D2.6': r'Ninguna. BETYO y HADAS son mínimos de la carta y el tramo, el más pronunciado del descenso, decelera de la VFE de flap~15 a la IAS máxima de HADAS. $T_r$ queda por encima del ralentí limpio; C$_{Tdes,app}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí.',
+    'D1': r'Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí; la diferencia está dentro de ese calibrado.',
+    'Y2.6': r'Ninguna, como en D2.6: VATAT y NAMIM son mínimos de la carta y entre ellos se decelera de la VFE de flap~15 a la IAS máxima de NAMIM.',
+    'Y2.7': r'Ninguna: senda NAMIM--BG217 entre dos mínimos de la carta, con flap~15 y tren arriba; $T_r$ por encima del ralentí limpio.',
+    'Y2.8': r'Ninguna: tramo nivelado del arco RF en que se baja el tren y se decelera hasta $V_{app}$; C$_{Tdes,app}$ no es un ralentí (D2.6).',
     'Y1': r'Ninguna, como en D1: senda de la carta (VPA) hasta el umbral.'}
+assert not any('aerofrenos' in r['Nota'] for r in tr + ty), 'a leg needs speed brakes: caption of tab_ralenti'
 rows = [[tex(r['Tramo']), tex(es(r['Configuración'])), f(r[TRM], 1), f(r[IDLE], 1), BELOW_IDLE_MEASURE[r['Tramo']]]
         for r in tr + ty if r['Nota'].strip()]
 write('tab_ralenti', tabular(['Tramo', 'Config.', r'\makecell{$T_r$ req.\\(\%)}', r'\makecell{Ralentí\\(\%)}', 'Medida y justificación'],
     r'llrr>{\raggedright\arraybackslash}p{9.6cm}', rows,
-    'Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15 y tren, C$_{Tdes,ld}$ con flap 30): tramos D de la ILS (\\texttt{VERTICAL-tramos.xlsx}, tabla~\\ref{tab:vnum}) e Y de la RNP~Y (\\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\\ref{tab:rnpvnum}).',
+    'Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15, con o sin tren, C$_{Tdes,ld}$ con flap 30). Ninguno baja del ralentí limpio C$_{Tdes,low}$ = ' + N['vIdleLow'] + r'\,\%, el criterio de aerofrenos (sección~\ref{sec:aerofrenos}): ninguno necesita aerofrenos. ' + 'Tramos D de la ILS (\\texttt{VERTICAL-tramos.xlsx}, tabla~\\ref{tab:vnum}) e Y de la RNP~Y (\\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\\ref{tab:rnpvnum}).',
     'tab:ralenti', pos='!htbp'))
-fa, fb = leg('D2.6a'), leg('D2.6b')
-N.update(vFlapIAS=i0(fa['IAS final (kt)']), vFlapH=i0(fa['Altitud final (ft)']), vFlapDa=f(fa['Distancia (NM)'], 1),
-         vFlapDb=f(fb['Distancia (NM)'], 1), vTrDIIVa=f(fa['Tr medio (%)'], 1), vTrDIIVb=f(fb['Tr medio (%)'], 1),
-         vFPADIIV=f(fa['Ángulo de trayectoria (°)'], 2), vApBada=re.search(r'= (\d+) kt \(BADA\)', fa['Descripción']).group(1),
+fl = leg('D2.6')
+N.update(vFlapIAS=i0(leg('D2.5')['IAS final (kt)']), vTrDIIV=f(fl['Tr medio (%)'], 1), vLenDIIV=f(fl['Distancia (NM)'], 1),
+         vFPADIIV=f(fl['Ángulo de trayectoria (°)'], 2), vLenBetyo=f(leg('D2.5')[DIST], 1),
+         vApBada=re.search(r'Vmin,CR \+ \d+ = (\d+) kt \(mínima limpia BADA\)', leg('D2.4')['Descripción']).group(1),
          vClean=next(m.group(1) for r in clb for m in [re.search(r'Vmin,CR \+ \d+ = (\d+) kt', r['Descripción'])] if m))
 
 tp = rd('VERTICAL-virajes')
@@ -489,7 +494,7 @@ N.update(chkN=len(ck), chkOK=sum(1 for r in ck if r['Cumple'] == OK), chkNfail=l
          chkMDVIIIIIIV=i0(fix('MD824')['Altitud del perfil (ft)']), chkMDVIIIIIIVmin=i0(fix('MD824')['Altitud mínima (ft)']),
          chkNANDO=i0(fix('NANDO')['Altitud del perfil (ft)']), chkFENXE=i0(fix('FENXE')['Altitud del perfil (ft)']), chkMABUX=i0(fix('MABUX')['Altitud del perfil (ft)']),
          chkFENXEmin=i0(fix('FENXE')['Altitud mínima (ft)']), chkORVUSmin=i0(fix('ORVUS')['Altitud mínima (ft)']),chkPIKOG=i0(fix('PIKOG')['Altitud del perfil (ft)']),
-         chkAcap=i0(fix(cap['Nombre'])['Altitud del perfil (ft)']),
+         chkAcap=i0(fix(cap['Nombre'])['Altitud del perfil (ft)']), chkCAh=i0(fix('CA2500')['Altitud del perfil (ft)']),
          vTODzukko=f(num(fix('ZUKKO')['Distancia desde el DER (NM)']) - tod, 1), vTOCnando=f(toc - num(fix('NANDO')['Distancia desde el DER (NM)']), 0))
 
 sb = rd('simbrief')[0]

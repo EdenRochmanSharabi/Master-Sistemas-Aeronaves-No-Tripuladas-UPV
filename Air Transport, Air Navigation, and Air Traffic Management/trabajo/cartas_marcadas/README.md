@@ -10,7 +10,28 @@ los fijos (no en los auxiliares); en un viraje de paso el círculo se dibuja en 
 del fijo publicado (`fijo de carta` de la descripción), no en el punto medio del arco, por
 lo que la línea roja corta la esquina junto al símbolo de la carta.
 
-| PDF | Carta original | Qué se marca |
+Cada PDF lleva una segunda página: la tabla de codificación de la carta original (sin
+alterar) con las filas que usa el trabajo en amarillo semitransparente y una etiqueta roja
+junto al título de la sección:
+
+| PDF | Página 2 (página de la carta original) | Filas marcadas |
+|---|---|---|
+| `SID_7_NANDO3R_marcada.pdf` | SID 7, p. 4 | NANDO3R 001-007 |
+| `LLBG_STAR_AMMOS1B_marcada.pdf` | STAR 21-26, p. 2 | AMMOS1B STAR: ZUKKO ... TADOV (8 filas) |
+| `LLBG_IAC_ILS21_marcada.pdf` | IAC 21-4, p. 2 | ILS RWY 21 (from TADOV): TADOV ... THR21; frustrada: CA y DF GEMDA |
+| `LLBG_IAC_RNPY21_marcada.pdf` | IAC RNPY21, p. 2 | RNP Y RWY 21 (FROM TADOV): TADOV ... THR21 (incluida la fila RF de BG216); frustrada: CA y DF GEMDA |
+
+La fila HM GEMDA (espera) no se marca: la ruta del trabajo termina en GEMDA. La frustrada
+de la RNP Y es la misma que la de la ILS 21 (CA 1000 ft, DF GEMDA) y se comprueba con
+`FRUSTRADA-ILS21.xlsx`. Las filas se localizan sin coordenadas a mano (`marcar_tablas.m`):
+el título de la sección y la primera columna de cada fila salen de `pdftotext -bbox-layout`;
+los límites de cada fila, de las rayas horizontales de la tabla en el render a 200 dpi; se
+toman filas mientras sigan contiguas (o hasta el máximo indicado, 2 en las frustradas). El
+build se detiene si una fila marcada no contiene un fijo de la ruta (`matlab/out/*.xlsx`) o
+si un fijo de la ruta no queda en ninguna fila marcada; `build/calibracion.txt` lista el
+texto de cada fila marcada.
+
+| PDF | Carta original | Qué se marca (página 1) |
 |---|---|---|
 | `SID_7_NANDO3R_marcada.pdf` | `cartas/LEMD/SID_7.pdf` | SID NANDO3R: DER 36R, CA2500 (punto calculado, etiqueta "CA 2500 ft"), MD047, MD048, MD049, MD824, MD922, NANDO; también en el recuadro de detalle "NANDO3R, PINAR4R, RBO4R, VTB2R" (DER 36R, CA2500, MD047, MD048, MD049 y el tramo hacia MD824) |
 | `LLBG_STAR_AMMOS1B_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf` | STAR AMMOS1B completa (`LLEGADA-AMMOS1B.xlsx`, todas las filas): ZUKKO, KONFO, AMMOS, VETEK, BAGAG, PITAT, DIVLA, TADOV (IAF) |
@@ -69,5 +90,6 @@ procedimiento.
 ## Regenerar
 
 `./build.sh` (necesita poppler, MATLAB R2026b y pdflatex con tikz). Crea `build/` con los
-renders, el `.tex` de cada carta y `calibracion.txt`, y deja los PDF finales aquí. No
+renders de todas las páginas, el texto con posiciones (`<id>.html` p. 1, `<id>-todas.html`),
+el `.tex` de cada carta y `calibracion.txt`, y deja los PDF finales aquí. No
 modifica `cartas/` ni `matlab/`.

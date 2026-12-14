@@ -1,18 +1,17 @@
 \begin{table}[!htbp]
 \centering
 \footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15 y tren, C$_{Tdes,ld}$ con flap 30): tramos D de la ILS (\texttt{VERTICAL-tramos.xlsx}, tabla~\ref{tab:vnum}) e Y de la RNP~Y (\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\ref{tab:rnpvnum}).}\label{tab:ralenti}
+\caption{Tramos PTH con $T_r$ requerido por debajo del empuje de descenso BADA de su configuración (C$_{Tdes,low}$ o C$_{Tdes,high}$ en limpio y con flap 5, C$_{Tdes,app}$ con flap 15, con o sin tren, C$_{Tdes,ld}$ con flap 30). Ninguno baja del ralentí limpio C$_{Tdes,low}$ = 7,56\,\%, el criterio de aerofrenos (sección~\ref{sec:aerofrenos}): ninguno necesita aerofrenos. Tramos D de la ILS (\texttt{VERTICAL-tramos.xlsx}, tabla~\ref{tab:vnum}) e Y de la RNP~Y (\texttt{VERTICAL-RNPY21-tramos.xlsx}, tabla~\ref{tab:rnpvnum}).}\label{tab:ralenti}
 \begin{tabular}{llrr>{\raggedright\arraybackslash}p{9.6cm}}
 \toprule
 Tramo & Config. & \makecell{$T_r$ req.\\(\%)} & \makecell{Ralentí\\(\%)} & Medida y justificación\\
 \midrule
-D4.3 & descenso & 8,1 & 8,7 & Aerofrenos. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.\\
-D2.6a & flap 5 & $-$10,1 & 7,6 & Aerofrenos ($T_r$ negativo). BETYO y HADAS son mínimos de la carta y entre ellos se decelera hasta la IAS máxima de HADAS; el flap 15 no puede adelantarse (VFE). Cruzar HADAS por encima de su mínimo suavizaría el tramo, pero el programa sigue la envolvente inferior de los límites (suposición~\ref{sup:descenso}).\\
-D2.6b & aproximación y tren & 11,7 & 19,4 & Aerofrenos, como en D2.6a: es la misma senda, más pronunciada que la de 3° para la que BADA calibra C$_{Tdes,app}$~\cite[§6.4.6]{bada_manual}, y con deceleración.\\
-D1 & aterrizaje & 29,6 & 30,6 & Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí físico; la diferencia está dentro de ese calibrado.\\
-Y2.6a & flap 5 & $-$5,3 & 7,6 & Aerofrenos ($T_r$ negativo), como en D2.6a: VATAT y NAMIM son mínimos de la carta y entre ellos se decelera hasta la IAS máxima de NAMIM.\\
-Y2.6b & aproximación y tren & 16,3 & 19,4 & Aerofrenos, como en D2.6b (misma senda que Y2.6a).\\
-Y2.8 & aproximación y tren & 14,5 & 19,4 & Ninguna en el modelo: tramo nivelado del arco RF en que se decelera hasta $V_{app}$; C$_{Tdes,app}$ no es un ralentí físico (D2.6b). Parte de la deceleración podría adelantarse a Y2.7, que queda por encima de ese empuje.\\
+D4.3 & descenso & 8,1 & 8,7 & Ninguna. Sobre $h_{des}$ el ralentí es C$_{Tdes,high}$; $T_r$ queda bajo él, pero por encima de C$_{Tdes,low}$, el mismo ralentí de BADA bajo $h_{des}$: la diferencia está dentro de la dispersión del modelo de ralentí. PIKOG (FL205, límite inferior de NICFRA) es un mínimo y ZUKKO ($-$13\,000) un máximo: el gradiente no se puede suavizar sin incumplir uno de los dos.\\
+D2.6 & aproximación & 9,0 & 19,4 & Ninguna. BETYO y HADAS son mínimos de la carta y el tramo, el más pronunciado del descenso, decelera de la VFE de flap~15 a la IAS máxima de HADAS. $T_r$ queda por encima del ralentí limpio; C$_{Tdes,app}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí.\\
+D1 & aterrizaje & 29,6 & 30,6 & Ninguna: la senda ILS de 3° es fija y en la final estabilizada no se usan aerofrenos. C$_{Tdes,ld}$ es el empuje con que BADA calibra una senda de 3°~\cite[§6.4.6]{bada_manual}, no un ralentí; la diferencia está dentro de ese calibrado.\\
+Y2.6 & aproximación & 14,7 & 19,4 & Ninguna, como en D2.6: VATAT y NAMIM son mínimos de la carta y entre ellos se decelera de la VFE de flap~15 a la IAS máxima de NAMIM.\\
+Y2.7 & aproximación & 17,5 & 19,4 & Ninguna: senda NAMIM--BG217 entre dos mínimos de la carta, con flap~15 y tren arriba; $T_r$ por encima del ralentí limpio.\\
+Y2.8 & aproximación y tren & 14,5 & 19,4 & Ninguna: tramo nivelado del arco RF en que se baja el tren y se decelera hasta $V_{app}$; C$_{Tdes,app}$ no es un ralentí (D2.6).\\
 Y1 & aterrizaje & 28,9 & 30,6 & Ninguna, como en D1: senda de la carta (VPA) hasta el umbral.\\
 \bottomrule
 \end{tabular}

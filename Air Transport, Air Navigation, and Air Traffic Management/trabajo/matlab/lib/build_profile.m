@@ -23,18 +23,12 @@ O = ops_limits();
 G = C.G;
 FT2M = C.FT2M;
 KTS2MPS = C.KTS2MPS;
-M2FT = 1/FT2M;
 M2NM = C.M2NM;
 ALT_TOL_FT = 1;
-CAS_TOL_KT = 1;
 MACH_TOL = 0.002;     % "already there" margins
-PASSED_TOL_NM = 1e-3; % fix passed (1.9 m)
-LIMIT_TOL = 1e-9;     % limit equality
 TOD_ITER_MAX = 5;     % TOD iteration on the mass at TOD
 TOD_MASS_TOL_KG = 20;
 CRUISE_DT_S = 10;     % time step of the long cruise leg
-H_FL100 = O.fl100_ft;
-IAS_FL100 = O.ias_below_fl100_kt;
 legs = [];
 tr = [];
 x = struct('t', 0, 'r', 0, 'h', P.h_start*FT2M, 'V', 0, 'W', P.m_tow*G);
@@ -62,134 +56,8 @@ L.value = 0;
 L.stop = struct('h', P.elev + P.h_acc);
 go(L);
 
-% C3 .. C5: driven by the SID limits (IAS max at fixes, IAS limit below FL100,
-% max altitudes), the climb IAS, the crossover and the cruise altitude
-k = 0;
-while x.h*M2FT < P.h_cruise - ALT_TOL_FT
-    r = x.r*M2NM;
-    h = x.h*M2FT;
-    cas = tas2cas(x.V, x.h)/KTS2MPS;
-    up = P.sid([P.sid.d] > r + PASSED_TOL_NM);         % fixes not yet passed
-    cas_tgt = min([P.cas_clb, up.ias_max]);
-    if h < H_FL100
-        cas_tgt = min(cas_tgt, IAS_FL100);
-    end
-    h_tgt = min([P.h_cruise, up.alt_max]);
-    iS = find([up.ias_max] <= cas_tgt + LIMIT_TOL, 1); % fix whose IAS limit binds
-    while ~isempty(iS) && iS < numel(up) && up(iS+1).ias_max == up(iS).ias_max
-        iS = iS + 1;                                   % same limit on the next leg: bind at its end
-    end
-    iH = find([up.alt_max] <= h_tgt + LIMIT_TOL, 1);   % fix whose max altitude binds
-    stop = struct();
-    rr = [];
-    if ~isempty(iS) && cas_tgt < P.cas_clb
-        rr(end+1) = up(iS).d;
-    end
-    if ~isempty(iH) && h_tgt < P.h_cruise
-        rr(end+1) = up(iH).d;
-    end
-    if ~isempty(rr)
-        stop.r = min(rr);
-    end
-    if isempty(iS)
-        lim = sprintf('%d ft', H_FL100);
-    else
-        lim = up(iS).name;
-    end
-    L = base;
-    L.known = 'red';
-    L.value = 0;
-    L.phase = 'climb';   % BADA 3.8 reduced climb power
-    if cas < cas_tgt - CAS_TOL_KT                      % acceleration, BADA ESF
-        k = k + 1;
-        L.name = sprintf('C3.%d', k);
-        L.type = 'SPD';
-        L.esf = C.ESF_ACC_CLIMB;
-        if h_tgt < P.h_cruise
-            stop.h = h_tgt;
-        end
-        esf = strrep(num2str(C.ESF_ACC_CLIMB), '.', ',');
-        v_clean = round(C.CVMIN*ac.aero.cruise.Vstall*sqrt(x.W/G/ac.mass.m_ref)) + ...
-            C.VMIN_CONFIG_MARGIN_KT;
-        stop.cas = cas_tgt;
-        L.desc = sprintf('Aceleración %.0f → %.0f kt IAS a empuje de ascenso, limpio (ESF %s)', ...
-                         cas, cas_tgt, esf);
-        if cas < v_clean - CAS_TOL_KT                  % BADA 3.5: flap 1 up to Vmin,CR + 10 kt
-            La = L;
-            La.phase = 'initialclimb';
-            La.stop = stop;
-            La.desc = sprintf(['Aceleración %.0f → %.0f kt IAS con flap 1 (Vmin,CR + %d = %d kt, BADA: ' ...
-                'limpio en el tramo siguiente) a empuje de ascenso (ESF %s)'], ...
-                cas, cas_tgt, C.VMIN_CONFIG_MARGIN_KT, v_clean, esf);
-            if v_clean < cas_tgt
-                x0 = x;
-                legs0 = legs;
-                tr0 = tr;
-                Lf = La;
-                Lf.name = [L.name 'a'];
-                Lf.stop.cas = v_clean;
-                Lf.desc = sprintf(['Aceleración %.0f → %d kt IAS con flap 1 (limpio desde Vmin,CR + %d = %d kt, ' ...
-                    'BADA) a empuje de ascenso (ESF %s)'], cas, v_clean, C.VMIN_CONFIG_MARGIN_KT, v_clean, esf);
-                Lc = L;
-                Lc.name = [L.name 'b'];
-                Lc.stop = stop;
-                Lc.desc = sprintf('Aceleración %d → %.0f kt IAS a empuje de ascenso, limpio (ESF %s)', ...
-                                  v_clean, cas_tgt, esf);
-                go(Lf);
-                go(Lc);
-                dl = [legs(end-1:end).dist_NM];
-                if all(dl >= C.MIN_SUBLEG_NM)
-                    continue;
-                end
-                x = x0;
-                legs = legs0;
-                tr = tr0;        % one part too short: no split
-                if dl(1) < C.MIN_SUBLEG_NM
-                    L.stop = stop;
-                    go(L);
-                    continue;
-                end
-            end
-            go(La);
-            continue;
-        end
-    elseif h >= h_tgt - ALT_TOL_FT && h_tgt < P.h_cruise   % level until the limiting fix
-        k = k + 1;
-        L.name = sprintf('C3.%d', k);
-        L.type = 'PTH';
-        L.known = 'dVdr';
-        L.value = 0;
-        L.desc = sprintf('Tramo plano a %.0f ft hasta %s (altitud máxima de la carta)', h_tgt, up(iH).name);
-        stop = struct('r', up(iH).d);
-    else                                               % constant IAS / Mach climb
-        L.type = 'SPD';
-        if cas_tgt < P.cas_clb
-            k = k + 1;
-            L.name = sprintf('C3.%d', k);
-            L.hold = 'cas';
-            L.cas = cas_tgt;
-            L.desc = sprintf('Ascenso a IAS constante %.0f kt (límite de velocidad hasta %s)', cas_tgt, lim);
-            stop.h = h_tgt;
-            if h < H_FL100 && cas_tgt == IAS_FL100 && isempty(iS)
-                stop.h = min(h_tgt, H_FL100);
-            end
-        elseif h < P.hcross_clb - ALT_TOL_FT
-            L.name = 'C4';
-            L.hold = 'cas';
-            L.cas = P.cas_clb;
-            stop.h = min(h_tgt, P.hcross_clb);
-            L.desc = sprintf('Ascenso a IAS constante %.0f kt hasta la altitud de cruce', P.cas_clb);
-        else
-            L.name = 'C5';
-            L.hold = 'mach';
-            L.mach = P.M_clb;
-            stop.h = h_tgt;
-            L.desc = sprintf('Ascenso a Mach constante %.2f hasta la altitud de crucero', P.M_clb);
-        end
-    end
-    L.stop = stop;
-    go(L);
-end
+% C3 .. C5: SID-limited accelerations and climbs, crossover, cruise altitude
+[x, legs, tr] = fly_climb(ac, P, x, legs, tr, base);
 R.r_toc = x.r*M2NM;
 R.m_toc = x.W/G;
 n_clb = numel(legs);
@@ -291,17 +159,8 @@ R.h_cruise = P.h_cruise;
 R.M_cruise = P.M_cruise;
 
 % ----------------------------------------------------------------------------
-    function go(Lg)                       % fly a leg and append it
-        [x, S, t] = fly_leg(ac, x, Lg);
-        if isempty(legs)
-            legs = S;
-            tr = t;
-        else
-            legs(end+1) = S;
-            for fn = fieldnames(tr)'
-                tr.(fn{1}) = [tr.(fn{1}), t.(fn{1})];
-            end
-        end
+    function go(Lg)
+        [x, legs, tr] = append_leg(ac, x, legs, tr, Lg);
     end
     function Ls = top_descent_legs()      % K3 (Mach change) + D4 (idle descent)
         Ls = {};

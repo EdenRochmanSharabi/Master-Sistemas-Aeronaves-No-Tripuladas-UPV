@@ -3,6 +3,8 @@ patron,reemplazo
 \bVapp\b,$V\\sb{app}$
 \bVat\b,$V\\sb{at}$
 \bTr\b,$T\\sb{r}$
+"\bCTdes(,(low|high|app|ld))?\b","C$\\sb{Tdes\1}$"
+"\bVmin,CR\b","$V\\sb{\\min,CR}$"
 (\d)\.(\d),"\1,\2"
 "(\d) ?%","\1\,%"
 "(?<![\d,])(\d{1,2})(\d{3})(?!\d)","\1\,\2"

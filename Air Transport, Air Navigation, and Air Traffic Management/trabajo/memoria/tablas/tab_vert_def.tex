@@ -17,7 +17,7 @@ Tramo & Tipo & Subtipo & Conocidas & Incógnitas & Config. & Descripción\\
 \endlastfoot
 C1 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & Ascenso inicial a V$\sb{2}$+20 = 172~kt, empuje máximo de ascenso BADA (sin modelo de despegue), flap TO\\
 C2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & despegue & V$\sb{2}$+20 con empuje de ascenso (potencia reducida BADA), flap TO\\
-C3.1 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso inicial & Aceleración 172 $\rightarrow$ 220~kt IAS con flap 1 (Vmin,CR + 10 = 219~kt, BADA: limpio en el tramo siguiente) a empuje de ascenso (ESF 0,3)\\
+C3.1 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso inicial & Aceleración 172 $\rightarrow$ 220~kt IAS con flap 1 ($V\sb{\min,CR}$ + 10 = 219~kt, BADA: limpio en el tramo siguiente) a empuje de ascenso (ESF 0,3)\\
 C3.2 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 220~kt (límite de velocidad hasta MD048)\\
 C3.3 & SPD & $T\sb{r}$ fijo + ESF & $T\sb{r}$, ESF=0,3 & VS, dV/dt (aceleración) & ascenso & Aceleración 220 $\rightarrow$ 240~kt IAS a empuje de ascenso, limpio (ESF 0,3)\\
 C3.4 & SPD & $T\sb{r}$ fijo & IAS o Mach, $T\sb{r}$ & VS (ROCD), FPA & ascenso & Ascenso a IAS constante 240~kt (límite de velocidad hasta MD824)\\
@@ -34,12 +34,11 @@ D3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso 
 D2.1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH KONFO $\rightarrow$ AMMOS (máx. 9\,000~ft)\\
 D2.2 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH AMMOS $\rightarrow$ VETEK (8\,000~ft, máximo de la ventana)\\
 D2.3 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & tramo plano a 8\,000~ft VETEK--BAGAG decelerando 250 $\rightarrow$ 230~kt (BAGAG máx. 230~kt)\\
-D2.4 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH BAGAG--PITAT--DIVLA--TADOV a 230~kt hasta TADOV (IAF, 5\,000~ft, mínimo de la ventana 5\,000--8\,000~ft)\\
-D2.5 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH TADOV $\rightarrow$ BETYO (mín. 4\,000~ft, máx. 230~kt)\\
-D2.6a & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & flap 5 & PTH BETYO $\rightarrow$ selección de flap 15, decelerando 230 $\rightarrow$ 200~kt con flap 5 (flap 15 a la menor de Vmin,CR + 10 = 202~kt (BADA) y VFE = 200~kt)\\
-D2.6b & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & PTH hasta HADAS (2\,600~ft) con flap 15 y tren abajo, decelerando a 185~kt (máx. de la carta)\\
-D2.7 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & tramo plano a 2\,600~ft HADAS--GALGA (IF) con flap 15 y tren abajo\\
-D2.8 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & segmento intermedio a 2\,600~ft hasta el FAP con flap 15 y tren abajo, deceleración a $V\sb{app}$ = $V\sb{at}$ + 5~kt\\
+D2.4 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & descenso & PTH BAGAG--PITAT--DIVLA--TADOV decelerando desde 230~kt hasta TADOV (IAF, 5\,000~ft, mínimo de la ventana 5\,000--8\,000~ft); cruce a $V\sb{\min,CR}$ + 10 = 202~kt (mínima limpia BADA)\\
+D2.5 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & flap 5 & PTH TADOV $\rightarrow$ BETYO (mín. 4\,000~ft, máx. 230~kt); flap 5 desde $V\sb{\min,CR}$ + 10, decelerando 202 $\rightarrow$ 200~kt (flap 15 en BETYO a la menor de $V\sb{\min,CR}$ + 10 y VFE = 200~kt)\\
+D2.6 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & PTH hasta HADAS (2\,600~ft) con flap 15, tren arriba, decelerando a 185~kt (máx. de la carta)\\
+D2.7 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación & tramo plano a 2\,600~ft HADAS--GALGA (IF) con flap 15, tren arriba\\
+D2.8 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aproximación y tren & segmento intermedio a 2\,600~ft GALGA (IF, tren abajo) $\rightarrow$ FAP con flap 15, deceleración a $V\sb{app}$ = $V\sb{at}$ + 5~kt\\
 D1 & PTH & dV/dr fijo & FPA, dV/dr (IAS inicial y final) & $T\sb{r}$ & aterrizaje & senda ILS 3° hasta el umbral (183~ft), deceleración $V\sb{app}$ $\rightarrow$ $V\sb{at}$, flap 30\\
 \end{longtable}
 \endgroup

@@ -39,7 +39,6 @@ names = {F.name};
 names(~cellfun(@isempty, regexp(names, '^ARC\d+$', 'once'))) = {''};   % RF arc points: no label
 plot_fix_limits(d, [F.alt_min], [F.alt_max], names, ...
     @(h) legend(axA, [hp, h, hm], 'Location', 'northeast'));
-uistack([hp, hm], 'top');
 
 axI = nexttile(t, ALT_ROWS + 1);
 hold(axI, 'on');
