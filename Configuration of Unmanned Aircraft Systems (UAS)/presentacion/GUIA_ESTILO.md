@@ -178,7 +178,7 @@ El pie de cada diapositiva lleva el logo reducido, «← viene de nn Nombre» y 
 ## 10. Reglas de redacción y contenido
 
 1. **Sin rayas ni dobles guiones.** Nunca «—», «–» ni «--» en los textos. El guion «-» solo va pegado entre dos palabras o términos: compuestos, identificadores oficiales (STS-01, ARC-b, UAS.STS-01.020) y rangos (10-33 m, P25-P75). Nunca como separador: ni « - » con espacios, ni al inicio de un texto, ni para introducir una explicación. Para separar se usan el punto medio «·», los dos puntos, la coma o el paréntesis. Las líneas gráficas (viñetas de lista, reglas, filetes) no son rayas y se conservan.
-2. **Ninguna mención a IA**, asistentes o modelos, ni en las diapositivas ni en las notas ni en los metadatos.
+2. **Ninguna mención a las herramientas de redacción empleadas**, ni en las diapositivas ni en las notas ni en los metadatos.
 3. **Nada que suene a texto generado:** sin frases hechas, sin «no es X, sino Y», sin dos puntos de efecto, sin listas simétricas de relleno ni adornos. Español técnico y llano, como lo escribe un estudiante de ingeniería.
 4. **Abreviaturas desarrolladas en su primer uso:** nombre completo y abreviatura entre paréntesis, en la diapositiva y en las notas. Las etiquetas **propias** (criterios C1 a C3, versiones v1 a v3, casos...) se explican y se distinguen de las oficiales (recuadro de claves, «criterio propio», color rojo en las claves).
 5. **Toda figura y todo esquema explican cada marcador, número, color o símbolo** en la leyenda o el pie.
