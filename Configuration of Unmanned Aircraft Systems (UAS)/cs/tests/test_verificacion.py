@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from cli import CONFIG_POR_DEFECTO, _verificacion, cargar_referencia  # noqa: E402
-from core.matriz import totales  # noqa: E402
+from core.matriz import ganadores, sensibilidad, totales, umbral  # noqa: E402
 from core.parametros import leer_filas  # noqa: E402
 from core.verificacion import Verificacion  # noqa: E402
 from output.figuras import imagen_disponible  # noqa: E402
@@ -92,6 +92,26 @@ class MatrizYSalidas(unittest.TestCase):
         raiz = (CONFIG_POR_DEFECTO.parent / config["rutas"]["raiz"]).resolve()
         resultado = totales(leer_filas(raiz / config["rutas"]["matriz_decision"]), list("ABCDE"), "peso")
         self.assertEqual({c: round(n, 2) for c, n in resultado.items()}, {"A": 3.65, "B": 3.5, "C": 3.8, "D": 2.9, "E": 2.9})
+
+    def test_sensibilidad_y_umbral_de_la_matriz(self):
+        config = json.loads(CONFIG_POR_DEFECTO.read_text(encoding="utf-8"))
+        raiz = (CONFIG_POR_DEFECTO.parent / config["rutas"]["raiz"]).resolve()
+        filas = leer_filas(raiz / config["rutas"]["matriz_decision"])
+        casos = sensibilidad(filas, list("ABCDE"), "peso", {"bajo": 0.75, "alto": 1.25})
+        ganadores = {(c["criterio"], c["factor"]): c["ganadores"] for c in casos}
+        self.assertEqual(len(casos), 20)
+        self.assertEqual(ganadores.pop(("C1", "bajo")), ["A", "C"])
+        self.assertTrue(all(g == ["C"] for g in ganadores.values()))
+        limite = umbral(filas, list("ABCDE"), "peso")
+        self.assertEqual((limite["criterio"], limite["rival"]), ("C1", "A"))
+        self.assertAlmostEqual(limite["peso"], 15.0)
+
+    def test_umbral_de_empate_sencillo(self):
+        filas = [{"criterio": "X", "peso": "10", "A": "1", "B": "3"}, {"criterio": "Y", "peso": "10", "A": "4", "B": "1"}]
+        limite = umbral(filas, ["A", "B"], "peso")
+        self.assertEqual((limite["criterio"], limite["ganador"], limite["rival"]), ("Y", "A", "B"))
+        self.assertAlmostEqual(limite["peso"], 20 / 3)
+        self.assertEqual(ganadores(totales([filas[0], {**filas[1], "peso": 20 / 3}], ["A", "B"], "peso")), ["A", "B"])
 
     def test_celda_literal(self):
         spec = spec_de({"filas": [{"id": "f", "celdas": {"a": {"literal": "0"}, "b": "", "c": "x"}}]})

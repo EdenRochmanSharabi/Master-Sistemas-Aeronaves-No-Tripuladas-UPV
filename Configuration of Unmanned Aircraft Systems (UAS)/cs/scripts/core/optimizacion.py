@@ -113,8 +113,8 @@ class Modelo:
         return self.diseno(cambios)
 
     def _calibrar(self):
-        """factor_resistencia reproduce el (L/D) eta del Penguin BE; factor_masa, su estructura (fraccion actual del vacio sin bateria)."""
-        p = self.penguin(True)
+        """factor_resistencia reproduce el (L/D) eta del Penguin BE sin tren (su autonomia); factor_masa, su estructura con tren."""
+        p = self.penguin(True, ruedas_tren=self.numero("penguin_ruedas_tren_autonomia"))
         cl, k = p.numero("cl_crucero"), p.numero("factor_inducido")
         objetivo = cl / (self._actual.numero("penguin_producto") / p.numero("eficiencia_total")) - k * cl ** 2
         resistencia = objetivo / p.numero("resistencia_parasita")

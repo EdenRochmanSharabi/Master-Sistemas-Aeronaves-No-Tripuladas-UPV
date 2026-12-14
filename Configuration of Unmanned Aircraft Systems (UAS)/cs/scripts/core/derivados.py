@@ -1,7 +1,7 @@
 """Tabla de derivados (D) de la bibiga: identificador, unidad, decimales, formula legible y calculo; magnitudes de la mision."""
 import math
 
-from core.dimensionado import (METROS_POR_MILLA_NAUTICA, MINUTOS_POR_HORA, PORCENTAJE, SEGUNDOS_POR_HORA, W_POR_KW,
+from core.dimensionado import (METROS_POR_KM, METROS_POR_MILLA_NAUTICA, MINUTOS_POR_HORA, PORCENTAJE, SEGUNDOS_POR_HORA, SEGUNDOS_POR_MINUTO, W_POR_KW,
                                WH_POR_KWH, Ala, Atmosfera, Hepperle, Mision, Planta)
 from core.bodegas import DERIVADOS_BODEGAS
 from core.cargas import DERIVADOS_CARGAS
@@ -18,6 +18,10 @@ CASOS_SENSIBILIDAD = {"velis": "velis_producto", "diseno": "producto_efectivo", 
 
 def _hepperle(v):
     return Hepperle(v("gravedad"))
+
+
+def _alcance(v, autonomia_min):
+    return v("velocidad_crucero") * autonomia_min * SEGUNDOS_POR_MINUTO / METROS_POR_KM
 
 
 def _mision(v, producto):
@@ -49,8 +53,7 @@ def _sensibilidad():
             D(f"sens_autonomia_{caso}", "min", 0, f"60 * energia_utilizable / sens_potencia_{caso}", lambda v, c=caso: _hepperle(v).tiempo_min(v("energia_utilizable"), v(f"sens_potencia_{c}"))),
             D(f"sens_energia_{caso}", "Wh", 0, f"energia necesaria de la mision con {producto}", lambda v, p=producto: _mision(v, v(p)).energia_necesaria_wh()),
             D(f"sens_margen_{caso}", "%", 0, f"100 * (1 - sens_energia_{caso} / energia_utilizable)", lambda v, c=caso: PORCENTAJE * (1 - v(f"sens_energia_{c}") / v("energia_utilizable"))),
-            D(f"sens_alcance_{caso}", "km", 0, f"Hepperle ec. 8 con {producto} * profundidad_descarga / 100",
-              lambda v, p=producto: _hepperle(v).alcance_km(v("energia_especifica"), v(p), v("fraccion_bateria")) * v("profundidad_descarga") / PORCENTAJE),
+            D(f"sens_alcance_{caso}", "km", 0, f"velocidad_crucero * sens_autonomia_{caso}", lambda v, c=caso: _alcance(v, v(f"sens_autonomia_{c}"))),
         ]
     return derivados
 
@@ -66,7 +69,7 @@ def _validacion(sistema, masa, velocidad, energia):
 
 DERIVADOS = (
     D("peso", "N", 1, "masa_despegue * gravedad", lambda v: v("masa_despegue") * v("gravedad")),
-    D("superficie_alar", "m2", 3, "masa_despegue / carga_alar", lambda v: Ala(v).superficie()),
+    D("superficie_alar", "m2", 2, "masa_despegue / carga_alar", lambda v: Ala(v).superficie()),
     D("envergadura", "m", 2, "raiz(alargamiento * superficie_alar)", lambda v: Ala(v).envergadura()),
     D("cuerda_media", "m", 3, "superficie_alar / envergadura", lambda v: v("superficie_alar") / v("envergadura")),
     D("densidad_techo", "kg/m3", 4, "ISA: rho0 (1 - L h / T0)^(g / (R L) - 1) con h = techo", lambda v: Atmosfera(v).densidad(v("techo"))),
@@ -99,8 +102,8 @@ DERIVADOS = (
     D("fraccion_necesaria", "%", 1, "100 * energia_necesaria / energia_utilizable", lambda v: PORCENTAJE * v("energia_necesaria") / v("energia_utilizable")),
     D("margen_energia", "%", 1, "100 * (1 - energia_necesaria / energia_utilizable)", lambda v: PORCENTAJE * (1 - v("energia_necesaria") / v("energia_utilizable"))),
     D("autonomia_crucero", "min", 0, "60 * energia_utilizable / potencia_tramos (Hepperle ec. 2)", lambda v: _hepperle(v).tiempo_min(v("energia_utilizable"), v("potencia_tramos"))),
-    D("alcance_breguet", "km", 0, "Hepperle ec. 8: E* eta (1/g) (L/D) (m_bat/m)", lambda v: _hepperle(v).alcance_km(v("energia_especifica"), v("producto_efectivo"), v("fraccion_bateria"))),
-    D("alcance_utilizable", "km", 0, "alcance_breguet * profundidad_descarga / 100", lambda v: v("alcance_breguet") * v("profundidad_descarga") / PORCENTAJE),
+    D("alcance_utilizable", "km", 0, "velocidad_crucero * autonomia_crucero (potencia de crucero a la masa de vuelo con la carga fija)",
+      lambda v: _alcance(v, v("autonomia_crucero"))),
     D("penguin_potencia_media", "W", 0, "60 * penguin_energia / penguin_autonomia", lambda v: MINUTOS_POR_HORA * v("penguin_energia") / v("penguin_autonomia")),
     D("penguin_masa_vuelo", "kg", 1, "penguin_masa_vacio + penguin_carga_autonomia", lambda v: v("penguin_masa_vacio") + v("penguin_carga_autonomia")),
     D("penguin_producto", "", 1, "penguin_masa_vuelo g penguin_velocidad / penguin_potencia_media",

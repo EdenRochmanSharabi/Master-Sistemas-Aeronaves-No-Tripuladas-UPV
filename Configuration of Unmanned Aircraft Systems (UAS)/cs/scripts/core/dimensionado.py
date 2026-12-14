@@ -17,7 +17,7 @@ NIVELES = ("nivel_bajo", "nivel_medio", "nivel_alto")
 
 
 class Hepperle:
-    """Ecuaciones 2, 6 y 8 de Hepperle (2012): potencia, tiempo de vuelo y alcance electricos."""
+    """Ecuaciones 2 y 6 de Hepperle (2012): potencia y tiempo de vuelo electricos."""
 
     def __init__(self, gravedad):
         self._g = gravedad
@@ -27,9 +27,6 @@ class Hepperle:
 
     def tiempo_min(self, energia_wh, potencia_w):
         return MINUTOS_POR_HORA * energia_wh / potencia_w
-
-    def alcance_km(self, energia_especifica_wh_kg, producto, fraccion_bateria):
-        return energia_especifica_wh_kg * SEGUNDOS_POR_HORA * producto / self._g * fraccion_bateria / METROS_POR_KM
 
 
 class Atmosfera:

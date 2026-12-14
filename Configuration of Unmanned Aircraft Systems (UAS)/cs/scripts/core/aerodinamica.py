@@ -1,5 +1,7 @@
 """Polar de la bibiga propulsora: resistencia por componentes (Raymer cap. 12), Oswald de Nita y Scholz, pendiente y CLmax con flap."""
 import math
+import sys
+import time
 
 from core.dimensionado import PORCENTAJE
 from core.detalles import superficie_mando
@@ -7,6 +9,29 @@ from core.geometria import contorno_gondola
 from core.parametros import Derivado as D
 
 MUESTRAS_GONDOLA = 40
+ITERACIONES_BISECCION = 60
+
+
+def potencia_requerida(v, velocidad):
+    """D V con la polar parabolica de crucero a la masa de vuelo y nivel del mar (ec. 12.4 y 17.1)."""
+    rho, superficie = v("densidad_nivel_mar"), v("superficie_alar")
+    cl = 2 * v("masa_vuelo") * v("gravedad") / (rho * velocidad ** 2 * superficie)
+    return (v("resistencia_parasita") + v("factor_inducido") * cl ** 2) * rho * velocidad ** 3 * superficie / 2
+
+
+def velocidad_maxima(v):
+    """V mayor que la de crucero con D V = eficiencia_total * potencia_continua_motor, por biseccion."""
+    disponible = v("eficiencia_total") * v("potencia_continua_motor")
+    bajo = v("velocidad_crucero")
+    alto = (2 * disponible / (v("densidad_nivel_mar") * v("superficie_alar") * v("resistencia_parasita"))) ** (1 / 3)
+    if potencia_requerida(v, bajo) > disponible:
+        print(f"{time.strftime('%H:%M:%S')} [devlog] aerodinamica.velocidad_maxima sin_solucion disponible={disponible:.0f}", file=sys.stderr)
+        raise ValueError("la potencia continua no alcanza para el vuelo a la velocidad de crucero")
+    for _ in range(ITERACIONES_BISECCION):
+        medio = (bajo + alto) / 2
+        bajo, alto = (medio, alto) if potencia_requerida(v, medio) < disponible else (bajo, medio)
+    print(f"{time.strftime('%H:%M:%S')} [devlog] aerodinamica.velocidad_maxima disponible={disponible:.0f} vh={bajo:.2f}", file=sys.stderr)
+    return bajo
 
 
 def friccion(v, longitud, laminar):
@@ -102,6 +127,7 @@ DERIVADOS_AERODINAMICA = (
     D("finura", "", 1, "CL / (CD0 + K CL^2) en crucero (ec. 12.4)",
       lambda v: v("cl_crucero") / (v("resistencia_parasita") + v("factor_inducido") * v("cl_crucero") ** 2)),
     D("finura_maxima", "", 1, "1 / (2 raiz(CD0 K)) (ec. 17.15)", lambda v: 1 / (2 * math.sqrt(v("resistencia_parasita") * v("factor_inducido")))),
+    D("velocidad_maxima_crucero", "m/s", 1, "V con D V = eficiencia_total * potencia_continua_motor a la masa de vuelo", velocidad_maxima),
     D("eficiencia_total", "", 3, "controlador * motor * helice * (1 - perdida_propulsora)",
       lambda v: v("rendimiento_controlador") * v("rendimiento_motor") * v("rendimiento_helice") * (1 - v("perdida_propulsora") / PORCENTAJE)),
     D("eficiencia_ascenso", "", 3, "eficiencia_total", lambda v: v("eficiencia_total")),

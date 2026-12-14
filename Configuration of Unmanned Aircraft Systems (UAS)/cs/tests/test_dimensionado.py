@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from cli import CONFIG_POR_DEFECTO, cargar  # noqa: E402
+from core.aerodinamica import potencia_requerida  # noqa: E402
 from core.derivados import DERIVADOS  # noqa: E402
 from core.fuentes import SEPARADOR_RESPALDO  # noqa: E402
 from core.parametros import Diseno, Valor, leer_filas  # noqa: E402
@@ -63,11 +64,10 @@ class FormulasConocidas(unittest.TestCase):
         self.assertAlmostEqual(d.numero("energia_necesaria"), partes + d.numero("energia_reserva"))
         self.assertAlmostEqual(d.numero("margen_energia"), 100 * (1 - d.numero("energia_necesaria") / 2000))
 
-    def test_breguet_electrica_coincide_con_ecuaciones_2_y_6(self):
-        d = self.d
-        self.assertAlmostEqual(d.numero("alcance_breguet"), 200 * 3600 * 8 / 10 * 0.25 / 1000)
-        tiempo_s = 12.5 * 200 * 3600 / d.numero("potencia_propulsiva_crucero")
-        self.assertAlmostEqual(d.numero("alcance_breguet") * 1000, tiempo_s * 20)
+    def test_alcance_es_velocidad_por_autonomia_con_carga_fija(self):
+        tiempo_s = 2000 * 3600 / 1300.0
+        self.assertAlmostEqual(self.d.numero("autonomia_crucero"), tiempo_s / 60)
+        self.assertAlmostEqual(self.d.numero("alcance_utilizable"), 20 * tiempo_s / 1000)
 
 
 class DisenoReal(unittest.TestCase):
@@ -81,6 +81,21 @@ class DisenoReal(unittest.TestCase):
         self.assertAlmostEqual(self.diseno.numero("penguin_producto_mtom"), 13.3, delta=0.05)
         relacion = self.diseno.numero("penguin_autonomia_modelo") / self.diseno.numero("penguin_autonomia")
         self.assertAlmostEqual(relacion, self.diseno.numero("producto_efectivo") / self.diseno.numero("penguin_producto"))
+
+    def test_velocidad_maxima_iguala_la_potencia_continua(self):
+        d, vh = self.diseno, self.diseno.numero("velocidad_maxima_crucero")
+        disponible = d.numero("eficiencia_total") * d.numero("potencia_continua_motor")
+        self.assertAlmostEqual(potencia_requerida(d.numero, vh) / disponible, 1, places=6)
+        self.assertGreater(vh, d.numero("velocidad_crucero"))
+        self.assertAlmostEqual(d.numero("factor_potencia_continua"), 49.2 / 57.6)
+
+    def test_alcance_a_la_masa_de_vuelo_con_carga_fija(self):
+        d = self.diseno
+        potencia = d.numero("potencia_tramos")
+        propulsiva = d.numero("masa_vuelo") * d.numero("gravedad") * d.numero("velocidad_crucero") / d.numero("producto_efectivo")
+        self.assertAlmostEqual(potencia, propulsiva + d.numero("carga_fija"), delta=1)
+        horas = d.numero("energia_utilizable") / potencia
+        self.assertAlmostEqual(d.numero("alcance_utilizable"), d.numero("velocidad_crucero") * horas * 3.6)
 
     def test_densidad_estandar_a_500_m(self):
         self.assertAlmostEqual(self.diseno.numero("densidad_techo"), 1.1673, places=4)

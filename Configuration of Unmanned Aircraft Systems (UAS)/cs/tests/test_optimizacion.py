@@ -63,8 +63,10 @@ class ModeloBibiga(unittest.TestCase):
         self.assertAlmostEqual(self.modelo.diseno(self.valores).numero("oswald"), OSWALD_ESTUDIO, places=2)
 
     def test_calibracion_reproduce_el_penguin(self):
-        vuelo = self.modelo.penguin(True)
+        vuelo = self.modelo.penguin(True, ruedas_tren=self.entradas["penguin_ruedas_tren_autonomia"].numero)
         self.assertAlmostEqual(vuelo.numero("finura") * vuelo.numero("eficiencia_total"), self.actual.numero("penguin_producto"), delta=TOLERANCIA)
+        con_tren = self.modelo.penguin(True)
+        self.assertLess(con_tren.numero("finura"), vuelo.numero("finura"))
         maxima = self.modelo.penguin(False)
         sin_bateria = self.actual.numero("penguin_masa_vacio") - self.actual.numero("penguin_energia") / self.entradas["penguin_energia_especifica"].numero
         fraccion = sum(self.actual.numero(f"fraccion_masa_{g}") for g in ("ala", "fuselaje", "colas", "tren"))

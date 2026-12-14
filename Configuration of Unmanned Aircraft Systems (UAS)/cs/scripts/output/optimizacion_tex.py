@@ -6,7 +6,6 @@ from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor
 from output.figuras import EscritorFigura
 from output.figuras_optimizacion import FigurasOptimizacion
 from output.latex import EscritorTabla, EscritorValores, LectorCeldas, claves_diseno
-from output.matriz_tex import MatrizDecision
 
 CASOS = ("actual", "elegido")
 LITERAL = "literal"
@@ -67,12 +66,12 @@ class SalidasOptimizacion:
     """Escribe las macros (anadidas a valores.tex), las tablas y las figuras de la optimizacion."""
 
     def __init__(self, raiz, config, fuente, entradas, bloques, siglas, matriz):
-        """matriz: filas de matriz_decision.csv."""
+        """matriz: MatrizDecision de la configuracion."""
         self._raiz, self._config, self._fuente, self._siglas = raiz, config, fuente, siglas
         self._opt = config["optimizacion"]
         self._bloques, self._entradas = bloques, entradas
         valores = ValoresOptimizacion(bloques, self._opt)
-        self._matriz = MatrizDecision(matriz, self._opt["matriz_decision"])
+        self._matriz = matriz
         self._macros = {**valores.casos(), **valores.globales(), **valores.verificacion(), **self._matriz.macros()}
         self._diseno = Diseno({**entradas, **self._macros, **valores.zdt(), **self._matriz.valores()}, ())
 
@@ -106,7 +105,8 @@ class SalidasOptimizacion:
     def tablas(self):
         lector = LectorCeldas(self._fuente, self._diseno, "diseno")
         escritor = EscritorTabla(lector, self._config["textos"], self._siglas)
-        tablas = {**self._opt["tablas"], "opt_zdt": self._tabla_zdt(), "matriz_decision": self._matriz.tabla()}
+        tablas = {**self._opt["tablas"], "opt_zdt": self._tabla_zdt(), "matriz_decision": self._matriz.tabla(),
+                  "matriz_sensibilidad": self._matriz.tabla_sensibilidad()}
         escritos = []
         for ident, cfg in tablas.items():
             cfg = self._con_veredicto(cfg)

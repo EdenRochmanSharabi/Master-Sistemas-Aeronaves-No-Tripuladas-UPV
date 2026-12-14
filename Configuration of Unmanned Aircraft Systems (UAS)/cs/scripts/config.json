@@ -13,7 +13,8 @@
   "parametros_optimizacion": "cs/datos/parametros_optimizacion.csv",
   "resultado_optimizacion": "cs/datos/resultado_optimizacion.csv",
   "animacion_optimizacion": "cs/datos/animacion_nsga2.csv",
-  "matriz_decision": "cs/datos/matriz_decision.csv"
+  "matriz_decision": "cs/datos/matriz_decision.csv",
+  "matriz_subdecisiones": "cs/datos/matriz_subdecisiones.csv"
  },
  "perfil_naca": {
   "factor_espesor": 5,
@@ -51,6 +52,7 @@
     {"id": "cuerda", "etiqueta": "cuerda media", "unidad": "m"},
     {"id": "carga_alar", "etiqueta": "carga alar", "unidad": "kg/m\\textsuperscript{2}"},
     {"id": "crucero", "etiqueta": "crucero y medida", "unidad": "m/s"},
+    {"id": "maxima", "etiqueta": "máxima en crucero con la potencia continua", "unidad": "m/s"},
     {"id": "perdida_limpia", "etiqueta": "pérdida con ala limpia", "unidad": "m/s"},
     {"id": "perdida_flaps", "etiqueta": "pérdida con flaps", "unidad": "m/s"},
     {"id": "vertical", "etiqueta": "ascenso y descenso en perfil", "unidad": "m/s"},
@@ -81,7 +83,7 @@
     {"id": "autonomia", "titulo": "Autonomía"}
    ],
    "marcar_etiquetas": true,
-   "nota": "Etiquetas: (R) requisito; (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Masas, geometría, finura y eficiencia del modelo del optimizador con las variables del diseño elegido; potencias, energía y autonomía a la masa de vuelo, y velocidades de pérdida a la masa máxima, a nivel del mar en atmósfera estándar; alcance por la ecuación de Breguet eléctrica de Hepperle con la energía utilizable."
+   "nota": "Etiquetas: (R) requisito; (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Masas, geometría, finura y eficiencia del modelo del optimizador con las variables del diseño elegido; potencias, energía y autonomía a la masa de vuelo, y velocidades de pérdida a la masa máxima, a nivel del mar en atmósfera estándar. Velocidad máxima en crucero: aquella a la que la potencia que pide la polar parabólica del modelo a la masa de vuelo iguala la potencia eléctrica continua del motor (\\vPotenciaContinuaMotor\\,W, la pico de \\vPotenciaPicoMotor\\,W por el cociente \\vFactorPotenciaContinua{} entre la potencia máxima continua y la de despegue del Velis Electro) por la eficiencia total. Alcance utilizable: velocidad de crucero por la autonomía a potencia de crucero, que es la energía utilizable entre la potencia de crucero a la masa de vuelo con la carga fija de \\vCargaFija\\,W."
   },
   "balance_energia": {
    "titulo": "Balance de energía por segmento de la misión tipo y de la reserva",
@@ -149,7 +151,7 @@
     {"id": "penguinmtom", "titulo": "Penguin BE (masa máxima)"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Energía necesaria: misión tipo más la reserva de \\vReserva\\,min. Margen sobre la energía utilizable de \\vEnergiaUtilizable\\,Wh; alcance por la ecuación 8 de Hepperle con la profundidad de descarga del \\vProfundidadDescarga\\,\\%."
+   "nota": "Energía necesaria: misión tipo más la reserva de \\vReserva\\,min. Margen sobre la energía utilizable de \\vEnergiaUtilizable\\,Wh; potencias a la masa de vuelo con la carga fija; alcance: velocidad de crucero por la autonomía a crucero de cada fila."
   },
   "geometria": {
    "titulo": "Geometría de la bibiga propulsora BRISA: ala trapecial, góndola, cola en V invertida por volúmenes de cola equivalentes y pendiente de sustentación",
@@ -168,7 +170,7 @@
     {"id": "alargamiento", "titulo": "Alargamiento, $A$"},
     {"id": "estrechamiento", "titulo": "Estrechamiento, $\\lambda = c_t/c_r$"},
     {"id": "espesor", "titulo": "Espesor relativo, $t/c$"},
-    {"id": "cuerda_media", "titulo": "Cuerda media geométrica, $\\bar{c}$"},
+    {"id": "cuerda_media", "titulo": "Cuerda media geométrica, $c_{mg}$"},
     {"id": "cuerda_raiz", "titulo": "Cuerda de raíz, $c_r$"},
     {"id": "cuerda_punta", "titulo": "Cuerda de punta, $c_t$"},
     {"id": "cuerda_mac", "titulo": "Cuerda media aerodinámica, $c_{MAC}$"},
@@ -233,7 +235,7 @@
     {"id": "carga_ultima", "titulo": "Carga última sobre el ala (N)"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $C$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de la Joint Authorities for Rulemaking on Unmanned Systems (JARUS) deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora. Esta tabla es a la masa máxima; el factor último de diseño es el mayor de las masas de vuelo, \\vOptEnvolventeMasasFactorUltimoDiseno{} a \\vOptEnvolventeMasasMasaCritica\\,kg (\\cref{tab:rafaga_masas})."
+   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $c_{mg}$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de la Joint Authorities for Rulemaking on Unmanned Systems (JARUS) deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora. Esta tabla es a la masa máxima; el factor último de diseño es el mayor de las masas de vuelo, \\vOptEnvolventeMasasFactorUltimoDiseno{} a \\vOptEnvolventeMasasMasaCritica\\,kg (\\cref{tab:rafaga_masas})."
   },
   "cotas": {
    "titulo": "Cotas del dibujo de tres vistas y del modelo tridimensional (3D) de la bibiga propulsora BRISA",
@@ -326,7 +328,7 @@
     {"id": "smf", "titulo": "Timones entre área de la cola"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\\eta$ es la fracción de la semienvergadura $b/2$, $\\Delta\\eta$ el tramo y $\\bar{c}_{\\Delta\\eta}$ su cuerda media. El coeficiente de sustentación máximo con flaps, \\vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \\vDiametroBotalonCola\\,m de cada lado. Los alerones ocupan el \\vFraccionSuperficieAlerones\\,\\% de la superficie alar, dentro del 5 al 10\\,\\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \\cref{fig:tres_vistas}."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\\eta$ es la fracción de la semienvergadura $b/2$, $\\Delta\\eta$ el tramo y $c_{\\Delta\\eta}$ su cuerda media geométrica. El coeficiente de sustentación máximo con flaps, \\vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \\vDiametroBotalonCola\\,m de cada lado. Los alerones ocupan el \\vFraccionSuperficieAlerones\\,\\% de la superficie alar, dentro del 5 al 10\\,\\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \\cref{fig:tres_vistas}."
   },
   "sondas_motor": {
    "titulo": "Mástil de morro con la sonda de cinco orificios y el sensor de temperatura y humedad relativa, y planta propulsora de la bibiga BRISA: motor, hélice propulsora, ojiva y entrada de refrigeración",
@@ -538,7 +540,7 @@
   "tres_vistas": {
    "tipo": "tres_vistas",
    "titulo": "Tres vistas acotadas de la bibiga propulsora BRISA a la misma escala: vista frontal, planta y alzado lateral izquierdo, generadas por código desde el diseño elegido por el optimizador",
-   "nota": "Cotas en metros, y en grados las angulares, con el valor de su macro (\\cref{tab:cotas}): en rojo las principales y en cian las de detalle. Ejes: $x$ hacia atrás desde el morro de la góndola, $y$ a la derecha y $z$ hacia arriba desde su eje. Góndola, botalones, mástil y carenado del motor en azul; ala y cola en blanco; trazo y punto, eje de la góndola; círculos sobre el eje, centros aerodinámicos (CA) del ala y de la cola. Ala alta de envergadura $b$, cuerdas de raíz $c_r$, de punta $c_t$ y media $\\bar{c}$, flecha del borde de ataque $\\Lambda_{BA}$ y CA a $x_{CA}$ del morro. Cola en V invertida de diedro $\\Gamma$ entre dos botalones separados $s$, con brazo $l_H$ y cuerdas $c_{rV}$ en el botalón y $c_{tV}$ en el vértice. Mástil de morro de longitud $l_m$ con la sonda de cinco orificios en la punta y la cápsula de temperatura y humedad relativa a $x_{THR}$ del morro. Hélice propulsora bipala de diámetro $D_h$ (disco a trazos en la vista frontal) con holgura $h_h$ al suelo; tren triciclo fijo carenado de vía $v$ y batalla $B$; ángulo de toque de cola $\\theta$; altura total $H$; longitud total $L$ de la punta de la sonda al borde de salida de la cola; góndola de longitud $L_g$ y diámetro $d_g$. En gris claro, las superficies de mando con su charnela a trazos: flaps sencillos cortados en el botalón ($b_{fi}$ y $b_{fe}$), alerones ($b_a$) y un timón por panel de la V. En gris oscuro grueso, las compuertas: inferiores de la batería de cambio automático ($l_b$) y de la carga útil ($l_c$) y superiores de la aviónica ($l_{av}$) y del paracaídas en el carenado dorsal ($l_p$); a trazos en la planta, las ocultas y las ruedas; a puntos en el alzado, el interior (cartucho de batería, carga útil, aviónica, contenedor del paracaídas y motor). Antenas en gris oscuro: la del sistema global de navegación por satélite (GNSS) sobre la sección central, las dos del enlace de mando y control (C2) arriba y abajo y la de vigilancia dependiente automática por radiodifusión (ADS-B) abajo. Luces: roja (izquierda) y verde (derecha) en las puntas del ala (en la vista frontal la izquierda queda a la derecha), blanca de cola y anticolisión de borde rojo en el vértice de la V; círculo blanco en el alzado, centro de masas con carga útil.",
+   "nota": "Cotas en metros, y en grados las angulares, con el valor de su macro (\\cref{tab:cotas}): en rojo las principales y en cian las de detalle. Ejes: $x$ hacia atrás desde el morro de la góndola, $y$ a la derecha y $z$ hacia arriba desde su eje. Góndola, botalones, mástil y carenado del motor en azul; ala y cola en blanco; trazo y punto, eje de la góndola; círculos sobre el eje, centros aerodinámicos (CA) del ala y de la cola. Ala alta de envergadura $b$, cuerdas de raíz $c_r$, de punta $c_t$ y media geométrica $c_{mg}$, flecha del borde de ataque $\\Lambda_{BA}$ y CA a $x_{CA}$ del morro. Cola en V invertida de diedro $\\Gamma$ entre dos botalones separados $s$, con brazo $l_H$ y cuerdas $c_{rV}$ en el botalón y $c_{tV}$ en el vértice. Mástil de morro de longitud $l_m$ con la sonda de cinco orificios en la punta y la cápsula de temperatura y humedad relativa a $x_{THR}$ del morro. Hélice propulsora bipala de diámetro $D_h$ (disco a trazos en la vista frontal) con holgura $h_h$ al suelo; tren triciclo fijo carenado de vía $v$ y batalla $B$; ángulo de toque de cola $\\theta$; altura total $H$; longitud total $L$ de la punta de la sonda al borde de salida de la cola; góndola de longitud $L_g$ y diámetro $d_g$. En gris claro, las superficies de mando con su charnela a trazos: flaps sencillos cortados en el botalón ($b_{fi}$ y $b_{fe}$), alerones ($b_a$) y un timón por panel de la V. En gris oscuro grueso, las compuertas: inferiores de la batería de cambio automático ($l_b$) y de la carga útil ($l_c$) y superiores de la aviónica ($l_{av}$) y del paracaídas en el carenado dorsal ($l_p$); a trazos en la planta, las ocultas y las ruedas; a puntos en el alzado, el interior (cartucho de batería, carga útil, aviónica, contenedor del paracaídas y motor). Antenas en gris oscuro: la del sistema global de navegación por satélite (GNSS) sobre la sección central, las dos del enlace de mando y control (C2) arriba y abajo y la de vigilancia dependiente automática por radiodifusión (ADS-B) abajo. Luces: roja (izquierda) y verde (derecha) en las puntas del ala (en la vista frontal la izquierda queda a la derecha), blanca de cola y anticolisión de borde rojo en el vértice de la V; círculo blanco en el alzado, centro de masas con carga útil.",
    "fuente": "Fuente: elaboración propia con el diseño elegido por el optimizador y las tablas de detalles (C), (D), (E).",
    "escala": 48,
    "colores": {"brisaAzul": "2F68B0"},
@@ -560,7 +562,7 @@
     "posicion_centro_aerodinamico_ala": {"simbolo": "$x_{CA}$", "separacion": 0.12, "texto": "midway, left"},
     "brazo_cola": {"simbolo": "$l_H$", "separacion": 0.12, "texto": "midway, left"},
     "cuerda_punta": {"simbolo": "$c_t$", "separacion": 0.1, "texto": "midway, right"},
-    "cuerda_media": {"simbolo": "$\\bar{c}$", "separacion": 0, "texto": "midway, left"},
+    "cuerda_media": {"simbolo": "$c_{mg}$", "separacion": 0, "texto": "midway, left"},
     "flecha_borde_ataque": {"simbolo": "$\\Lambda_{BA}$", "radio": 1.1, "rayo": 1.5, "texto": "anchor=south west"},
     "envergadura_flap_interior": {"simbolo": "$b_{fi}$", "separacion": 0.07, "guia": [0.3, -0.35], "texto": "anchor=west", "detalle": true},
     "envergadura_flap_exterior": {"simbolo": "$b_{fe}$", "separacion": 0.07, "texto": "midway, below", "detalle": true},
@@ -677,7 +679,22 @@
    "candidatos": ["A", "B", "C", "D", "E"],
    "columna_peso": "peso",
    "decimales_total": 2,
+   "decimales_peso": 2,
+   "decimales_factor": 2,
+   "decimales_cambio": 1,
+   "factores": ["bajo", "alto"],
    "titulo_total": "Total ponderado",
+   "tabla_sensibilidad": {
+    "titulo": "Sensibilidad de la matriz de decisión a los pesos: cada peso multiplicado por un factor de uno en uno, totales ponderados renormalizados y candidato ganador de cada caso",
+    "tamano": "\\small",
+    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X>{\\centering\\arraybackslash}p{1.0cm}*{5}{>{\\centering\\arraybackslash}p{0.9cm}}>{\\centering\\arraybackslash}p{1.3cm}@{}",
+    "cabecera_filas": "Caso",
+    "columnas": [{"id": "peso", "titulo": "Peso"}, {"id": "a", "titulo": "A"}, {"id": "b", "titulo": "B"}, {"id": "c", "titulo": "C"}, {"id": "d", "titulo": "D"}, {"id": "e", "titulo": "E"}, {"id": "ganador", "titulo": "Gana"}],
+    "titulo_caso": "Peso de {criterio} por {factor}",
+    "marcar_etiquetas": false,
+    "sin_siglas": ["C2"],
+    "nota": "Casos: \\vOptMatrizSensibilidadCasos{} (cada criterio con su peso por \\vMatrizFactorPesoBajo{} y por \\vMatrizFactorPesoAlto); {ganador} gana solo en \\vOptMatrizSensibilidadVictorias{} y empata en cabeza en \\vOptMatrizSensibilidadEmpates. Total: suma de peso por puntuación entre la suma de los pesos del caso\\etiqD. Umbral\\etiqD: si el peso de {criterio} pasa de \\vOptMatrizUmbralPesoActual{} a \\vOptMatrizUmbralPeso{} (un cambio del \\vOptMatrizUmbralCambio\\,\\%), {ganador} empata con {rival}; ningún otro criterio lleva a un empate con un cambio relativo menor. Candidatos como en la \\cref{tab:matriz_decision}."
+   },
    "tabla": {
     "titulo": "Matriz de decisión de la configuración: pesos de los criterios sobre 100, puntuaciones de 1 a 5 y total ponderado de cada candidato",
     "tamano": "\\small",
@@ -783,11 +800,11 @@
   },
   "tablas": {
    "opt_formulacion": {
-    "titulo": "Formulación de la optimización de la bibiga propulsora: variables de decisión con sus cotas y restricciones con su límite, y valor del diseño actual evaluado con el mismo modelo",
+    "titulo": "Formulación de la optimización de la bibiga propulsora: variables de decisión con sus cotas y restricciones con su límite, y valor del diseño de partida evaluado con el mismo modelo",
     "tamano": "\\small",
     "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X*{3}{>{\\centering\\arraybackslash}p{1.8cm}}@{}",
     "cabecera_filas": "Variable o restricción",
-    "columnas": [{"id": "minimo", "titulo": "Mínimo"}, {"id": "maximo", "titulo": "Máximo"}, {"id": "actual", "titulo": "Diseño actual"}],
+    "columnas": [{"id": "minimo", "titulo": "Mínimo"}, {"id": "maximo", "titulo": "Máximo"}, {"id": "actual", "titulo": "Diseño de partida"}],
     "filas": [
      {"id": "carga_alar", "titulo": "Carga alar $W/S$ (kg/m\\textsuperscript{2})", "celdas": {"minimo": "carga_alar_minimo", "maximo": "carga_alar_maximo", "actual": "opt_carga_alar_actual"}},
      {"id": "alargamiento", "titulo": "Alargamiento $A$", "celdas": {"minimo": "alargamiento_minimo", "maximo": "alargamiento_maximo", "actual": "opt_alargamiento_actual"}},
@@ -807,7 +824,7 @@
      {"id": "flector", "titulo": "Momento flector último en la raíz (N\\,m)", "celdas": {"minimo": "", "maximo": "opt_momento_admisible_actual", "actual": "opt_momento_raiz_actual"}}
     ],
     "marcar_etiquetas": true,
-    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \\vResistenciaCompresionCarbono\\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas."
+    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño de partida se evalúa con la suya. El fin del flap queda fijo en el del diseño de partida. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de \\vFactorVelocidadMinima{} veces la de pérdida limpia a la altura de techo es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \\vResistenciaCompresionCarbono\\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas."
    },
    "rafaga_masas": {
     "titulo": "Ráfaga a $V_C$ operativa del diseño elegido a la masa máxima, a la masa de vuelo y a la masa mínima de vuelo, y factor de carga último de diseño",
@@ -824,7 +841,7 @@
     ],
     "marcar_etiquetas": false,
     "citas": ["alivio_numerador", "rafaga_vc", "factor_seguridad"],
-    "nota": "Ráfaga del apartado 23.341(c) de CS-23 de \\vRafagaVc\\,m/s a la $V_C$ operativa, con la superficie, la cuerda y la pendiente del ala del elegido y la densidad a la altura de techo: $\\mu_g = 2(W/S)/(\\rho\\,C\\,a\\,g)$ y $K_g = \\vAlivioNumerador\\,\\mu_g/(\\vAlivioConstante + \\mu_g)$. Al bajar la masa, $W/S$ baja más deprisa que $K_g$ y el incremento $\\Delta n$ crece. Factor último: \\vFactorSeguridad{} veces el límite, que es el mayor de maniobra y ráfaga. La carga última $n\\,m\\,g$, que es la que entra en el momento flector de la raíz y en las ecuaciones de pesos de Raymer, {carga}. {envolvente}",
+    "nota": "Ráfaga del apartado 23.341(c) de CS-23 de \\vRafagaVc\\,m/s a la $V_C$ operativa, con la superficie, la cuerda y la pendiente del ala del elegido y la densidad a la altura de techo: $\\mu_g = 2(W/S)/(\\rho\\,c_{mg}\\,a\\,g)$ y $K_g = \\vAlivioNumerador\\,\\mu_g/(\\vAlivioConstante + \\mu_g)$. Al bajar la masa, $W/S$ baja más deprisa que $K_g$ y el incremento $\\Delta n$ crece. Factor último: \\vFactorSeguridad{} veces el límite, que es el mayor de maniobra y ráfaga. La carga última $n\\,m\\,g$, que es la que entra en el momento flector de la raíz y en las ecuaciones de pesos de Raymer, {carga}. {envolvente}",
     "veredictos": [
      {"marca": "{carga}", "bloque": "envolvente", "indice": "masas", "magnitud": "carga_ultima_maxima_en_mtom",
       "textos": {"1": "es mayor a la masa máxima: la restricción del flector y las masas del optimizador, evaluadas a la masa máxima, no cambian, y el diseño elegido tampoco", "0": "es mayor a una masa menor que la máxima: la restricción del optimizador debería evaluarse a esa masa"}},
@@ -858,11 +875,11 @@
     ]
    },
    "opt_comparacion": {
-    "titulo": "Diseño actual y diseño elegido en el frente de Pareto, evaluados con el mismo modelo de la bibiga propulsora: variables, geometría, polar, energía, cargas, estabilidad y masas",
+    "titulo": "Diseño de partida y diseño elegido en el frente de Pareto, evaluados con el mismo modelo de la bibiga propulsora: variables, geometría, polar, energía, cargas, estabilidad y masas",
     "tamano": "\\small",
     "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X*{3}{>{\\centering\\arraybackslash}p{1.8cm}}@{}",
     "cabecera_filas": "Magnitud",
-    "columnas": [{"id": "actual", "titulo": "Diseño actual"}, {"id": "elegido", "titulo": "Diseño elegido"}, {"id": "limite", "titulo": "Límite"}],
+    "columnas": [{"id": "actual", "titulo": "Diseño de partida"}, {"id": "elegido", "titulo": "Diseño elegido"}, {"id": "limite", "titulo": "Límite"}],
     "filas": [
      {"id": "carga_alar", "titulo": "Carga alar $W/S$ (kg/m\\textsuperscript{2})", "celdas": {"actual": "opt_carga_alar_actual", "elegido": "opt_carga_alar_elegido", "limite": ""}},
      {"id": "alargamiento", "titulo": "Alargamiento $A$", "celdas": {"actual": "opt_alargamiento_actual", "elegido": "opt_alargamiento_elegido", "limite": ""}},
@@ -882,7 +899,7 @@
      {"id": "rafaga", "titulo": "Incremento de ráfaga $\\Delta n$ a $V_C$", "celdas": {"actual": "opt_incremento_rafaga_actual", "elegido": "opt_incremento_rafaga_elegido", "limite": ""}},
      {"id": "ultimo", "titulo": "Factor de carga último $N_z$", "celdas": {"actual": "opt_factor_ultimo_operativa_actual", "elegido": "opt_factor_ultimo_operativa_elegido", "limite": ""}},
      {"id": "perdida", "titulo": "Pérdida con flaps a la altura de techo (m/s)", "celdas": {"actual": "opt_perdida_flaps_techo_actual", "elegido": "opt_perdida_flaps_techo_elegido", "limite": "velocidad_perdida_objetivo"}},
-     {"id": "relacion_velocidad", "titulo": "Velocidad de medida entre la de pérdida limpia", "celdas": {"actual": "opt_relacion_velocidad_perdida_techo_actual", "elegido": "opt_relacion_velocidad_perdida_techo_elegido", "limite": "factor_velocidad_minima"}},
+     {"id": "relacion_velocidad", "titulo": "Velocidad de medida entre la de pérdida limpia a la altura de techo", "celdas": {"actual": "opt_relacion_velocidad_perdida_techo_actual", "elegido": "opt_relacion_velocidad_perdida_techo_elegido", "limite": "factor_velocidad_minima"}},
      {"id": "margen", "titulo": "Margen estático menor y mayor (\\%)", "celdas": {"actual": ["opt_margen_estatico_menor_actual", "opt_margen_estatico_mayor_actual"], "elegido": ["opt_margen_estatico_menor_elegido", "opt_margen_estatico_mayor_elegido"], "limite": ["margen_estatico_minimo", "margen_estatico_maximo"]}},
      {"id": "masa_ala", "titulo": "Masa del ala (kg)", "separador": true, "celdas": {"actual": "opt_masa_ala_raymer_actual", "elegido": "opt_masa_ala_raymer_elegido", "limite": ""}},
      {"id": "masa_colas", "titulo": "Masa de la cola en V (kg)", "celdas": {"actual": "opt_masa_colas_raymer_actual", "elegido": "opt_masa_colas_raymer_elegido", "limite": ""}},
@@ -897,25 +914,26 @@
      {"id": "holgura", "titulo": "Holgura de masa sobre el vacío (\\%)", "celdas": {"actual": "opt_holgura_masa_relativa_actual", "elegido": "opt_holgura_masa_relativa_elegido", "limite": "fraccion_crecimiento_masa"}}
     ],
     "marcar_etiquetas": true,
-    "nota": "Diseño actual: proporciones de la ficha de diseño evaluadas con el modelo de la bibiga. Resistencia y masas calibradas con el Penguin BE. Dos valores en una celda: separados por una barra."
+    "nota": "Diseño de partida: la tractora del dimensionado inicial, con sus proporciones y su fracción de batería evaluadas con el modelo de la bibiga. Resistencia y masas calibradas con el Penguin BE. Dos valores en una celda: separados por una barra."
    }
   },
   "figuras": {
    "opt_pareto": {
     "tipo": "pareto",
-    "titulo": "Frente de Pareto de la bibiga propulsora: energía de la misión con reserva frente al incremento del factor de carga por ráfaga a la velocidad de crucero de diseño operativa. Puntos factibles no dominados de todas las semillas, diseño elegido y diseño actual evaluado con el mismo modelo",
+    "titulo": "Frente de Pareto de la bibiga propulsora: energía de la misión con reserva frente al incremento del factor de carga por ráfaga a la velocidad de crucero de diseño operativa. Puntos factibles no dominados de todas las semillas, diseño elegido y diseño de partida evaluado con el mismo modelo",
+    "nota": "El diseño de partida queda por debajo del frente porque no es factible: su velocidad de medida es \\vOptRelacionVelocidadPerdidaTechoActual{} veces la de pérdida limpia a la altura de techo, menos que el mínimo de \\vFactorVelocidadMinima; sí cumple la pérdida con flaps a la altura de techo (\\vOptPerdidaFlapsTechoActual\\,m/s frente a \\vVelocidadPerdidaObjetivo\\,m/s).",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.9\\linewidth, height=6.5cm, xlabel={Energía de la misión con reserva (Wh)}, ylabel={Incremento de ráfaga $\\Delta n$}, legend style={at={(0.98,0.98)}, anchor=north east}",
     "series": {
      "frente": {"estilo": "only marks, mark=*, mark size=0.9pt, upvgris", "leyenda": "Frente de Pareto"},
      "elegido": {"estilo": "only marks, mark=*, mark size=3pt, brisaazul", "leyenda": "Diseño elegido"},
-     "actual": {"estilo": "only marks, mark=diamond*, mark size=3.4pt, upvgrisosc", "leyenda": "Diseño actual"}
+     "actual": {"estilo": "only marks, mark=diamond*, mark size=3.4pt, upvgrisosc", "leyenda": "Diseño de partida"}
     },
     "citas": ["nsga_poblacion", "margen_estatico_minimo", "raymer_ala_coeficiente"]
    },
    "opt_convergencia": {
     "tipo": "convergencia",
-    "titulo": "Convergencia de NSGA-II sobre la aeronave: hipervolumen de los diseños factibles por generación, normalizado con los objetivos del diseño actual y referencia de 1,1 veces cada uno; mediana, mínimo y máximo de las semillas",
+    "titulo": "Convergencia de NSGA-II sobre la aeronave: hipervolumen de los diseños factibles por generación, normalizado con los objetivos del diseño de partida y referencia de 1,1 veces cada uno; mediana, mínimo y máximo de las semillas",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.9\\linewidth, height=6cm, xlabel={Generación}, ylabel={Hipervolumen normalizado}, legend style={at={(0.98,0.02)}, anchor=south east}",
     "series": {
@@ -987,22 +1005,22 @@
    },
    "opt_polar": {
     "tipo": "polar",
-    "titulo": "Finura frente a velocidad a nivel del mar con la masa de vuelo, de la polar parabólica calibrada: diseño actual y diseño elegido, con su velocidad de medida marcada",
+    "titulo": "Finura frente a velocidad a nivel del mar con la masa de vuelo, de la polar parabólica calibrada: diseño de partida y diseño elegido, con su velocidad de medida marcada",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.85\\linewidth, height=6cm, xlabel={Velocidad (m/s)}, ylabel={Finura $L/D$}, legend style={at={(0.98,0.02)}, anchor=south east}",
     "series": {
-     "actual": {"estilo": "upvgrisosc, line width=1.1pt, dashed", "marca": "only marks, mark=diamond*, mark size=3pt, upvgrisosc", "leyenda": "Diseño actual"},
+     "actual": {"estilo": "upvgrisosc, line width=1.1pt, dashed", "marca": "only marks, mark=diamond*, mark size=3pt, upvgrisosc", "leyenda": "Diseño de partida"},
      "elegido": {"estilo": "brisaazul, line width=1.4pt", "marca": "only marks, mark=*, mark size=2.6pt, brisaazul", "leyenda": "Diseño elegido"}
     },
     "citas": ["cf_laminar_coeficiente", "nita_ke_d0", "ff_cuerpo_base"]
    },
    "opt_masas": {
     "tipo": "desglose",
-    "titulo": "Desglose de la masa máxima de despegue en el diseño actual y en el elegido: grupos de Raymer calibrados, sistemas, batería, carga útil y holgura",
+    "titulo": "Desglose de la masa máxima de despegue en el diseño de partida y en el elegido: grupos de Raymer calibrados, sistemas, batería, carga útil y holgura",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, xbar, bar width=4pt, width=0.75\\linewidth, height=8cm, xlabel={Masa (kg)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}",
     "series": {
-     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño actual"},
+     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño de partida"},
      "elegido": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Diseño elegido"}
     },
     "etiquetas": {"masa_ala_raymer": "Ala", "masa_colas_raymer": "Cola en V", "masa_gondola_raymer": "Góndola", "masa_botalones_raymer": "Botalones",
@@ -1012,11 +1030,11 @@
    },
    "opt_energia": {
     "tipo": "desglose",
-    "titulo": "Desglose de la energía de la misión con reserva por segmentos en el diseño actual y en el elegido, a su masa de vuelo",
+    "titulo": "Desglose de la energía de la misión con reserva por segmentos en el diseño de partida y en el elegido, a su masa de vuelo",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, xbar, bar width=4pt, width=0.75\\linewidth, height=7cm, xlabel={Energía (Wh)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}",
     "series": {
-     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño actual"},
+     "actual": {"estilo": "fill=upvgris, draw=none, area legend", "leyenda": "Diseño de partida"},
      "elegido": {"estilo": "fill=brisaazul, draw=none, area legend", "leyenda": "Diseño elegido"}
     },
     "etiquetas": {"energia_despegue": "Despegue", "energia_ascenso": "Ascensos", "energia_tramos": "Tramos de medida", "energia_virajes": "Virajes",

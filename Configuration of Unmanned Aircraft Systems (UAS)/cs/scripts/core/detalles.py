@@ -98,6 +98,10 @@ def _sondas():
 def _motor():
     return (
         D("potencia_pico_motor", "W", 0, "factor_potencia_pico * potencia_ascenso a MTOM", lambda v: v("factor_potencia_pico") * v("potencia_ascenso")),
+        D("factor_potencia_continua", "", 3, "velis_potencia_continua / velis_potencia_despegue",
+          lambda v: v("velis_potencia_continua") / v("velis_potencia_despegue")),
+        D("potencia_continua_motor", "W", 0, "potencia_pico_motor * factor_potencia_continua",
+          lambda v: v("potencia_pico_motor") * v("factor_potencia_continua")),
         D("potencia_especifica_motor", "kW/kg", 1, "motor_referencia_potencia / motor_referencia_masa",
           lambda v: v("motor_referencia_potencia") / v("motor_referencia_masa")),
         D("masa_motor", "kg", 2, "potencia_pico_motor / potencia_especifica_motor", lambda v: v("potencia_pico_motor") / (W_POR_KW * v("potencia_especifica_motor"))),

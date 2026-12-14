@@ -13,6 +13,7 @@ from core.optimizacion import MAGNITUDES_DE_CALCULO, Modelo, ProblemaAeronave, e
 from core.parametros import ETIQUETA_DERIVADO, Diseno, Valor, con_referencia, leer_filas
 from core.verificacion import Verificacion
 from output.latex import leer_spec
+from output.matriz_tex import MatrizDecision
 from output.optimizacion_tex import SalidasOptimizacion
 from output.resultado import escribir_animacion, escribir_resultado, filas_resultado, leer_resultado, reemplazar_bloques
 from output.salidas import Generador
@@ -154,7 +155,9 @@ def salidas_optimizacion(ruta_config):
         print(f"{time.strftime('%H:%M:%S')} [devlog] cli.salidas_optimizacion sin_resultado=True", file=sys.stderr)
         return []
     fuente, entradas, _ = cargar_optimizacion(config, raiz, diseno)
-    matriz = leer_filas(raiz / config["rutas"]["matriz_decision"])
+    rutas, cfg = config["rutas"], config["optimizacion"]["matriz_decision"]
+    factores = {nombre: entradas[f"matriz_factor_peso_{nombre}"].numero for nombre in cfg["factores"]}
+    matriz = MatrizDecision(leer_filas(raiz / rutas["matriz_decision"]), cfg, factores, leer_filas(raiz / rutas["matriz_subdecisiones"]))
     return SalidasOptimizacion(raiz, config, fuente, entradas, leer_resultado(ruta), _siglas(config, raiz), matriz).ejecutar()
 
 
