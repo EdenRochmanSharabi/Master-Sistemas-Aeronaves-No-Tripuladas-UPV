@@ -1,7 +1,7 @@
 \section{Subparte D. Design and Construction}
 \label{sec:cs_d}
 
-La Subparte D trata el diseño y la construcción de la aeronave no tripulada (UA) y de los equipos de tierra que forman parte del diseño de tipo. Toma los artículos de la condición especial para sistemas de aeronave no tripulada (UAS) ligeros (SC Light-UAS) de la Agencia de la Unión Europea para la Seguridad Aérea (EASA) \citep{r3cd78c16}. Los artículos 23.2310 a 23.2320 de la CS-23 (ocupantes, salidas y asientos) se eliminan porque no hay personas a bordo. Los materiales y la estructura siguen la UD3 del curso: ala, góndola y cola en V de material compuesto de fibra de carbono y de vidrio, y botalones y mástil de morro de tubo de carbono.
+La Subparte D trata el diseño y la construcción de la UA y de los equipos de tierra que forman parte del diseño de tipo. Toma los artículos de la SC Light-UAS de EASA \citep{r3cd78c16}. Los artículos 23.2310 a 23.2320 de la CS-23 (ocupantes, salidas y asientos) se eliminan porque no hay personas a bordo. Los materiales y la estructura siguen la UD3 del curso: ala, góndola y cola en V de material compuesto de fibra de carbono y de vidrio, y botalones y mástil de morro de tubo de carbono.
 
 \requisito{BRISA.2300}{Diseño y construcción}
 {(a) El solicitante debe demostrar con ensayos o con análisis respaldados por ensayos que cada pieza cuyo fallo afecte a la seguridad cumple su función en las condiciones del escenario operacional. (b) Los materiales compuestos deben tener propiedades de diseño obtenidas por ensayo, con el efecto de la temperatura, la humedad y el envejecimiento. (c) La UA y sus equipos de tierra deben diseñarse para un montaje correcto y para inspeccionar las piezas críticas.}
@@ -14,13 +14,13 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 {Adapta}
 
 \requisito{BRISA.2325}{Protección contra incendios}
-{(a) Los compartimentos de batería, de controladores electrónicos de velocidad (ESC) y de equipos eléctricos de potencia deben diseñarse para que un incendio o un sobrecalentamiento no alcance las piezas críticas para el vuelo antes de que la UA aterrice o termine el vuelo. (b) Los materiales cercanos a esos compartimentos deben ser autoextinguibles.}
+{(a) Los compartimentos de batería, de controladores electrónicos de velocidad (ESC, \emph{electronic speed controller}) y de equipos eléctricos de potencia deben diseñarse para que un incendio o un sobrecalentamiento no alcance las piezas críticas para el vuelo antes de que la UA aterrice o termine el vuelo. (b) Los materiales cercanos a esos compartimentos deben ser autoextinguibles.}
 {Light-UAS.2325 \citep{r3cd78c16}; SC-VTOL.2440, que pide aislar y mitigar el incendio de la planta \citep{r2f3f617e}. Razón: la fuente de incendio de BRISA es la batería de ion de litio (UD5), en una bodega de la góndola, por delante del contenedor del paracaídas y del motor; el riesgo para terceros está junto a una pista.}
 {Adapta}
 
 \requisito{BRISA.2335}{Protección contra el rayo}
-{(a) Si la operación prevista no excluye la exposición al rayo, la UA, la unidad de control y supervisión (CMU) y el enlace de mando y control (C2) deben protegerse contra sus efectos catastróficos, con atención a las piezas de material compuesto no conductor. (b) Si la excluye, el manual de vuelo debe prohibir el despegue, el vuelo y el aterrizaje cuando la exposición al rayo sea probable.}
-{Light-UAS.2335 \citep{r3cd78c16}; CS 23.2335 \citep{r705e0bb7}; CS 27.610(c) para piezas no metálicas \citep{r89011830}; criterios de la Administración Federal de Aviación de Estados Unidos (FAA) del Wingcopter 198, D\&R.125 \citep{rcab6b8ec}. Razón: BRISA mide cizalladura, a menudo asociada a convección; se elige la opción (b) con detección de tormenta en la base.}
+{(a) Si la operación prevista no excluye la exposición al rayo, la UA, la CMU y el enlace C2 deben protegerse contra sus efectos catastróficos, con atención a las piezas de material compuesto no conductor. (b) Si la excluye, el manual de vuelo debe prohibir el despegue, el vuelo y el aterrizaje cuando la exposición al rayo sea probable.}
+{Light-UAS.2335 \citep{r3cd78c16}; CS 23.2335 \citep{r705e0bb7}; CS 27.610(c) para piezas no metálicas \citep{r89011830}; criterios de la FAA del Wingcopter 198, D\&R.125 \citep{rcab6b8ec}. Razón: BRISA mide cizalladura, a menudo asociada a convección; se elige la opción (b) con detección de tormenta en la base.}
 {Adapta}
 
 \requisito{BRISA.2350}{Aterrizaje forzoso o impacto}
@@ -35,12 +35,12 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 
 \requisito{BRISA.2376}{Integración de los sensores meteorológicos}
 {(a) La sonda de viento y el sensor de temperatura y humedad deben ir aguas arriba de la hélice y del ala, en un mástil de morro, donde la velocidad inducida por la hélice no supere el \vInduccionMaximaSonda\etiqE\,\% de la del disco y el calor de los equipos no alcance al sensor. (b) El ángulo inducido por el ala en la sonda debe medirse y corregirse en la calibración. (c) El mástil debe ser rígido frente a la central inercial que refiere la medida, o su vibración debe caracterizarse y corregirse. (d) La instalación no debe alterar las cualidades de vuelo ni los datos de aire del piloto automático, y debe permitir la calibración en servicio.}
-{Crea; parte de Light-UAS.2375, que solo pide que la carga útil no sea un peligro \citep{r3cd78c16}; sondas de morro de MASC-3 y ALADINA \citep{rcec9a3ef,rbaae7d7b}. Razón: un sensor mal situado mide la aeronave y no la atmósfera, y ningún documento base trata la calidad de un sensor que no se usa para el control. En el diseño la sonda está a \vRadiosHeliceSonda\etiqD{} radios del disco, con una velocidad inducida del \vInduccionHeliceSonda\etiqD\,\%, y el ala le induce como mucho \vAnguloInducidoSonda\textdegree\etiqD{} (\cref{tab:sondas_motor}).}
+{Crea; parte de Light-UAS.2375, que solo pide que la carga útil no sea un peligro \citep{r3cd78c16}; sondas de morro de MASC-3 y ALADINA \citep{r5173a161,rbaae7d7b}. Razón: un sensor mal situado mide la aeronave y no la atmósfera, y ningún documento base trata la calidad de un sensor que no se usa para el control. En el diseño la sonda está a \vRadiosHeliceSonda\etiqD{} radios del disco, con una velocidad inducida del \vInduccionHeliceSonda\etiqD\,\%, y el ala le induce como mucho \vAnguloInducidoSonda\textdegree\etiqD{} (\cref{tab:sondas_motor}).}
 {Crea}
 
 \requisito{BRISA.2380}{Equipos auxiliares}
 {Los equipos no instalados en la UA y necesarios para la operación segura forman parte del diseño de tipo y deben especificarse en él. La base automática de recarga y cambio de batería es uno de ellos y cumple la Subparte I.}
-{Light-UAS.2380 \citep{r3cd78c16}; la recomendación CS-UAS de las Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (JARUS) incluye los equipos de lanzamiento y recuperación \citep{r9fe53a16}. Razón: la operación sin personas en el aeropuerto depende de la base.}
+{Light-UAS.2380 \citep{r3cd78c16}; la recomendación CS-UAS de JARUS incluye los equipos de lanzamiento y recuperación \citep{r9fe53a16}. Razón: la operación sin personas en el aeropuerto depende de la base.}
 {Adapta}
 
 \section{Subparte E. Powerplant}
@@ -55,12 +55,12 @@ La Subparte E cubre la planta propulsora eléctrica: motor sin escobillas, contr
 
 \requisito{BRISA.2405}{Integridad de la planta propulsora}
 {El solicitante debe demostrar que la planta no sufre un fallo peligroso por sobrevelocidad de la hélice, sobrecorriente del controlador, sobretemperatura del motor o vibración, en todo el intervalo de potencias de la operación.}
-{Light-UAS.2405 y su medio de cumplimiento (MOC) publicado por EASA \citep{r3cd78c16,r1a4f9893}. Razón: los virajes y las ráfagas cambian la carga de la hélice de forma brusca, y la hélice propulsora cruza la estela del ala y de la góndola en cada vuelta \citep[cap.~10, p.~315]{rc4adbe7a}; la potencia de ascenso es \vPotenciaAscenso\etiqD\,W frente a \vPotenciaTramos\etiqD\,W en crucero.}
+{Light-UAS.2405 y su MOC publicado por EASA \citep{r3cd78c16,r1a4f9893}. Razón: los virajes y las ráfagas cambian la carga de la hélice de forma brusca, y la hélice propulsora cruza la estela del ala y de la góndola en cada vuelta \citep[cap.~10, p.~315]{rc4adbe7a}; la potencia de ascenso es \vPotenciaAscenso\etiqD\,W frente a \vPotenciaTramos\etiqD\,W en crucero.}
 {Copia}
 
 \requisito{BRISA.2410}{Durabilidad de la planta propulsora}
 {El solicitante debe demostrar con ensayos de resistencia la durabilidad del motor, el controlador y la hélice durante el intervalo de mantenimiento declarado, con ciclos de potencia representativos de la misión.}
-{Light-UAS.2410 y su MOC \citep{r3cd78c16,r1a4f9893}. Razón: la operación repetida desde la base acumula ciclos de despegue y ascenso; los intervalos entran en las instrucciones de aeronavegabilidad continuada (ICA).}
+{Light-UAS.2410 y su MOC \citep{r3cd78c16,r1a4f9893}. Razón: la operación repetida desde la base acumula ciclos de despegue y ascenso; los intervalos entran en las ICA.}
 {Copia}
 
 \requisito{BRISA.2415}{Regímenes de potencia}
@@ -90,7 +90,7 @@ La Subparte E cubre la planta propulsora eléctrica: motor sin escobillas, contr
 
 \requisito{BRISA.2445}{Recarga y cambio de batería en la base automática}
 {(a) La base debe impedir una recarga incorrecta y conectar solo baterías del tipo aprobado. (b) El cambio automático se hace por la compuerta inferior de la góndola, con el motor desarmado, y debe verificar la fijación mecánica, el cierre de la compuerta y la conexión eléctrica antes de autorizar el despegue. (c) La base debe vigilar la temperatura de las baterías en carga y almacenadas, y aislar una batería en fuga térmica. (d) El almacenaje y el transporte de baterías siguen las instrucciones del fabricante.}
-{Light-UAS.2430(b)(4) \citep{r3cd78c16}; CS 23.2430(c)(1) \citep{r705e0bb7}; la guía de la Asociación Internacional de Transporte Aéreo (IATA) limita el estado de carga a 30\,\% en transporte \citep{r717fb5c8}. Razón: la base opera sin personal.}
+{Light-UAS.2430(b)(4) \citep{r3cd78c16}; CS 23.2430(c)(1) \citep{r705e0bb7}; la guía de la Asociación Internacional de Transporte Aéreo (IATA, \emph{International Air Transport Association}) limita el estado de carga a 30\,\% en transporte \citep{r717fb5c8}. Razón: la base opera sin personal.}
 {Crea}
 
 \section{Subparte F. Systems and Equipment}
@@ -109,7 +109,7 @@ La Subparte F cubre la aviónica, la navegación, la contención, la terminació
 {Copia}
 
 \amc{BRISA.2510}{Objetivos cuantitativos de seguridad}
-{Se aceptan los objetivos por hora de vuelo de la columna más exigente, nivel de garantía e integridad específico (SAIL) VI, del MOC Light-UAS High Risk.2510-01: condición mayor $\leq 10^{-4}$, peligrosa $\leq 10^{-6}$ y catastrófica $\leq 10^{-8}$, con niveles de garantía de desarrollo funcional D, C y B, y sin fallo único que lleve a una condición catastrófica. La evaluación sigue ED-135/ARP4761A.}
+{Se aceptan los objetivos por hora de vuelo de la columna más exigente, nivel de garantía e integridad específico (SAIL, \emph{Specific Assurance and Integrity Level}) VI, del MOC Light-UAS High Risk.2510-01: condición mayor $\leq 10^{-4}$, peligrosa $\leq 10^{-6}$ y catastrófica $\leq 10^{-8}$, con niveles de garantía de desarrollo funcional D, C y B, y sin fallo único que lleve a una condición catastrófica. La evaluación sigue ED-135/ARP4761A.}
 {MOC Light-UAS High Risk.2510-01, tabla 1 \citep{rd7375401}. Razón: la columna SAIL VI es la mayor exigencia de la SC; la categoría certificada no puede quedar por debajo.}
 
 \requisito{BRISA.2511}{Contención}
@@ -127,8 +127,8 @@ La Subparte F cubre la aviónica, la navegación, la contención, la terminació
 {Light-UAS.2515, cuya nota extiende la protección a UA, unidad de mando y enlace C2 \citep{r3cd78c16}. Razón: coherencia con la opción de limitación elegida en la Subparte D.}
 {Adapta}
 
-\requisito{BRISA.2520}{Campos radiados de alta intensidad (HIRF)}
-{Los sistemas cuyo fallo sea catastrófico o peligroso deben funcionar sin degradación peligrosa en el entorno de campos radiados de alta intensidad (HIRF) del escenario operacional. El solicitante debe definir ese entorno con los radares y emisores del aeropuerto y demostrarlo por ensayo o análisis.}
+\requisito{BRISA.2520}{Campos radiados de alta intensidad (HIRF, \emph{high intensity radiated field})}
+{Los sistemas cuyo fallo sea catastrófico o peligroso deben funcionar sin degradación peligrosa en el entorno HIRF del escenario operacional. El solicitante debe definir ese entorno con los radares y emisores del aeropuerto y demostrarlo por ensayo o análisis.}
 {Light-UAS.2520, que admite un entorno HIRF propio de la operación \citep{r3cd78c16}. Razón: BRISA vuela junto a radares de vigilancia y de aproximación y a emisores de comunicaciones, a corta distancia.}
 {Adapta}
 
@@ -214,7 +214,7 @@ La CS-23 no tiene subparte de enlace C2 porque el piloto va a bordo. Esta subpar
 
 \requisito{BRISA.2715}{Prestaciones del enlace C2}
 {Las prestaciones del enlace C2 deben bastar para la operación segura en todo el volumen de operación y protegerse de la interferencia externa. El solicitante debe declarar y demostrar alcance efectivo, latencia, disponibilidad, continuidad e integridad para cada fase de vuelo.}
-{Light-UAS.2715(a) y su nota \citep{r3cd78c16}; concepto de prestación requerida del enlace (RLP) de JARUS \citep{r54e5bfec}; orden de norma técnica TSO-C213a de la FAA, que remite a RTCA DO-362A \citep{rc1b1e4d8}. Razón: la UA vuela baja, a varios kilómetros de la CMU y entre edificios del aeropuerto.}
+{Light-UAS.2715(a) y su nota \citep{r3cd78c16}; concepto de prestación requerida del enlace (RLP, \emph{required C2 performance}) de JARUS \citep{r54e5bfec}; orden de norma técnica TSO-C213a de la FAA, que remite a RTCA DO-362A \citep{rc1b1e4d8}. Razón: la UA vuela baja, a varios kilómetros de la CMU y entre edificios del aeropuerto.}
 {Copia}
 
 \requisito{BRISA.2720}{Pérdida y degradación del enlace C2}
@@ -230,7 +230,7 @@ La CS-23 no tiene subparte de enlace C2 porque el piloto va a bordo. Esta subpar
 \section{Subparte I. Detección y evitación (DAA) y equipos auxiliares}
 \label{sec:cs_i}
 
-Ningún documento de EASA o de JARUS fija prestaciones de detección y evitación (DAA): CS-LUAS deja su subparte H reservada \citep{r90350443} y CS-UAS excluye esas prestaciones \citep{r9fe53a16}. Esta subparte se crea con normas de consenso de RTCA, de la Organización Europea para el Equipamiento de la Aviación Civil (EUROCAE) y de ASTM International, y recoge los equipos de lanzamiento y recuperación de CS-UAS. Corresponde a la seguridad y prevención de accidentes de la UD3.
+Ningún documento de EASA o de JARUS fija prestaciones de DAA: CS-LUAS deja su subparte H reservada \citep{r90350443} y CS-UAS excluye esas prestaciones \citep{r9fe53a16}. Esta subparte se crea con normas de consenso de RTCA, de EUROCAE y de ASTM International, y recoge los equipos de lanzamiento y recuperación de CS-UAS. Corresponde a la seguridad y prevención de accidentes de la UD3.
 
 \requisito{BRISA.2800}{Generalidades}
 {Esta subparte se aplica a la función DAA de la UA y la CMU y a los equipos auxiliares de lanzamiento, recuperación, recarga y cambio de batería.}

@@ -7,6 +7,9 @@
 $V_C$ & velocidad de crucero de diseño \\
 $V_D$ & velocidad de picado de diseño \\
 $V_A$ & velocidad de maniobra de diseño, $V_S\sqrt{n_1}$ \\
+$V_H$ & velocidad máxima en vuelo nivelado con potencia máxima continua \\
+$V_{NE}$ & velocidad de no exceder \\
+$V_{NO}$ & velocidad máxima de crucero estructural \\
 $V_S$ & velocidad de pérdida con ala limpia \\
 $V$ & velocidad equivalente de la UA \\
 $U_{de}$ & velocidad de ráfaga de diseño \\
@@ -35,49 +38,54 @@ $P_{fija}$ & carga eléctrica de aviónica, enlace C2 y sensores \\
 $t_{res}$ & tiempo de reserva \\
 $p_d$ & profundidad de descarga máxima \\
 $E_{bat}$, $E_{util}$, $E_{nec}$ & energía nominal, utilizable y necesaria \\
+$M_E$ & margen de energía, $100\,(1 - E_{nec}/E_{util})$, en porcentaje de la utilizable \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 \subsection*{Siglas}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
-AC & advisory circular \\
-ADS-B & Automatic Dependent Surveillance-Broadcast \\
-ALADINA & Application of Light-weight Aircraft for Detecting IN situ Aerosol \\
-AMC & Acceptable Means of Compliance \\
-ARC & airworthiness review certificate \\
-ARM & Atmospheric Radiation Measurement \\
-ASTM & ASTM International (antes American Society for Testing and Materials) \\
-BLDC & brushless direct current \\
-BVLOS & beyond visual line of sight operation \\
-C2 & command and control \\
-CG & centre of gravity \\
-CMU & control and monitoring unit \\
-CS & certification specifications \\
-DAA & Detect and Avoid \\
-EASA & European Union Aviation Safety Agency \\
-ESC & electronic speed controller \\
-EUROCAE & European Organization for Civil Aviation Equipment \\
-FAA & Federal Aviation Administration \\
-GM & guidance material \\
-GNSS & Global Navigation Satellite System \\
-GRC & Ground Risk Class \\
-HIRF & High Intensity Radiated Field \\
-IATA & International Air Transport Association \\
-ICA & Instructions for Continued Airworthiness \\
-JARUS & Joint Authorities for Rulemaking of Unmanned Systems \\
-LUAS & Light Unmanned Aeroplane Systems \\
-MAC & mean aerodynamic chord \\
-MOC & Means of Compliance \\
-MTOM & maximum take-off mass \\
-NSGA-II & Non-dominated Sorting Genetic Algorithm II \\
-RLP & Required C2 Performance \\
-RPAS & Remotely Piloted Aircraft System \\
-RTCA & RTCA, Inc. (antes Radio Technical Commission for Aeronautics) \\
-SAIL & Specific Assurance and Integrity Level \\
-SC & Special Condition \\
-SORA & Specific Operations Risk Assessment \\
-TSO & technical standard order \\
-UA & unmanned aircraft \\
-UAS & unmanned aircraft system \\
+AC & circular de asesoramiento de la FAA (\emph{advisory circular}) \\
+ADS-B & vigilancia dependiente automática por radiodifusión (\emph{Automatic Dependent Surveillance-Broadcast}) \\
+ALADINA & nombre propio de la aeronave de investigación (\emph{Application of Light-weight Aircraft for Detecting IN situ Aerosol}) \\
+AMC & medios aceptables de cumplimiento (\emph{Acceptable Means of Compliance}) \\
+ARC & certificado de revisión de la aeronavegabilidad (\emph{airworthiness review certificate}) \\
+ARM & programa de Medida de la Radiación Atmosférica (\emph{Atmospheric Radiation Measurement}) \\
+ASTM & nombre propio: ASTM International (antes \emph{American Society for Testing and Materials}) \\
+BLDC & corriente continua sin escobillas (\emph{brushless direct current}) \\
+BVLOS & operación más allá del alcance visual (\emph{beyond visual line of sight operation}) \\
+C2 & mando y control (\emph{command and control}) \\
+CG & centro de gravedad (\emph{centre of gravity}) \\
+CMU & unidad de control y supervisión (\emph{control and monitoring unit}) \\
+CS & especificaciones de certificación (\emph{certification specifications}) \\
+DAA & detección y evitación (\emph{Detect and Avoid}) \\
+EASA & Agencia de la Unión Europea para la Seguridad Aérea (\emph{European Union Aviation Safety Agency}) \\
+ESC & controlador electrónico de velocidad (\emph{electronic speed controller}) \\
+EUROCAE & Organización Europea para el Equipamiento de la Aviación Civil (\emph{European Organisation for Civil Aviation Equipment}) \\
+FAA & Administración Federal de Aviación de Estados Unidos (\emph{Federal Aviation Administration}) \\
+GM & material guía (\emph{guidance material}) \\
+GNSS & sistema global de navegación por satélite (\emph{Global Navigation Satellite System}) \\
+GRC & clase de riesgo en tierra (\emph{Ground Risk Class}) \\
+HIRF & campos radiados de alta intensidad (\emph{High Intensity Radiated Field}) \\
+IATA & Asociación Internacional de Transporte Aéreo (\emph{International Air Transport Association}) \\
+ICA & instrucciones de aeronavegabilidad continuada (\emph{Instructions for Continued Airworthiness}) \\
+JARUS & Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados (\emph{Joint Authorities for Rulemaking on Unmanned Systems}) \\
+LUAS & sistemas de avión no tripulado ligero (\emph{Light Unmanned Aeroplane Systems}) \\
+MAC & cuerda media aerodinámica (\emph{mean aerodynamic chord}) \\
+MOC & medios de cumplimiento (\emph{Means of Compliance}) \\
+MTOM & masa máxima de despegue (\emph{maximum take-off mass}) \\
+NSGA-II & algoritmo genético de ordenación por no dominación II (\emph{Non-dominated Sorting Genetic Algorithm II}) \\
+RLP & prestación requerida del enlace C2 (\emph{Required C2 Performance}) \\
+RPAS & sistema de aeronave pilotada a distancia (\emph{Remotely Piloted Aircraft System}) \\
+RTCA & nombre propio: RTCA, Inc. (antes \emph{Radio Technical Commission for Aeronautics}) \\
+SAIL & nivel de garantía e integridad específico (\emph{Specific Assurance and Integrity Level}) \\
+SBX & cruce binario simulado (\emph{Simulated Binary Crossover}) \\
+SC & condición especial (\emph{Special Condition}) \\
+SORA & evaluación de riesgo de operaciones específicas (\emph{Specific Operations Risk Assessment}) \\
+TSO & orden de norma técnica de la FAA (\emph{technical standard order}) \\
+UA & aeronave no tripulada (\emph{unmanned aircraft}) \\
+UAS & sistema de aeronave no tripulada (\emph{unmanned aircraft system}) \\
 UE & Unión Europea \\
-VTOL & vertical take-off and landing \\
+VTOL & despegue y aterrizaje vertical (\emph{vertical take-off and landing}) \\
+ZDT & familia de problemas de prueba de Zitzler, Deb y Thiele (\emph{Zitzler-Deb-Thiele}) \\
 \end{longtable}
+\addtocounter{table}{-1}
