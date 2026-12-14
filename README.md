@@ -6,6 +6,9 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-14 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-14 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
+- 2026-12-14 · [ge-ruta-B.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-B.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
 - 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_trasero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_trasero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
 - 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_delantero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_delantero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
 - 2026-12-14 · [ala_fija_BRISA_v2_render_ambiental.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_render_ambiental.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
@@ -18,9 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-14 · [ala_fija_BRISA_v2_propiedades.json](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_propiedades.json>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
 - 2026-12-14 · [ala_fija_BRISA_v2_exterior.stl](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.stl>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
 - 2026-12-14 · [ala_fija_BRISA_v2_exterior.step](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.step>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
-- 2026-12-14 · [ala_fija_BRISA_v2_conjunto.step](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_conjunto.step>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
-- 2026-12-14 · [LEEME_v2.md](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/LEEME_v2.md>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
-- 2026-12-14 · [BITACORA.md](<Configuration of Unmanned Aircraft Systems (UAS)/BITACORA.md>) · Configuration of Unmanned Aircraft Systems (UAS)
 
 ## Asignaturas
 
