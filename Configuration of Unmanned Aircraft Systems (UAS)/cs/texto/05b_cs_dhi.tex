@@ -1,7 +1,7 @@
 \section{Subparte D. Design and Construction}
 \label{sec:cs_d}
 
-La Subparte D trata el diseño y la construcción de la aeronave no tripulada (UA) y de los equipos de tierra que forman parte del diseño de tipo. Toma los artículos de la condición especial para sistemas de aeronave no tripulada (UAS) ligeros (SC Light-UAS) de la Agencia de la Unión Europea para la Seguridad Aérea (EASA) \citep{r3cd78c16}. Los artículos 23.2310 a 23.2320 de la CS-23 (ocupantes, salidas y asientos) se eliminan porque no hay personas a bordo. Los materiales y la estructura siguen la UD3 del curso: ala y fuselaje de material compuesto de fibra de carbono y de vidrio.
+La Subparte D trata el diseño y la construcción de la aeronave no tripulada (UA) y de los equipos de tierra que forman parte del diseño de tipo. Toma los artículos de la condición especial para sistemas de aeronave no tripulada (UAS) ligeros (SC Light-UAS) de la Agencia de la Unión Europea para la Seguridad Aérea (EASA) \citep{r3cd78c16}. Los artículos 23.2310 a 23.2320 de la CS-23 (ocupantes, salidas y asientos) se eliminan porque no hay personas a bordo. Los materiales y la estructura siguen la UD3 del curso: ala, góndola y cola en V de material compuesto de fibra de carbono y de vidrio, y botalones y mástil de morro de tubo de carbono.
 
 \requisito{BRISA.2300}{Diseño y construcción}
 {(a) El solicitante debe demostrar con ensayos o con análisis respaldados por ensayos que cada pieza cuyo fallo afecte a la seguridad cumple su función en las condiciones del escenario operacional. (b) Los materiales compuestos deben tener propiedades de diseño obtenidas por ensayo, con el efecto de la temperatura, la humedad y el envejecimiento. (c) La UA y sus equipos de tierra deben diseñarse para un montaje correcto y para inspeccionar las piezas críticas.}
@@ -9,13 +9,13 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 {Copia}
 
 \requisito{BRISA.2305}{Tren de aterrizaje}
-{(a) El tren o los patines deben soportar las cargas de despegue, rodaje y aterrizaje en franja o pista, con el viento de costado máximo de la envolvente meteorológica certificada. (b) La UA debe absorber la energía cinética del aterrizaje sin daño que impida el vuelo siguiente, incluido un aterrizaje duro tras una ráfaga en la recogida.}
-{Light-UAS.2305(b) \citep{r3cd78c16}. Razón: la aproximación final cruza la capa con más cizalladura y la recogida se hace sin piloto que corrija; el aterrizaje duro es un caso de diseño.}
+{(a) El tren o los patines deben soportar las cargas de despegue, rodaje y aterrizaje en franja o pista, con el viento de costado máximo de la envolvente meteorológica certificada. (b) La UA debe absorber la energía cinética del aterrizaje sin daño que impida el vuelo siguiente, incluido un aterrizaje duro tras una ráfaga en la recogida. (c) La hélice propulsora debe guardar una holgura con el suelo no menor que \vHolguraMinimaHelice\etiqC\,m sobre las tres ruedas y con la UA girada sobre el tren principal hasta apoyar la cola, de modo que la cola toque antes que la hélice. (d) Los carenados del tren no deben lanzar piedras ni restos contra el disco de la hélice.}
+{Light-UAS.2305(b) \citep{r3cd78c16}; holgura de hélice y tren de la propulsora \citep[cap.~10, p.~314]{rc4adbe7a}, \citep[cap.~11, p.~341-343, fig.~11.5]{rc4adbe7a}. Razón: la aproximación final cruza la capa con más cizalladura y la recogida se hace sin piloto que corrija; el aterrizaje duro es un caso de diseño. En el diseño la holgura es de \vHolguraSueloHelice\etiqD\,m sobre tres ruedas y de \vHolguraHeliceToqueCola\etiqD\,m con la cola apoyada, con un ángulo de toque de cola de \vAnguloToqueCola\textdegree\etiqD{} frente al mínimo de \vAnguloColaAbajoMinimo\textdegree\etiqC. Esa holgura, con la pata de \vLongitudPata\etiqE\,m, limita la hélice a \vDiametroHelicePulgadas\etiqD\,pulgadas (\vDiametroHelice\etiqD\,m), menos que el diámetro estadístico de Raymer para la potencia del motor, \vDiametroHeliceRaymer\etiqD\,m \citep[cap.~10, p.~311-312, ec.~(10.23)]{rc4adbe7a}.}
 {Adapta}
 
 \requisito{BRISA.2325}{Protección contra incendios}
 {(a) Los compartimentos de batería, de controladores electrónicos de velocidad (ESC) y de equipos eléctricos de potencia deben diseñarse para que un incendio o un sobrecalentamiento no alcance las piezas críticas para el vuelo antes de que la UA aterrice o termine el vuelo. (b) Los materiales cercanos a esos compartimentos deben ser autoextinguibles.}
-{Light-UAS.2325 \citep{r3cd78c16}; SC-VTOL.2440, que pide aislar y mitigar el incendio de la planta \citep{r2f3f617e}. Razón: la fuente de incendio de BRISA es la batería de ion de litio (UD5); el riesgo para terceros está junto a una pista.}
+{Light-UAS.2325 \citep{r3cd78c16}; SC-VTOL.2440, que pide aislar y mitigar el incendio de la planta \citep{r2f3f617e}. Razón: la fuente de incendio de BRISA es la batería de ion de litio (UD5), en una bodega de la góndola, por delante del contenedor del paracaídas y del motor; el riesgo para terceros está junto a una pista.}
 {Adapta}
 
 \requisito{BRISA.2335}{Protección contra el rayo}
@@ -24,7 +24,7 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 {Adapta}
 
 \requisito{BRISA.2350}{Aterrizaje forzoso o impacto}
-{La UA debe diseñarse con medios propios de contención que reduzcan los restos, el fuego o la explosión fuera del área del aterrizaje forzoso o del impacto. La batería debe quedar retenida en su alojamiento en un impacto previsible.}
+{La UA debe diseñarse con medios propios de contención que reduzcan los restos, el fuego o la explosión fuera del área del aterrizaje forzoso o del impacto. La batería debe quedar retenida en su alojamiento en un impacto previsible, y la compuerta inferior de su bodega no debe abrirse con el impacto.}
 {Light-UAS.2350(a) \citep{r3cd78c16}. Razón: un resto en la franja o en la pista es un peligro para el tráfico tripulado; una batería suelta y dañada puede arder después del impacto.}
 {Copia}
 
@@ -34,8 +34,8 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 {Copia}
 
 \requisito{BRISA.2376}{Integración de los sensores meteorológicos}
-{(a) Los sensores de viento, temperatura y humedad deben instalarse donde la estela de la hélice, el flujo inducido por el ala y el calor de los equipos no alteren la medida, o el solicitante debe demostrar la corrección aplicada. (b) La instalación no debe alterar las cualidades de vuelo ni los datos de aire usados por el piloto automático. (c) La instalación debe permitir la calibración en servicio.}
-{Crea; parte de Light-UAS.2375, que solo pide que la carga útil no sea un peligro \citep{r3cd78c16}. Razón: la misión es la medida (UD3, carga fija); un sensor mal situado mide la aeronave y no la atmósfera. Ningún documento base trata la calidad de un sensor que no se usa para el control.}
+{(a) La sonda de viento y el sensor de temperatura y humedad deben ir aguas arriba de la hélice y del ala, en un mástil de morro, donde la velocidad inducida por la hélice no supere el \vInduccionMaximaSonda\etiqE\,\% de la del disco y el calor de los equipos no alcance al sensor. (b) El ángulo inducido por el ala en la sonda debe medirse y corregirse en la calibración. (c) El mástil debe ser rígido frente a la central inercial que refiere la medida, o su vibración debe caracterizarse y corregirse. (d) La instalación no debe alterar las cualidades de vuelo ni los datos de aire del piloto automático, y debe permitir la calibración en servicio.}
+{Crea; parte de Light-UAS.2375, que solo pide que la carga útil no sea un peligro \citep{r3cd78c16}; sondas de morro de MASC-3 y ALADINA \citep{rcec9a3ef,rbaae7d7b}. Razón: un sensor mal situado mide la aeronave y no la atmósfera, y ningún documento base trata la calidad de un sensor que no se usa para el control. En el diseño la sonda está a \vRadiosHeliceSonda\etiqD{} radios del disco, con una velocidad inducida del \vInduccionHeliceSonda\etiqD\,\%, y el ala le induce como mucho \vAnguloInducidoSonda\textdegree\etiqD{} (\cref{tab:sondas_motor}).}
 {Crea}
 
 \requisito{BRISA.2380}{Equipos auxiliares}
@@ -49,13 +49,13 @@ La Subparte D trata el diseño y la construcción de la aeronave no tripulada (U
 La Subparte E cubre la planta propulsora eléctrica: motor sin escobillas, controlador electrónico de velocidad, hélice y batería de ion de litio, según la UD5 del curso. Los artículos de la SC Light-UAS son neutros respecto a la fuente de energía y se copian \citep{r3cd78c16}; la reserva de energía de la CS-23 se adapta y se crean los artículos propios de la batería. En un avión eléctrico la masa no cambia al gastar energía, y la autonomía la limitan la energía utilizable y el estado de la batería.
 
 \requisito{BRISA.2400}{Instalación de la planta propulsora}
-{(a) La planta propulsora comprende motores, controladores electrónicos de velocidad, hélices, batería, distribución eléctrica y su gestión. (b) Cada componente debe instalarse según las limitaciones de su fabricante y del certificado de tipo. (c) El solicitante debe demostrar que la instalación cumple en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada.}
-{Light-UAS.2400 \citep{r3cd78c16}. Razón: la UD5 describe la planta eléctrica como un lazo acoplado de batería, controlador, motor y hélice; se certifica como conjunto.}
-{Copia}
+{(a) La planta propulsora comprende motores, controladores electrónicos de velocidad, hélices, batería, distribución eléctrica y su gestión. (b) Cada componente debe instalarse según las limitaciones de su fabricante y del certificado de tipo. (c) El solicitante debe demostrar que la instalación cumple en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada. (d) La hélice propulsora debe guardar holgura con la góndola, los botalones y la cola en todas las condiciones de carga y de flexión, y no debe poder girar mientras la base manipula la UA o con una compuerta abierta. (e) Las prestaciones deben usar el rendimiento medido de la hélice instalada en la estela del ala.}
+{Light-UAS.2400 \citep{r3cd78c16}; hélice tras el ala \citep[cap.~10, p.~315]{rc4adbe7a}. Razón: la UD5 describe la planta eléctrica como un lazo acoplado de batería, controlador, motor y hélice; se certifica como conjunto. La hélice de \vDiametroHelice\etiqD\,m deja \vHolguraHeliceBotalon\etiqD\,m a cada botalón, y el modelo de energía supone el rendimiento típico de \vRendimientoHelice\etiqC{} \citep[cap.~20, p.~756]{rc4adbe7a} con una pérdida del \vPerdidaPropulsora\etiqE\,\% por trabajar en la estela \citep[cap.~13, p.~487]{rc4adbe7a}; una hélice menor que la estadística (BRISA.2305) carga más el disco, y su rendimiento real puede quedar por debajo.}
+{Adapta}
 
 \requisito{BRISA.2405}{Integridad de la planta propulsora}
 {El solicitante debe demostrar que la planta no sufre un fallo peligroso por sobrevelocidad de la hélice, sobrecorriente del controlador, sobretemperatura del motor o vibración, en todo el intervalo de potencias de la operación.}
-{Light-UAS.2405 y su medio de cumplimiento (MOC) publicado por EASA \citep{r3cd78c16,r1a4f9893}. Razón: los virajes y las ráfagas cambian la carga de la hélice de forma brusca; la potencia de ascenso es \vPotenciaAscenso\etiqD\,W frente a \vPotenciaTramos\etiqD\,W en crucero.}
+{Light-UAS.2405 y su medio de cumplimiento (MOC) publicado por EASA \citep{r3cd78c16,r1a4f9893}. Razón: los virajes y las ráfagas cambian la carga de la hélice de forma brusca, y la hélice propulsora cruza la estela del ala y de la góndola en cada vuelta \citep[cap.~10, p.~315]{rc4adbe7a}; la potencia de ascenso es \vPotenciaAscenso\etiqD\,W frente a \vPotenciaTramos\etiqD\,W en crucero.}
 {Copia}
 
 \requisito{BRISA.2410}{Durabilidad de la planta propulsora}
@@ -89,7 +89,7 @@ La Subparte E cubre la planta propulsora eléctrica: motor sin escobillas, contr
 {Adapta}
 
 \requisito{BRISA.2445}{Recarga y cambio de batería en la base automática}
-{(a) La base debe impedir una recarga incorrecta y conectar solo baterías del tipo aprobado. (b) El cambio automático debe verificar la fijación mecánica y la conexión eléctrica antes de autorizar el despegue. (c) La base debe vigilar la temperatura de las baterías en carga y almacenadas, y aislar una batería en fuga térmica. (d) El almacenaje y el transporte de baterías siguen las instrucciones del fabricante.}
+{(a) La base debe impedir una recarga incorrecta y conectar solo baterías del tipo aprobado. (b) El cambio automático se hace por la compuerta inferior de la góndola, con el motor desarmado, y debe verificar la fijación mecánica, el cierre de la compuerta y la conexión eléctrica antes de autorizar el despegue. (c) La base debe vigilar la temperatura de las baterías en carga y almacenadas, y aislar una batería en fuga térmica. (d) El almacenaje y el transporte de baterías siguen las instrucciones del fabricante.}
 {Light-UAS.2430(b)(4) \citep{r3cd78c16}; CS 23.2430(c)(1) \citep{r705e0bb7}; la guía de la Asociación Internacional de Transporte Aéreo (IATA) limita el estado de carga a 30\,\% en transporte \citep{r717fb5c8}. Razón: la base opera sin personal.}
 {Crea}
 
@@ -118,8 +118,8 @@ La Subparte F cubre la aviónica, la navegación, la contención, la terminació
 {Adapta}
 
 \requisito{BRISA.2512}{Terminación de vuelo y recuperación de emergencia}
-{(a) El UAS debe tener una capacidad de recuperación de emergencia: un procedimiento automático hacia un área de aterrizaje predefinida y, si falla, una terminación de vuelo. (b) La detección de fallos críticos, la activación y el funcionamiento de esa capacidad deben ser independientes de los sistemas cuyo fallo cubren. (c) Debe protegerse contra una activación inadvertida o no autorizada.}
-{CS-LUAS.1412 \citep{r90350443}; Light-UAS.2512 \citep{r3cd78c16}; ASTM F3322 para paracaídas de UA \citep{r2402232b}. Razón: cerca de pistas, las áreas predefinidas fuera de la franja reducen el riesgo; un paracaídas limita la energía del impacto de \vMasaDespegue\etiqE\,kg.}
+{(a) El UAS debe tener una capacidad de recuperación de emergencia: un procedimiento automático hacia un área de aterrizaje predefinida y, si falla, una terminación de vuelo. (b) La detección de fallos críticos, la activación y el funcionamiento de esa capacidad deben ser independientes de los sistemas cuyo fallo cubren. (c) Debe protegerse contra una activación inadvertida o no autorizada. (d) El motor debe pararse y la hélice detenerse antes de abrir la compuerta superior del carenado dorsal del paracaídas. (e) El dosel debe salir hacia arriba, fuera del arco de la hélice, de los botalones y de la cola en V, y sus bridas no deben poder enredarse en ellos en ninguna actitud previsible.}
+{CS-LUAS.1412 \citep{r90350443}; Light-UAS.2512 \citep{r3cd78c16}; ASTM F3322 para paracaídas de UA \citep{r2402232b}. Razón: cerca de pistas, las áreas predefinidas fuera de la franja reducen el riesgo; un paracaídas de \vDiametroParacaidas\etiqD\,m limita a \vVelocidadDescensoMs\etiqD\,m/s el descenso con \vMasaDespegue\etiqE\,kg. El contenedor está delante de la hélice, por encima de su eje, de modo que las bridas pasan junto al disco. La resistencia del carenado dorsal no entra en el modelo de energía y la cubre el margen de BRISA.2431.}
 {Adapta}
 
 \requisito{BRISA.2515}{Efectos indirectos del rayo en los sistemas}
@@ -134,7 +134,7 @@ La Subparte F cubre la aviónica, la navegación, la contención, la terminació
 
 \requisito{BRISA.2528}{Protección de la envolvente}
 {El UAS debe mantener la UA dentro de la envolvente de vuelo límite en las condiciones previsibles de operación, incluidas las ráfagas y la cizalladura de la envolvente meteorológica certificada.}
-{Light-UAS.2528(a) \citep{r3cd78c16}; GM-UAS.2200(c) de CS-UAS, que solo da crédito estructural a la protección de envolvente si se cumple la interacción entre sistemas y estructura \citep{r9fe53a16}. Razón: con crucero de \vVelocidadCrucero\etiqE\,m/s y pérdida limpia de \vPerdidaLimpiaMar\etiqD\,m/s, la protección contra la pérdida es crítica.}
+{Light-UAS.2528(a) \citep{r3cd78c16}; GM-UAS.2200(c) de CS-UAS, que solo da crédito estructural a la protección de envolvente si se cumple la interacción entre sistemas y estructura \citep{r9fe53a16}. Razón: con crucero de \vVelocidadCrucero\etiqD\,m/s y pérdida limpia de \vPerdidaLimpiaMar\etiqD\,m/s, la protección contra la pérdida es crítica.}
 {Copia}
 
 \requisito{BRISA.2529}{Navegación}
@@ -144,7 +144,7 @@ La Subparte F cubre la aviónica, la navegación, la contención, la terminació
 
 \requisito{BRISA.2530}{Luces exteriores}
 {La UA debe llevar luces de navegación y anticolisión que la hagan visible para el tráfico tripulado, de día y de noche, cuando las reglas del aire del espacio aéreo lo exijan.}
-{Light-UAS.2530 \citep{r3cd78c16}; el Reglamento 2019/947 somete la categoría certificada a las reglas del aire del Reglamento 923/2012 \citep{rb0b9cade}. Razón: BRISA comparte espacio con aeronaves en aproximación.}
+{Light-UAS.2530 \citep{r3cd78c16}; el Reglamento 2019/947 somete la categoría certificada a las reglas del aire del Reglamento 923/2012 \citep{rb0b9cade}. Razón: BRISA comparte espacio con aeronaves en aproximación. Las luces de navegación van en las puntas del ala y la anticolisión sobre el vértice de la cola en V, por encima de la góndola y del carenado del paracaídas (\cref{tab:antenas_luces}).}
 {Adapta}
 
 \requisito{BRISA.2560}{Sensores de carga útil meteorológica}

@@ -13,9 +13,9 @@ Esta nota resume cómo se mantiene BRISA en servicio a partir de las instruccion
 
 \subsection*{Sistemas principales}
 
-\textbf{Estructura.} Ala, fuselaje y cola son de compuesto de fibra de carbono y de vidrio (UD3). El daño típico es interno y poco visible: despegue de uniones encoladas o delaminación por impacto o por fatiga. La UA registra el factor de carga y cuenta los ciclos de ráfaga (BRISA.2240), de modo que la inspección se hace por suceso además de por calendario: tras una superación del factor límite de diseño, \vFactorLimitePositivoOperativa\ con la velocidad de crucero de diseño operativa (\cref{sec:amc_rafaga}), o tras un aterrizaje duro, la UA no vuela hasta una inspección detallada.
+\textbf{Estructura.} Ala, góndola y cola en V son de compuesto de fibra de carbono y de vidrio, y los botalones y el mástil de morro, de tubo de carbono (UD3). El daño típico es interno y poco visible: despegue de uniones encoladas o delaminación por impacto o por fatiga. Las uniones de los botalones con el ala y con la cola llevan toda la carga de la cola y se desmontan para el transporte, así que se inspeccionan con el ala; tras montarlas se comprueban el reglaje y la mezcla de los timones de la V (BRISA.2135). La UA registra el factor de carga y cuenta los ciclos de ráfaga (BRISA.2240), de modo que la inspección se hace por suceso además de por calendario: tras una superación del factor límite de diseño, \vFactorLimitePositivoOperativa\ con la velocidad de crucero de diseño operativa (\cref{sec:amc_rafaga}), o tras un aterrizaje duro, la UA no vuela hasta una inspección detallada.
 
-\textbf{Propulsión eléctrica.} Motor de corriente continua sin escobillas (BLDC, \emph{brushless direct current}), controlador electrónico de velocidad (ESC, \emph{electronic speed controller}) y hélice, certificados como conjunto (BRISA.2400). Se vigilan los rodamientos del motor, las temperaturas registradas del motor y del ESC, los conectores de potencia y los daños y el equilibrado de la hélice, que sufre la erosión del despegue en franja.
+\textbf{Propulsión eléctrica.} Motor de corriente continua sin escobillas (BLDC, \emph{brushless direct current}), controlador electrónico de velocidad (ESC, \emph{electronic speed controller}) y hélice, certificados como conjunto (BRISA.2400). Se vigilan los rodamientos del motor, las temperaturas registradas del motor y del ESC, los conectores de potencia y los daños y el equilibrado de la hélice propulsora, que gira detrás del tren y recibe las piedras y los restos que levantan las ruedas al rodar en franja \citep[cap.~10, p.~314]{rc4adbe7a}, y su holgura con los botalones (BRISA.2400(d)).
 
 \textbf{Batería de ion de litio.} Es el sistema de vida más corta y el de mayor riesgo (UD5). Su sistema de gestión mide el estado de carga y el estado de salud y cuenta los ciclos (BRISA.2432). La energía necesaria de la misión, \vEnergiaNecesaria\,Wh, es el \vFraccionNecesaria\,\% de la utilizable, de modo que la batería se retira cuando su estado de salud cae por debajo de ese valor (AMC BRISA.2431) o al llegar al número de ciclos que el solicitante demuestre. La profundidad de descarga máxima de \vProfundidadDescarga\,\%, tomada de Biczyski y otros \citep{re091c89f}, fija la energía utilizable y no se amplía en servicio.
 
@@ -23,9 +23,9 @@ Esta nota resume cómo se mantiene BRISA en servicio a partir de las instruccion
 
 \textbf{Enlace de mando y control (C2) y CMU.} Antenas, cables, conectores y prestaciones del enlace (BRISA.2715), y la configuración de equipos y programas de la CMU.
 
-\textbf{Sensores meteorológicos.} Viento, temperatura y humedad se calibran frente a una referencia trazable y se comparan en tierra con la estación meteorológica del aeropuerto antes de cada campaña. Un sensor que mide mal no compromete el vuelo, salvo si su dato entra en el control (BRISA.2560), pero invalida la misión.
+\textbf{Sensores meteorológicos.} La sonda de cinco orificios y el sensor de temperatura y humedad van en el mástil de morro, que es lo primero que toca un obstáculo en tierra: se comprueban su rectitud y su fijación y que los orificios de la sonda estén libres. Viento, temperatura y humedad se calibran frente a una referencia trazable, con la corrección del ángulo inducido por el ala (BRISA.2376(b)), y se comparan en tierra con la estación meteorológica del aeropuerto antes de cada campaña. Un sensor que mide mal no compromete el vuelo, salvo si su dato entra en el control (BRISA.2560), pero invalida la misión.
 
-\textbf{Terminación de vuelo y base automática.} El paracaídas se repliega y se inspecciona según su fabricante (BRISA.2512). La base automática se revisa en su mecanismo de cambio de batería, sus conectores de recarga, su detección de fuga térmica y su protección de acceso (BRISA.2445 y 2850).
+\textbf{Terminación de vuelo y base automática.} El paracaídas se repliega y se inspecciona según su fabricante, y se prueban la compuerta superior del carenado dorsal y la parada del motor que debe precederla (BRISA.2512(d)). La base automática se revisa en su mecanismo de cambio de batería por la compuerta inferior, sus conectores de recarga, su detección de fuga térmica y su protección de acceso (BRISA.2445 y 2850).
 
 \Cref{tab:programa_mantenimiento} recoge el programa propuesto. Los intervalos son propuestas de esta especificación: cuando derivan de una cifra del diseño se marcan (D), cuando vienen de una norma (C) y cuando son decisión de escenario (E). Un intervalo (E) es un valor de referencia que el solicitante sustituye por el que declare y demuestre en sus ICA.
 
@@ -39,12 +39,14 @@ Esta nota resume cómo se mantiene BRISA en servicio a partir de las instruccion
 \toprule
 Sistema & Tarea & Intervalo & Referencia \\
 \midrule
-Estructura & Inspección visual de ala, cola, uniones, borde de ataque y alojamiento de la batería & antes de cada vuelo, por la base\etiqE & BRISA.2850; A3.1 \\
- & Inspección no destructiva de largueros, uniones y herrajes & tras superar el factor límite de \vFactorLimitePositivoOperativa\etiqD\ o tras un aterrizaje duro & BRISA.2240(c); A3.3 \\
+Estructura & Inspección visual de ala, góndola, botalones, cola en V, uniones, borde de ataque y compuerta inferior de la batería & antes de cada vuelo, por la base\etiqE & BRISA.2850; A3.1 \\
+ & Inspección no destructiva de largueros, uniones de los botalones y herrajes & tras superar el factor límite de \vFactorLimitePositivoOperativa\etiqD\ o tras un aterrizaje duro & BRISA.2240(c); A3.3 \\
  & Inspección estructural programada & la de la sección de limitaciones; referencia 100\,h de vuelo\etiqE\ hasta tener datos de servicio & BRISA.2240; CS 23.2625(c) \\
 \addlinespace[1pt]
 Propulsión & Rodamientos y temperaturas del motor; conectores y temperaturas del ESC & mitad del tiempo demostrado sin fallo en el ensayo de durabilidad\etiqE & BRISA.2405, 2410 \\
- & Hélice: daños, fijación y equilibrado & daños antes de cada vuelo\etiqE; equilibrado con el motor\etiqE & BRISA.2410 \\
+ & Hélice propulsora: daños por restos del tren, fijación, equilibrado y holgura con los botalones & daños antes de cada vuelo\etiqE; equilibrado con el motor\etiqE & BRISA.2400, 2410 \\
+\addlinespace[1pt]
+Mandos y tren & Timones de la cola en V, alerones y flaps: charnelas, holguras, reglaje y mezcla; tren triciclo: patas, ruedas y carenados & semanal\etiqE{} y tras cada montaje de los botalones & BRISA.2135, 2305; A3.1 \\
 \addlinespace[1pt]
 Batería & Estado de salud, ciclos y equilibrio de celdas; hinchamiento, conectores y fijación & cada recarga y cada cambio, en la base\etiqE & BRISA.2432, 2445 \\
  & Ensayo de capacidad a la potencia de crucero de \vPotenciaTramos\,W & cada 50 ciclos\etiqE, porque la reserva de \vReserva\,min depende de esa estimación & AMC BRISA.2431 \\
@@ -57,9 +59,9 @@ Aviónica & Calibración de datos de aire y de actitud; prueba del limitador de 
 Enlace C2 y CMU & Antenas, cables y conectores; prueba de alcance y latencia & antes de cada día de operación\etiqE & BRISA.2715; A3.4 \\
  & Componentes críticos de la CMU & cada sustitución, con EASA Form 1\etiqC & ML.UAS.520 \citep{r04f6f555} \\
 \addlinespace[1pt]
-Sensores meteorológicos & Calibración frente a referencia trazable; comparación con la estación del aeropuerto & calibración anual\etiqE; comparación antes de cada campaña\etiqE & BRISA.2376(c), 2560 \\
+Sensores meteorológicos & Mástil de morro: rectitud, fijación y orificios libres; calibración frente a referencia trazable; comparación con la estación del aeropuerto & calibración anual\etiqE; comparación antes de cada campaña\etiqE & BRISA.2376(c), 2560 \\
 \addlinespace[1pt]
-Terminación de vuelo & Inspección y repliegue del paracaídas; prueba del disparador & periodo del fabricante del paracaídas\etiqE & BRISA.2512; A3.3 \\
+Terminación de vuelo & Inspección y repliegue del paracaídas; prueba del disparador, de la compuerta dorsal y de la parada previa del motor & periodo del fabricante del paracaídas\etiqE & BRISA.2512; A3.3 \\
 \addlinespace[1pt]
 Base automática & Mecanismo de cambio, conectores de recarga, detección de fuga térmica y acceso & semanal\etiqE & BRISA.2445, 2850, 2855 \\
 \addlinespace[1pt]
@@ -67,5 +69,5 @@ Todo el UAS & Revisión del programa de mantenimiento; revisión de la aeronaveg
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (E) propuesta de escenario de esta especificación, que el solicitante sustituye por el valor que declare y demuestre en sus ICA; (C) valor citado; (D) derivado del diseño. El factor límite es el de la velocidad de crucero de diseño operativa (\cref{tab:rafaga}); el estado de salud mínimo es la fracción de la energía utilizable que pide la misión con su reserva (AMC BRISA.2431). Las referencias A3.x remiten al apéndice~A. Fuente: elaboración propia a partir de \citep{r04f6f555,r705e0bb7,rdff132b5,r717fb5c8}.\par}
+{\footnotesize\raggedright Etiquetas: (E) propuesta de escenario de esta especificación, que el solicitante sustituye por el valor que declare y demuestre en sus ICA; (C) valor citado; (D) derivado del diseño. El factor límite es el de la velocidad de crucero de diseño operativa (\cref{tab:rafaga}); el estado de salud mínimo es la fracción de la energía utilizable que pide la misión con su reserva (AMC BRISA.2431). Las referencias A3.x remiten al apéndice~A. Fuente: elaboración propia a partir de \citep{r04f6f555,r705e0bb7,rdff132b5,r717fb5c8,rc4adbe7a}.\par}
 \end{table}

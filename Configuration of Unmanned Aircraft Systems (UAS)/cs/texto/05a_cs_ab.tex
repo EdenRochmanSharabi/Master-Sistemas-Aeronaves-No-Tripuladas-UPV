@@ -11,7 +11,7 @@ La Subparte A fija a qué se aplica la especificación de certificación CS-BRIS
 Definiciones (BRISA.2000(c)). A efectos de esta especificación:
 \begin{itemize}
   \item \textbf{Aeronave no tripulada (UA)}: aeronave que opera, o está diseñada para operar, de forma autónoma o pilotada a distancia sin piloto a bordo \citep{r83fcab99}.
-  \item \textbf{Ala fija}: UA cuya sustentación en todas las fases de vuelo la produce un ala sin movimiento relativo respecto al fuselaje, con despegue y aterrizaje en franja o pista y sin capacidad de vuelo estacionario (morfología de la UD2).
+  \item \textbf{Ala fija}: UA cuya sustentación en todas las fases de vuelo la produce un ala sin movimiento relativo respecto al resto de la estructura, con despegue y aterrizaje en franja o pista y sin capacidad de vuelo estacionario (morfología de la UD2).
   \item \textbf{MTOM}: masa máxima de la UA, con carga útil y fuente de energía, definida por el fabricante, con la que puede operar \citep{r1a57f9e2}. En BRISA incluye la batería, cuya masa no varía en vuelo.
   \item \textbf{CMU}: equipo que permite controlar y supervisar la UA a distancia \citep{r4dee252c}.
   \item \textbf{Enlace C2}: enlace de datos entre la UA y la CMU para gestionar el vuelo \citep{r4dee252c}.
@@ -38,9 +38,9 @@ Definiciones (BRISA.2000(c)). A efectos de esta especificación:
 La Subparte B trata las cualidades de vuelo y las prestaciones de la UA. Toma los artículos objetivos de la CS-23, enmienda 6 \citep{r705e0bb7}, y los adapta a un ala fija que vuela con piloto automático y sin piloto a bordo (UD2 y UD3). Su artículo propio es BRISA.2180: la CS-23 considera el viento fuerte, la cizalladura y la turbulencia condiciones adversas que se evitan, y BRISA vuela dentro de ellas porque son lo que mide.
 
 \requisito{BRISA.2100}{Masa y centro de gravedad}
-{(a) El solicitante debe fijar las masas máxima y mínima de operación y los límites del centro de gravedad (CG) para cada configuración de carga útil. (b) Debe demostrar el cumplimiento de esta subparte en las combinaciones de masa y CG más desfavorables. (c) El manual de vuelo debe dar el procedimiento de carga, incluido el cambio de batería en la base automática, que debe dejar el CG dentro de sus límites.}
-{CS 23.2100 \citep{r705e0bb7}. Razón: con MTOM de \vMasaDespegue\etiqE\,kg, la batería de \vMasaBateria\etiqD\,kg y la carga útil de \vCargaUtil\etiqE\,kg son las masas que cambian entre vuelos; la batería no se consume, así que el CG solo varía con la carga útil y con el cambio de batería.}
-{Copia}
+{(a) El solicitante debe fijar las masas máxima y mínima de operación y los límites del centro de gravedad (CG) para cada configuración de carga útil. (b) Debe demostrar el cumplimiento de esta subparte en las combinaciones de masa y CG más desfavorables. (c) El manual de vuelo debe dar el procedimiento de carga, incluido el cambio de batería en la base automática, que debe dejar el CG dentro de sus límites. (d) La bodega de batería, con compuerta inferior, debe fijar el cartucho dentro de la tolerancia de colocación usada en el análisis de centrado.}
+{CS 23.2100 \citep{r705e0bb7}. Razón: con MTOM de \vMasaDespegue\etiqE\,kg, la batería de \vMasaBateria\etiqD\,kg y la carga útil de \vCargaUtil\etiqE\,kg son las masas que cambian entre vuelos; la batería no se consume, así que el CG solo varía con la carga útil y con la posición del cartucho. Con la tolerancia de \vToleranciaBateria\etiqE\,m el margen estático queda entre el \vMargenEstaticoMenor\etiqD{} y el \vMargenEstaticoMayor\etiqD\,\% (sección~\ref{sec:diseno_estabilidad}).}
+{Adapta}
 
 \requisito{BRISA.2102}{Envolvente de vuelo aprobada}
 {(a) El solicitante debe determinar las envolventes de vuelo normal, operacional y límite de cada configuración y demostrar dentro de ellas el vuelo seguro en condiciones normales, anormales y de emergencia. (b) La envolvente demostrada debe guardar un margen de seguridad acordado con EASA. (c) Debe haber un medio que impida salir de la envolvente aprobada (BRISA.2528).}
@@ -49,7 +49,7 @@ La Subparte B trata las cualidades de vuelo y las prestaciones de la UA. Toma lo
 
 \requisito{BRISA.2105}{Prestaciones}
 {(a) El solicitante debe determinar las prestaciones de la UA en el intervalo de masas, altitudes y temperaturas del escenario operacional: velocidad de crucero y de medida, velocidad vertical de los perfiles, potencia necesaria y autonomía. (b) Las prestaciones deben tener en cuenta las pérdidas por condiciones atmosféricas, refrigeración e instalación, y el estado de la batería al final de su vida útil declarada (BRISA.2432).}
-{CS 23.2105 \citep{r705e0bb7}; Light-UAS.2105(e) \citep{r3cd78c16}. Razón: la ficha de diseño da crucero de \vVelocidadCrucero\etiqE\,m/s, perfiles a \vVelocidadVertical\etiqE\,m/s y potencia de crucero de \vPotenciaTramos\etiqD\,W; una batería envejecida reduce la autonomía de \vAutonomiaCrucero\etiqD\,min y debe estar cubierta.}
+{CS 23.2105 \citep{r705e0bb7}; Light-UAS.2105(e) \citep{r3cd78c16}. Razón: la ficha de diseño da crucero de \vVelocidadCrucero\etiqD\,m/s, perfiles a \vVelocidadVertical\etiqE\,m/s y potencia de crucero de \vPotenciaTramos\etiqD\,W a la masa de vuelo de \vMasaVuelo\etiqD\,kg; una batería envejecida reduce la autonomía de \vAutonomiaCrucero\etiqD\,min y debe estar cubierta. El rendimiento de hélice del modelo, \vRendimientoHelice\etiqC, es el típico de Raymer \citep[cap.~20, p.~756]{rc4adbe7a} y no el medido de la hélice instalada.}
 {Adapta}
 
 \requisito{BRISA.2110}{Velocidad de pérdida}
@@ -70,7 +70,7 @@ donde $m$ es la masa (\vMasaDespegue\,kg), $g$ la gravedad (\vGravedad\,m/s$^2$)
 
 \requisito{BRISA.2120}{Ascenso}
 {La UA debe mantener, a masa máxima y con la potencia máxima continua declarada, una velocidad vertical que permita (a) seguir los perfiles de medida, (b) salir de la senda de aproximación cuando lo ordene el control de tránsito aéreo y (c) escapar de una corriente descendente dentro de la envolvente meteorológica certificada.}
-{CS 23.2120 \citep{r705e0bb7}. Razón: el perfil de diseño sube a \vVelocidadVertical\etiqE\,m/s con \vPotenciaAscenso\etiqD\,W; la reserva de ascenso es la defensa ante una microrráfaga, que la Administración Federal de Aviación de Estados Unidos (FAA) considera parte del vuelo normal de un UAS \citep{rcab6b8ec}.}
+{CS 23.2120 \citep{r705e0bb7}. Razón: el perfil de diseño sube a \vVelocidadVertical\etiqE\,m/s con \vPotenciaAscenso\etiqD\,W a la masa de vuelo, y el motor se dimensiona con \vPotenciaPicoMotor\etiqD\,W, \vFactorPotenciaPico\etiqE{} veces la potencia de ascenso a la MTOM; la reserva de ascenso es la defensa ante una microrráfaga, que la Administración Federal de Aviación de Estados Unidos (FAA) considera parte del vuelo normal de un UAS \citep{rcab6b8ec}.}
 {Adapta}
 
 \requisito{BRISA.2125}{Información de ascenso}
@@ -84,13 +84,13 @@ donde $m$ es la masa (\vMasaDespegue\,kg), $g$ la gravedad (\vGravedad\,m/s$^2$)
 {Adapta}
 
 \requisito{BRISA.2135}{Controlabilidad y maniobrabilidad}
-{(a) La UA debe ser controlable y maniobrable por su sistema de control de vuelo en todas las fases y configuraciones, en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada, sin superar las autoridades de los mandos. (b) Debe ser posible pasar de una configuración a otra sin pérdida de control, también tras un fallo probable de un actuador o de un sensor de datos de aire.}
-{CS 23.2135 \citep{r705e0bb7}; Light-UAS.2135 \citep{r3cd78c16}. Razón: los virajes de 180\textdegree{} entre tramos se hacen a \vAnguloAlabeo\etiqE\textdegree{} de alabeo (factor de carga \vFactorCargaViraje\etiqD) dentro de la turbulencia que se mide.}
-{Copia}
+{(a) La UA debe ser controlable y maniobrable por su sistema de control de vuelo en todas las fases y configuraciones, en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada, sin superar las autoridades de los mandos. (b) Debe ser posible pasar de una configuración a otra sin pérdida de control, también tras un fallo probable de un actuador o de un sensor de datos de aire. (c) Con la cola en V invertida, cada timón hace de profundidad y de dirección por mezcla en el control de vuelo: la autoridad combinada de cabeceo y guiñada debe demostrarse en los casos que piden las dos a la vez, como la recogida con el viento de costado máximo y una ráfaga, y el bloqueo de un timón no debe dejar la UA sin control.}
+{CS 23.2135 \citep{r705e0bb7}; Light-UAS.2135 \citep{r3cd78c16}; mezcla de mandos de la cola en V \citep[cap.~4, p.~100]{rc4adbe7a}. Razón: los virajes de 180\textdegree{} entre tramos se hacen a \vAnguloAlabeo\textdegree\etiqE{} de alabeo (factor de carga \vFactorCargaViraje\etiqD) dentro de la turbulencia que se mide. Los coeficientes de volumen de cola del diseño, \vCoeficienteVolumenHorizontal\etiqD{} y \vCoeficienteVolumenVertical\etiqD, quedaron en la cota inferior del optimizador, que no modela la controlabilidad: este artículo y BRISA.2140 deciden su valor final.}
+{Adapta}
 
 \requisito{BRISA.2140}{Compensación}
 {La UA debe poder compensarse en vuelo estabilizado en todas las configuraciones normales, de modo que el piloto automático no mantenga de forma continuada un mando cerca de su límite ni un actuador cerca de su saturación.}
-{CS 23.2140 \citep{r705e0bb7}. Razón: sin piloto a bordo, un mando saturado deja al control sin margen para corregir la ráfaga siguiente; el margen de mando es una condición de seguridad y de calidad de la medida.}
+{CS 23.2140 \citep{r705e0bb7}. Razón: sin piloto a bordo, un mando saturado deja al control sin margen para corregir la ráfaga siguiente; el margen de mando es una condición de seguridad y de calidad de la medida. En la cola en V la compensación de cabeceo y la corrección de guiñada comparten los dos timones, y la cola, en su cota inferior de volumen, debe comprobarse aquí con todo el rango de centrado de BRISA.2100.}
 {Adapta}
 
 \requisito{BRISA.2145}{Estabilidad}
@@ -100,12 +100,12 @@ donde $m$ es la masa (\vMasaDespegue\,kg), $g$ la gravedad (\vGravedad\,m/s$^2$)
 
 \requisito{BRISA.2150}{Características de pérdida y aviso}
 {(a) La UA debe tener un comportamiento de pérdida sin tendencia incontrolable al alabeo ni a la barrena. (b) La CMU debe recibir un aviso claro cuando la UA se acerque a la pérdida. (c) El sistema de protección de envolvente debe impedir la pérdida en la operación normal, también con ráfagas dentro de la envolvente meteorológica certificada.}
-{CS 23.2150 \citep{r705e0bb7}; Light-UAS.2528, con su nota sobre el diseño resistente a la pérdida \citep{r3cd78c16}. Razón: el aviso al piloto pasa a ser una alerta en la CMU y la prevención la hace el piloto automático.}
+{CS 23.2150 \citep{r705e0bb7}; Light-UAS.2528, con su nota sobre el diseño resistente a la pérdida \citep{r3cd78c16}. Razón: el aviso al piloto pasa a ser una alerta en la CMU y la prevención la hace el piloto automático. El estrechamiento del ala, \vEstrechamiento\etiqD, y su espesor relativo, \vEspesorPerfil\etiqD, quedaron en la cota inferior del optimizador, que no modela la pérdida de punta \citep[cap.~4, p.~84]{rc4adbe7a}; el apartado (a) se demuestra en ensayo en vuelo.}
 {Adapta}
 
 \requisito{BRISA.2160}{Vibración y bataneo}
 {La UA no debe presentar vibración ni bataneo que dañe la estructura, degrade los sistemas o perturbe los sensores de navegación y de carga útil, en toda la envolvente de vuelo aprobada y en la envolvente meteorológica certificada. No debe haber vibraciones aeroelásticas inestables dentro de la envolvente límite.}
-{CS 23.2160 \citep{r705e0bb7}; Light-UAS.2160 \citep{r3cd78c16}. Razón: el ala de alargamiento \vAlargamiento\etiqE\ y envergadura \vEnvergadura\etiqD\,m es flexible, y la vibración contamina las medidas de turbulencia de la carga útil.}
+{CS 23.2160 \citep{r705e0bb7}; Light-UAS.2160 \citep{r3cd78c16}. Razón: el ala de alargamiento \vAlargamiento\etiqD\ y envergadura \vEnvergadura\etiqD\,m es flexible, los botalones llevan la cola en voladizo y el mástil de morro de \vLongitudMastil\etiqD\,m sostiene las sondas por delante de la góndola; la vibración de cualquiera de ellos contamina las medidas de turbulencia de la carga útil.}
 {Copia}
 
 \requisito{BRISA.2170}{Limitaciones operativas}
@@ -119,5 +119,5 @@ donde $m$ es la masa (\vMasaDespegue\,kg), $g$ la gravedad (\vGravedad\,m/s$^2$)
 {Crea}
 
 \gm{BRISA.2180}{Demostración de la envolvente meteorológica}
-{La envolvente se demuestra por tres vías que se complementan: (1) análisis de la respuesta a ráfaga y cizalladura con el modelo de la UA y su piloto automático; (2) campañas de ensayo en vuelo en las condiciones declaradas, registrando el viento con la propia carga útil, en la línea del programa de durabilidad y fiabilidad que la FAA exige al Wingcopter 198 \citep{rcab6b8ec}; (3) coherencia con las ráfagas de diseño estructural, cuyo ejemplo trabajado está en el apéndice~B. El viento medio máximo debe dejar velocidad respecto al suelo positiva en todos los rumbos a la velocidad de crucero de \vVelocidadCrucero\etiqE\,m/s.}
+{La envolvente se demuestra por tres vías que se complementan: (1) análisis de la respuesta a ráfaga y cizalladura con el modelo de la UA y su piloto automático; (2) campañas de ensayo en vuelo en las condiciones declaradas, registrando el viento con la propia carga útil, en la línea del programa de durabilidad y fiabilidad que la FAA exige al Wingcopter 198 \citep{rcab6b8ec}; (3) coherencia con las ráfagas de diseño estructural, cuyo ejemplo trabajado está en el apéndice~B. El viento medio máximo debe dejar velocidad respecto al suelo positiva en todos los rumbos a la velocidad de crucero de \vVelocidadCrucero\etiqD\,m/s.}
 {CS-UAS.2102(d) \citep{r9fe53a16}; criterios FAA del Wingcopter 198, artículo de durabilidad y fiabilidad D\&R.300(b)(9) \citep{rcab6b8ec}.}
