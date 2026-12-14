@@ -86,6 +86,8 @@ velis_energia_pack,11.0,kWh,C,Energía de cada pack del Velis Electro,Pipistrel 
 velis_packs,2,,C,Número de packs del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|energia_bateria
 velis_velocidad,88,kt,C,Velocidad de crucero verdadera del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|velocidad_crucero
 velis_potencia_crucero,35,kW,C,Potencia de crucero del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|potencia_crucero
+velis_potencia_despegue,57.6,kW,C,Potencia máxima de despegue del motor del Velis Electro (90 s),Pipistrel Velis Electro (Virus SW 128)|potencia_motor
+velis_potencia_continua,49.2,kW,C,Potencia máxima continua del motor del Velis Electro,Pipistrel Velis Electro (Virus SW 128)|potencia_motor
 velis_autonomia,50,min,C,Autonomía típica publicada del Velis Electro (más reserva de vuelo visual),Pipistrel Velis Electro (Virus SW 128)|autonomia
 fraccion_cuerda_flap,0.30,,C,Cuerda del flap sencillo de charnela (plain flap) entre la cuerda local del ala,Scholz (HAW Hamburg; Aircraft Design cap. 8 High Lift)|flap_cuerda_fraccion
 fin_flap,0.60,,E,Fin del flap en fracción de la semienvergadura; empieza en el costado de la góndola y se corta en el botalón (ejemplo de Sadraey),Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_flap_ejemplo
@@ -109,9 +111,9 @@ bateria_referencia_largo,206,mm,C,Largo del pack de referencia,Tattu G-Tech 6S 3
 bateria_referencia_ancho,90,mm,C,Ancho del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
 bateria_referencia_alto,65,mm,C,Alto del pack de referencia,Tattu G-Tech 6S 30000 mAh (Grepow)|dimensiones_pack
 holgura_bodega_bateria,0.15,,E,Volumen añadido de la bodega de batería sobre el del pack (guías y conector del cambio automático),
-fraccion_lado_bodega,0.60,,E,Ancho de las bodegas (y lado del cartucho de batería) entre el diámetro de la góndola,
+fraccion_lado_bodega,0.62,,E,Ancho de las bodegas (y lado del cartucho de batería) entre el diámetro de la góndola (0.62 y no 0.60: acorta el cartucho que crece con la batería de la calibración sin tren del Penguin BE),
 juego_bodega,0.005,m,E,Juego entre las esquinas de las cajas interiores y la piel de la góndola,
-fraccion_bodega_carga,0.18,,E,Longitud de la bodega de carga útil (compuerta inferior) entre la longitud de la góndola,
+fraccion_bodega_carga,0.165,,E,Longitud de la bodega de carga útil (compuerta inferior) entre la longitud de la góndola (0.165 y no 0.18: con lado 0.62 solo no se separaban las bodegas; la carga útil queda por debajo de la densidad del pack de batería),
 fraccion_alto_bodega_carga,0.42,,E,Alto de la bodega de carga útil entre el diámetro de la góndola (la bandeja de aviónica va encima),
 longitud_compuerta_avionica,0.10,m,E,Longitud de la bandeja y de la compuerta superior de aviónica (delante del borde de ataque del ala),
 velocidad_descenso_paracaidas,15,ft/s,C,Velocidad de descenso objetivo bajo paracaídas a nivel del mar,Fruity Chutes Iris Ultra (IFC-120-S)|velocidad_descenso

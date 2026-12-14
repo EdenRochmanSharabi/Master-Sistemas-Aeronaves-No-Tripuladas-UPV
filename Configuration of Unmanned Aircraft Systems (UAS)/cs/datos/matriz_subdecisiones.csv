@@ -1,0 +1,9 @@
+decision,opcion,titulo,total,etiqueta,fuente
+ala,alta,Ala alta,4.60,E,"base_optimizacion.md, apartado 2.5 (pesos: holgura de hélice y tren 30, bodega inferior libre 25, estabilidad lateral y ráfagas 20, interferencia 15, contenedor del paracaídas 10; Raymer cap. 4, p. 89-90, fig. 4.26)"
+ala,media,Ala media,3.50,E,"base_optimizacion.md, apartado 2.5"
+ala,baja,Ala baja,2.65,E,"base_optimizacion.md, apartado 2.5"
+cola,v_invertida,Cola en V invertida,4.15,E,"base_optimizacion.md, apartado 2.5 (pesos: holgura con el suelo 25, protección de la hélice y patín 15, masa 15, resistencia de interferencia 15, control y acoplamiento 15, precedentes 15; Raymer cap. 4, p. 100-101 y cap. 12, p. 425)"
+cola,v,Cola en V,3.65,E,"base_optimizacion.md, apartado 2.5"
+cola,u,Cola en U con dos derivas,3.40,E,"base_optimizacion.md, apartado 2.5"
+cola,t_doble,Cola en T doble,3.05,E,"base_optimizacion.md, apartado 2.5"
+cola,convencional,Cola convencional baja en botalones,3.00,E,"base_optimizacion.md, apartado 2.5"

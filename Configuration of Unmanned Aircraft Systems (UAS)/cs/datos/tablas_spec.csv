@@ -15,6 +15,7 @@ ficha_diseno,geometria,alargamiento,diseno,alargamiento,num,si
 ficha_diseno,geometria,cuerda,diseno,cuerda_media,num,si
 ficha_diseno,geometria,carga_alar,diseno,carga_alar,num,si
 ficha_diseno,velocidades,crucero,diseno,velocidad_crucero,num,si
+ficha_diseno,velocidades,maxima,diseno,velocidad_maxima_crucero,num,si
 ficha_diseno,velocidades,perdida_limpia,diseno,perdida_limpia_mar,num,si
 ficha_diseno,velocidades,perdida_flaps,diseno,perdida_flaps_mar,num,si
 ficha_diseno,velocidades,vertical,diseno,velocidad_vertical,num,si
@@ -173,16 +174,16 @@ cotas,ct,valor,diseno,cuerda_punta,macro,si
 cotas,ct,unidad,,m,literal,si
 cotas,ct,etiqueta,diseno,cuerda_punta,etiqueta,si
 cotas,ct,origen,,"$\lambda\,c_r$",literal,si
-cotas,cm,simbolo,,$\bar{c}$,literal,si
+cotas,cm,simbolo,,$c_{mg}$,literal,si
 cotas,cm,valor,diseno,cuerda_media,macro,si
 cotas,cm,unidad,,m,literal,si
 cotas,cm,etiqueta,diseno,cuerda_media,etiqueta,si
 cotas,cm,origen,,$S/b$,literal,si
-cotas,ym,simbolo,,$y_{\bar{c}}$,literal,si
+cotas,ym,simbolo,,$y_{mg}$,literal,si
 cotas,ym,valor,diseno,estacion_cuerda_media,macro,si
 cotas,ym,unidad,,m,literal,si
 cotas,ym,etiqueta,diseno,estacion_cuerda_media,etiqueta,si
-cotas,ym,origen,,"$\tfrac{b}{2}\,(c_r-\bar{c})/(c_r-c_t)$",literal,si
+cotas,ym,origen,,"$\tfrac{b}{2}\,(c_r-c_{mg})/(c_r-c_t)$",literal,si
 cotas,lba,simbolo,,$\Lambda_{BA}$,literal,si
 cotas,lba,valor,diseno,flecha_borde_ataque,macro,si
 cotas,lba,unidad,,\textdegree,literal,si
@@ -231,7 +232,7 @@ cotas,lg,origen,,bodegas en línea,literal,si
 cotas,dg,simbolo,,$d_g$,literal,si
 cotas,dg,valor,diseno,diametro_fuselaje,macro,si
 cotas,dg,unidad,,m,literal,si
-cotas,dg,etiqueta,diseno,diametro_fuselaje,etiqueta,si
+cotas,dg,etiqueta,diseno,diametro_gondola,etiqueta,si
 cotas,dg,origen,,cartucho de batería,literal,si
 cotas,xd,simbolo,,$x_d$,literal,si
 cotas,xd,valor,diseno,abscisa_diametro_maximo,macro,si
@@ -417,7 +418,7 @@ mandos,sf,simbolo,,$S_f$,literal,si
 mandos,sf,valor,diseno,superficie_flaps,macro,si
 mandos,sf,unidad,,m\textsuperscript{2},literal,si
 mandos,sf,etiqueta,diseno,superficie_flaps,etiqueta,si
-mandos,sf,origen,,"$2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ por tramo",literal,si
+mandos,sf,origen,,"$2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,c_{\Delta\eta}$ por tramo",literal,si
 mandos,ca,simbolo,,$c_a/c$,literal,si
 mandos,ca,valor,diseno,fraccion_cuerda_aleron,macro,si
 mandos,ca,unidad,,,literal,si
@@ -442,7 +443,7 @@ mandos,sa,simbolo,,$S_a$,literal,si
 mandos,sa,valor,diseno,superficie_alerones,macro,si
 mandos,sa,unidad,,m\textsuperscript{2},literal,si
 mandos,sa,etiqueta,diseno,superficie_alerones,etiqueta,si
-mandos,sa,origen,,"$2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$",literal,si
+mandos,sa,origen,,"$2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,c_{\Delta\eta}$",literal,si
 mandos,sas,simbolo,,$S_a/S$,literal,si
 mandos,sas,valor,diseno,fraccion_superficie_alerones,macro,si
 mandos,sas,unidad,,\%,literal,si

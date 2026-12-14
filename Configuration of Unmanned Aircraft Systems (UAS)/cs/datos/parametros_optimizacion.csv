@@ -161,6 +161,7 @@ factor_compuesto_tren,0.975,,E,Factor de compuesto avanzado del tren (0.95-1.0),
 penguin_energia_especifica,145,Wh/kg,C,Energía específica del pack del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|energia_especifica_pack
 penguin_carga_alar,27.2,kg/m2,C,Carga alar del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|carga_alar
 penguin_alargamiento,13.8,,C,Alargamiento del Penguin BE,Penguin BE (UAV Factory / Edge Autonomy)|alargamiento
+penguin_ruedas_tren_autonomia,0,,C,Ruedas de tren del Penguin BE en su dato de autonomía (aterrizaje sobre panza: nota 2 de la hoja),Penguin BE (UAV Factory / Edge Autonomy)|autonomia
 posicion_masa_ala,40,%,C,Centro de masas del ala en porcentaje de la cuerda media aerodinámica,"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2"
 posicion_masa_gondola,45,%,E,Centro de masas de la estructura de la góndola en porcentaje de su longitud (40-50 %),"Raymer 2018 (Aircraft Design, 6th ed.)|Cap 15, p. 568, Tabla 15.2"
 posicion_ala_gondola,0.55,,E,Cuarto de cuerda del ala en fracción de la longitud de la góndola desde el morro,
@@ -171,3 +172,5 @@ inicio_bodega_bateria,0.25,,E,Comienzo de la bodega de batería en fracción de 
 fin_bodega_bateria,0.80,,E,Final de la bodega de batería en fracción de la góndola,
 tolerancia_bateria,0.02,m,E,Tolerancia de posición del cartucho en la base automática,
 posicion_tren_cma,25,%,E,Centro de masas del tren en porcentaje de la cuerda media (principal detrás y de morro delante),
+matriz_factor_peso_bajo,0.75,,E,Factor que baja cada peso de la matriz de decisión en su sensibilidad (base_optimizacion.md apartado 2.4),
+matriz_factor_peso_alto,1.25,,E,Factor que sube cada peso de la matriz de decisión en su sensibilidad (base_optimizacion.md apartado 2.4),
