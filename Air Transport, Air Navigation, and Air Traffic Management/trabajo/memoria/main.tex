@@ -405,17 +405,17 @@ La tabla~\ref{tab:llegada} reproduce \m{LLEGADA-ERREZ1A.xlsx}. Entre los vértic
 \label{fig:llegv}
 \end{figure}
 
-\begin{figure}[!htbp]\centering
+\subsection{Aproximación de precisión: ILS RWY 21}\label{sec:ils}
+
+Carta ILS RWY 21 de LLBG~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}. Fijos y codificación relevantes para nuestra ruta: GALGA (IF, 320925N 0345924E, +2\,600~ft), BG074 (FAP, 320736.81N 0345813.95E, 2,1~NM de GALGA, 7,4~DME BN, +2\,600~ft), THR21 (320105.25N 0345400.81E, 7,4~NM del FAP). Senda de planeo «GP 3°» y «RDH 50», ambas impresas en el perfil de la carta, y elevación del umbral 134~ft (134,02~ft en el AD~2.12~\cite[AD~2~LLBG]{aip_il}). Como altitud del punto THR21 se usa la que publica la tabla de codificación de la carta, +183~ft, sin recalcularla. Umbral más RDH darían 134~+ 50 = 184~ft; la carta publica 183~ft y no explica el pie de diferencia, que no altera ni la senda (pendiente media \ilsGPdeg°, más abajo) ni el perfil. OCA(H) ILS CAT~I para la categoría~D, la del B738 (sección~\ref{sec:vertical}): 324~ft (190~ft). La carta contiene una errata: en una de sus tablas la latitud de GALGA aparece como 31°09$'$25$''$, cuando el resto de la carta y la geometría del procedimiento dan 32°09$'$25$''$; se ha usado 32°09$'$25$''$N.
+
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{ge-llegada-ils21.jpg}
 \caption{Vista de Google Earth~\cite{google_earth} de los KML entregados \m{LEMD-LLBG-llegada.kml} (transición ERREZ1A, naranja) y \m{LEMD-LLBG-apr-ILS21.kml} (aproximación ILS~21 desde TOPPU, verde), con los virajes de paso en KONFO y LEGOH; los puntos auxiliares de los virajes no llevan rótulo.}
 \label{fig:ge-llegada}
 \end{figure}
 
-\subsection{Aproximación de precisión: ILS RWY 21}\label{sec:ils}
-
-Carta ILS RWY 21 de LLBG~\cite[AD~2 LLBG IAC-21ILS-4]{aip_il}. Fijos y codificación relevantes para nuestra ruta: GALGA (IF, 320925N 0345924E, +2\,600~ft), BG074 (FAP, 320736.81N 0345813.95E, 2,1~NM de GALGA, 7,4~DME BN, +2\,600~ft), THR21 (320105.25N 0345400.81E, 7,4~NM del FAP). Senda de planeo «GP 3°» y «RDH 50», ambas impresas en el perfil de la carta, y elevación del umbral 134~ft (134,02~ft en el AD~2.12~\cite[AD~2~LLBG]{aip_il}). Como altitud del punto THR21 se usa la que publica la tabla de codificación de la carta, +183~ft, sin recalcularla. Umbral más RDH darían 134~+ 50 = 184~ft; la carta publica 183~ft y no explica el pie de diferencia, que no altera ni la senda (pendiente media \ilsGPdeg°, más abajo) ni el perfil. OCA(H) ILS CAT~I para la categoría~D, la del B738 (sección~\ref{sec:vertical}): 324~ft (190~ft). La carta contiene una errata: en una de sus tablas la latitud de GALGA aparece como 31°09$'$25$''$, cuando el resto de la carta y la geometría del procedimiento dan 32°09$'$25$''$; se ha usado 32°09$'$25$''$N.
-
-\begin{figure}[!tp]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=0.7\linewidth]{APR-ILS21-vertical.png}
 \caption{Aproximación ILS 21: altitudes mínimas (arriba) e IAS máxima en escalón por tramo (abajo) frente a la distancia volada desde TOPPU, el mismo origen que la RNP~Y (figura~\ref{fig:rnpv}). Ningún fijo tiene altitud máxima en la carta; sin marca = sin límite en la carta.}\label{fig:ilsv}
 \end{figure}

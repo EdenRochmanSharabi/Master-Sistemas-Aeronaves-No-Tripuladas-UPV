@@ -9,6 +9,7 @@ FONT_PT = 8;
 DPI = 300;   % printed size: 0.8 of the A4 text width
 ALT_ROWS = 2;                                 % altitude panel twice as tall as the IAS panel
 IAS_PAD_KT = 20;
+MIN_TICK_GAP_KT = 10;   % closer IAS limits share one label
 X_PAD_FRAC = 0.03;
 IAS_STYLE = {'-d', 'Color', [0.45 0.2 0.7], 'LineWidth', 1.5, 'MarkerSize', 4};
 C = constants();
@@ -33,7 +34,7 @@ xlabel(axI, sprintf('Distancia volada desde %s (NM)', fromFix));
 v = unique(ias(~isnan(ias)));
 if ~isempty(v)
     ylim(axI, [min(v) - IAS_PAD_KT, max(v) + IAS_PAD_KT]);
-    yticks(axI, v);
+    yticks(axI, spaced_ticks(v, MIN_TICK_GAP_KT));
 end
 
 axA = nexttile(t, 1, [ALT_ROWS 1]);
@@ -48,6 +49,22 @@ plot_fix_limits(d, [wp.alt_min], [wp.alt_max], {wp.name}, @(h) add_legend([h, hI
 plot_comma_ticks(f);
 exportgraphics(f, pngfile, 'Resolution', DPI, 'BackgroundColor', 'white');
 close(f);
+end
+
+function v = spaced_ticks(v, gap)
+% Drops the inner value of any pair closer than gap; the extremes stay.
+k = 1;
+for i = 2:numel(v)
+    if v(i) - v(k) >= gap
+        k = i;
+    elseif i == numel(v) && k > 1
+        v(k) = NaN;
+        k = i;
+    else
+        v(i) = NaN;
+    end
+end
+v = v(~isnan(v));
 end
 
 function add_legend(h)

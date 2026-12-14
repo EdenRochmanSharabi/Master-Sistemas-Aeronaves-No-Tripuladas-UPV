@@ -380,7 +380,7 @@
 </Placemark>
 <Placemark>
 	<name>MD824</name>
-	<description>TF 158.0 (fin pend. mín. 5.5%; después 3.3%, enunciado §4)</description>
+	<description>TF 158.0 (pend. mín. 5.5% de la carta hasta aquí; mínima limitada a 13000 ft desde el punto auxiliar anterior)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
