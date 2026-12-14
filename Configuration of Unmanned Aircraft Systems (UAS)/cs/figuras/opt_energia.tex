@@ -3,13 +3,13 @@
 \definecolor{brisaazul}{HTML}{2F68B0}
 \begin{tikzpicture}
 \begin{axis}[ejeBrisa, xbar, bar width=4pt, width=0.75\linewidth, height=7cm, xlabel={Energía (Wh)}, xmin=0, ymajorgrids=false, legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2}, ytick={1,...,7}, yticklabels={{Despegue},{Ascensos},{Tramos de medida},{Virajes},{Descensos},{Aproximación},{Reserva}}]
-\addplot[fill=upvgris, draw=none, area legend] coordinates {(39.5638,1) (131.879,2) (318.586,3) (25.5482,4) (3.33333,5) (31.8586,6) (318.586,7)};
-\addlegendentry{Diseño actual}
-\addplot[fill=brisaazul, draw=none, area legend] coordinates {(35.8647,1) (119.549,2) (290.28,3) (20.3188,4) (3.33333,5) (27.1414,6) (271.414,7)};
+\addplot[fill=upvgris, draw=none, area legend] coordinates {(41.1987,1) (137.329,2) (351.109,3) (28.18,4) (3.33333,5) (35.1109,6) (351.109,7)};
+\addlegendentry{Diseño de partida}
+\addplot[fill=brisaazul, draw=none, area legend] coordinates {(37.9506,1) (126.502,2) (324.475,3) (22.7458,4) (3.33333,5) (30.344,6) (303.44,7)};
 \addlegendentry{Diseño elegido}
 \end{axis}
 \end{tikzpicture}
-\caption{Desglose de la energía de la misión con reserva por segmentos en el diseño actual y en el elegido, a su masa de vuelo}
+\caption{Desglose de la energía de la misión con reserva por segmentos en el diseño de partida y en el elegido, a su masa de vuelo}
 \label{fig:opt_energia}
 \par\smallskip
 {\footnotesize\raggedright Fuente: elaboración propia a partir de \citep{rc4adbe7a}.\par}

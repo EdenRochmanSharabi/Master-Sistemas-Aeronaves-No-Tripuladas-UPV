@@ -1,0 +1,43 @@
+\begin{table}[tbp]
+\centering
+\caption{Sensibilidad de la matriz de decisión a los pesos: cada peso multiplicado por un factor de uno en uno, totales ponderados renormalizados y candidato ganador de cada caso}
+\label{tab:matriz_sensibilidad}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.0cm}*{5}{>{\centering\arraybackslash}p{0.9cm}}>{\centering\arraybackslash}p{1.3cm}@{}}
+\toprule
+Caso & Peso & A & B & C & D & E & Gana \\
+\midrule
+Peso de C1 por 0{,}75 & \mbox{15{,}00} & \mbox{3{,}74} & \mbox{3{,}42} & \mbox{3{,}74} & \mbox{2{,}79} & \mbox{2{,}84} & A = C \\
+Peso de C1 por 1{,}25 & \mbox{25{,}00} & \mbox{3{,}57} & \mbox{3{,}57} & \mbox{3{,}86} & \mbox{3{,}00} & \mbox{2{,}95} & C \\
+\midrule
+Peso de C2 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}64} & \mbox{3{,}49} & \mbox{3{,}77} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+Peso de C2 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}66} & \mbox{3{,}51} & \mbox{3{,}83} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+\midrule
+Peso de C3 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}64} & \mbox{3{,}54} & \mbox{3{,}82} & \mbox{2{,}92} & \mbox{2{,}92} & C \\
+Peso de C3 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}66} & \mbox{3{,}46} & \mbox{3{,}78} & \mbox{2{,}88} & \mbox{2{,}88} & C \\
+\midrule
+Peso de C4 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}64} & \mbox{3{,}54} & \mbox{3{,}82} & \mbox{2{,}90} & \mbox{2{,}92} & C \\
+Peso de C4 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}66} & \mbox{3{,}46} & \mbox{3{,}78} & \mbox{2{,}90} & \mbox{2{,}88} & C \\
+\midrule
+Peso de C5 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}64} & \mbox{3{,}49} & \mbox{3{,}79} & \mbox{2{,}92} & \mbox{2{,}87} & C \\
+Peso de C5 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}66} & \mbox{3{,}51} & \mbox{3{,}80} & \mbox{2{,}88} & \mbox{2{,}93} & C \\
+\midrule
+Peso de C6 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}64} & \mbox{3{,}51} & \mbox{3{,}79} & \mbox{2{,}95} & \mbox{2{,}92} & C \\
+Peso de C6 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}66} & \mbox{3{,}49} & \mbox{3{,}80} & \mbox{2{,}85} & \mbox{2{,}88} & C \\
+\midrule
+Peso de C7 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}62} & \mbox{3{,}51} & \mbox{3{,}82} & \mbox{2{,}95} & \mbox{2{,}92} & C \\
+Peso de C7 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}68} & \mbox{3{,}49} & \mbox{3{,}78} & \mbox{2{,}85} & \mbox{2{,}88} & C \\
+\midrule
+Peso de C8 por 0{,}75 & \mbox{3{,}75} & \mbox{3{,}63} & \mbox{3{,}51} & \mbox{3{,}81} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+Peso de C8 por 1{,}25 & \mbox{6{,}25} & \mbox{3{,}67} & \mbox{3{,}49} & \mbox{3{,}79} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+\midrule
+Peso de C9 por 0{,}75 & \mbox{3{,}75} & \mbox{3{,}65} & \mbox{3{,}51} & \mbox{3{,}81} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+Peso de C9 por 1{,}25 & \mbox{6{,}25} & \mbox{3{,}65} & \mbox{3{,}49} & \mbox{3{,}79} & \mbox{2{,}90} & \mbox{2{,}90} & C \\
+\midrule
+Peso de C10 por 0{,}75 & \mbox{7{,}50} & \mbox{3{,}67} & \mbox{3{,}49} & \mbox{3{,}82} & \mbox{2{,}87} & \mbox{2{,}90} & C \\
+Peso de C10 por 1{,}25 & \mbox{12{,}50} & \mbox{3{,}63} & \mbox{3{,}51} & \mbox{3{,}78} & \mbox{2{,}93} & \mbox{2{,}90} & C \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Casos: \vOptMatrizSensibilidadCasos{} (cada criterio con su peso por \vMatrizFactorPesoBajo{} y por \vMatrizFactorPesoAlto); C gana solo en \vOptMatrizSensibilidadVictorias{} y empata en cabeza en \vOptMatrizSensibilidadEmpates. Total: suma de peso por puntuación entre la suma de los pesos del caso\etiqD. Umbral\etiqD: si el peso de C1 pasa de \vOptMatrizUmbralPesoActual{} a \vOptMatrizUmbralPeso{} (un cambio del \vOptMatrizUmbralCambio\,\%), C empata con A; ningún otro criterio lleva a un empate con un cambio relativo menor. Candidatos como en la \cref{tab:matriz_decision}. Fuente: elaboración propia a partir de \citep{rbaae7d7b,r6b1db90b,r1a4eb0c3,r5173a161,rf718fef8,rc4adbe7a}.\par}
+\end{table}

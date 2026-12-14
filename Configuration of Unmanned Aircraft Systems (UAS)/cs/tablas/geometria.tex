@@ -8,12 +8,12 @@
 Cota & Valor & Unidad & Fórmula o respaldo \\
 \midrule
 Envergadura, $b$ & \mbox{5{,}00\textsuperscript{(D)}} & m & $\sqrt{A\,S}$ \\
-Superficie alar, $S$ & \mbox{1{,}999\textsuperscript{(D)}} & m\textsuperscript{2} & $m/(W/S)$ \\
+Superficie alar, $S$ & \mbox{2{,}00\textsuperscript{(D)}} & m\textsuperscript{2} & $m/(W/S)$ \\
 Carga alar, $W/S$ & \mbox{25{,}0\textsuperscript{(D)}} & kg/m\textsuperscript{2} & optimizador, diseño elegido \\
 Alargamiento, $A$ & \mbox{12{,}5\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
 Estrechamiento, $\lambda = c_t/c_r$ & \mbox{0{,}30\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
 Espesor relativo, $t/c$ & \mbox{0{,}090\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
-Cuerda media geométrica, $\bar{c}$ & \mbox{0{,}400\textsuperscript{(D)}} & m & $S/b$ \\
+Cuerda media geométrica, $c_{mg}$ & \mbox{0{,}400\textsuperscript{(D)}} & m & $S/b$ \\
 Cuerda de raíz, $c_r$ & \mbox{0{,}615\textsuperscript{(D)}} & m & $2S/(b\,(1+\lambda))$ \\
 Cuerda de punta, $c_t$ & \mbox{0{,}185\textsuperscript{(D)}} & m & $\lambda\,c_r$ \\
 Cuerda media aerodinámica, $c_{MAC}$ & \mbox{0{,}438\textsuperscript{(D)}} & m & $\tfrac{2}{3}\,c_r\,(1+\lambda+\lambda^2)/(1+\lambda)$ \\
@@ -21,29 +21,29 @@ Flecha del borde de ataque, $\Lambda_{BA}$ & \mbox{2{,}5\textsuperscript{(D)}} &
 Diedro del ala, $\Gamma_a$ & \mbox{1\textsuperscript{(E)}} & \textdegree & Raymer, tabla 4.2: ala alta de 0 a 2 \\
 \midrule
 Longitud de referencia, $L_{ref}$ & \mbox{3{,}45\textsuperscript{(D)}} & m & relación del Penguin BE por $b$ \\
-Brazo de cola entre $L_{ref}$ & \mbox{0{,}61\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
-Brazo de cola, $l_H = l_V$ & \mbox{2{,}10\textsuperscript{(D)}} & m & fracción por $L_{ref}$ \\
+Brazo de cola entre $L_{ref}$ & \mbox{0{,}63\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
+Brazo de cola, $l_H = l_V$ & \mbox{2{,}18\textsuperscript{(D)}} & m & fracción por $L_{ref}$ \\
 CA del ala desde el morro, $x_{CA}$ & \mbox{0{,}77\textsuperscript{(D)}} & m & posición del ala en la góndola \\
 Longitud de la góndola, $L_g$ & \mbox{1{,}40\textsuperscript{(E)}} & m & bodegas en línea \\
 Diámetro de la góndola, $d_g$ & \mbox{0{,}24\textsuperscript{(E)}} & m & cartucho de batería y carga útil \\
-Longitud total, $L$ & \mbox{3{,}96\textsuperscript{(D)}} & m & mástil más borde de salida de la cola \\
+Longitud total, $L$ & \mbox{4{,}04\textsuperscript{(D)}} & m & mástil más borde de salida de la cola \\
 \midrule
 Coeficiente de volumen horizontal, $C_H$ & \mbox{0{,}35\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
-Superficie horizontal equivalente, $S_H$ & \mbox{0{,}146\textsuperscript{(D)}} & m\textsuperscript{2} & $C_H\,S\,c_{MAC}/l_H$ (Raymer ec. 6.28) \\
+Superficie horizontal equivalente, $S_H$ & \mbox{0{,}140\textsuperscript{(D)}} & m\textsuperscript{2} & $C_H\,S\,c_{MAC}/l_H$ (Raymer ec. 6.28) \\
 Coeficiente de volumen vertical, $C_V$ & \mbox{0{,}025\textsuperscript{(D)}} &  & optimizador, diseño elegido \\
-Superficie vertical equivalente, $S_V$ & \mbox{0{,}119\textsuperscript{(D)}} & m\textsuperscript{2} & $C_V\,S\,b/l_V$ (Raymer ec. 6.29) \\
-Área real de la cola en V, $S_{cola}$ & \mbox{0{,}266\textsuperscript{(D)}} & m\textsuperscript{2} & $S_H + S_V$ (Raymer cap. 6, p. 160) \\
+Superficie vertical equivalente, $S_V$ & \mbox{0{,}114\textsuperscript{(D)}} & m\textsuperscript{2} & $C_V\,S\,b/l_V$ (Raymer ec. 6.29) \\
+Área real de la cola en V, $S_{cola}$ & \mbox{0{,}255\textsuperscript{(D)}} & m\textsuperscript{2} & $S_H + S_V$ (Raymer cap. 6, p. 160) \\
 Diedro de la V invertida, $\Gamma$ & \mbox{42{,}1\textsuperscript{(D)}} & \textdegree & $\arctan\sqrt{S_V/S_H}$ \\
-Área proyectada en planta & \mbox{0{,}197\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\cos\Gamma \geq S_H$ \\
-Área proyectada en alzado & \mbox{0{,}178\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\sin\Gamma \geq S_V$ \\
+Área proyectada en planta & \mbox{0{,}189\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\cos\Gamma \geq S_H$ \\
+Área proyectada en alzado & \mbox{0{,}171\textsuperscript{(D)}} & m\textsuperscript{2} & $S_{cola}\sin\Gamma \geq S_V$ \\
 Alargamiento horizontal equivalente, $A_H$ & \mbox{5\textsuperscript{(E)}} &  & Roskam (Barua et al.) \\
-Separación de los botalones, $s$ & \mbox{0{,}856\textsuperscript{(D)}} & m & $\sqrt{A_H\,S_H}$ \\
-Envergadura de cada panel, $b_p$ & \mbox{0{,}576\textsuperscript{(D)}} & m & $(s/2)/\cos\Gamma$ \\
-Cuerda en el botalón, $c_{rV}$ & \mbox{0{,}307\textsuperscript{(D)}} & m & $S_{cola}/(b_p\,(1+\lambda_V))$ \\
-Cuerda en el vértice, $c_{tV}$ & \mbox{0{,}154\textsuperscript{(D)}} & m & $\lambda_V\,c_{rV}$ \\
+Separación de los botalones, $s$ & \mbox{0{,}838\textsuperscript{(D)}} & m & $\sqrt{A_H\,S_H}$ \\
+Envergadura de cada panel, $b_p$ & \mbox{0{,}564\textsuperscript{(D)}} & m & $(s/2)/\cos\Gamma$ \\
+Cuerda en el botalón, $c_{rV}$ & \mbox{0{,}301\textsuperscript{(D)}} & m & $S_{cola}/(b_p\,(1+\lambda_V))$ \\
+Cuerda en el vértice, $c_{tV}$ & \mbox{0{,}151\textsuperscript{(D)}} & m & $\lambda_V\,c_{rV}$ \\
 Estrechamiento de la cola, $\lambda_V$ & \mbox{0{,}5\textsuperscript{(E)}} &  & Raymer, tabla 4.3 \\
 Alargamiento de la V, $A_{cola}$ & \mbox{5{,}00\textsuperscript{(D)}} &  & $(2\,b_p)^2/S_{cola}$ \\
-Altura del vértice sobre los botalones, $h_p$ & \mbox{0{,}386\textsuperscript{(D)}} & m & $b_p\sin\Gamma$ \\
+Altura del vértice sobre los botalones, $h_p$ & \mbox{0{,}378\textsuperscript{(D)}} & m & $b_p\sin\Gamma$ \\
 \midrule
 Pendiente de sustentación, $a$ & \mbox{5{,}04\textsuperscript{(D)}} & rad$^{-1}$ & Raymer ec. 12.6 con el factor de fuselaje \\
 Pendiente de sustentación por grado & \mbox{0{,}0879\textsuperscript{(D)}} & grado$^{-1}$ & $a\,\pi/180$ \\

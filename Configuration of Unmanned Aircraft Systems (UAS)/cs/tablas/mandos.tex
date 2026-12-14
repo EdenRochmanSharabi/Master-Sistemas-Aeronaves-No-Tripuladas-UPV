@@ -16,13 +16,13 @@ Fin del flap & $\eta_{f,e}$ & \mbox{\vFinFlap} &  & \mbox{(E)} & ejemplo de Sadr
 Envergadura del flap interior & $b_{fi}$ & \mbox{\vEnvergaduraFlapInterior} & m & \mbox{(D)} & $(\eta_{fi,e}-\eta_{f,i})\,b/2$ \\
 Envergadura del flap exterior & $b_{fe}$ & \mbox{\vEnvergaduraFlapExterior} & m & \mbox{(D)} & $(\eta_{f,e}-\eta_{fe,i})\,b/2$ \\
 Envergadura de cada flap & $b_f$ & \mbox{\vEnvergaduraFlap} & m & \mbox{(D)} & $b_{fi} + b_{fe}$ \\
-Superficie de los flaps & $S_f$ & \mbox{\vSuperficieFlaps} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ por tramo \\
+Superficie de los flaps & $S_f$ & \mbox{\vSuperficieFlaps} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_f/c)\,\tfrac{b}{2}\,\Delta\eta\,c_{\Delta\eta}$ por tramo \\
 \midrule
 Cuerda del alerón entre la local & $c_a/c$ & \mbox{\vFraccionCuerdaAleron} &  & \mbox{(C)} & Sadraey: 0,15 a 0,25 \\
 Inicio del alerón & $\eta_{a,i}$ & \mbox{\vInicioAleron} &  & \mbox{(E)} & Sadraey: 0,6 a 0,8 \\
 Fin del alerón & $\eta_{a,e}$ & \mbox{\vFinAleron} &  & \mbox{(C)} & Cessna 182 (Sadraey) \\
 Envergadura de cada alerón & $b_a$ & \mbox{\vEnvergaduraAleron} & m & \mbox{(D)} & $(\eta_{a,e}-\eta_{a,i})\,b/2$ \\
-Superficie de los alerones & $S_a$ & \mbox{\vSuperficieAlerones} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,\bar{c}_{\Delta\eta}$ \\
+Superficie de los alerones & $S_a$ & \mbox{\vSuperficieAlerones} & m\textsuperscript{2} & \mbox{(D)} & $2\,(c_a/c)\,\tfrac{b}{2}\,\Delta\eta\,c_{\Delta\eta}$ \\
 Alerones entre superficie alar & $S_a/S$ & \mbox{\vFraccionSuperficieAlerones} & \% & \mbox{(D)} & Sadraey: 5 a 10 \\
 \midrule
 Cuerda del timón de la V entre la local & $c_m/c$ & \mbox{\vFraccionCuerdaTimonCola} &  & \mbox{(E)} & Raymer, tabla 6.5: 0,25 a 0,50 \\
@@ -35,5 +35,5 @@ Timones entre área de la cola & $S_m/S_{cola}$ & \mbox{\vFraccionSuperficieTimo
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\eta$ es la fracción de la semienvergadura $b/2$, $\Delta\eta$ el tramo y $\bar{c}_{\Delta\eta}$ su cuerda media. El coeficiente de sustentación máximo con flaps, \vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \vDiametroBotalonCola\,m de cada lado. Los alerones ocupan el \vFraccionSuperficieAlerones\,\% de la superficie alar, dentro del 5 al 10\,\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \cref{fig:tres_vistas}. Fuente: elaboración propia a partir de \citep{r405802a7,r4e05b08d,r46fd347e,rf718fef8,rb72d2b8c,rc4adbe7a}.\par}
+{\footnotesize\raggedright Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\eta$ es la fracción de la semienvergadura $b/2$, $\Delta\eta$ el tramo y $c_{\Delta\eta}$ su cuerda media geométrica. El coeficiente de sustentación máximo con flaps, \vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \vDiametroBotalonCola\,m de cada lado. Los alerones ocupan el \vFraccionSuperficieAlerones\,\% de la superficie alar, dentro del 5 al 10\,\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \cref{fig:tres_vistas}. Fuente: elaboración propia a partir de \citep{r405802a7,r4e05b08d,r46fd347e,rf718fef8,rb72d2b8c,rc4adbe7a}.\par}
 \end{table}

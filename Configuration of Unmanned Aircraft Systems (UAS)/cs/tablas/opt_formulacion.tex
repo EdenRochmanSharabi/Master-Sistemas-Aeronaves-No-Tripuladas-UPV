@@ -1,11 +1,11 @@
 \begin{table}[tbp]
 \centering
-\caption{Formulación de la optimización de la bibiga propulsora: variables de decisión con sus cotas y restricciones con su límite, y valor del diseño actual evaluado con el mismo modelo}
+\caption{Formulación de la optimización de la bibiga propulsora: variables de decisión con sus cotas y restricciones con su límite, y valor del diseño de partida evaluado con el mismo modelo}
 \label{tab:opt_formulacion}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{3}{>{\centering\arraybackslash}p{1.8cm}}@{}}
 \toprule
-Variable o restricción & Mínimo & Máximo & Diseño actual \\
+Variable o restricción & Mínimo & Máximo & Diseño de partida \\
 \midrule
 Carga alar $W/S$ (kg/m\textsuperscript{2}) & \mbox{25\textsuperscript{(E)}} & \mbox{45\textsuperscript{(E)}} & \mbox{33{,}0\textsuperscript{(D)}} \\
 Alargamiento $A$ & \mbox{9\textsuperscript{(E)}} & \mbox{18\textsuperscript{(E)}} & \mbox{13{,}0\textsuperscript{(D)}} \\
@@ -18,14 +18,14 @@ Brazo de cola entre longitud de referencia & \mbox{0{,}45\textsuperscript{(E)}} 
 \midrule
 Pérdida con flaps a la altura de techo (m/s) &  & \mbox{18\textsuperscript{(E)}} & \mbox{17{,}6\textsuperscript{(D)}} \\
 Velocidad de medida entre la de pérdida limpia a la altura de techo & \mbox{1{,}3\textsuperscript{(C)}} &  & \mbox{1{,}21\textsuperscript{(D)}} \\
-Margen de energía con la reserva (\%) & \mbox{20\textsuperscript{(E)}} &  & \mbox{45{,}7\textsuperscript{(D)}} \\
+Margen de energía con la reserva (\%) & \mbox{20\textsuperscript{(E)}} &  & \mbox{40{,}8\textsuperscript{(D)}} \\
 Margen estático en las cuatro esquinas de carga (\%) & \mbox{5\textsuperscript{(C)}} & \mbox{20\textsuperscript{(E)}} & \mbox{6{,}6\textsuperscript{(D)}} / \mbox{18{,}1\textsuperscript{(D)}} \\
 Envergadura (m) &  & \mbox{5{,}0\textsuperscript{(E)}} & \mbox{4{,}44\textsuperscript{(D)}} \\
-Holgura de masa sobre la masa en vacío (\%) & \mbox{20\textsuperscript{(C)}} &  & \mbox{36{,}5\textsuperscript{(D)}} \\
-Holgura del cartucho de batería a los extremos de su bodega, delante y detrás (fracción de la longitud de la góndola) & 0 &  & \mbox{0{,}220\textsuperscript{(D)}} / \mbox{0{,}330\textsuperscript{(D)}} \\
+Holgura de masa sobre la masa en vacío (\%) & \mbox{20\textsuperscript{(C)}} &  & \mbox{36{,}4\textsuperscript{(D)}} \\
+Holgura del cartucho de batería a los extremos de su bodega, delante y detrás (fracción de la longitud de la góndola) & 0 &  & \mbox{0{,}219\textsuperscript{(D)}} / \mbox{0{,}331\textsuperscript{(D)}} \\
 Momento flector último en la raíz (N\,m) &  & \mbox{4629\textsuperscript{(D)}} & \mbox{1316\textsuperscript{(D)}} \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Non-dominated Sorting Genetic Algorithm II (NSGA-II) trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño actual se evalúa con la suya. El fin del flap queda fijo en el del diseño actual. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de 1,3 veces la de pérdida limpia es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \vResistenciaCompresionCarbono\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas. Fuente: elaboración propia a partir de \citep{rc4adbe7a,rf718fef8,r5469a710,rbaae7d7b,r46fd347e,r1fdc6bf9}.\par}
+{\footnotesize\raggedright Non-dominated Sorting Genetic Algorithm II (NSGA-II) trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño de partida se evalúa con la suya. El fin del flap queda fijo en el del diseño de partida. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de \vFactorVelocidadMinima{} veces la de pérdida limpia a la altura de techo es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \vResistenciaCompresionCarbono\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas. Fuente: elaboración propia a partir de \citep{rc4adbe7a,rf718fef8,r5469a710,rbaae7d7b,r46fd347e,r1fdc6bf9}.\par}
 \end{table}

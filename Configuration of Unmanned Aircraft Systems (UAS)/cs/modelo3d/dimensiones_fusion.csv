@@ -4,37 +4,37 @@ convenio,simetria,"todo es simétrico respecto al plano y = 0 salvo las luces: r
 convenio,abscisas,abscisa_* y posicion_centro_aerodinamico_* son x desde el morro; altura_* y base_* son z desde el eje de la góndola; inicio_* y fin_* son fracciones de la semienvergadura; botalones del cuarto de cuerda del ala al de la cola,,E,convenio del dibujo y del modelo 3D
 convenio,perfiles,ala NACA de 4 cifras con la curvatura y el espesor de este archivo; cola NACA simétrica de espesor espesor_cola; góndola de revolución con morro elíptico truncado hasta abscisa_diametro_maximo y cierre cosenoidal hasta radio_cierre_gondola,,E,convenio del dibujo y del modelo 3D
 convenio,masas,"cada masa con su centro en (abscisa_masa_*, 0, altura_masa_*); motor, controlador y hélice comparten el centro de la planta propulsora del modelo de estabilidad; holgura_masa es margen de crecimiento sin cuerpo",,E,convenio del modelo de estabilidad del optimizador
-ala,envergadura,4.997309,m,D,raiz(alargamiento * superficie_alar)
-ala,superficie_alar,1.998958,m2,D,masa_despegue / carga_alar
-ala,alargamiento,12.49306,,D,alargamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
-ala,estrechamiento,0.30113,,D,estrechamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
-ala,cuerda_raiz,0.6148606,m,D,2 superficie_alar / (envergadura (1 + estrechamiento))
-ala,cuerda_punta,0.185153,m,D,estrechamiento * cuerda_raiz
-ala,cuerda_media_aerodinamica,0.4384746,m,D,2/3 cuerda_raiz (1 + l + l^2) / (1 + l) con l = estrechamiento
-ala,estacion_cuerda_media,1.249327,m,D,envergadura / 2 * (cuerda_raiz - cuerda_media) / (cuerda_raiz - cuerda_punta)
+ala,envergadura,4.998704,m,D,raiz(alargamiento * superficie_alar)
+ala,superficie_alar,1.998334,m2,D,masa_despegue / carga_alar
+ala,alargamiento,12.50393,,D,alargamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+ala,estrechamiento,0.3000714,,D,estrechamiento del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+ala,cuerda_raiz,0.6149978,m,D,2 superficie_alar / (envergadura (1 + estrechamiento))
+ala,cuerda_punta,0.1845432,m,D,estrechamiento * cuerda_raiz
+ala,cuerda_media_aerodinamica,0.438395,m,D,2/3 cuerda_raiz (1 + l + l^2) / (1 + l) con l = estrechamiento
+ala,estacion_cuerda_media,1.249676,m,D,envergadura / 2 * (cuerda_raiz - cuerda_media) / (cuerda_raiz - cuerda_punta)
 ala,flecha_ala,0,deg,E,Flecha de la línea de cuartos de cuerda del ala
-ala,flecha_borde_ataque,2.461853,deg,D,arctan(tan(flecha_ala) + (x_CA/c) (c_r - c_t) / (b/2))
+ala,flecha_borde_ataque,2.46544,deg,D,arctan(tan(flecha_ala) + (x_CA/c) (c_r - c_t) / (b/2))
 ala,diedro_ala,1,deg,E,"Diedro del ala alta (Raymer tabla 4.2: 0 a 2 grados en ala alta recta civil) (Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 89, Tabla 4.2: https://arc.aiaa.org/doi/book/10.2514/4.104909)"
-ala,espesor_perfil,0.09001434,,D,espesor_perfil del diseno elegido por NSGA-II (resultado_optimizacion.csv)
+ala,espesor_perfil,0.09000015,,D,espesor_perfil del diseno elegido por NSGA-II (resultado_optimizacion.csv)
 ala,curvatura_perfil_ala,0.02,,E,Curvatura máxima relativa del perfil NACA de 4 cifras del ala (2 %)
 ala,posicion_curvatura_perfil_ala,0.4,,E,Posición de la curvatura máxima del perfil del ala en fracción de la cuerda (NACA 24xx)
 ala,posicion_centro_aerodinamico,0.25,,E,Centro aerodinámico del ala y de la cola en fracción de la cuerda desde el borde de ataque (cuarto de cuerda)
 ala,posicion_centro_aerodinamico_ala,0.77,m,D,posicion_ala_gondola * longitud_gondola: cuarto de cuerda del ala desde el morro
-ala,altura_ala,0.1476731,m,D,d_g/2 + espesor_raiz/2: linea de cuerdas del ala alta apoyada en el lomo de la gondola
-ala,espesor_raiz,0.05534627,m,D,espesor_perfil * cuerda_raiz
+ala,altura_ala,0.1476749,m,D,d_g/2 + espesor_raiz/2: linea de cuerdas del ala alta apoyada en el lomo de la gondola
+ala,espesor_raiz,0.05534989,m,D,espesor_perfil * cuerda_raiz
 mandos_ala,fraccion_cuerda_flap,0.3,,C,Cuerda del flap sencillo de charnela (plain flap) entre la cuerda local del ala (Scholz (HAW Hamburg; Aircraft Design cap. 8 High Lift)|flap_cuerda_fraccion: https://www.fzt.haw-hamburg.de/pers/Scholz/HOOU/AircraftDesign_8_HighLift.pdf)
-mandos_ala,inicio_flap,0.04802585,,D,(d_g/2) / (b/2): el flap empieza en el costado de la gondola
-mandos_ala,fin_flap_interior,0.1632041,,D,estacion_botalon - d_b/b: el flap se corta a cada lado del botalon
-mandos_ala,inicio_flap_exterior,0.1792127,,D,estacion_botalon + d_b/b
+mandos_ala,inicio_flap,0.04801245,,D,(d_g/2) / (b/2): el flap empieza en el costado de la gondola
+mandos_ala,fin_flap_interior,0.1596504,,D,estacion_botalon - d_b/b: el flap se corta a cada lado del botalon
+mandos_ala,inicio_flap_exterior,0.1756546,,D,estacion_botalon + d_b/b
 mandos_ala,fin_flap,0.6,,E,Fin del flap en fracción de la semienvergadura; empieza en el costado de la góndola y se corta en el botalón (ejemplo de Sadraey) (Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_flap_ejemplo: https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf)
-mandos_ala,envergadura_flap_interior,0.2877906,m,D,(fin_flap_interior - inicio_flap) b/2
-mandos_ala,envergadura_flap_exterior,1.051402,m,D,(fin_flap - inicio_flap_exterior) b/2
-mandos_ala,superficie_flaps,0.3806001,m2,D,2 c_f/c (b/2) suma de los tramos (c(inicio) + c(fin)) / 2
+mandos_ala,envergadura_flap_interior,0.2790226,m,D,(fin_flap_interior - inicio_flap) b/2
+mandos_ala,envergadura_flap_exterior,1.060589,m,D,(fin_flap - inicio_flap_exterior) b/2
+mandos_ala,superficie_flaps,0.3805981,m2,D,2 c_f/c (b/2) suma de los tramos (c(inicio) + c(fin)) / 2
 mandos_ala,fraccion_cuerda_aleron,0.25,,C,Cuerda del alerón entre la cuerda local del ala (extremo superior de Sadraey 0.15-0.25: lleva el área de alerones dentro de su 5-10 % del ala) (Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos: https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf)
 mandos_ala,inicio_aleron,0.62,,E,Inicio del alerón en fracción de la semienvergadura (Sadraey: 0.6-0.8; junto al fin del flap) (Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_intervalos: https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf)
 mandos_ala,fin_aleron,0.95,,C,Fin del alerón en fracción de la semienvergadura (Cessna 182) (Sadraey (Aircraft Design cap. 12 Control Surfaces; aero.us.es)|aleron_cessna_182: https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf)
-mandos_ala,envergadura_aleron,0.824556,m,D,"(fin_aleron - inicio_aleron) b / 2, de cada aleron"
-mandos_ala,superficie_alerones,0.1144237,m2,D,2 c_a/c (b/2) (fin - inicio) (c(inicio) + c(fin)) / 2
+mandos_ala,envergadura_aleron,0.8247861,m,D,"(fin_aleron - inicio_aleron) b / 2, de cada aleron"
+mandos_ala,superficie_alerones,0.1142704,m2,D,2 c_a/c (b/2) (fin - inicio) (c(inicio) + c(fin)) / 2
 gondola,longitud_gondola,1.4,m,E,Longitud de la góndola de morro a cierre ante la hélice (bodegas; mástil de sonda aparte)
 gondola,diametro_gondola,0.24,m,E,Diámetro máximo de la góndola (cartucho de batería y carga útil)
 gondola,posicion_diametro_maximo_gondola,0.3,,E,Posición del diámetro máximo de la góndola en fracción de su longitud
@@ -43,30 +43,30 @@ gondola,radio_morro_gondola,0.25,,E,Radio del morro truncado (asiento del másti
 gondola,radio_cierre_gondola,0.35,,E,Radio del cierre ante la hélice (motor) entre el radio máximo
 gondola,diametro_morro,0.06,m,D,radio_morro_gondola * d_g: morro truncado donde se encastra el mastil
 botalones,numero_botalones,2,,E,Botalones que unen el ala con la cola en V invertida
-botalones,separacion_botalones,0.8555813,m,D,envergadura_cola_horizontal: la cola proyectada tiene el alargamiento de la horizontal del modelo
-botalones,estacion_botalon,0.1712084,,D,(s/2) / (b/2): estacion de los botalones en fraccion de la semienvergadura
+botalones,separacion_botalones,0.8380453,m,D,envergadura_cola_horizontal: la cola proyectada tiene el alargamiento de la horizontal del modelo
+botalones,estacion_botalon,0.1676525,,D,(s/2) / (b/2): estacion de los botalones en fraccion de la semienvergadura
 botalones,diametro_botalon_cola,0.04,m,E,Diámetro exterior de los botalones de cola (tubo de carbono)
 botalones,espesor_pared_botalon,0.0015,m,E,Espesor de pared del tubo de carbono de los botalones
-botalones,altura_botalones,0.1107783,m,D,z_a + (s/2) tan(diedro_ala) - t(s/2)/2 - d_b/2: eje de los botalones
-botalones,longitud_botalon,2.095451,m,D,brazo_cola: del ala a la cola
-cola_v,superficie_cola_v,0.2655941,m2,D,"S_H + S_V: area real de la cola en V invertida (Raymer cap. 6, p. 160)"
-cola_v,diedro_cola,42.05949,deg,D,"arctan raiz(S_V / S_H) (Raymer cap. 6, p. 160); V invertida: los paneles bajan hacia los botalones"
-cola_v,envergadura_panel_cola,0.576188,m,D,"(separacion_botalones / 2) / cos(diedro_cola): de cada panel, de botalon a vertice"
-cola_v,cuerda_raiz_cola,0.3073003,m,D,S_cola / (b_panel (1 + estrechamiento_cola)): en el botalon
-cola_v,cuerda_punta_cola,0.1536501,m,D,estrechamiento_cola * cuerda_raiz_cola: en el vertice
+botalones,altura_botalones,0.1105616,m,D,z_a + (s/2) tan(diedro_ala) - t(s/2)/2 - d_b/2: eje de los botalones
+botalones,longitud_botalon,2.182945,m,D,brazo_cola: del ala a la cola
+cola_v,superficie_cola_v,0.2548638,m2,D,"S_H + S_V: area real de la cola en V invertida (Raymer cap. 6, p. 160)"
+cola_v,diedro_cola,42.06514,deg,D,"arctan raiz(S_V / S_H) (Raymer cap. 6, p. 160); V invertida: los paneles bajan hacia los botalones"
+cola_v,envergadura_panel_cola,0.5644287,m,D,"(separacion_botalones / 2) / cos(diedro_cola): de cada panel, de botalon a vertice"
+cola_v,cuerda_raiz_cola,0.3010286,m,D,S_cola / (b_panel (1 + estrechamiento_cola)): en el botalon
+cola_v,cuerda_punta_cola,0.1505143,m,D,estrechamiento_cola * cuerda_raiz_cola: en el vertice
 cola_v,estrechamiento_cola,0.5,,E,"Estrechamiento de la cola (0.3 a 0.6 en la tabla 4.3) (Raymer 2018 (Aircraft Design, 6th ed.)|Cap 4, p. 111, Tabla 4.3: https://arc.aiaa.org/doi/book/10.2514/4.104909)"
 cola_v,espesor_cola,0.12,,E,Espesor relativo de los perfiles de la cola (NACA 0012)
-cola_v,altura_panel_cola,0.3859894,m,D,b_panel sen(diedro_cola): del eje del botalon al vertice
-cola_v,altura_vertice_cola,0.4967677,m,D,altura_botalones + altura_panel_cola
-cola_v,posicion_centro_aerodinamico_cola,2.865451,m,D,posicion_centro_aerodinamico_ala + brazo_cola
-cola_v,borde_salida_cola,3.095926,m,D,x_CA cola + (1 - x_CA/c) cuerda_raiz_cola: punto mas atrasado de la aeronave
-cola_v,superficie_proyectada_horizontal,0.1971903,m2,D,S_cola cos(diedro_cola): area proyectada en planta
-cola_v,superficie_proyectada_vertical,0.177922,m2,D,S_cola sen(diedro_cola): area proyectada en alzado
+cola_v,altura_panel_cola,0.3781531,m,D,b_panel sen(diedro_cola): del eje del botalon al vertice
+cola_v,altura_vertice_cola,0.4887147,m,D,altura_botalones + altura_panel_cola
+cola_v,posicion_centro_aerodinamico_cola,2.952945,m,D,posicion_centro_aerodinamico_ala + brazo_cola
+cola_v,borde_salida_cola,3.178716,m,D,x_CA cola + (1 - x_CA/c) cuerda_raiz_cola: punto mas atrasado de la aeronave
+cola_v,superficie_proyectada_horizontal,0.1892067,m2,D,S_cola cos(diedro_cola): area proyectada en planta
+cola_v,superficie_proyectada_vertical,0.1707524,m2,D,S_cola sen(diedro_cola): area proyectada en alzado
 cola_v,fraccion_cuerda_timon_cola,0.4,,E,"Cuerda del timón de cada panel de la cola en V entre la cuerda local (Raymer tabla 6.5: timones del 25 al 50 % de la cuerda) (Raymer 2018 (Aircraft Design, 6th ed.)|Cap 6, p. 162, Tabla 6.5: https://arc.aiaa.org/doi/book/10.2514/4.104909)"
 cola_v,fraccion_envergadura_timon_cola,0.9,,E,Envergadura del timón de cada panel de la cola en V entre la del panel (desde el botalón; el vértice queda fijo)
-cola_v,envergadura_timon_cola,0.5185692,m,D,"fraccion_envergadura_timon_cola * b_panel, desde el botalon"
-cola_v,cuerda_timon_cola_raiz,0.1229201,m,D,c_m/c * cuerda_raiz_cola
-cola_v,cuerda_timon_cola_punta,0.06760606,m,D,c_m/c * cuerda del panel en el extremo del timon
+cola_v,envergadura_timon_cola,0.5079858,m,D,"fraccion_envergadura_timon_cola * b_panel, desde el botalon"
+cola_v,cuerda_timon_cola_raiz,0.1204115,m,D,c_m/c * cuerda_raiz_cola
+cola_v,cuerda_timon_cola_punta,0.0662263,m,D,c_m/c * cuerda del panel en el extremo del timon
 mastil_sondas,longitud_mastil,0.864,m,D,adelanto_sonda_cinco_orificios * d_g: del morro a la punta de la sonda
 mastil_sondas,diametro_mastil,0.02,m,E,Diámetro exterior del tubo de carbono del mástil de morro (aloja los conductos de presión y el cable del sensor)
 mastil_sondas,abscisa_sonda_cinco_orificios,-0.864,m,D,-longitud_mastil: delante del morro
@@ -76,51 +76,51 @@ mastil_sondas,abscisa_sonda_thr,-0.768,m,D,-adelanto_sonda_thr * d_g
 mastil_sondas,diametro_sonda_thr,0.03,m,E,Diámetro de la cápsula con protección de radiación del sensor de temperatura y humedad relativa
 mastil_sondas,longitud_sonda_thr,0.06,m,E,Longitud de la cápsula del sensor de temperatura y humedad relativa
 planta_propulsora,abscisa_helice,1.4,m,D,longitud_gondola: plano de la helice en el cierre de la gondola
-planta_propulsora,altura_eje_helice,0.1476731,m,D,"altura_ala: el eje de la helice en la linea de cuerdas, sobre el cierre de la gondola"
+planta_propulsora,altura_eje_helice,0.1476749,m,D,"altura_ala: el eje de la helice en la linea de cuerdas, sobre el cierre de la gondola"
 planta_propulsora,diametro_helice,0.381,m,D,diametro_helice_maximo redondeado por debajo a pulgadas enteras (helice comercial)
 planta_propulsora,palas_helice,2,,E,Número de palas de la hélice propulsora (Penguin B: bipala) (Penguin B (UAV Factory; variante VTOL)|disposicion: https://www.janes.com/defence-intelligence-insights/defence-news/uav-factory-unveils-penguin-b-long-endurance-vtol-uav)
 planta_propulsora,sentido_giro_helice,1,,E,Sentido de giro de la hélice visto desde atrás: 1 horario (hélice de paso invertido para montaje propulsor)
 planta_propulsora,semicuerda_pala_relativa,0.07,,E,Semicuerda de la pala elíptica del dibujo entre el radio de la hélice
-planta_propulsora,diametro_motor,0.07422321,m,D,"d_ref (masa_motor / m_ref)^(1/3), semejanza geometrica"
-planta_propulsora,longitud_motor,0.05279513,m,D,l_ref (masa_motor / m_ref)^(1/3)
-planta_propulsora,abscisa_motor,1.373602,m,D,"abscisa_helice - longitud_motor / 2: centro del motor, junto a la helice"
-planta_propulsora,diametro_carenado_motor,0.08422321,m,D,d_m + 2 holgura_radial_motor
-planta_propulsora,abscisa_carenado_motor,1.231145,m,D,x_CA + (1 - x_CA/c) c_r: el carenado del motor nace en el borde de salida de la raiz
-planta_propulsora,longitud_carenado_motor,0.1688545,m,D,abscisa_helice - abscisa_carenado_motor
-planta_propulsora,diametro_ojiva,0.08422321,m,D,diametro_carenado_motor: la ojiva cierra el carenado tras la helice
-planta_propulsora,longitud_ojiva,0.08422321,m,D,relacion_longitud_ojiva * diametro_ojiva
-planta_propulsora,ancho_entrada_refrigeracion,0.0465125,m,D,relacion_aspecto_entrada * alto_entrada_refrigeracion
-planta_propulsora,alto_entrada_refrigeracion,0.02325625,m,D,raiz(area / relacion_aspecto_entrada)
+planta_propulsora,diametro_motor,0.07500811,m,D,"d_ref (masa_motor / m_ref)^(1/3), semejanza geometrica"
+planta_propulsora,longitud_motor,0.05335344,m,D,l_ref (masa_motor / m_ref)^(1/3)
+planta_propulsora,abscisa_motor,1.373323,m,D,"abscisa_helice - longitud_motor / 2: centro del motor, junto a la helice"
+planta_propulsora,diametro_carenado_motor,0.08500811,m,D,d_m + 2 holgura_radial_motor
+planta_propulsora,abscisa_carenado_motor,1.231248,m,D,x_CA + (1 - x_CA/c) c_r: el carenado del motor nace en el borde de salida de la raiz
+planta_propulsora,longitud_carenado_motor,0.1687517,m,D,abscisa_helice - abscisa_carenado_motor
+planta_propulsora,diametro_ojiva,0.08500811,m,D,diametro_carenado_motor: la ojiva cierra el carenado tras la helice
+planta_propulsora,longitud_ojiva,0.08500811,m,D,relacion_longitud_ojiva * diametro_ojiva
+planta_propulsora,ancho_entrada_refrigeracion,0.04700436,m,D,relacion_aspecto_entrada * alto_entrada_refrigeracion
+planta_propulsora,alto_entrada_refrigeracion,0.02350218,m,D,raiz(area / relacion_aspecto_entrada)
 tren,cota_suelo,-0.385,m,D,-(d_g/2 + longitud_pata + r_w): suelo bajo el eje de la gondola
 tren,diametro_rueda,0.13,m,E,Diámetro de las ruedas del tren
 tren,ancho_rueda,0.04,m,E,Ancho de las ruedas del tren
 tren,longitud_pata,0.2,m,E,Longitud de cada pata del tren (también longitud del tren en las ec. 15.50 y 15.51)
 tren,cuerda_pata,0.03,m,E,Cuerda de la pata carenada
 tren,abscisa_rueda_delantera,0.14,m,D,posicion_rueda_delantera_gondola * longitud_gondola
-tren,abscisa_tren_principal,0.9201362,m,D,"x_cg trasero + (z_cg - z_suelo) tan(angulo_vuelco_atras_minimo) (Raymer cap. 11, p. 343)"
-tren,via_tren,0.8243716,m,D,2 batalla tan(asin(h / (l_n tan(angulo_vuelco_lateral_diseno))))
-tren,batalla,0.7801362,m,D,abscisa_tren_principal - abscisa_rueda_delantera
+tren,abscisa_tren_principal,0.9201765,m,D,"x_cg trasero + (z_cg - z_suelo) tan(angulo_vuelco_atras_minimo) (Raymer cap. 11, p. 343)"
+tren,via_tren,0.8230008,m,D,2 batalla tan(asin(h / (l_n tan(angulo_vuelco_lateral_diseno))))
+tren,batalla,0.7801765,m,D,abscisa_tren_principal - abscisa_rueda_delantera
 tren,longitud_carenado,0.325,m,D,relacion_longitud_carenado * 2 r_w
 tren,ancho_carenado,0.065,m,D,relacion_ancho_carenado * 2 r_w
-bodegas,lado_bodega,0.144,m,D,fraccion_lado_bodega * diametro_gondola
-bodegas,abscisa_bateria,0.3830613,m,D,x_CA + abscisa_cartucho: el cartucho centra el margen estatico
-bodegas,longitud_bodega_bateria,0.1984907,m,D,volumen_bodega_bateria / lado_bodega^2
-bodegas,base_bodega_bateria,-0.08484789,m,D,-raiz(r^2 - (l/2)^2) + juego: cartucho sobre la compuerta inferior
+bodegas,lado_bodega,0.1488,m,D,fraccion_lado_bodega * diametro_gondola
+bodegas,abscisa_bateria,0.4047363,m,D,x_CA + abscisa_cartucho: el cartucho centra el margen estatico
+bodegas,longitud_bodega_bateria,0.2054728,m,D,volumen_bodega_bateria / lado_bodega^2
+bodegas,base_bodega_bateria,-0.08448613,m,D,-raiz(r^2 - (l/2)^2) + juego: cartucho sobre la compuerta inferior
 bodegas,abscisa_carga_util,0.63,m,D,posicion_carga_gondola * longitud_gondola
-bodegas,longitud_bodega_carga,0.252,m,D,fraccion_bodega_carga * longitud_gondola
+bodegas,longitud_bodega_carga,0.231,m,D,fraccion_bodega_carga * longitud_gondola
 bodegas,alto_bodega_carga,0.1008,m,D,fraccion_alto_bodega_carga * diametro_gondola
-bodegas,base_bodega_carga,-0.06364725,m,D,-raiz(r^2 - (l/2)^2) + juego: carga util sobre la compuerta inferior
+bodegas,base_bodega_carga,-0.06275152,m,D,-raiz(r^2 - (l/2)^2) + juego: carga util sobre la compuerta inferior
 bodegas,abscisa_avionica,0.56,m,D,posicion_avionica_gondola * longitud_gondola
 bodegas,longitud_compuerta_avionica,0.1,m,E,Longitud de la bandeja y de la compuerta superior de aviónica (delante del borde de ataque del ala)
-bodegas,base_avionica,0.03715275,m,D,base_bodega_carga + alto_bodega_carga: bandeja de avionica sobre la carga util
-bodegas,alto_avionica,0.04492192,m,D,raiz(r^2 - (l/2)^2) - juego - base_avionica: hasta la compuerta superior
+bodegas,base_avionica,0.03804848,m,D,base_bodega_carga + alto_bodega_carga: bandeja de avionica sobre la carga util
+bodegas,alto_avionica,0.04198468,m,D,raiz(r^2 - (l/2)^2) - juego - base_avionica: hasta la compuerta superior
 paracaidas,abscisa_paracaidas,1.05,m,D,posicion_paracaidas_gondola * longitud_gondola
 paracaidas,longitud_contenedor,0.3491751,m,D,volumen_paracaidas / (pi d_c^2 / 4)
 paracaidas,diametro_contenedor,0.132,m,D,fraccion_diametro_contenedor * diametro_gondola
 paracaidas,altura_contenedor,0.186,m,D,"d_g/2 + d_c/2: el contenedor apoya en el lomo de la gondola, en el carenado dorsal tras el larguero"
 paracaidas,diametro_paracaidas,4.707928,m,D,raiz(4 S_p / pi)
 antenas,abscisa_antena_gnss,0.77,m,D,posicion_antena_gnss_gondola * longitud_gondola
-antenas,altura_antena_gnss,0.1753463,m,D,z_a + espesor_raiz / 2: base sobre el extrados de la seccion central
+antenas,altura_antena_gnss,0.1753499,m,D,z_a + espesor_raiz / 2: base sobre el extrados de la seccion central
 antenas,antena_gnss_diametro,27.5,mm,C,Diámetro de la antena GNSS helicoidal (Tallysman HC871E|dimensiones_antena: https://www.navtechgps.com/wp-content/uploads/HC871E_DS.pdf)
 antenas,antena_gnss_altura,49.6,mm,C,Altura de la antena GNSS helicoidal (Tallysman HC871E|dimensiones_antena: https://www.navtechgps.com/wp-content/uploads/HC871E_DS.pdf)
 antenas,abscisa_antena_enlace_superior,0.35,m,D,posicion_antena_enlace_superior * longitud_gondola
@@ -128,55 +128,55 @@ antenas,abscisa_antena_enlace_inferior,1.12,m,D,posicion_antena_enlace_inferior 
 antenas,longitud_antena_enlace,0.01481042,m,D,c / (4 f): monopolo de cuarto de onda
 antenas,abscisa_antena_adsb,0.966,m,D,posicion_antena_adsb * longitud_gondola
 antenas,longitud_antena_adsb,0.06875974,m,D,c / (4 f): monopolo de cuarto de onda
-luces,abscisa_luces_navegacion,0.8162882,m,D,x_CA - (x_CA/c) c_t + f c_t: en la punta del ala
-luces,altura_luces_navegacion,0.1912873,m,D,z_a + (b/2) tan(diedro_ala)
-luces,abscisa_luz_cola,2.980689,m,D,x_CA cola + (1 - x_CA/c) c_t cola: borde de salida del vertice de la V
-luces,abscisa_luz_anticolision,2.903863,m,D,x_CA cola + (f - x_CA/c) c_t cola: sobre el vertice de la V
-masas,masa_ala,9.919944,kg,D,masa_ala_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
-masas,abscisa_masa_ala,0.8357712,m,D,abscisa desde el morro del centro de masas de ala
-masas,altura_masa_ala,0.1476731,m,D,altura_ala: altura sobre el eje de la gondola
-masas,masa_colas,0.4003551,kg,D,masa_colas_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
-masas,abscisa_masa_colas,2.865451,m,D,abscisa desde el morro del centro de masas de colas
-masas,altura_masa_colas,0.2823291,m,D,altura_centroide_cola: altura sobre el eje de la gondola
-masas,masa_botalones,1.537796,kg,D,masa_botalones_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
-masas,abscisa_masa_botalones,1.817725,m,D,abscisa desde el morro del centro de masas de botalones
-masas,altura_masa_botalones,0.1107783,m,D,altura_botalones: altura sobre el eje de la gondola
-masas,masa_fuselaje,0.9913027,kg,D,masa_gondola_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+luces,abscisa_luces_navegacion,0.8161358,m,D,x_CA - (x_CA/c) c_t + f c_t: en la punta del ala
+luces,altura_luces_navegacion,0.1913013,m,D,z_a + (b/2) tan(diedro_ala)
+luces,abscisa_luz_cola,3.06583,m,D,x_CA cola + (1 - x_CA/c) c_t cola: borde de salida del vertice de la V
+luces,abscisa_luz_anticolision,2.990573,m,D,x_CA cola + (f - x_CA/c) c_t cola: sobre el vertice de la V
+masas,masa_ala,9.918291,kg,D,masa_ala_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+masas,abscisa_masa_ala,0.8357592,m,D,abscisa desde el morro del centro de masas de ala
+masas,altura_masa_ala,0.1476749,m,D,altura_ala: altura sobre el eje de la gondola
+masas,masa_colas,0.3859098,kg,D,masa_colas_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+masas,abscisa_masa_colas,2.952945,m,D,abscisa desde el morro del centro de masas de colas
+masas,altura_masa_colas,0.2786296,m,D,altura_centroide_cola: altura sobre el eje de la gondola
+masas,masa_botalones,1.60134,kg,D,masa_botalones_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+masas,abscisa_masa_botalones,1.861472,m,D,abscisa desde el morro del centro de masas de botalones
+masas,altura_masa_botalones,0.1105616,m,D,altura_botalones: altura sobre el eje de la gondola
+masas,masa_fuselaje,0.9953819,kg,D,masa_gondola_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
 masas,abscisa_masa_fuselaje,0.63,m,D,abscisa desde el morro del centro de masas de fuselaje
 masas,altura_masa_fuselaje,0,m,D,altura_gondola: altura sobre el eje de la gondola
-masas,masa_tren,5.806965,kg,D,masa_tren_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
+masas,masa_tren,5.804551,kg,D,masa_tren_raymer: Raymer ec. 15.46 a 15.51 con compuesto y calibracion
 masas,abscisa_masa_tren,0.77,m,D,abscisa desde el morro del centro de masas de tren
 masas,altura_masa_tren,-0.22,m,D,altura_tren: altura sobre el eje de la gondola
-masas,masa_motor,0.4169737,kg,D,potencia_pico_motor / potencia_especifica_motor
+masas,masa_motor,0.4303425,kg,D,potencia_pico_motor / potencia_especifica_motor
 masas,masa_controlador,0.63,kg,D,masa_controlador_actual: fraccion del vacio del diseno de referencia
 masas,masa_helice,0.63,kg,D,masa_helice_actual: fraccion del vacio del diseno de referencia
 masas,abscisa_masa_planta,1.4,m,D,abscisa desde el morro del centro de masas de planta
-masas,altura_masa_planta,0.1476731,m,D,altura_eje_helice: altura sobre el eje de la gondola
+masas,altura_masa_planta,0.1476749,m,D,altura_eje_helice: altura sobre el eje de la gondola
 masas,masa_avionica,3.15,kg,D,masa_avionica_actual: fraccion del vacio del diseno de referencia
 masas,abscisa_masa_avionica,0.56,m,D,abscisa desde el morro del centro de masas de avionica
-masas,altura_masa_avionica,0.05961371,m,D,altura_avionica: altura sobre el eje de la gondola
+masas,altura_masa_avionica,0.05904082,m,D,altura_avionica: altura sobre el eje de la gondola
 masas,masa_paracaidas,2.231975,kg,D,factor_sistema_paracaidas * masa_dosel
 masas,abscisa_masa_paracaidas,1.05,m,D,abscisa desde el morro del centro de masas de paracaidas
 masas,altura_masa_paracaidas,0.186,m,D,altura_contenedor: altura sobre el eje de la gondola
-masas,masa_bateria,7.49904,kg,D,fraccion_bateria * masa_despegue
-masas,abscisa_masa_bateria,0.3830613,m,D,abscisa desde el morro del centro de masas de bateria
-masas,altura_masa_bateria,-0.01284789,m,D,altura_bateria: altura sobre el eje de la gondola
+masas,masa_bateria,8.288972,kg,D,fraccion_bateria * masa_despegue
+masas,abscisa_masa_bateria,0.4047363,m,D,abscisa desde el morro del centro de masas de bateria
+masas,altura_masa_bateria,-0.01008613,m,D,altura_bateria: altura sobre el eje de la gondola
 masas,carga_util,6,kg,E,Carga útil de sensores (5-7.7 kg en ScanEagle; Orbiter 3; BOREAL y Penguin BE) (Penguin BE (UAV Factory / Edge Autonomy)|carga_util: https://www.unmannedsystemstechnology.com/wp-content/uploads/2014/11/Penguin-BE-Datasheet.pdf)
 masas,abscisa_masa_carga_util,0.63,m,D,abscisa desde el morro del centro de masas de carga_util
-masas,altura_masa_carga_util,-0.01324725,m,D,altura_carga_util: altura sobre el eje de la gondola
-masas,holgura_masa,10.78565,kg,D,MTOM - vacio - bateria - carga util
-masas,masa_vacio,25.71531,kg,D,masa_vacio_calculada: estructura y sistemas
-masas,masa_vuelo,39.21435,kg,D,vacio + bateria + carga util (no mayor que la MTOM)
+masas,altura_masa_carga_util,-0.01235152,m,D,altura_carga_util: altura sobre el eje de la gondola
+masas,holgura_masa,9.933237,kg,D,MTOM - vacio - bateria - carga util
+masas,masa_vacio,25.77779,kg,D,masa_vacio_calculada: estructura y sistemas
+masas,masa_vuelo,40.06676,kg,D,vacio + bateria + carga util (no mayor que la MTOM)
 masas,masa_despegue,50,kg,E,Masa máxima de despegue del concepto (Skylark 3 eléctrico: 48 kg) (Skylark 3 electrico (Elbit Systems)|masa_maxima_despegue: https://www.edrmagazine.eu/elbit-systems-the-skylark-3-goes-hybrid-and-more-than-trebles-its-endurance)
 masas,suma_masas,50,kg,D,suma de todos los subsistemas y de la holgura de crecimiento
-centrado,centro_masas_sin_carga_delante,0.7980624,m,D,"x_CA + centro de masas de la esquina sin_carga_delante (Raymer cap. 16, ec. 16.11)"
-centrado,centro_masas_sin_carga_detras,0.8070935,m,D,"x_CA + centro de masas de la esquina sin_carga_detras (Raymer cap. 16, ec. 16.11)"
-centrado,centro_masas_con_carga_delante,0.772348,m,D,"x_CA + centro de masas de la esquina con_carga_delante (Raymer cap. 16, ec. 16.11)"
-centrado,centro_masas_con_carga_detras,0.7799972,m,D,"x_CA + centro de masas de la esquina con_carga_detras (Raymer cap. 16, ec. 16.11)"
-centrado,altura_centro_masas_sin_carga,0.03688138,m,D,suma(m z) / suma(m) sin carga util
-centrado,altura_centro_masas_con_carga,0.02921143,m,D,suma(m z) / suma(m) con la carga util maxima
-centrado,punto_neutro_morro,0.8441846,m,D,x_CA + punto_neutro: punto neutro desde el morro
-centrado,margen_estatico_sin_carga_delante,10.51879,%,D,margen estatico de la esquina sin_carga_delante
-centrado,margen_estatico_sin_carga_detras,8.459127,%,D,margen estatico de la esquina sin_carga_detras
-centrado,margen_estatico_con_carga_delante,16.3833,%,D,margen estatico de la esquina con_carga_delante
-centrado,margen_estatico_con_carga_detras,14.63878,%,D,margen estatico de la esquina con_carga_detras
+centrado,centro_masas_sin_carga_delante,0.7975351,m,D,"x_CA + centro de masas de la esquina sin_carga_delante (Raymer cap. 16, ec. 16.11)"
+centrado,centro_masas_sin_carga_detras,0.8072677,m,D,"x_CA + centro de masas de la esquina sin_carga_detras (Raymer cap. 16, ec. 16.11)"
+centrado,centro_masas_con_carga_delante,0.7724467,m,D,"x_CA + centro de masas de la esquina con_carga_delante (Raymer cap. 16, ec. 16.11)"
+centrado,centro_masas_con_carga_detras,0.7807219,m,D,"x_CA + centro de masas de la esquina con_carga_detras (Raymer cap. 16, ec. 16.11)"
+centrado,altura_centro_masas_sin_carga,0.03638144,m,D,suma(m z) / suma(m) sin carga util
+centrado,altura_centro_masas_con_carga,0.02908367,m,D,suma(m z) / suma(m) con la carga util maxima
+centrado,punto_neutro_morro,0.8442922,m,D,x_CA + punto_neutro: punto neutro desde el morro
+centrado,margen_estatico_sin_carga_delante,10.66552,%,D,margen estatico de la esquina sin_carga_delante
+centrado,margen_estatico_sin_carga_detras,8.445466,%,D,margen estatico de la esquina sin_carga_detras
+centrado,margen_estatico_con_carga_delante,16.38831,%,D,margen estatico de la esquina con_carga_delante
+centrado,margen_estatico_con_carga_detras,14.5007,%,D,margen estatico de la esquina con_carga_detras
