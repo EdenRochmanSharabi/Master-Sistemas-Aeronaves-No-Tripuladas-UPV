@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-BRISA</title>
+<!-- Presentación de CS-BRISA sobre la plantilla del máster (PROVENANCE.md) con el tema «aire» (temas/aire/).
+     Cifras: datos/datos.js, generado por datos/preparar_datos.py desde cs/. Regeneración y exportación: PROVENANCE.md. -->
+<script src="datos/datos.js"></script>
+<script src="temas/aire/fondos.js"></script>
+<script>
+const CONFIG = {
+  pestana:     'CS-BRISA',
+  titulo:      'BRISA',
+  subtitulo:   'CS-BRISA, especificación de certificación (CS) para un sistema de aeronave no tripulada (UAS) de ala fija eléctrico que perfila el viento y la cizalladura bajo <span data-valor="Techo"></span> m en la senda de aproximación de un aeropuerto',
+  asignatura:  'Configuración de Aeronaves no Tripuladas UAS',
+  master:      'Máster Universitario en Sistemas de Aeronaves no Tripuladas y Tecnologías Asociadas',
+  autor:       'Eden Rochman Sharabi',
+  fecha:       '',
+  logoPie:     'assets/logos/marca_UPV_espacio_reducido.svg'
+};
+</script>
+<style>
+@font-face{font-family:"Jost";src:url(assets/fonts/jost-latin.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jost";src:url(assets/fonts/jost-latin-ext.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:block;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Dosis";src:url(assets/fonts/dosis-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Dosis";src:url(assets/fonts/dosis-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:block;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --gris:#5B6770;--grisosc:#424A50;--grisclaro:#F1F1F1;--grismed:#CFCFCF;--rojo:#D73333;--rojoosc:#A40E0E;--cian:#0098D0;
+  --aviso:#92540C;--avisofondo:#FFF1C2;--avisoborde:#FAA500;
+  --noche:#131a21;--noche2:#1b242d;
+  --sans:"Jost","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --tec:"Dosis","Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c1116;overflow:hidden}
+body{font-family:var(--sans);color:var(--grisosc);-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+a{color:inherit}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#F4F4F3;color:var(--grisosc);
+  opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .55s ease,transform .55s ease,visibility 0s linear .55s;
+  --txt:var(--grisosc);--txt2:var(--gris);--linea:#d4d7da;--acento:var(--rojo);--rej:#5B6770;--rejop:.06;--tarjeta:#fff;--papelfill:#F4F4F3}
+.slide.activa{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
+.slide.previa{transform:translateX(-40px)}
+.slide.noche{color:#E7EBEE;--txt:#E7EBEE;--txt2:#A9B5BF;--acento:#E5554F}
+.fondo{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:0}
+.cab,.cuerpo,.pie{position:absolute;z-index:2}
+.cab{top:62px;left:120px;right:120px}
+.kicker{font-family:var(--tec);font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);display:flex;gap:18px;align-items:center}
+.kicker .paso{color:var(--acento)}
+.kicker .preg{letter-spacing:.02em;text-transform:none;font-weight:500;font-size:26px;color:var(--txt2)}
+h2{font-family:var(--sans);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin-top:14px;color:var(--txt)}
+.cuerpo{top:340px;left:120px;right:120px;bottom:112px}
+.pie{left:120px;right:120px;bottom:38px;height:40px;display:flex;align-items:center;gap:28px;font-family:var(--tec);font-size:20px;color:var(--txt2);letter-spacing:.03em}
+.pie img{height:30px;opacity:.85}
+.noche .pie img{filter:brightness(0) invert(1);opacity:.75}
+.pie .hilo{flex:1;display:flex;justify-content:center;gap:26px;white-space:nowrap}
+.pie .hilo a{text-decoration:none}
+.pie .hilo b{font-weight:600;color:var(--txt)}
+.pie .num{font-weight:600;color:var(--txt);min-width:120px;text-align:right}
+.pie .num span{color:var(--txt2);font-weight:400}
+p,li,td,th{font-size:27px;line-height:1.38}
+.peq{font-size:23px;line-height:1.36}
+.muted{color:var(--txt2)}
+.tec{font-family:var(--tec)}
+.cifra{font-family:var(--tec);font-weight:600;line-height:.95;color:var(--txt);letter-spacing:-.01em}
+.cifra small{font-size:.5em;font-weight:600;margin-left:6px;color:var(--txt2)}
+.et{font-family:var(--tec);font-size:21px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--txt2)}
+.acento{color:var(--acento)}
+.lista{list-style:none}
+.lista li{position:relative;padding-left:28px;margin-bottom:10px}
+.lista li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--acento)}
+.grid{display:grid;gap:40px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);padding:22px 26px}
+.regla{border-left:3px solid var(--acento);padding-left:22px}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.fig .papel{background:#fff;padding:8px;border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fig figcaption{font-size:20px;line-height:1.3;color:var(--txt2)}
+.fig figcaption b{color:var(--txt);font-weight:500}
+table.t{border-collapse:collapse;width:100%}
+table.t th{font-family:var(--tec);font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--txt2);padding:6px 12px}
+table.t td{padding:6px 12px;border-bottom:1px solid var(--linea);vertical-align:top;font-size:21px;line-height:1.28}
+table.t td:first-child{font-weight:500;color:var(--txt);white-space:nowrap}
+sup,sub.i{font-size:.62em;line-height:0}
+sup{vertical-align:.55em}
+sub.i{vertical-align:-.25em}
+@keyframes aparece{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide.activa .r{animation:aparece .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 180ms)}
+@media (prefers-reduced-motion: reduce){.slide,.slide.activa{transition:none!important;transform:none!important}.slide.activa .r{animation:none!important}}
+body.captura .slide,body.captura .slide.activa{transition:none!important;transform:none!important}
+body.captura .slide.activa .r{animation:none!important}
+#progreso{position:fixed;left:0;top:0;height:3px;background:var(--rojo);width:0;z-index:50;transition:width .4s ease}
+#notasPanel{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(1100px,92vw);max-height:40vh;overflow:auto;background:rgba(17,23,29,.96);color:#eef1f3;border-top:3px solid var(--rojo);padding:18px 24px;border-radius:4px;font:400 18px/1.5 var(--sans);z-index:60;display:none}
+#notasPanel h4{font:600 13px var(--tec);letter-spacing:.14em;text-transform:uppercase;color:#a9b5bf;margin-bottom:6px}
+body.vernotas #notasPanel{display:block}
+#guion{display:none}
+body.guion{overflow:auto;background:#e9eaeb}
+body.guion #deck,body.guion #progreso,body.guion #notasPanel{display:none}
+body.guion #guion{display:block;padding:24px}
+.hoja{width:700px;margin:0 auto 24px;background:#fff;padding:14px 20px 16px;border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+.hoja .mini{width:600px;height:337.5px;position:relative;overflow:hidden;border:1px solid #d9dcdf}
+body.guion .hoja .mini .slide.slide.slide{transform:none!important;zoom:.3125;opacity:1!important;visibility:visible!important;transition:none!important}
+.hoja .mini .slide .r{animation:none!important}
+.hoja .meta{font:600 12px var(--tec);letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:12px 0 4px}
+.hoja > .notas{display:block!important;font:400 13px/1.42 var(--sans);color:#2c3338}
+.notas{display:none}
+@page{size:1920px 1080px;margin:0}
+@page guion{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{overflow:visible;height:auto;background:none}
+  #progreso,#notasPanel{display:none!important}
+  body:not(.guion) #deck{position:static;transform:none;width:1920px;height:auto}
+  body:not(.guion) .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;break-after:page;page-break-after:always}
+  .slide .r{animation:none!important;opacity:1!important;transform:none!important}
+  .notas{display:none!important}
+  body.guion #guion{padding:0;page:guion}
+  body.guion .hoja{margin:0 auto 6mm;page:guion;width:100%;max-width:700px;padding:6px 0 0}
+  body.guion,body.guion #guion{background:#fff!important}
+}
+.portada .izq{position:absolute;left:0;top:0;bottom:0;width:1060px;padding:92px 60px 80px 120px;z-index:2;display:flex;flex-direction:column}
+.portada .der{position:absolute;right:0;top:0;bottom:0;width:860px;overflow:hidden}
+.portada h1{font-weight:500;font-size:150px;line-height:.9;letter-spacing:.02em;color:var(--grisosc)}
+.sans{font-family:var(--sans)!important;font-weight:500!important;letter-spacing:-.02em}
+
+/* animaciones (R68): el vídeo se reproduce solo al entrar; en captura, PDF y guion queda la imagen fija */
+.anim{position:relative}
+.anim > img,.anim > video{display:block;width:100%;height:100%;object-fit:contain}
+.anim > video{position:absolute;inset:0}
+body.captura .anim > video,.hoja .anim > video,.hoja video{display:none!important}
+.transicion{position:absolute;inset:0;width:1920px;height:1080px;z-index:6;pointer-events:none;opacity:0;transition:opacity .4s}
+.transicion.ver{opacity:1}
+body.captura .transicion,.hoja .transicion{display:none!important}
+@media print{.anim > video,.transicion{display:none!important}}
+.dato .cifra{font-size:52px;margin-top:4px}
+.dato .et{font-size:19px;letter-spacing:.07em}
+.dato p{font-size:20px;line-height:1.3;color:var(--txt2);margin-top:4px}
+svg text{font-family:var(--tec)}
+</style>
+<link rel="stylesheet" href="temas/aire/tema_aire.css">
+</head>
+<body>
+<div id="progreso"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs id="simbolos">
+  <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6770"/></marker>
+  <marker id="flechaR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D73333"/></marker>
+  <marker id="flechaT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0098D0"/></marker>
+ </defs>
+</svg>
+
+<main id="deck">
+
+<!-- 1 PORTADA -->
+<section class="slide portada" id="portada" data-corto="Portada" data-lleva="mision" data-fondo="ninguno">
+ <div class="izq">
+  <img class="r" src="assets/logos/marca_UPV_principal_color.svg" alt="Universitat Politècnica de València" style="width:400px;margin-left:-14px">
+  <div class="r" style="margin-top:50px;height:3px;width:120px;background:var(--rojo)"></div>
+  <p class="r tec" style="margin-top:30px;font-size:25px;font-weight:600;letter-spacing:.05em;color:var(--gris);line-height:1.3" data-config="master"></p>
+  <p class="r" style="margin-top:10px;font-size:24px;color:var(--gris);line-height:1.35" data-config="asignatura"></p>
+  <h1 class="r" style="margin-top:70px" data-config="titulo"></h1>
+  <p class="r" style="margin-top:30px;font-size:31px;line-height:1.32;color:var(--grisosc);max-width:880px" data-config="subtitulo"></p>
+  <div class="r" style="margin-top:auto;border-top:1px solid var(--grismed);padding-top:22px">
+   <p style="font-size:28px;font-weight:500" data-config="autor"></p>
+  </div>
+ </div>
+ <div class="der">
+  <svg id="svgPortada" width="860" height="1080" viewBox="0 0 860 1080" style="position:absolute;inset:0"></svg>
+ </div>
+ <img class="r" src="assets/3d/dron_heroe_cristal.webp" alt="BRISA en vuelo, render del modelo 3D" style="position:absolute;left:840px;top:250px;width:1180px;z-index:3">
+ <p class="tec" style="position:absolute;left:1110px;bottom:70px;z-index:3;font-size:21px;font-weight:600;letter-spacing:.08em;color:#A9B5BF">MTOM <span data-valor="MasaDespegue"></span> kg · ENVERGADURA <span data-valor="Envergadura"></span> m · TECHO DE MEDIDA <span data-valor="Techo"></span> m</p>
+ <aside class="notas">Presento BRISA, un sistema de aeronave no tripulada de ala fija eléctrico que perfila el viento y la cizalladura bajo 500 metros en la senda de aproximación de un aeropuerto, y CS-BRISA, la especificación de certificación que propongo para él. Empiezo por la misión.</aside>
+</section>
+
+<!-- 2 MISIÓN -->
+<section class="slide" id="mision" data-corto="Misión" data-viene="portada" data-lleva="aeronave" data-fondo="carta" data-isolineas="70" data-brisa="1570 905 .05 -14">
+ <header class="cab"><div class="kicker r"><span class="paso">Sección 2 · Misión</span><span class="sep"></span><span class="preg">¿Qué mide y dónde?</span></div>
+  <h2 class="r">BRISA mide el viento y la cizalladura donde aproximan los aviones</h2>
+  <p class="r sub">Perfila de forma autónoma el viento, la cizalladura y la turbulencia bajo <span data-valor="Techo"></span> m en la senda de aproximación: el mismo fenómeno que mide es la carga que debe resistir.</p></header>
+ <div class="cuerpo" style="display:grid;grid-template-columns:960px 1fr;gap:50px;align-items:start">
+  <figure class="fig r">
+   <div class="papel anim" style="height:540px;padding:0"><img src="assets/3d/aproximacion_fija.webp" alt="Trayectoria completa de la misión tipo dentro del volumen de medida"><video muted playsinline loop preload="auto" src="assets/3d/aproximacion.mp4"></video></div>
+   <figcaption>Misión tipo: despegue, ascenso en perfil, tramos de ida y vuelta por nivel dentro del volumen de medida (aristas rojas) y aproximación. Escala vertical × 3, lateral × 2 y aeronave × 70. <b>Fuente:</b> elaboración propia (Blender) con las cifras del paper.</figcaption>
+  </figure>
+  <div>
+   <div class="r regla"><div class="et">Patrón de vuelo</div><p class="peq" style="margin-top:6px">Ascenso en perfil a <span data-valor="VelocidadVertical"></span> m/s; <span data-valor="NumeroTramos"></span> tramos de <span data-valor="LongitudTramo"></span> km a <span data-valor="NivelBajo"></span>, <span data-valor="NivelMedio"></span> y <span data-valor="NivelAlto"></span> m y a <span data-valor="VelocidadCrucero"></span> m/s, con virajes de <span data-valor="RadioViraje"></span> m de radio</p></div>
+   <div class="r regla" style="margin-top:24px"><div class="et">Duración</div><p class="peq" style="margin-top:6px"><span data-valor="DuracionVuelo"></span> min de misión; <span data-valor="DuracionNecesaria"></span> min con la reserva de <span data-valor="Reserva"></span> min</p></div>
+   <div class="r regla" style="margin-top:24px"><div class="et">Operación</div><p class="peq" style="margin-top:6px">Autónoma, más allá del alcance visual (BVLOS), supervisada desde la unidad de control y supervisión (CMU) y con base automática de cambio de batería</p></div>
+   <div class="r regla" style="margin-top:24px"><div class="et">Categoría certificada</div><p class="peq" style="margin-top:6px">Por el artículo 40(1)(d) del Reglamento Delegado (UE) 2019/945 y el 6(2) del 2019/947</p></div>
+  </div>
+ </div>
+ <aside class="notas">BRISA mide el viento y la cizalladura donde aproximan los aviones. Perfila de forma autónoma el viento, la cizalladura y la turbulencia bajo 500 metros en la senda de aproximación: el mismo fenómeno que mide es la carga que debe resistir. Sube en perfil a 2,5 metros por segundo y vuela seis tramos de 5 kilómetros a 100, 250 y 400 metros. La misión dura 32,4 minutos y 52,4 con la reserva de 20. Vuela de forma autónoma más allá del alcance visual, y por eso va a la categoría certificada. Ahora, la aeronave.</aside>
+</section>
+
+<!-- 3 AERONAVE -->
+<section class="slide" id="aeronave" data-corto="Aeronave" data-viene="mision" data-lleva="optimizacion" data-fondo="carta" data-rosa="1690 480 85">
+ <header class="cab"><div class="kicker r"><span class="paso">Sección 3 · Aeronave</span><span class="sep"></span><span class="preg">¿Cómo es?</span></div>
+  <h2 class="r">Una bibiga propulsora eléctrica de <span data-valor="MasaDespegue"></span> kg y <span data-valor="Envergadura"></span> m</h2>
+  <p class="r sub">Ala alta, hélice tras el ala entre dos botalones y cola en V invertida: las sondas del mástil de morro miden aire que ni la hélice ni el ala han perturbado.</p></header>
+ <div class="cuerpo" style="display:grid;grid-template-columns:900px 1fr;gap:40px;align-items:start">
+  <figure class="fig r">
+   <div class="anim" style="height:562px"><img src="assets/3d/giro_fija.webp" alt="BRISA en vista de tres cuartos"><video muted playsinline loop preload="auto"><source src="assets/3d/giro.webm" type="video/webm"><source src="assets/3d/giro.mp4" type="video/mp4"></video></div>
+   <figcaption>Modelo 3D: Autodesk Fusion con las cotas del dimensionado, render en Blender. Luces: roja a babor, verde a estribor, blanca en cola. <b>Fuente:</b> elaboración propia.</figcaption>
+  </figure>
+  <div>
+   <svg id="svgPlanta" class="r" width="740" height="250" viewBox="0 0 740 250"></svg>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px 30px;margin-top:12px">
+    <div class="dato r"><div class="et">Masa máxima de despegue (MTOM)</div><div class="cifra"><span data-valor="MasaDespegue"></span><small>kg</small></div><p>masa de vuelo <span data-valor="MasaVuelo"></span> kg</p></div>
+    <div class="dato r"><div class="et">Carga útil</div><div class="cifra"><span data-valor="CargaUtil"></span><small>kg</small></div><p>sondas y sensores meteorológicos</p></div>
+    <div class="dato r"><div class="et">Batería de ion de litio</div><div class="cifra"><span data-valor="MasaBateria"></span><small>kg</small></div><p><span data-valor="EnergiaBateria"></span> Wh, <span data-valor="EnergiaUtilizable"></span> Wh utilizables</p></div>
+    <div class="dato r"><div class="et">Velocidad de medida</div><div class="cifra"><span data-valor="VelocidadCrucero"></span><small>m/s</small></div><p>pérdida con ala limpia <span data-valor="PerdidaLimpiaMar"></span> m/s</p></div>
+   </div>
+  </div>
+ </div>
+ <aside class="notas">Es una bibiga propulsora eléctrica de 50 kilos y 5 metros de envergadura. Ala alta, hélice tras el ala entre dos botalones y cola en V invertida: las sondas del mástil de morro miden aire que ni la hélice ni el ala han perturbado. Lleva 6 kilos de carga útil y una batería de ion de litio de 8,3 kilos con 1061 vatios hora utilizables, y mide a 23,4 metros por segundo. Por qué esta forma y estas proporciones, en la siguiente.</aside>
+</section>
+
+<!-- 4 CONFIGURACIÓN Y OPTIMIZACIÓN -->
+<section class="slide" id="optimizacion" data-corto="Optimización" data-viene="aeronave" data-lleva="cs" data-fondo="carta" data-perfil="130 915 220 -3">
+ <header class="cab"><div class="kicker r"><span class="paso">Secciones 3.2 y 3.10 · Configuración y optimización</span><span class="sep"></span><span class="preg">¿Por qué esta forma?</span></div>
+  <h2 class="r">La matriz elige la bibiga y el NSGA-II ajusta sus proporciones</h2>
+  <p class="r sub">La bibiga propulsora gana la matriz de decisión por <span data-valor="OptMatrizTotalC"></span> a <span data-valor="OptMatrizTotalA"></span>; el algoritmo genético NSGA-II busca después el compromiso entre la energía de la misión y la respuesta a la ráfaga.</p></header>
+ <div class="cuerpo" style="display:grid;grid-template-columns:560px 1fr;gap:50px;align-items:start">
+  <div>
+   <div class="r regla"><div class="et">Matriz de decisión</div><p class="peq" style="margin-top:6px">5 candidatos y 10 criterios; el de más peso es el aire limpio para las sondas. Bibiga propulsora <b><span data-valor="OptMatrizTotalC"></span></b>, tractora convencional <span data-valor="OptMatrizTotalA"></span> (sobre 5)</p></div>
+   <div class="r regla" style="margin-top:22px"><div class="et">Algoritmo genético NSGA-II</div><p class="peq" style="margin-top:6px"><span data-valor="NsgaSemillas"></span> semillas de <span data-valor="NsgaPoblacion"></span> diseños y <span data-valor="NsgaGeneraciones"></span> generaciones: <span data-valor="OptEvaluaciones"></span> evaluaciones y un frente de <span data-valor="OptPuntosFrente"></span> diseños</p></div>
+   <div class="r regla" style="margin-top:22px"><div class="et">Elegido: mínima energía</div><p class="peq" style="margin-top:6px"><span data-valor="EnergiaNecesaria"></span> Wh frente a <span data-valor="OptEnergiaNecesariaActual"></span> Wh del diseño de partida; a cambio, el incremento de ráfaga Δn sube de <span data-valor="OptIncrementoRafagaActual"></span> a <span data-valor="OptIncrementoRafagaElegido"></span></p></div>
+   <p class="r peq muted" style="margin-top:22px;font-size:20px">Proceso de diseño conceptual y algoritmos genéticos según Raymer, <i>Aircraft Design: A Conceptual Approach</i>, 6.ª ed., cap. 2 y cap. 19, p. 727-730.</p>
+  </div>
+  <figure class="fig r">
+   <svg id="svgNsga" width="1070" height="500" viewBox="0 0 1070 500"></svg>
+   <figcaption>Población de una semilla, generación a generación (gris; hueco: no factible), frente conjunto de las <span data-valor="NsgaSemillas"></span> semillas (rojo), diseño elegido (anillo rojo) y de partida (rombo cian). <b>Fuente:</b> cs/datos/animacion_nsga2.csv y resultado_optimizacion.csv.</figcaption>
+  </figure>
+ </div>
+ <aside class="notas">La matriz elige la bibiga y el NSGA-II ajusta sus proporciones. La bibiga propulsora gana la matriz de decisión por 3,80 a 3,65 frente a la tractora convencional, sobre todo por el aire limpio para las sondas. Después, el algoritmo genético NSGA-II, siguiendo el proceso de Raymer, busca el compromiso entre la energía de la misión y la respuesta a la ráfaga: 221 100 evaluaciones y un frente de 319 diseños. Elijo el de mínima energía, 849 vatios hora, que a cambio responde más a la ráfaga. Esa respuesta a la ráfaga vuelve en la CS.</aside>
+</section>
+
+<!-- 5 CS-BRISA -->
+<section class="slide" id="cs" data-corto="CS-BRISA" data-viene="optimizacion" data-lleva="rafaga" data-fondo="carta">
+ <header class="cab"><div class="kicker r"><span class="paso">Sección 4 · CS-BRISA</span><span class="sep"></span><span class="preg">¿Cómo se organiza y de dónde sale?</span></div>
+  <h2 class="r">CS-BRISA sigue la CS-23 y añade dos subpartes propias de un UAS</h2>
+  <p class="r sub"><span id="totalReq"></span> requisitos en nueve subpartes, de la A a la I, más <span id="totalApA"></span> en el apéndice A; cada uno declara su base y si copia, adapta o crea el apartado.</p></header>
+ <div class="cuerpo">
+  <svg id="svgCS" class="r" width="1680" height="530" viewBox="0 0 1680 530"></svg>
+  <p class="r peq muted" style="font-size:20px;margin-top:6px">EASA: Agencia de la Unión Europea para la Seguridad Aérea · SC: condición especial · JARUS: Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados · SORA: evaluación de riesgo de operaciones específicas · AMC: medio aceptable de cumplimiento · FAA: Administración Federal de Aviación de EE. UU. · RTCA, EUROCAE, ASTM: organismos de normas · IATA: Asociación Internacional de Transporte Aéreo. <b style="color:var(--txt);font-weight:500">Fuente:</b> tabla de trazabilidad del paper; recuento de los requisitos del texto de la CS.</p>
+ </div>
+ <aside class="notas">CS-BRISA sigue la CS-23 y añade dos subpartes propias de un UAS. Son 79 requisitos en nueve subpartes, de la A a la I, más 3 en el apéndice A; cada uno declara su base y si copia, adapta o crea el apartado. De la A a la G se conserva la estructura de la CS-23 enmienda 6 de EASA; la H, enlace de mando y control, y la I, detección y evitación, salen de la condición especial para UAS ligeros y de las recomendaciones de JARUS. La SORA justifica la categoría en la subparte A. La subparte C, estructuras, es la del ejemplo.</aside>
+</section>
+
+<!-- 6 RÁFAGA (NOCHE) -->
+<section class="slide noche" id="rafaga" data-corto="Ráfaga" data-viene="cs" data-lleva="energia" data-fondo="carta" data-corrientes="34 16 3" data-barbas="1620 960 245;1700 925 245;1780 960 245">
+ <video class="transicion" muted playsinline preload="auto" src="assets/3d/transicion_corrientes.webm"></video>
+ <header class="cab"><div class="kicker r"><span class="paso">Apéndice B · AMC BRISA.2215</span><span class="sep"></span><span class="preg">¿Qué dimensiona el ala?</span></div>
+  <h2 class="r">La ráfaga dimensiona el ala: factor último de diseño <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span></h2>
+  <p class="r sub">Con la ráfaga de <span data-valor="RafagaVc"></span> m/s a la velocidad de crucero de diseño, el factor límite llega a <span data-valor="FactorLimitePositivoOperativa"></span> a la MTOM, por encima del <span data-valor="FactorManiobraPositivo"></span> de maniobra; a la masa mínima de vuelo, <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg, el último sube a <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span>.</p></header>
+ <div class="cuerpo" style="display:grid;grid-template-columns:1000px 1fr;gap:50px;align-items:start">
+  <figure class="fig r">
+   <svg id="svgVn" width="1000" height="520" viewBox="0 0 1000 520"></svg>
+   <figcaption>Diagrama V-n con la velocidad de crucero de diseño operativa: maniobra y pérdida (gris), ráfaga a la MTOM de <span data-valor="RafagaVc"></span> m/s hasta V<sub class="i">C</sub> (rojo discontinuo) y de <span data-valor="RafagaVd"></span> m/s hasta V<sub class="i">D</sub> (rojo punteado), envolvente de ráfaga (rojo continuo) y ráfagas a <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg (cian). <b>Fuente:</b> cs/figuras/vn.tex.</figcaption>
+  </figure>
+  <div>
+   <div class="r dato"><div class="et">Factor límite a la MTOM</div><div class="cifra" style="font-size:84px"><span data-valor="FactorLimitePositivoOperativa"></span></div><p>ráfaga a V<sub class="i">C</sub> = <span data-valor="VcOperativa"></span> m/s; maniobra n<sub class="i">1</sub> = <span data-valor="FactorManiobraPositivo"></span> (CS-LUAS.337)</p></div>
+   <div class="r dato" style="margin-top:24px"><div class="et">Factor último a la MTOM</div><div class="cifra" style="font-size:84px"><span data-valor="FactorUltimoOperativa"></span></div><p><span data-valor="FactorSeguridad"></span> × <span data-valor="FactorLimitePositivoOperativa"></span> (factor de seguridad de la CS-23)</p></div>
+   <div class="r dato" style="margin-top:24px"><div class="et acento">Factor último de diseño</div><div class="cifra" style="font-size:84px;color:#fff"><span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span></div><p>a la masa mínima de vuelo, <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg: menos masa, más respuesta a la ráfaga</p></div>
+  </div>
+ </div>
+ <aside class="notas">La ráfaga dimensiona el ala: el factor último de diseño es 7,86. Con la ráfaga de 15,24 metros por segundo a la velocidad de crucero de diseño, el factor límite llega a 4,16 a la masa máxima, por encima del 3,80 de maniobra; a la masa mínima de vuelo, 34,1 kilos, el último sube a 7,86. Es el medio aceptable de cumplimiento del requisito de cargas por ráfaga, trabajado de principio a fin en el apéndice B. Ahora, la energía y el mantenimiento.</aside>
+</section>
+
+<!-- 7 ENERGÍA Y MANTENIMIENTO -->
+<section class="slide" id="energia" data-corto="Energía y mantenimiento" data-viene="rafaga" data-lleva="cierre" data-fondo="carta">
+ <header class="cab"><div class="kicker r"><span class="paso">AMC BRISA.2431 y sección 17 · Energía y mantenimiento</span><span class="sep"></span><span class="preg">¿Le llega la batería y cómo se mantiene?</span></div>
+  <h2 class="r">La misión con reserva usa el <span data-valor="FraccionNecesaria"></span> % de la energía utilizable</h2>
+  <p class="r sub"><span data-valor="EnergiaVuelo"></span> Wh de misión y <span data-valor="EnergiaReserva"></span> Wh de reserva suman <span data-valor="EnergiaNecesaria"></span> Wh de <span data-valor="EnergiaUtilizable"></span>, con el margen mínimo del <span data-valor="MargenEnergiaMinimo"></span> %; el mantenimiento fija una tarea por sistema.</p></header>
+ <div class="cuerpo" style="top:325px">
+  <svg id="svgEnergia" class="r" width="1680" height="150" viewBox="0 0 1680 150"></svg>
+  <table class="t r" style="margin-top:8px">
+   <tr><th style="width:300px">Sistema</th><th>Tarea principal e intervalo propuesto</th></tr>
+   <tr><td>Estructura</td><td>Inspección no destructiva tras superar el factor límite de <span data-valor="FactorLimitePositivoOperativa"></span> o un aterrizaje duro; estructural de referencia cada 100 h</td></tr>
+   <tr><td>Propulsión</td><td>Hélice propulsora antes de cada vuelo; motor y controlador de velocidad (ESC) a la mitad del tiempo demostrado</td></tr>
+   <tr><td>Mandos y tren</td><td>Charnelas, reglaje y mezcla de la cola en V: semanal y tras montar los botalones</td></tr>
+   <tr><td>Batería</td><td>Ensayo de capacidad a <span data-valor="PotenciaTramos"></span> W cada 50 ciclos; retirada si el estado de salud baja del <span data-valor="FraccionNecesaria"></span> %</td></tr>
+   <tr><td>Aviónica</td><td>Calibración de datos de aire y prueba del limitador de envolvente, en el periodo del fabricante</td></tr>
+   <tr><td>Enlace C2 y CMU</td><td>Prueba de alcance y latencia del enlace de mando y control antes de cada día de operación</td></tr>
+   <tr><td>Sensores y paracaídas</td><td>Calibración trazable de las sondas cada año; paracaídas y compuerta dorsal en el periodo del fabricante</td></tr>
+   <tr><td>Base automática</td><td>Cambio de batería y detección de fuga térmica: semanal</td></tr>
+   <tr><td>Todo el UAS</td><td>Revisión de la aeronavegabilidad y certificado ARC: anual (Reglamento Delegado (UE) 2024/1107)</td></tr>
+  </table>
+ </div>
+ <aside class="notas">La misión con reserva usa el 80 por ciento de la energía utilizable. 545 vatios hora de misión y 303 de reserva suman 849 de 1061, con el margen mínimo del 20 por ciento. El mantenimiento fija una tarea por sistema: la estructura se inspecciona por suceso cuando se supera el factor límite de 4,16, y la batería, que es el sistema de vida más corta, se retira cuando su estado de salud baja del 80 por ciento, que es justo lo que pide la misión con reserva. Cierro.</aside>
+</section>
+
+<!-- 8 CIERRE (NOCHE) -->
+<section class="slide noche" id="cierre" data-corto="Cierre" data-viene="energia" data-fondo="carta" data-corrientes="600 260 5" data-brisa="430 830 .085 -18">
+ <header class="cab"><div class="kicker r"><span class="paso">Cierre</span><span class="sep"></span><span class="preg">¿Qué queda?</span></div>
+  <h2 class="r">Una CS propia y trazable, dimensionada por la ráfaga</h2>
+  <p class="r sub">Misión, forma, energía, requisitos y mantenimiento salen de un mismo conjunto de parámetros; lo siguiente es medir en vuelo la potencia real, que decide el margen de energía.</p></header>
+ <div class="cuerpo" style="display:grid;grid-template-columns:820px 1fr;gap:60px;align-items:start">
+  <div>
+   <div class="r regla"><div class="et">Lo siguiente</div>
+    <ul class="lista" style="margin-top:10px">
+     <li class="peq">Ensayo en vuelo con potencia medida (AMC BRISA.2431): con la hélice a <span data-valor="OptSensibilidadModeloRendimientoHeliceBajoValor"></span> de rendimiento, el margen baja al <span data-valor="OptSensibilidadModeloRendimientoHeliceBajoMargenEnergia"></span> %</li>
+     <li class="peq">Un segundo análogo eléctrico para calibrar la resistencia</li>
+     <li class="peq">La clase de riesgo en tierra (GRC) la fija la autoridad con los datos de cada aeropuerto</li>
+    </ul></div>
+  </div>
+  <img class="r" src="assets/3d/dron_heroe_cristal.webp" alt="BRISA en vuelo" style="width:780px;margin-top:-30px">
+ </div>
+ <aside class="notas">BRISA tiene una CS propia y trazable, dimensionada por la ráfaga. Misión, forma, energía, requisitos y mantenimiento salen de un mismo conjunto de parámetros. Lo siguiente es medir en vuelo la potencia real, que decide el margen de energía: con una hélice que rinda 0,70, el margen baja al 9,2 por ciento. Gracias.</aside>
+</section>
+
+</main>
+
+<div id="notasPanel"><h4 id="notasTit">Notas</h4><div id="notasTxt"></div></div>
+<div id="guion"></div>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const slides=[...document.querySelectorAll('#deck .slide')];
+const idx=id=>slides.findIndex(s=>s.id===id);
+const q=new URLSearchParams(location.search);
+if(q.has('captura')) document.body.classList.add('captura');
+const quieto=()=>document.body.classList.contains('captura')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.title=CONFIG.pestana;
+document.querySelectorAll('[data-config]').forEach(e=>{
+  const v=CONFIG[e.dataset.config];
+  if(v===undefined){console.error('data-config sin valor en CONFIG: '+e.dataset.config);return;}
+  if(!v){e.style.display='none';return;}
+  e.innerHTML=v;
+});
+document.querySelectorAll('[data-valor]').forEach(e=>{
+  const d=VALORES[e.dataset.valor];
+  if(!d){e.textContent='¿'+e.dataset.valor+'?';console.error('data-valor sin entrada en VALORES: '+e.dataset.valor);return;}
+  e.innerHTML=d.v;e.title=d.fuente;
+});
+const num=k=>parseFloat(VALORES[k].v.replace(/ /g,'').replace(',','.').replace('−','-'));
+const coma=(x,d)=>x.toFixed(d).replace('.',',');
+
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* fondos: tema aire (temas/aire/fondos.js) */
+slides.forEach((s,i)=>{
+  if((s.dataset.fondo||'')==='ninguno') return;
+  const svg=el('svg',{class:'fondo',viewBox:'0 0 1920 1080',width:1920,height:1080,'aria-hidden':'true'});
+  const defs=el('defs',{},svg);
+  fondosAire({s,svg,defs,i,el});
+  s.prepend(svg);
+});
+
+/* portada: retícula nocturna, corrientes y rosa de rumbos en el panel oscuro */
+(function(){
+  const s=document.getElementById('svgPortada');
+  const g=el('g',{stroke:'#8FB0C4','stroke-opacity':.16},s);
+  for(let x=60;x<860;x+=120)for(let y=60;y<1080;y+=120)el('path',{d:`M${x-7},${y}H${x+7}M${x},${y-7}V${y+7}`},g);
+  const c=el('g',{fill:'none',stroke:'#8FB0C4','stroke-opacity':.22,'stroke-width':1.4},s);
+  for(let j=0;j<6;j++){let d='';for(let k=0;k<=40;k++){const x=-20+900*k/40,y=150+j*36+18*Math.sin(x/120+j*2.3);d+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);}el('path',{d},c);}
+  const [cx,cy,r]=[690,880,110], rg=el('g',{fill:'none',stroke:'#8FB0C4','stroke-opacity':.35},s);
+  el('circle',{cx,cy,r},rg);el('circle',{cx,cy,r:r*.72,'stroke-dasharray':'3 6'},rg);
+  for(let a=0;a<360;a+=10){const L=a%90===0?18:(a%30===0?11:6),ra=a*Math.PI/180;el('line',{x1:cx+Math.sin(ra)*r,y1:cy-Math.cos(ra)*r,x2:cx+Math.sin(ra)*(r-L),y2:cy-Math.cos(ra)*(r-L)},rg);}
+  el('text',{x:cx,y:cy-r-12,'text-anchor':'middle','font-size':18,'font-weight':600,fill:'#8FB0C4','fill-opacity':.6},s,'N');
+  simboloBrisa(el);
+  const [, , w, h]=PLANTA.viewBox.split(' ').map(Number), k=.085;
+  const p=el('g',{transform:`translate(${560-w*k/2} ${40}) scale(${k})`},s);
+  el('use',{href:'#brisa',width:w,height:h,style:'color:#8FB0C4',opacity:.2},p);
+  PLANTA.luces.forEach(l=>el('circle',{cx:l.x,cy:l.y,r:l.r*2.4,fill:l.color,opacity:.85},p));
+})();
+
+/* diapositiva 3: planta a escala con la cota principal (envergadura, rojo) y la secundaria (longitud, cian) */
+(function(){
+  const s=document.getElementById('svgPlanta');
+  const [, , w, h]=PLANTA.viewBox.split(' ').map(Number);
+  const k=196/h, ox=70, oy=50;
+  const g=el('g',{transform:`translate(${ox} ${oy}) scale(${k})`,style:'color:#424A50'},s);
+  const u=el('use',{href:'#brisa',width:w,height:h},g);
+  PLANTA.luces.forEach(l=>el('circle',{cx:l.x,cy:l.y,r:l.r*2.4,fill:l.color,stroke:l.color==='#FFFFFF'?'#424A50':'none','stroke-width':8},g));
+  const bb=u.getBBox(), xa=ox+bb.x*k, xb=ox+(bb.x+bb.width)*k, ya=oy+bb.y*k, yb=oy+(bb.y+bb.height)*k;
+  el('line',{x1:xa,y1:34,x2:xb,y2:34,stroke:'#D73333','stroke-width':2.4,'marker-start':'url(#flechaR)','marker-end':'url(#flechaR)'},s);
+  const t1=el('text',{x:(xa+xb)/2,y:22,'text-anchor':'middle','font-size':21,'font-weight':600,fill:'#A40E0E',stroke:'#F4F4F3','stroke-width':7,'paint-order':'stroke'},s,'envergadura '+VALORES.Envergadura.v+' m');
+  el('line',{x1:xb+28,y1:ya,x2:xb+28,y2:yb,stroke:'#0098D0','stroke-width':2.4,'marker-start':'url(#flechaT)','marker-end':'url(#flechaT)'},s);
+  el('text',{x:xb+40,y:(ya+yb)/2-4,'font-size':21,'font-weight':600,fill:'#0086B8'},s,'longitud');
+  el('text',{x:xb+40,y:(ya+yb)/2+22,'font-size':21,'font-weight':600,fill:'#0086B8'},s,VALORES.LongitudTotal.v+' m');
+  el('text',{x:xb+40,y:yb-4,'font-size':18,'font-weight':500,fill:'#5B6770'},s,'planta a escala');
+})();
+
+/* diapositiva 4: población del NSGA-II que converge; fotograma final fijo para captura y PDF */
+const nsga=(function(){
+  const s=document.getElementById('svgNsga'), W=1070, H=500, L=92, R=24, T=46, B=62;
+  const F=NSGA.frente, todos=F.concat([NSGA.actual,NSGA.elegido]);
+  const e0=Math.floor((Math.min(...todos.map(p=>p[0]))-20)/50)*50, e1=Math.ceil((Math.max(...todos.map(p=>p[0]))+30)/50)*50;
+  const d0=Math.floor((Math.min(...todos.map(p=>p[1]))-.05)*10)/10, d1=Math.ceil((Math.max(...todos.map(p=>p[1]))+.08)*10)/10;
+  const X=e=>L+(e-e0)/(e1-e0)*(W-L-R), Y=d=>H-B-(d-d0)/(d1-d0)*(H-T-B);
+  const cp=el('clipPath',{id:'recNsga'},s);el('rect',{x:L,y:T,width:W-L-R,height:H-T-B},cp);
+  el('rect',{x:L,y:T,width:W-L-R,height:H-T-B,fill:'#fff',stroke:'#CFCFCF'},s);
+  const ej=el('g',{'font-size':19,'font-weight':600,fill:'#5B6770'},s);
+  for(let e=e0;e<=e1;e+=50){el('line',{x1:X(e),y1:T,x2:X(e),y2:H-B,stroke:'#E3E6E8'},ej);el('text',{x:X(e),y:H-B+26,'text-anchor':'middle'},ej,String(e));}
+  for(let d=d0;d<=d1+1e-9;d+=.1){el('line',{x1:L,y1:Y(d),x2:W-R,y2:Y(d),stroke:'#E3E6E8'},ej);el('text',{x:L-12,y:Y(d)+6,'text-anchor':'end'},ej,coma(d,1));}
+  el('text',{x:(L+W-R)/2,y:H-6,'text-anchor':'middle','font-size':20},ej,'Energía de la misión con reserva (Wh)');
+  el('text',{x:-(T+H-B)/2,y:24,transform:'rotate(-90)','text-anchor':'middle','font-size':20},ej,'Incremento de ráfaga Δn');
+  const gen=el('text',{x:L,y:T-14,'font-size':21,'font-weight':600,fill:'#424A50'},s,'');
+  const area=el('g',{'clip-path':'url(#recNsga)'},s);
+  const pob=el('g',{},area), puntos=NSGA.generaciones[0].map(()=>el('circle',{r:5},pob));
+  const fr=el('g',{fill:'#D73333','fill-opacity':.85},area);F.forEach(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.2},fr));
+  const fin=el('g',{},s);
+  const [ea,da]=NSGA.actual,[ee,de]=NSGA.elegido;
+  el('path',{d:`M${X(ea)},${Y(da)-11}l11,11l-11,11l-11,-11z`,fill:'#0098D0'},fin);
+  el('text',{x:X(ea)-16,y:Y(da)+36,'text-anchor':'end','font-size':20,'font-weight':600,fill:'#0086B8'},fin,'partida: '+VALORES.OptEnergiaNecesariaActual.v+' Wh · Δn '+VALORES.OptIncrementoRafagaActual.v);
+  el('circle',{cx:X(ee),cy:Y(de),r:13,fill:'none',stroke:'#D73333','stroke-width':3},fin);
+  el('text',{x:X(ee)+22,y:Y(de)-14,'font-size':20,'font-weight':600,fill:'#A40E0E'},fin,'elegido: '+VALORES.EnergiaNecesaria.v+' Wh · Δn '+VALORES.OptIncrementoRafagaElegido.v);
+  const N=NSGA.generaciones.length;
+  function dibuja(g){
+    NSGA.generaciones[g].forEach((p,i)=>{const c=puntos[i];c.setAttribute('cx',X(p[0]));c.setAttribute('cy',Y(p[1]));
+      c.setAttribute('fill',p[2]?'#8A949B':'none');c.setAttribute('fill-opacity',.55);c.setAttribute('stroke',p[2]?'none':'#8A949B');c.setAttribute('stroke-width',1.6);});
+    gen.textContent='generación '+(g+1)+' de '+N+' · '+NSGA.generaciones[g].length+' diseños';
+  }
+  let t=null;
+  function final(){clearInterval(t);dibuja(N-1);fr.style.opacity=1;fin.style.opacity=1;}
+  function anima(){
+    if(quieto()){final();return;}
+    clearInterval(t);fr.style.opacity=0;fin.style.opacity=0;fr.style.transition=fin.style.transition='opacity .8s';
+    let g=0;dibuja(0);t=setInterval(()=>{g++;if(g>=N){final();return;}dibuja(g);},32);
+  }
+  final();
+  return {anima,final};
+})();
+
+/* diapositiva 5: estructura de CS-BRISA por subpartes, requisitos y documentos base (tabla de trazabilidad) */
+(function(){
+  const s=document.getElementById('svgCS');
+  const COL=[['A','General'],['B','Flight'],['C','Structures'],['D','Design and','Construction'],['E','Powerplant'],['F','Systems and','Equipment'],['G','Flight crew','interface'],['H','Enlace C2',''],['I','DAA y equipos','auxiliares'],['ApA','Apéndice A','ICA']];
+  const DOC=[['CS-23, enmiendas 6 y 4 (EASA)','easa','A B C D E F G ApA'],
+    ['SC Light-UAS (EASA)','easa','A B C D E F G H ApA'],
+    ['Otras CS, SC y MOC de EASA (CS-VLA, CS-27, SC-VTOL)','easa','C D E F ApA'],
+    ['CS-LUAS y CS-UAS (JARUS)','jarus','A B C D F G H I'],
+    ['SORA 2.5 (JARUS, adoptada como AMC)','jarus','A'],
+    ['FAA, RTCA, EUROCAE, ASTM e IATA','otro','B C D E F H I'],
+    ['Reglamentos de la UE','otro','A F G H I ApA']];
+  const total=COL.slice(0,9).reduce((a,[c])=>a+SUBPARTES[c],0);
+  document.getElementById('totalReq').textContent=total;document.getElementById('totalApA').textContent=SUBPARTES.ApA;
+  const X0=470, CW=121, xc=j=>X0+CW*j+CW/2, maxN=Math.max(...COL.map(([c])=>SUBPARTES[c]));
+  const g=el('g',{'font-weight':600},s);
+  el('rect',{x:X0+CW*2+4,y:2,width:CW-8,height:280+DOC.length*36,fill:'none',stroke:'#D73333','stroke-width':2,'stroke-dasharray':'8 6',rx:3},g);
+  COL.forEach(([c,a,b],j)=>{
+    el('text',{x:xc(j),y:34,'text-anchor':'middle','font-size':c==='ApA'?24:34,fill:'#424A50'},g,c==='ApA'?'Ap. A':c);
+    el('text',{x:xc(j),y:60,'text-anchor':'middle','font-size':18,fill:'#5B6770'},g,a);
+    if(b) el('text',{x:xc(j),y:80,'text-anchor':'middle','font-size':18,fill:'#5B6770'},g,b);
+    const n=SUBPARTES[c], hb=n/maxN*92;
+    el('rect',{x:xc(j)-26,y:206-hb,width:52,height:hb,fill:c==='C'?'#D73333':'#424A50'},g);
+    el('text',{x:xc(j),y:200-hb,'text-anchor':'middle','font-size':24,fill:'#424A50'},g,String(n));
+  });
+  el('text',{x:0,y:34,'font-size':20,'letter-spacing':2,fill:'#5B6770'},g,'SUBPARTE');
+  el('text',{x:0,y:176,'font-size':20,'letter-spacing':2,fill:'#5B6770'},g,'REQUISITOS');
+  const br=(j0,j1,txt,col,jt)=>{const y=226;el('path',{d:`M${X0+CW*j0+8},${y-8}V${y}H${X0+CW*(j1+1)-8}V${y-8}`,fill:'none',stroke:col,'stroke-width':1.6},g);
+    el('text',{x:jt===undefined?(X0+CW*j0+X0+CW*(j1+1))/2:X0+CW*jt+8,y:y+24,'text-anchor':jt===undefined?'middle':'start','font-size':19,fill:col},g,txt);};
+  br(0,6,'estructura y numeración de la CS-23, enmienda 6','#5B6770',3);br(7,8,'propias de un UAS','#A40E0E');br(9,9,'mantenimiento','#5B6770');
+  const ESTILO={easa:{fill:'#424A50',stroke:'none'},jarus:{fill:'#0098D0',stroke:'none'},otro:{fill:'#fff',stroke:'#5B6770'}};
+  DOC.forEach(([nombre,fam,cols],r)=>{
+    const y=290+r*36;
+    el('line',{x1:0,y1:y+14,x2:1680,y2:y+14,stroke:'#DDE2E5'},g);
+    el('text',{x:0,y:y+6,'font-family':'Jost','font-weight':500,'font-size':21,fill:'#424A50'},g,nombre);
+    cols.split(' ').forEach(c=>{const j=COL.findIndex(x=>x[0]===c);el('circle',{cx:xc(j),cy:y-1,r:9,...ESTILO[fam],'stroke-width':2},g);});
+  });
+  const ly=290+DOC.length*36+8, lg=el('g',{'font-size':18,fill:'#5B6770'},s);
+  [['easa','EASA'],['jarus','JARUS'],['otro','otros organismos y UE']].forEach(([f,t],k)=>{el('circle',{cx:8+k*220,cy:ly,r:8,...ESTILO[f],'stroke-width':2},lg);el('text',{x:24+k*220,y:ly+6},lg,t);});
+  el('text',{x:1680,y:ly+6,'text-anchor':'end',fill:'#A40E0E'},lg,'discontinuo rojo: subparte del ejemplo trabajado (ráfaga)');
+})();
+
+/* diapositiva 6: diagrama V-n desde cs/figuras/vn.tex (eje superior: VS, VA = VC, VD) */
+(function(){
+  const s=document.getElementById('svgVn'), W=1000, H=520, L=80, R=26, T=56, B=60;
+  const pts=VN.trazos.flatMap(t=>t.pts), v1=Math.ceil(Math.max(...pts.map(p=>p[0]))*1.06/5)*5;
+  const n0=Math.floor(Math.min(...pts.map(p=>p[1]))-.4), n1=Math.ceil(Math.max(...pts.map(p=>p[1]))+.4);
+  const X=v=>L+v/v1*(W-L-R), Y=n=>H-B-(n-n0)/(n1-n0)*(H-T-B);
+  const ej=el('g',{'font-size':19,'font-weight':600,fill:'#A9B5BF'},s);
+  for(let v=0;v<=v1;v+=5){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#2C3C48'},ej);el('text',{x:X(v),y:H-B+26,'text-anchor':'middle'},ej,String(v));}
+  for(let n=n0;n<=n1;n++){el('line',{x1:L,y1:Y(n),x2:W-R,y2:Y(n),stroke:n===0?'#5B6E7C':'#2C3C48'},ej);el('text',{x:L-12,y:Y(n)+6,'text-anchor':'end'},ej,String(n).replace('-','−'));}
+  el('text',{x:(L+W-R)/2,y:H-8,'text-anchor':'middle','font-size':20},ej,'Velocidad equivalente (m/s)');
+  el('text',{x:-(T+H-B)/2,y:24,transform:'rotate(-90)','text-anchor':'middle','font-size':20},ej,'Factor de carga n');
+  ['V<sub>S</sub>','V<sub>A</sub> = V<sub>C</sub>','V<sub>D</sub>'].forEach((t,k)=>{const x=X(VN.marcas[k]);
+    el('line',{x1:x,y1:T-8,x2:x,y2:H-B,stroke:'#A9B5BF','stroke-dasharray':'5 6'},ej);
+    const tx=el('text',{x,y:T-16,'text-anchor':'middle','font-size':21,fill:'#E7EBEE'},ej);tx.innerHTML=t.replace(/<sub>/g,'<tspan font-size="15" dy="5">').replace(/<\/sub>/g,'</tspan><tspan dy="-5"></tspan>');});
+  const COLOR={upvgrisosc:'#E7EBEE',upvrojo:'#E5554F',brisaazul:'#22A9DD'}, RAYA={solid:'none',dashed:'12 8','densely dotted':'3 5',dashdotted:'12 6 3 6'};
+  VN.trazos.forEach(t=>el('path',{d:'M'+t.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L'),fill:'none',stroke:COLOR[t.color],
+    'stroke-width':t.color==='upvrojo'&&t.tipo==='solid'?3.4:2.4,'stroke-dasharray':RAYA[t.tipo]},s));
+  const vc=VN.marcas[1], mark=(n,txt,col,dy)=>{el('circle',{cx:X(vc),cy:Y(n),r:7,fill:col},s);
+    el('text',{x:X(vc)-14,y:Y(n)+dy,'text-anchor':'end','font-size':22,'font-weight':600,fill:col,stroke:'#111C24','stroke-width':6,'paint-order':'stroke'},s,txt);};
+  mark(num('FactorLimitePositivoOperativa'),'n límite '+VALORES.FactorLimitePositivoOperativa.v,'#E5554F',8);
+  mark(num('OptRafagaMasasMinimaFactorLimitePositivoOperativa'),VALORES.OptRafagaMasasMinimaFactorLimitePositivoOperativa.v+' a '+VALORES.OptEnvolventeMasasMasaCritica.v+' kg','#22A9DD',8);
+})();
+
+/* diapositiva 7: energía utilizable repartida por segmento, reserva y margen */
+(function(){
+  const s=document.getElementById('svgEnergia'), W=1680, y0=54, hb=52, Eu=num('EnergiaUtilizable'), X=e=>e/Eu*W;
+  const SEG=[['EnergiaDespegue','despegue','#5B6770'],['EnergiaAscenso','ascenso','#6E7A83'],['EnergiaTramos','tramos de medida','#424A50'],
+    ['EnergiaVirajes','virajes','#6E7A83'],['EnergiaDescenso','descenso','#8A949B'],['EnergiaAproximacion','aproximación','#5B6770']];
+  let x=0;const g=el('g',{'font-weight':600},s);
+  SEG.forEach(([k,n,c])=>{const w=X(num(k));el('rect',{x,y:y0,width:w,height:hb,fill:c,stroke:'#F4F4F3','stroke-width':1},g);
+    if(w>110) el('text',{x:x+w/2,y:y0+33,'text-anchor':'middle','font-size':20,fill:'#fff'},g,n+' '+VALORES[k].v);x+=w;});
+  const xm=x;
+  el('path',{d:`M0,${y0-10}V${y0-18}H${xm}V${y0-10}`,fill:'none',stroke:'#424A50','stroke-width':1.6},g);
+  el('text',{x:xm/2,y:y0-26,'text-anchor':'middle','font-size':21,fill:'#424A50'},g,'misión tipo: '+VALORES.EnergiaVuelo.v+' Wh en '+VALORES.DuracionVuelo.v+' min');
+  const wr=X(num('EnergiaReserva'));
+  el('rect',{x:xm,y:y0,width:wr,height:hb,fill:'#0098D0'},g);
+  el('text',{x:xm+wr/2,y:y0+33,'text-anchor':'middle','font-size':20,fill:'#fff'},g,'reserva '+VALORES.EnergiaReserva.v+' Wh · '+VALORES.Reserva.v+' min');
+  const xn=xm+wr;
+  el('rect',{x:xn,y:y0,width:W-xn,height:hb,fill:'none',stroke:'#8A949B','stroke-width':2,'stroke-dasharray':'7 6'},g);
+  el('text',{x:(xn+W)/2,y:y0+33,'text-anchor':'middle','font-size':20,fill:'#5B6770'},g,'margen '+VALORES.MargenEnergia.v+' %');
+  el('line',{x1:xn,y1:y0-34,x2:xn,y2:y0+hb+8,stroke:'#D73333','stroke-width':3},g);
+  el('text',{x:xn-10,y:y0-12,'text-anchor':'end','font-size':21,fill:'#A40E0E'},g,'necesaria '+VALORES.EnergiaNecesaria.v+' Wh = '+VALORES.FraccionNecesaria.v+' %');
+  el('text',{x:0,y:y0+hb+30,'font-size':19,fill:'#5B6770'},g,'sin rótulo: despegue '+VALORES.EnergiaDespegue.v+', virajes '+VALORES.EnergiaVirajes.v+', descenso '+VALORES.EnergiaDescenso.v+' y aproximación '+VALORES.EnergiaAproximacion.v+' Wh');
+  el('text',{x:W,y:y0+hb+30,'text-anchor':'end','font-size':19,fill:'#5B6770'},g,VALORES.EnergiaUtilizable.v+' Wh utilizables ('+VALORES.ProfundidadDescarga.v+' % de '+VALORES.EnergiaBateria.v+' Wh)');
+})();
+
+/* pie: logo, «viene de / lleva a» y contador */
+const nn=i=>String(i+1).padStart(2,'0');
+slides.forEach((s,i)=>{
+  if(s.classList.contains('portada')) return;
+  const pie=document.createElement('footer');pie.className='pie';
+  const lg=document.createElement('img');lg.src=CONFIG.logoPie;lg.alt='UPV';pie.appendChild(lg);
+  const h=document.createElement('div');h.className='hilo';
+  const v=s.dataset.viene,l=s.dataset.lleva;
+  if(v){const j=idx(v);if(j<0)console.error('data-viene inexistente: '+v);else h.insertAdjacentHTML('beforeend',`<a href="#${v}">← viene de <b>${nn(j)} ${slides[j].dataset.corto}</b></a>`);}
+  if(l){const j=idx(l);if(j<0)console.error('data-lleva inexistente: '+l);else h.insertAdjacentHTML('beforeend',`<a href="#${l}">lleva a <b>${nn(j)} ${slides[j].dataset.corto}</b> →</a>`);}
+  pie.appendChild(h);
+  const n=document.createElement('div');n.className='num';n.innerHTML=`${nn(i)} <span>/ ${String(slides.length).padStart(2,'0')}</span>`;pie.appendChild(n);
+  s.appendChild(pie);
+});
+slides.forEach(s=>s.querySelectorAll('.r').forEach((e,j)=>e.style.setProperty('--i',j)));
+
+/* animaciones al entrar (R68): vídeos, transición y población del NSGA-II */
+function medios(n){
+  slides.forEach((s,i)=>s.querySelectorAll('.anim video').forEach(v=>{if(i===n&&!quieto()){v.currentTime=0;v.play().catch(()=>{});}else v.pause();}));
+  const tr=slides[n].querySelector('.transicion');
+  if(tr&&!quieto()){tr.currentTime=0;tr.classList.add('ver');tr.play().catch(()=>{});tr.onended=()=>tr.classList.remove('ver');}
+  if(slides[n].id==='optimizacion') nsga.anima(); else nsga.final();
+}
+
+let cur=0;
+const prog=document.getElementById('progreso');
+function escala(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.documentElement.style.setProperty('--k',k);}
+addEventListener('resize',escala);escala();
+function ir(n,push){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>{s.classList.toggle('activa',i===n);s.classList.toggle('previa',i<n);});
+  cur=n;prog.style.width=((n+1)/slides.length*100)+'%';
+  const h='#'+(n+1);if(push!==false&&location.hash!==h&&location.hash!=='#'+slides[n].id) history.replaceState(null,'',h);
+  document.getElementById('notasTit').textContent='Notas · '+nn(n)+' '+(slides[n].dataset.corto||'');
+  const a=slides[n].querySelector('.notas');document.getElementById('notasTxt').textContent=a?a.textContent.trim():'';
+  medios(n);
+}
+function desdeHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h){ir(0,false);return;}
+  if(/^\d+$/.test(h)) ir(parseInt(h,10)-1,false); else {const i=idx(h);if(i>=0) ir(i,false);}}
+addEventListener('hashchange',desdeHash);desdeHash();
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const k=e.key;
+  if(['ArrowRight','PageDown','ArrowDown'].includes(k)||(k===' '&&!e.shiftKey)){e.preventDefault();ir(cur+1);}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(k)||(k===' '&&e.shiftKey)){e.preventDefault();ir(cur-1);}
+  else if(k==='Home'){ir(0);} else if(k==='End'){ir(slides.length-1);}
+  else if(k==='n'||k==='N'){document.body.classList.toggle('vernotas');}
+  else if(k==='g'||k==='G'){alternarGuion();}
+  else if(k==='Escape'){document.body.classList.remove('vernotas');}
+});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.clientX<innerWidth*0.3) ir(cur-1); else ir(cur+1);});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50) ir(cur+(d<0?1:-1));tx=null;});
+
+/* guion (tecla G o ?guion): cada diapositiva en pequeño con sus notas */
+function construirGuion(){
+  const G=document.getElementById('guion');if(G.childElementCount) return;
+  slides.forEach((s,i)=>{
+    const h=document.createElement('div');h.className='hoja';
+    const m=document.createElement('div');m.className='mini';
+    const c=s.cloneNode(true);c.classList.add('activa');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');
+    m.appendChild(c);h.appendChild(m);
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=nn(i)+' · '+(s.dataset.corto||'');h.appendChild(meta);
+    const n=document.createElement('div');n.className='notas';n.textContent=(s.querySelector('.notas')||{}).textContent||'';h.appendChild(n);
+    G.appendChild(h);
+  });
+}
+function alternarGuion(on){const act=on!==undefined?on:!document.body.classList.contains('guion');if(act)construirGuion();document.body.classList.toggle('guion',act);}
+if(q.has('guion')) alternarGuion(true);
+if(q.has('notas')) document.body.classList.add('vernotas');
+window.ir=ir;
+window.listaPendientes=()=>({valores:[],afirmaciones:[],imagenes:[]});
+})();
+</script>
+</body>
+</html>
