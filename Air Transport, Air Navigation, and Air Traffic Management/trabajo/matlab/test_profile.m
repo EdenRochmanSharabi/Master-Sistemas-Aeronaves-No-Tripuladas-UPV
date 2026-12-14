@@ -2,7 +2,8 @@
 % rewrites its outputs in matlab/out): every altitude / IAS limit of the
 % route is met, no leg needs more than the maximum thrust, the take-off
 % legs keep take-off flaps and the trip fuel stays within 5 % of the
-% SimBrief en-route burn of the same flight.
+% SimBrief en-route burn of the same flight. The RNP Y 21 branch meets the
+% limits of its chart.
 % Run: matlab -batch "cd matlab; test_profile"  (after main_sid, main_enroute, main_star_app)
 main_vertical;
 SIMBRIEF_TOL_FRAC = 0.05;   % tolerance, BADA vs SimBrief (scenario parameter)
@@ -17,3 +18,9 @@ assert(abs(R.fuel_total - burn_sb) <= SIMBRIEF_TOL_FRAC*burn_sb, ...
        'fuel %.0f kg vs SimBrief %.0f kg', R.fuel_total, burn_sb);
 fprintf('test_profile: OK (%d/%d fixes, fuel %.0f kg, SimBrief %.0f kg)\n', ...
         nnz([chk.ok]), numel(chk), R.fuel_total, burn_sb);
+% RNP Y 21 branch: its chart limits, thrust, and the same profile up to TADOV
+assert(all([chkY.ok]), 'RNP Y limits not met at: %s', strjoin({chkY(~[chkY.ok]).name}, ', '));
+assert(all([legsY.Tr_max_pct] <= 100 + TR_TOL_PCT), 'an RNP Y leg needs more than the maximum thrust');
+fuelToTadov = @(L) sum([L([L.dist_fin_NM] <= d_tadov + BRANCH_TOL_NM).fuel_kg]);
+assert(fuelToTadov(legsY) == fuelToTadov(legs), 'RNP Y profile differs from the ILS one before TADOV');
+fprintf('test_profile: RNP Y 21 OK (%d/%d fixes)\n', nnz([chkY.ok]), numel(chkY));

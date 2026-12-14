@@ -36,119 +36,31 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>35.081753,32.068357,0.000000</coordinates>
+			<coordinates>34.935018,32.200436,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
 			<tessellate>1</tessellate>
 			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
-			35.063990,32.270961,0.000000 
-			35.062541,32.268527,0.000000 
-			35.061037,32.265409,0.000000 
-			35.059861,32.262193,0.000000 
-			35.059021,32.258902,0.000000 
-			35.058523,32.255562,0.000000 
-			35.058371,32.252197,0.000000 
-			35.058567,32.248835,0.000000 
-			35.059108,32.245499,0.000000 
-			35.059991,32.242217,0.000000 
-			35.061209,32.239011,0.000000 
-			35.062752,32.235908,0.000000 
-			35.064232,32.233487,0.000000 
-			35.166111,32.080000,0.000000 
-			35.167910,32.076982,0.000000 
-			35.169384,32.073856,0.000000 
-			35.170532,32.070633,0.000000 
-			35.171343,32.067337,0.000000 
-			35.171812,32.063994,0.000000 
-			35.171936,32.060629,0.000000 
-			35.171713,32.057267,0.000000 
-			35.171145,32.053935,0.000000 
-			35.170237,32.050658,0.000000 
-			35.168995,32.047460,0.000000 
-			35.167429,32.044366,0.000000 
-			35.165551,32.041399,0.000000 
-			35.163376,32.038582,0.000000 
-			35.160919,32.035937,0.000000 
-			35.158200,32.033483,0.000000 
-			35.155239,32.031240,0.000000 
-			35.152059,32.029223,0.000000 
-			35.148683,32.027450,0.000000 
-			35.145139,32.025932,0.000000 
-			35.141452,32.024682,0.000000 
-			35.137650,32.023709,0.000000 
-			35.133763,32.023020,0.000000 
-			35.129820,32.022621,0.000000 
-			35.125851,32.022515,0.000000 
-			35.121887,32.022703,0.000000 
-			35.117956,32.023182,0.000000 
-			35.114090,32.023950,0.000000 
-			35.110317,32.025001,0.000000 
-			35.106667,32.026327,0.000000 
-			35.103167,32.027917,0.000000 
-			35.099843,32.029759,0.000000 
-			35.096721,32.031840,0.000000 
-			35.093825,32.034144,0.000000 
-			35.091177,32.036653,0.000000 
-			35.088796,32.039348,0.000000 
-			35.086702,32.042208,0.000000 
-			35.084909,32.045212,0.000000 
-			35.083432,32.048338,0.000000 
-			35.082282,32.051560,0.000000 
-			35.081468,32.054855,0.000000 
-			35.080995,32.058198,0.000000 
-			35.080869,32.061563,0.000000 
-			35.081088,32.064925,0.000000 
-			35.081653,32.068257,0.000000 
-			35.082558,32.071535,0.000000 
-			35.083797,32.074734,0.000000 
-			35.085360,32.077829,0.000000 
-			35.087236,32.080797,0.000000 
-			35.088549,32.082561,0.000000 
-			35.099405,32.096315,0.000000 
-			35.100985,32.098476,0.000000 
-			35.102705,32.101301,0.000000 
-			35.104128,32.104242,0.000000 
-			35.105242,32.107277,0.000000 
-			35.106040,32.110382,0.000000 
-			35.106516,32.113535,0.000000 
-			35.106665,32.116711,0.000000 
-			35.106487,32.119886,0.000000 
-			35.105983,32.123035,0.000000 
-			35.105157,32.126135,0.000000 
-			35.104015,32.129163,0.000000 
-			35.102565,32.132095,0.000000 
-			35.100819,32.134908,0.000000 
-			35.098790,32.137582,0.000000 
-			35.096494,32.140096,0.000000 
-			35.093947,32.142431,0.000000 
-			35.091169,32.144569,0.000000 
-			35.088796,32.146126,0.000000 
-			35.013389,32.192083,0.000000 
-			34.976930,32.203815,0.000000 
-			34.974465,32.204506,0.000000 
-			34.971920,32.205017,0.000000 
-			34.969331,32.205338,0.000000 
-			34.966719,32.205467,0.000000 
-			34.964104,32.205403,0.000000 
-			34.961505,32.205147,0.000000 
-			34.958943,32.204699,0.000000 
-			34.956437,32.204064,0.000000 
-			34.954005,32.203247,0.000000 
-			34.951668,32.202254,0.000000 
-			34.949441,32.201091,0.000000 
-			34.947342,32.199769,0.000000 
-			34.945388,32.198298,0.000000 
-			34.943593,32.196687,0.000000 
-			34.941971,32.194951,0.000000 
-			34.940534,32.193101,0.000000 
-			34.939292,32.191153,0.000000 
-			34.938256,32.189120,0.000000 
-			34.937434,32.187018,0.000000 
-			34.936831,32.184864,0.000000 
-			34.936452,32.182674,0.000000 
-			34.936301,32.180480,0.000000 
+			34.800000,32.254167,0.000000 
+			34.907124,32.224848,0.000000 
+			34.908137,32.224558,0.000000 
+			34.911574,32.223389,0.000000 
+			34.914876,32.221971,0.000000 
+			34.918020,32.220315,0.000000 
+			34.920982,32.218433,0.000000 
+			34.923738,32.216340,0.000000 
+			34.926268,32.214052,0.000000 
+			34.928552,32.211586,0.000000 
+			34.930573,32.208961,0.000000 
+			34.932317,32.206197,0.000000 
+			34.933768,32.203314,0.000000 
+			34.934918,32.200336,0.000000 
+			34.935756,32.197284,0.000000 
+			34.936276,32.194182,0.000000 
+			34.936475,32.191053,0.000000 
+			34.936473,32.190148,0.000000 
 			34.935833,32.154167,0.000000 
 			34.936111,32.084389,0.000000 
 			34.936023,32.080688,0.000000 
@@ -163,957 +75,165 @@
 	</MultiGeometry>
 </Placemark>
 <Placemark>
-	<name>TOPPU-6</name>
-	<description>Aux. viraje de paso TOPPU, 299°</description>
+	<name>TADOV</name>
+	<description>TF 113.2T, viraje der.; IAF ILS 21 y RNP Y 21 (5000-8000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.063990,32.270961,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU-5</name>
-	<description>Aux. viraje de paso TOPPU, 295°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.062541,32.268527,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU-4</name>
-	<description>Aux. viraje de paso TOPPU, 290°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.061037,32.265409,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU-3</name>
-	<description>Aux. viraje de paso TOPPU, 285°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059861,32.262193,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU-2</name>
-	<description>Aux. viraje de paso TOPPU, 280°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059021,32.258902,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU-1</name>
-	<description>Aux. viraje de paso TOPPU, 275°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058523,32.255562,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU</name>
-	<description>TF 209.0T (carta: mín. 4000; mín. 6000 para enlazar con GINTU, supuesto); DCT GINTU supuesto; viraje de paso de 58° (r = 2.32 NM), punto medio del arco; fijo de carta: lat 32.252167, lon 35.051806</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058371,32.252197,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+1</name>
-	<description>Aux. viraje de paso TOPPU, 265°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.058567,32.248835,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+2</name>
-	<description>Aux. viraje de paso TOPPU, 260°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059108,32.245499,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+3</name>
-	<description>Aux. viraje de paso TOPPU, 255°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.059991,32.242217,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+4</name>
-	<description>Aux. viraje de paso TOPPU, 250°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.061209,32.239011,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+5</name>
-	<description>Aux. viraje de paso TOPPU, 245°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.062752,32.235908,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>TOPPU+6</name>
-	<description>Aux. viraje de paso TOPPU, 241°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.064232,32.233487,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU</name>
-	<description>IAF RNP Y 21 (enlace ATC desde TOPPU, supuesto)</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.166111,32.080000,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+1</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 66°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.167910,32.076982,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+2</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 71°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.169384,32.073856,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+3</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 76°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.170532,32.070633,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+4</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 81°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.171343,32.067337,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+5</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 86°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.171812,32.063994,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+6</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 91°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.171936,32.060629,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+7</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 96°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.171713,32.057267,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+8</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 101°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.171145,32.053935,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+9</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 106°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.170237,32.050658,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+10</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 111°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.168995,32.047460,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+11</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 116°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.167429,32.044366,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+12</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 121°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.165551,32.041399,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+13</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 126°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.163376,32.038582,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+14</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 131°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.160919,32.035937,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+15</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 136°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.158200,32.033483,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+16</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 141°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.155239,32.031240,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+17</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 146°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.152059,32.029223,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+18</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 151°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.148683,32.027450,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+19</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 156°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.145139,32.025932,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+20</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 161°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.141452,32.024682,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+21</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 166°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.137650,32.023709,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+22</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 171°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.133763,32.023020,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+23</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 176°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.129820,32.022621,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+24</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 181°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.125851,32.022515,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+25</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 186°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.121887,32.022703,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+26</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 191°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.117956,32.023182,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+27</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 196°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.114090,32.023950,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+28</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 201°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.110317,32.025001,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+29</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 206°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.106667,32.026327,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+30</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 211°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.103167,32.027917,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+31</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 216°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.099843,32.029759,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+32</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 221°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.096721,32.031840,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+33</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 226°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.093825,32.034144,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+34</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 231°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.091177,32.036653,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+35</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 236°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.088796,32.039348,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+36</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 241°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.086702,32.042208,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+37</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 246°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.084909,32.045212,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+38</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 251°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.083432,32.048338,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+39</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 256°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.082282,32.051560,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+40</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 261°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.081468,32.054855,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+41</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 266°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.080995,32.058198,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+42</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 271°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.080869,32.061563,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+43</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 276°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.081088,32.064925,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+44</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 281°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.081653,32.068257,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+45</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 286°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.082558,32.071535,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+46</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 291°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.083797,32.074734,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+47</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 296°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.085360,32.077829,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+48</name>
-	<description>Aux. inversión tras sobrevolar GINTU, 301°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.087236,32.080797,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>GINTU+49</name>
-	<description>Fin de la inversión, DF a RABIN; Aux. inversión tras sobrevolar GINTU, 304°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.088549,32.082561,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-9</name>
-	<description>Aux. viraje de paso RABIN, 124°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.099405,32.096315,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-8</name>
-	<description>Aux. viraje de paso RABIN, 120°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.100985,32.098476,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-7</name>
-	<description>Aux. viraje de paso RABIN, 115°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.102705,32.101301,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-6</name>
-	<description>Aux. viraje de paso RABIN, 110°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.104128,32.104242,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-5</name>
-	<description>Aux. viraje de paso RABIN, 105°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.105242,32.107277,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-4</name>
-	<description>Aux. viraje de paso RABIN, 100°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.106040,32.110382,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-3</name>
-	<description>Aux. viraje de paso RABIN, 95°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.106516,32.113535,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-2</name>
-	<description>Aux. viraje de paso RABIN, 90°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.106665,32.116711,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN-1</name>
-	<description>Aux. viraje de paso RABIN, 85°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.106487,32.119886,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN</name>
-	<description>TF 320.8T; viraje de paso de 88° (r = 2.19 NM), punto medio del arco; fijo de carta: lat 32.125556, lon 35.122500</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.105983,32.123035,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+1</name>
-	<description>Aux. viraje de paso RABIN, 75°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.105157,32.126135,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+2</name>
-	<description>Aux. viraje de paso RABIN, 70°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.104015,32.129163,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+3</name>
-	<description>Aux. viraje de paso RABIN, 65°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.102565,32.132095,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+4</name>
-	<description>Aux. viraje de paso RABIN, 60°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.100819,32.134908,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+5</name>
-	<description>Aux. viraje de paso RABIN, 55°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.098790,32.137582,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+6</name>
-	<description>Aux. viraje de paso RABIN, 50°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.096494,32.140096,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+7</name>
-	<description>Aux. viraje de paso RABIN, 45°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.093947,32.142431,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+8</name>
-	<description>Aux. viraje de paso RABIN, 40°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.091169,32.144569,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>RABIN+9</name>
-	<description>Aux. viraje de paso RABIN, 36°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.088796,32.146126,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>OFFIK</name>
-	<description>TF 305.7T</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.013389,32.192083,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT-11</name>
-	<description>Aux. viraje de paso VATAT, 21°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.976930,32.203815,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT-10</name>
-	<description>Aux. viraje de paso VATAT, 16°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.974465,32.204506,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT-9</name>
-	<description>Aux. viraje de paso VATAT, 11°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.971920,32.205017,0.000000 </coordinates>
+		<coordinates>34.800000,32.254167,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-8</name>
-	<description>Aux. viraje de paso VATAT, 6°</description>
+	<description>Aux. viraje de paso VATAT, 18°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.969331,32.205338,0.000000 </coordinates>
+		<coordinates>34.907124,32.224848,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-7</name>
-	<description>Aux. viraje de paso VATAT, 1°</description>
+	<description>Aux. viraje de paso VATAT, 19°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.966719,32.205467,0.000000 </coordinates>
+		<coordinates>34.908137,32.224558,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-6</name>
-	<description>Aux. viraje de paso VATAT, 356°</description>
+	<description>Aux. viraje de paso VATAT, 24°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.964104,32.205403,0.000000 </coordinates>
+		<coordinates>34.911574,32.223389,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-5</name>
-	<description>Aux. viraje de paso VATAT, 351°</description>
+	<description>Aux. viraje de paso VATAT, 29°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.961505,32.205147,0.000000 </coordinates>
+		<coordinates>34.914876,32.221971,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-4</name>
-	<description>Aux. viraje de paso VATAT, 346°</description>
+	<description>Aux. viraje de paso VATAT, 34°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.958943,32.204699,0.000000 </coordinates>
+		<coordinates>34.918020,32.220315,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-3</name>
-	<description>Aux. viraje de paso VATAT, 341°</description>
+	<description>Aux. viraje de paso VATAT, 39°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.956437,32.204064,0.000000 </coordinates>
+		<coordinates>34.920982,32.218433,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-2</name>
-	<description>Aux. viraje de paso VATAT, 336°</description>
+	<description>Aux. viraje de paso VATAT, 44°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.954005,32.203247,0.000000 </coordinates>
+		<coordinates>34.923738,32.216340,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT-1</name>
-	<description>Aux. viraje de paso VATAT, 331°</description>
+	<description>Aux. viraje de paso VATAT, 49°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.951668,32.202254,0.000000 </coordinates>
+		<coordinates>34.926268,32.214052,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT</name>
-	<description>TF 290.7T; viraje de paso de 110° (r = 1.52 NM), punto medio del arco; fijo de carta: lat 32.216667, lon 34.936944</description>
+	<description>TF 107.8T; viraje de paso de 73° (r = 2.16 NM), punto medio del arco; fijo de carta: lat 32.216667, lon 34.936944</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.949441,32.201091,0.000000 </coordinates>
+		<coordinates>34.928552,32.211586,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+1</name>
-	<description>Aux. viraje de paso VATAT, 321°</description>
+	<description>Aux. viraje de paso VATAT, 59°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.947342,32.199769,0.000000 </coordinates>
+		<coordinates>34.930573,32.208961,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+2</name>
-	<description>Aux. viraje de paso VATAT, 316°</description>
+	<description>Aux. viraje de paso VATAT, 64°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.945388,32.198298,0.000000 </coordinates>
+		<coordinates>34.932317,32.206197,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+3</name>
-	<description>Aux. viraje de paso VATAT, 311°</description>
+	<description>Aux. viraje de paso VATAT, 69°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.943593,32.196687,0.000000 </coordinates>
+		<coordinates>34.933768,32.203314,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+4</name>
-	<description>Aux. viraje de paso VATAT, 306°</description>
+	<description>Aux. viraje de paso VATAT, 74°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.941971,32.194951,0.000000 </coordinates>
+		<coordinates>34.934918,32.200336,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+5</name>
-	<description>Aux. viraje de paso VATAT, 301°</description>
+	<description>Aux. viraje de paso VATAT, 79°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.940534,32.193101,0.000000 </coordinates>
+		<coordinates>34.935756,32.197284,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+6</name>
-	<description>Aux. viraje de paso VATAT, 296°</description>
+	<description>Aux. viraje de paso VATAT, 84°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.939292,32.191153,0.000000 </coordinates>
+		<coordinates>34.936276,32.194182,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+7</name>
-	<description>Aux. viraje de paso VATAT, 291°</description>
+	<description>Aux. viraje de paso VATAT, 89°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.938256,32.189120,0.000000 </coordinates>
+		<coordinates>34.936475,32.191053,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>VATAT+8</name>
-	<description>Aux. viraje de paso VATAT, 286°</description>
+	<description>Aux. viraje de paso VATAT, 91°</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.937434,32.187018,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT+9</name>
-	<description>Aux. viraje de paso VATAT, 281°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.936831,32.184864,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT+10</name>
-	<description>Aux. viraje de paso VATAT, 276°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.936452,32.182674,0.000000 </coordinates>
-	</Point>
-</Placemark>
-<Placemark>
-	<name>VATAT+11</name>
-	<description>Aux. viraje de paso VATAT, 271°</description>
-	<styleUrl>#inline1</styleUrl>
-	<Point>
-		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>34.936301,32.180480,0.000000 </coordinates>
+		<coordinates>34.936473,32.190148,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>

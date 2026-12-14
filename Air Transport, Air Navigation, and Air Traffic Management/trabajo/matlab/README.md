@@ -35,11 +35,12 @@ escriben los anteriores):
 ```
 matlab -batch main_sid        % SID NANDO3R
 matlab -batch main_enroute    % en-ruta NANDO-ZUKKO, sin y con viento
-matlab -batch main_star_app   % ERREZ1A, ILS 21 y frustrada, RNP Y 21, KML completo
+matlab -batch main_star_app   % AMMOS1B, ILS 21 y frustrada, RNP Y 21, KML completo
 matlab -batch main_vertical   % perfil vertical BADA, comprobación y consumo
 ```
 
-Las salidas (KML, Excel y PNG) van a `matlab/out/`. Los datos con fuente están en
+Las salidas (KML, Excel y PNG) van a `matlab/out/`. `main_vertical` vuela además la rama
+RNP Y 21 desde TADOV (`VERTICAL-RNPY21-tramos.xlsx`, `-comprobacion.xlsx` y `-perfil.png`). Los datos con fuente están en
 `matlab/data/*.csv` y las constantes en `matlab/lib/constants.m`.
 
 ## Pruebas

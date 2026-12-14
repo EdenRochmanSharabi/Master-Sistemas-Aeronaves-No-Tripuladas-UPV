@@ -2,7 +2,8 @@ function plot_vertical_profile(tr, F, R, dPhase, V, file1, file2)
 % Plots the vertical profile: (1) altitude vs distance for each phase (SID,
 % en-route, arrival+approach) with the minimum / maximum altitudes of the
 % horizontal study and the zooms of V.zooms; (2) whole route: altitude,
-% speeds with the IAS limit of each leg (that of the fix ending it), thrust
+% speeds with the IAS limits (SID: held up to each fix; en-route and arrival:
+% from each fix on, as plot_vertical_limits), thrust
 % ratio and vertical speed.
 % Input:  tr = trace (SI); F = fixes (d NM, alt_min, alt_max, ias_max); R = results
 %         (r_toc, r_tod); dPhase = [d end of SID, d end of en-route] (NM);
@@ -102,7 +103,11 @@ ylabel('Altitud (ft)');
 title(t, V.title, 'FontSize', FONT_PT + 1, 'FontWeight', 'bold');
 ias = [F.ias_max];
 ias(ias >= NL.ias_max_kt) = NaN;
-[xs, ys] = leg_steps(d, ias);
+isSid = d <= dPhase(1);
+[xc, yc] = leg_steps(d(isSid), ias(isSid));
+[xa, ya] = leg_steps(d(~isSid), ias(~isSid), true);
+xs = [xc, NaN, xa];
+ys = [yc, NaN, ya];
 ax(2) = nexttile(t, FULL);
 hv = plot(r, tr.cas*MPS2KTS, 'b-', r, tr.V*MPS2KTS, 'r-', 'LineWidth', 1.2);
 grid on;
@@ -115,7 +120,7 @@ ylabel('Mach');
 ax(2).YAxis(2).Color = MACH_COLOR;
 yyaxis left;
 ylabel('Velocidad (kt)');
-legend([hv; hl; hm], {'IAS (CAS)', 'TAS', 'IAS máx. (cartas, por tramo)', 'Mach'}, ...
+legend([hv; hl; hm], {'IAS (CAS)', 'TAS', 'IAS máx. (cartas)', 'Mach'}, ...
        'Location', 'south', 'Orientation', 'horizontal');
 ax(3) = nexttile(t, FULL);
 plot(r, 100*tr.Tr, 'b-', 'LineWidth', 1.2);

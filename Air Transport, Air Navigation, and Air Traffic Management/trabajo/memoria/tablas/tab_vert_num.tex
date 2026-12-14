@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{longtable}{lrrr@{\hspace{4\tabcolsep}}rrrrrrrrr}
-\caption{Parámetros de cada tramo (\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de 1\,957~ft, 172~kt IAS y 177~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\max}$ (en los PTH, el requerido), empuje de descenso BADA (ralentí) de la configuración $T_{r,\mathrm{ral}}$ (C$_{Tdes,high}$ por encima de $h_{des}$; debajo, C$_{Tdes,low}$ en limpio y con flaps de despegue, C$_{Tdes,app}$ en aproximación y C$_{Tdes,ld}$ en aterrizaje; tabla~\ref{tab:bada}), distancia, duración, combustible y masa final. $^{\dagger}$\,$T\sb{r}$ requerido < ralentí BADA de la configuración.}\label{tab:vnum}\\
+\caption{Parámetros de cada tramo (\texttt{VERTICAL-tramos.xlsx}): altitud, IAS, TAS y Mach al final del tramo (los valores iniciales son los finales del tramo anterior; C1 parte de 1\,957~ft, 172~kt IAS y 177~kt TAS), velocidad vertical media, ángulo de trayectoria medio, empuje relativo medio $T_r=T/T_{\max}$ (en los PTH, el requerido), empuje de descenso BADA (ralentí) de la configuración $T_{r,\mathrm{ral}}$ (C$_{Tdes,high}$ por encima de $h_{des}$; debajo, C$_{Tdes,low}$ en limpio y con flaps de despegue, C$_{Tdes,app}$ en aproximación y C$_{Tdes,ld}$ en aterrizaje; tabla~\ref{tab:bada}), distancia, duración, combustible y masa final. $^{\dagger}$\,$T\sb{r}$ requerido < ralentí BADA de la configuración. $^{\ddagger}$\,$T\sb{r}$<0: aerofrenos / FPA menor.}\label{tab:vnum}\\
 \toprule
 Tramo & $h_f$ (ft) & \makecell{IAS$_f$\\(kt)} & \makecell{TAS$_f$\\(kt)} & $M_f$ & VS (fpm) & FPA (°) & $T_r$ (\%) & \makecell{$T_{r,\mathrm{ral}}$\\(\%)} & $d$ (NM) & $t$ (min) & Comb. (kg) & $m_f$ (kg)\\
 \midrule
@@ -30,14 +30,16 @@ K3 & 34\,982 & 265 & 450 & 0,780 & 0 & 0,00 & 95,0 & 8,7 & 6,0 & 0,8 & 41 & 64\,
 D4.1 & 32\,498 & 280 & 455 & 0,780 & $-$3\,200 & $-$4,01 & 8,7 & 8,7 & 5,8 & 0,8 & 5 & 64\,740\\
 D4.2 & 20\,500 & 280 & 377 & 0,616 & $-$2\,186 & $-$2,99 & 8,7 & 8,7 & 37,8 & 5,5 & 47 & 64\,693\\
 D4.3$^{\dagger}$ & 13\,000 & 280 & 337 & 0,534 & $-$1\,956 & $-$3,10 & 8,1 & 8,7 & 22,8 & 3,8 & 41 & 64\,653\\
-D3 & 11\,000 & 250 & 293 & 0,461 & $-$918 & $-$1,65 & 14,2 & 8,7 & 11,4 & 2,2 & 32 & 64\,621\\
-D2.1 & 9\,000 & 250 & 284 & 0,444 & $-$419 & $-$0,82 & 27,7 & 8,4 & 23,0 & 4,8 & 141 & 64\,480\\
-D2.2 & 9\,000 & 250 & 284 & 0,444 & 0 & 0,00 & 35,2 & 7,6 & 34,9 & 7,4 & 282 & 64\,198\\
-D2.3 & 5\,000 & 250 & 268 & 0,413 & $-$1\,087 & $-$2,23 & 12,8 & 7,6 & 16,9 & 3,7 & 53 & 64\,145\\
-D2.4$^{\dagger}$ & 4\,000 & 250 & 265 & 0,406 & $-$1\,431 & $-$3,04 & 5,1 & 7,6 & 3,1 & 0,7 & 9 & 64\,136\\
-D2.5a$^{\dagger}$ & 2\,923 & 200 & 209 & 0,319 & $-$842 & $-$2,02 & 4,9 & 7,6 & 5,0 & 1,3 & 17 & 64\,118\\
-D2.5b & 2\,600 & 185 & 192 & 0,293 & $-$716 & $-$2,02 & 25,5 & 19,4 & 1,5 & 0,5 & 13 & 64\,105\\
-D2.6 & 2\,600 & 143 & 149 & 0,227 & 0 & 0,00 & 27,8 & 19,4 & 2,0 & 0,7 & 23 & 64\,082\\
-D1$^{\dagger}$ & 183 & 138 & 138 & 0,209 & $-$774 & $-$3,06 & 29,5 & 30,6 & 7,5 & 3,1 & 108 & 63\,974\\
+D3 & 11\,000 & 250 & 293 & 0,461 & $-$904 & $-$1,63 & 14,6 & 8,7 & 11,6 & 2,2 & 33 & 64\,619\\
+D2.1 & 9\,000 & 250 & 284 & 0,444 & $-$911 & $-$1,79 & 17,8 & 8,4 & 10,6 & 2,2 & 42 & 64\,578\\
+D2.2 & 8\,000 & 250 & 280 & 0,436 & $-$455 & $-$0,91 & 26,0 & 7,6 & 10,3 & 2,2 & 63 & 64\,515\\
+D2.3 & 8\,000 & 230 & 258 & 0,401 & 0 & 0,00 & 26,5 & 7,6 & 6,4 & 1,4 & 41 & 64\,473\\
+D2.4 & 5\,000 & 230 & 247 & 0,380 & $-$882 & $-$1,98 & 13,1 & 7,6 & 14,3 & 3,4 & 50 & 64\,424\\
+D2.5 & 4\,000 & 230 & 244 & 0,373 & $-$647 & $-$1,49 & 17,0 & 7,6 & 6,3 & 1,5 & 30 & 64\,393\\
+D2.6a$^{\ddagger}$ & 3\,067 & 200 & 209 & 0,319 & $-$1\,362 & $-$3,41 & $-$10,1 & 7,6 & 2,6 & 0,7 & 9 & 64\,384\\
+D2.6b$^{\dagger}$ & 2\,600 & 185 & 192 & 0,293 & $-$1\,208 & $-$3,41 & 11,7 & 19,4 & 1,3 & 0,4 & 9 & 64\,375\\
+D2.7 & 2\,600 & 185 & 192 & 0,293 & 0 & 0,00 & 54,2 & 19,4 & 2,7 & 0,8 & 52 & 64\,323\\
+D2.8 & 2\,600 & 143 & 149 & 0,227 & 0 & 0,00 & 27,9 & 19,4 & 2,0 & 0,7 & 23 & 64\,301\\
+D1$^{\dagger}$ & 183 & 138 & 138 & 0,209 & $-$774 & $-$3,06 & 29,6 & 30,6 & 7,5 & 3,1 & 108 & 64\,192\\
 \end{longtable}
 \endgroup

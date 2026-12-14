@@ -1,5 +1,5 @@
 % TEST_TURN_TO_FIX  A turn of radius r from a point on course 000° to a fix
-% behind it (a reversal, as at GINTU): every aux point is at r from the centre, 5° apart,
+% behind it (as the missed approach turn to GEMDA): every aux point is at r from the centre, 5° apart,
 % the turn ends where the course to the fix is the tangent of the arc, and a
 % right turn bends right (left turn: mirror image). A fix inside the turn is rejected.
 % Run: matlab -batch "cd matlab; test_turn_to_fix"

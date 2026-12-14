@@ -1,9 +1,13 @@
-function export_vertical_tables(outDir, legs, chk, fuel, turns)
-% Writes VERTICAL-tramos/-comprobacion/-consumo/-virajes.xlsx with Spanish
+function export_vertical_tables(outDir, legs, chk, fuel, turns, prefix)
+% Writes <prefix>-tramos/-comprobacion/-consumo/-virajes.xlsx with Spanish
 % headers, units and rounded values; a missing limit is written as the chart
 % "no limit" value (chart_no_limit), as in the phase tables.
 % Input:  outDir; legs = build_profile legs; chk = check_profile output;
-%         fuel = fuel study (fields as FUEL_COLS); turns = flyby_profile_check
+%         fuel = fuel study (fields as FUEL_COLS); turns = flyby_profile_check;
+%         fuel or turns empty = that table is not written; prefix (default 'VERTICAL')
+if nargin < 6
+    prefix = 'VERTICAL';
+end
 % decimals: three more than the report prints, so that it does not round twice
 LEG_COLS = { ...
  'tramo','Tramo',NaN; 'descripcion','Descripción',NaN; 'tipo','Tipo',NaN; 'subtipo','Subtipo',NaN; ...
@@ -46,10 +50,14 @@ for k = 1:numel(chk)
     end
     chk(k).ok = YES_NO{1 + chk(k).ok};
 end
-write_sheet(fullfile(outDir, 'VERTICAL-tramos.xlsx'), 'Tramos', legs, LEG_COLS);
-write_sheet(fullfile(outDir, 'VERTICAL-comprobacion.xlsx'), 'Comprobación', chk, CHK_COLS);
-write_sheet(fullfile(outDir, 'VERTICAL-consumo.xlsx'), 'Consumo', fuel, FUEL_COLS);
-write_sheet(fullfile(outDir, 'VERTICAL-virajes.xlsx'), 'Virajes con perfil', turns, TURN_COLS);
+write_sheet(fullfile(outDir, [prefix '-tramos.xlsx']), 'Tramos', legs, LEG_COLS);
+write_sheet(fullfile(outDir, [prefix '-comprobacion.xlsx']), 'Comprobación', chk, CHK_COLS);
+if ~isempty(fuel)
+    write_sheet(fullfile(outDir, [prefix '-consumo.xlsx']), 'Consumo', fuel, FUEL_COLS);
+end
+if ~isempty(turns)
+    write_sheet(fullfile(outDir, [prefix '-virajes.xlsx']), 'Virajes con perfil', turns, TURN_COLS);
+end
 end
 
 function write_sheet(file, sheet, S, cols)

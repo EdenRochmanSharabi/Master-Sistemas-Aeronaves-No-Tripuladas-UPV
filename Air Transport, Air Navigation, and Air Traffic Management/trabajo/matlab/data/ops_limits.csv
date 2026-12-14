@@ -10,7 +10,6 @@ final_app_cat_d_min_kt,130,kt,"PANS-OPS Doc 8168 vol. II, tabla I-4-1-2 (enuncia
 final_app_cat_d_max_kt,185,kt,"PANS-OPS Doc 8168 vol. II, tabla I-4-1-2 (enunciado fig. 21): aproximación final categoría D"
 sid_grad_default,0.033,-,"Enunciado TNyCA-TA-2026-2 §4: pendiente mínima de 3,3 % donde la carta no da ninguna"
 pdg_origin_above_der_ft,16,ft,"PANS-OPS Doc 8168 vol. II, parte I, sección 3: la pendiente de diseño (PDG) se origina 5 m (16 ft) sobre el DER"
-ias_galga_kt,185,kt,"AIP Israel AD 2 LLBG IAC-21ILS-4: IAS máx. 185 kt en HADAS y DEMOV, fijos de las aproximaciones iniciales que terminan en GALGA"
 lemd_elev_ft,1998,ft,"AIP España LEMD AD 2.2: elevación del aeródromo; referencia de las alturas sobre el aeródromo de AD 2.21"
 der36r_elev_ft,1922,ft,"AIP España LEMD AD 2.12: elevación del umbral 18L, a 500 m del DER 36R (el AIP no publica la del DER; es el punto publicado más próximo)"
 der_screen_height_ft,35,ft,"EASA CS-25.113: la distancia de despegue termina con el avión a 35 ft (altura de pantalla) sobre la superficie; se supone en el DER"

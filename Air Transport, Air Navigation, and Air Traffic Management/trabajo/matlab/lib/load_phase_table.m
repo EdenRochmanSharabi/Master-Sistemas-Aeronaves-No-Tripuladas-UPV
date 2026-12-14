@@ -4,7 +4,8 @@ function F = load_phase_table(file, d0)
 % altitude / speed limits computed in the horizontal study.
 % Input:  file = .xlsx path; d0 = route distance (NM) of the first fix
 % Output: F = struct array: name, d (NM from departure), alt_min, alt_max (ft),
-%         ias_max (kt; NaN when the table has no IAS column)
+%         ias_max (kt; NaN when the table has no IAS column), slope_pct (slope
+%         between chart minimum altitudes, %; NaN when none)
 c = readcell(file);
 hdr = string(c(1,:));
 c = c(2:end,:);
@@ -15,6 +16,7 @@ iMax = col('Altitud máxima');
 iIas = col('IAS máxima');
 iTot = col('Distancia total');
 iRem = col('restante');
+iSlope = col('Pendiente entre altitudes mínimas');
 n = size(c,1);
 num = @(v) ifelse(ismissing_(v), NaN, v);
 for i = 1:n
@@ -25,6 +27,10 @@ for i = 1:n
         F(i).ias_max = NaN; %#ok<AGROW>
     else
         F(i).ias_max = num(c{i,iIas}); %#ok<AGROW>
+    end
+    F(i).slope_pct = NaN; %#ok<AGROW>
+    if ~isempty(iSlope)
+        F(i).slope_pct = num(c{i,iSlope}); %#ok<AGROW>
     end
     if ~isempty(iTot)
         F(i).d = d0 + c{i,iTot}; %#ok<AGROW>

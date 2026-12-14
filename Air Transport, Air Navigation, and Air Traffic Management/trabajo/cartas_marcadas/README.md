@@ -4,7 +4,7 @@ Copias en PDF de la página 1 de cada carta oficial (vector, sin alterar) con la
 calculada por el código de `matlab/` dibujada encima en rojo (línea 1,2 pt, un círculo
 por fijo). Las coordenadas se leen directamente de `matlab/out/*.xlsx`: la línea pasa por
 todas las filas de la tabla, incluidos los puntos auxiliares de los virajes de paso
-(`FIJO-k`/`FIJO+k`, cada 5°: SID MD048, MD049, MD922; llegada KONFO, LEGOH; RNP Y TOPPU y VATAT),
+(`FIJO-k`/`FIJO+k`, cada 5°: SID MD048, MD049, MD922; llegada KONFO, VETEK, BAGAG, PITAT, DIVLA; ILS 21 HADAS; RNP Y VATAT),
 el arco RF (ARC1-ARC5) y el viraje de la frustrada (MAT1-MATEND). Los círculos solo van en
 los fijos (no en los auxiliares); en un viraje de paso el círculo se dibuja en la posición
 del fijo publicado (`fijo de carta` de la descripción), no en el punto medio del arco, por
@@ -13,10 +13,9 @@ lo que la línea roja corta la esquina junto al símbolo de la carta.
 | PDF | Carta original | Qué se marca |
 |---|---|---|
 | `SID_7_NANDO3R_marcada.pdf` | `cartas/LEMD/SID_7.pdf` | SID NANDO3R: DER 36R, CA2500 (punto calculado, etiqueta "CA 2500 ft"), MD047, MD048, MD049, MD824, MD922, NANDO; también en el recuadro de detalle "NANDO3R, PINAR4R, RBO4R, VTB2R" (DER 36R, CA2500, MD047, MD048, MD049 y el tramo hacia MD824) |
-| `LLBG_TRANS_ERREZ1A_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_TRANS-21-26-1.pdf` | Transición ERREZ1A: ZUKKO, KONFO, ERREZ, IVONA, RAPIV, ALIQA, LEGOH, ANOZA, TOPPU |
-| `LLBG_STAR_ZUKKO-KONFO_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf` | Solo el tramo común ZUKKO-KONFO (referencia) |
-| `LLBG_IAC_ILS21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf` | ILS 21: TOPPU -> GALGA (discontinua, "enlace asumido": fallo de comunicaciones de la carta TRANS) -> BG074 -> THR21; frustrada (`FRUSTRADA-ILS21.xlsx`): THR21 -> CA1000 ("CA 1000 ft", cae sobre la marca "1 000" de la carta) -> viraje izq. -> GEMDA. La carta dibuja el viraje más abierto (esquemático) |
-| `LLBG_IAC_RNPY21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf` | RNP Y 21: entrada ANOZA -> viraje de paso en TOPPU (filas TOPPU-6 ... TOPPU+6; círculo en la posición de carta) -> GINTU (discontinua desde TOPPU+6, "enlace asumido (ATC)") -> RABIN -> OFFIK -> VATAT -> NAMIM -> BG217 -> arco RF (centro BG999, r = 2,55 NM; puntos ARC1-ARC5 cada 5° de `APR-RNPY21.xlsx`) -> BG216 -> THR21 |
+| `LLBG_STAR_AMMOS1B_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf` | STAR AMMOS1B completa (`LLEGADA-AMMOS1B.xlsx`, todas las filas): ZUKKO, KONFO, AMMOS, VETEK, BAGAG, PITAT, DIVLA, TADOV (IAF) |
+| `LLBG_IAC_ILS21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf` | ILS 21 desde TADOV (`APR-ILS21.xlsx`, todas las filas): TADOV -> BETYO -> HADAS (viraje de paso) -> GALGA -> BG074 -> THR21; frustrada (`FRUSTRADA-ILS21.xlsx`): THR21 -> CA1000 ("CA 1000 ft", cae sobre la marca "1 000" de la carta) -> viraje izq. -> GEMDA. La carta dibuja el viraje más abierto (esquemático) |
+| `LLBG_IAC_RNPY21_marcada.pdf` | `cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf` | RNP Y 21 desde TADOV (`APR-RNPY21.xlsx`, todas las filas): TADOV -> VATAT (viraje de paso) -> NAMIM -> BG217 -> arco RF (centro BG999, r = 2,55 NM; puntos ARC1-ARC5 cada 5° de `APR-RNPY21.xlsx`) -> BG216 -> THR21 |
 
 ## Método de calibración (las cartas no tienen georreferencia)
 
@@ -39,12 +38,11 @@ tiene el detalle por línea:
 | Carta | Líneas usadas | Intersecciones | RMS ajuste | RMS leave-one-out |
 |---|---|---|---|---|
 | SID 7 | 8 meridianos x 5 paralelos (incluye las de 30' sin etiqueta) | 40 | 0,01 mm (máx 0,02) | 0,01 mm |
-| TRANS 21-26 | 9 x 15 | 135 | 0,22 mm (máx 1,56) | 0,24 mm |
-| STAR 21-26 | 2 x 4 | 8 | 0,02 mm | 0,06 mm |
+| STAR 21-26 | 2 paralelos x 4 meridianos | 8 | 0,02 mm (máx 0,04) | 0,06 mm |
 | IAC ILS 21 | 5 x 3 | 15 | 0,16 mm (máx 0,49) | 0,28 mm |
 | IAC RNP Y 21 | 6 x 5 (solo 2 líneas dibujadas, ver abajo) | 30 | 0,16 mm (máx 0,33) | 0,23 mm |
 
-Verificación visual (renders a 200-300 dpi): en las cinco cartas los círculos rojos caen
+Verificación visual (renders a 200-300 dpi): en las cuatro cartas los círculos rojos caen
 sobre los símbolos de los fijos y la línea roja se superpone a la traza publicada del
 procedimiento.
 
@@ -56,16 +54,17 @@ procedimiento.
   de 1-1,7 bp (std), así que la precisión real de esta carta es ~0,5 mm, no los 0,16 mm del
   RMS de ajuste. Visualmente los fijos coinciden.
 - **STAR 21-26:** el relieve y la textura del mar ocultan la mayoría de líneas; solo se
-  detectaron con fiabilidad 2 paralelos y 4 meridianos, todos alrededor del tramo
-  ZUKKO-KONFO, que es el único marcado.
-- TOPPU queda en el borde superior del plano de las dos cartas IAC: el enlace discontinuo
-  arranca en el marco.
+  detectaron con fiabilidad los paralelos 32°00' y 32°30'N y los meridianos 34°00', 34°30',
+  35°00' y 35°30'E. Encierran toda la AMMOS1B salvo ZUKKO (32°33,7'N, 3,7' al norte del
+  último paralelo: extrapolación corta). Los nuevos fijos (AMMOS, VETEK, BAGAG, PITAT, DIVLA,
+  TADOV) se comprobaron sobre el render: los círculos caen en sus símbolos.
+- TADOV está dentro del plano de las dos cartas IAC (esquina superior izquierda, no en un
+  recuadro). En la ILS 21 la línea de 32°15'N se descarta y TADOV (32°15,25'N) se extrapola
+  desde 32°10'; el círculo cae sobre el símbolo.
 - En el recuadro de la SID, la marca "2500" de la carta es esquemática: CA2500 (posición calculada, 1,5 NM tras el extremo de pista) cae ~0,9 NM más allá de ella.
-- Los enlaces TOPPU-GALGA y TOPPU-GINTU no son tramos publicados (suposiciones 4 y 5 de
-  `BITACORA.md`); se dibujan discontinuos y etiquetados.
 - Cartas en ruta: no marcadas (no están descargadas; pendiente).
 - Las etiquetas de los fijos no se repiten (ya están en la carta); solo se añaden las de
-  los puntos que la carta no tiene (CA2500, enlaces asumidos) y la leyenda.
+  los puntos que la carta no tiene (CA2500, CA1000) y la leyenda.
 
 ## Regenerar
 

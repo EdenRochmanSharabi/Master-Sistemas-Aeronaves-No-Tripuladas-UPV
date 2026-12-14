@@ -11,12 +11,10 @@ DPI   = 200;
 MM    = 25.4/72;                       % bp -> mm
 
 rd  = @(f) readtable(fullfile(out, f), 'VariableNamingRule', 'preserve');
-sid = rd('SID-NANDO3R.xlsx');  lle = rd('LLEGADA-ERREZ1A.xlsx');
+sid = rd('SID-NANDO3R.xlsx');  lle = rd('LLEGADA-AMMOS1B.xlsx');
 ils = rd('APR-ILS21.xlsx');    rnp = rd('APR-RNPY21.xlsx');
 fru = rd('FRUSTRADA-ILS21.xlsx');
 ruta = @(T, nombres, estilo) struct('estilo', estilo, 'nombres', {nombres}, 'll', coords(T, nombres));
-% tramo entre dos filas de la tabla, con todas las intermedias (puntos auxiliares de virajes y arco RF)
-entre = @(T, a, b, estilo) ruta(T, T.Nombre(find(strcmp(T.Nombre, a)):find(strcmp(T.Nombre, b))), estilo);
 
 C = {};
 % ---------- SID NANDO3R (LEMD SID 7, p.1; A3 apaisada 1191 x 842) ----------
@@ -39,21 +37,11 @@ c.inset = struct('clip', [601 556 796 780], 'fijos', {fi}, 'aprox', [637.2 704.9
                  'll', cell2mat(cellfun(@(n) posicion_carta(sid, c.carta, n), fi, 'UniformOutput', false)));
 C{end+1} = c;
 
-% ---------- TRANS ERREZ1A (LLBG TRANS 21-26, p.1; A4 girada 595 x 842) ----------
-c = struct('id', 'LLBG_TRANS_ERREZ1A', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_TRANS-21-26-1.pdf', 'W', 595.276, 'H', 841.89);
+% ---------- STAR AMMOS1B (LLBG STAR 21-26, p.1; A4 girada 595 x 842) ----------
+c = struct('id', 'LLBG_STAR_AMMOS1B', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
 c.tramos = {ruta(lle, lle.Nombre, 'solid')};
 c.circ   = fijos(lle);
-c.carta  = fijos_carta(lle);
-c.etiq   = {};
-c.leyenda = {95, 822, 'west'};
-C{end+1} = c;
-
-% ---------- STAR (solo ZUKKO-KONFO, tramo comun) ----------
-c = struct('id', 'LLBG_STAR_ZUKKO-KONFO', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_STAR-21-26-1_V2_en.pdf', 'W', 595.276, 'H', 841.89);
-[c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-c.tramos = {entre(lle, 'ZUKKO', 'KONFO+7', 'solid')};
-c.circ   = {'ZUKKO'; 'KONFO'};
 c.carta  = fijos_carta(lle);
 c.etiq   = {};
 c.leyenda = {95, 809, 'west'};
@@ -62,24 +50,20 @@ C{end+1} = c;
 % ---------- ILS 21 (IAC 21-4, p.1; A4 vertical) ----------
 c = struct('id', 'LLBG_IAC_ILS21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_21-4_V3_en.pdf', 'W', 595.22, 'H', 842);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-c.tramos = {ruta(ils, {'TOPPU'; 'GALGA'}, 'dashed'), ruta(ils, {'GALGA'; 'BG074'; 'THR21'}, 'solid'), ...
-            ruta(fru, fru.Nombre, 'solid')};
-c.circ   = [ils.Nombre; {'CA1000'; 'GEMDA'}];
-c.carta  = containers.Map();
-c.etiq   = {{'TOPPU-GALGA', 'enlace asumido (fallo com., carta TRANS)', 'east', -4, 0}, ...
-            {'CA1000', 'CA 1000 ft', 'west', 10, 14}};
+c.tramos = {ruta(ils, ils.Nombre, 'solid'), ruta(fru, fru.Nombre, 'solid')};
+c.circ   = [fijos(ils); {'CA1000'; 'GEMDA'}];
+c.carta  = fijos_carta(ils);
+c.etiq   = {{'CA1000', 'CA 1000 ft', 'west', 10, 14}};
 c.leyenda = {95, 814, 'west'};
 C{end+1} = c;
 
 % ---------- RNP Y 21 (IAC RNPY21, p.1; A4 vertical) ----------
 c = struct('id', 'LLBG_IAC_RNPY21', 'pdf', '../cartas/LLBG/LL_AD_2_LLBG_IAC_RNPY21_en.pdf', 'W', 595.276, 'H', 841.89);
 [c.grid, c.clip] = grid_auto(fullfile(build, [c.id '.html']));
-% entrada desde ANOZA (tabla de la llegada) -> viraje de paso TOPPU (todas sus filas) -> enlace supuesto -> procedimiento
-entrada = struct('estilo', 'solid', 'nombres', {{'ANOZA'; 'TOPPU-6'}}, 'll', [coords(lle, {'ANOZA'}); coords(rnp, {'TOPPU-6'})]);
-c.tramos = {entrada, entre(rnp, 'TOPPU-6', 'TOPPU+6', 'solid'), ruta(rnp, {'TOPPU+6'; 'GINTU'}, 'dashed'), entre(rnp, 'GINTU', 'THR21', 'solid')};
+c.tramos = {ruta(rnp, rnp.Nombre, 'solid')};
 c.circ   = fijos(rnp);
 c.carta  = fijos_carta(rnp);
-c.etiq   = {{'TOPPU+6-GINTU', 'enlace asumido (ATC)', 'west', 4, 0}};
+c.etiq   = {};
 c.leyenda = {95, 821, 'west'};
 c.sin_lineas = true;   % esta carta solo dibuja las lineas de 32N y 35E; el resto son marcas del borde
 C{end+1} = c;
@@ -257,7 +241,7 @@ end
 % ======================= modelo lat/lon -> pagina =======================
 function M = ajustar_modelo(P, nM, nP)
 % P = [val_v, val_h, x, y]. La linea 'v' es un meridiano (lon) salvo en las
-% cartas giradas (TRANS/STAR), donde es un paralelo: se decide por el valor.
+% cartas giradas (STAR), donde es un paralelo: se decide por el valor.
 eslon = @(v) v < 0 | v > 33.3;   % lon: W (negativa) o 33,5-36 E; lat: 31-33 o 39-42
 if ~eslon(P(1,1)), lat = P(:,1); lon = P(:,2); dlat = min(nM-1,2); dlon = min(nP-1,2);
 else,                     lon = P(:,1); lat = P(:,2); dlon = min(nM-1,2); dlat = min(nP-1,2); end

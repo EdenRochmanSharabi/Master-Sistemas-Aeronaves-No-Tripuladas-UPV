@@ -1,6 +1,6 @@
 \par\Needspace{12\baselineskip}\begingroup\footnotesize\setlength{\tabcolsep}{2.2pt}
 \begin{longtable}{rlrrrrrrrrr>{\raggedright\arraybackslash}p{3.6cm}}
-\caption{Aproximación de precisión ILS RWY 21 desde TOPPU (\texttt{APR-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}). Pend.: pendiente entre la altitud mínima de la carta del fijo y la del fijo anterior que la tiene, sobre la distancia volada (negativa = descenso; -- sin mínimo en la carta). THR21: senda de planeo de la carta (GP 3°). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:ils}\\
+\caption{Aproximación de precisión ILS RWY 21 desde TADOV (\texttt{APR-ILS21.xlsx}; carta~\cite[\cILS]{aip_il}). La fila TADOV repite la última de la tabla~\ref{tab:llegada}; filas agrupadas por viraje de paso (sección~\ref{sec:flyby}). Pend.: pendiente entre la altitud mínima de la carta del fijo y la del fijo anterior que la tiene, sobre la distancia volada (negativa = descenso; -- sin mínimo en la carta). THR21: senda de planeo de la carta (GP 3°). -- = sin límite en la carta (en el Excel, 0~ft, 40\,000~ft o 350~kt).}\label{tab:ils}\\
 \toprule
 N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt máx\\(ft)} & \makecell{IAS máx\\(kt)} & \makecell{Derrota\\(°)} & \makecell{$d$\\(NM)} & \makecell{$D_{\mathrm{rest}}$\\(NM)} & \makecell{Pend.\\(\%)} & Descripción (carta)\\
 \midrule
@@ -15,9 +15,13 @@ N.º & Fijo & Lat (°) & Lon (°) & \makecell{Alt mín\\(ft)} & \makecell{Alt m�
 \endfoot
 \bottomrule
 \endlastfoot
-1 & TOPPU & 32,2522 & 35,0518 & 4\,000 & -- & 250 & 208,7 & 3,10 & 16,03 & $-$5,30 & TF 209,0T (mín. 4\,000); luego ATC (fallo com.: DCT GALGA)\\
-2 & GALGA & 32,1569 & 34,9900 & 2\,600 & -- & 250 & 208,8 & 6,52 & 9,50 & $-$3,53 & IF ILS 21 (mín. 2\,600)\\
-3 & BG074 & 32,1269 & 34,9705 & 2\,600 & -- & 250 & 208,7 & 2,06 & 7,45 & 0,00 & FAP ILS 21 (7,4 DME BN)\\
-4 & THR21 & 32,0181 & 34,9002 & 183 & -- & 250 & 208,7 & 7,45 & 0,00 & $-$5,24 & Umbral de la pista 21\\
+1 & TADOV & 32,2542 & 34,8000 & 5\,000 & 8\,000 & 250 & 113,3 & 3,44 & 22,36 & 0,00 & TF 113,2T, viraje der.; IAF ILS 21 y RNP Y 21 (5\,000--8\,000)\\
+2 & BETYO & 32,2233 & 34,9189 & 4\,000 & -- & 230 & 107,0 & 6,32 & 16,04 & $-$2,61 & TF 106,9T (mín. 4\,000, máx. 230)\\
+3 & HADAS-8 & 32,2082 & 34,9771 & -- & -- & 185 & 107,1 & 3,09 & 12,95 & -- & Inicio del viraje, marc. 17°\\
+11 & HADAS & 32,2006 & 34,9892 & 2\,600 & -- & 185 & 143,4 & 0,78 & 12,17 & $-$5,95 & TF 107,0T (mín. 2\,600, máx. 185); punto medio, $\Delta$~=~77°\\
+19 & HADAS+8 & 32,1883 & 34,9930 & -- & -- & 185 & 182,7 & 0,78 & 11,39 & -- & Fin del viraje, marc. 95°\\
+20 & GALGA & 32,1569 & 34,9900 & 2\,600 & -- & 250 & 184,6 & 1,89 & 9,50 & 0,00 & IF ILS 21, TF 184,6T, viraje der. (mín. 2\,600)\\
+21 & BG074 & 32,1269 & 34,9705 & 2\,600 & -- & 250 & 208,7 & 2,06 & 7,45 & 0,00 & FAP ILS 21 (7,4 DME BN), TF 208,9T, viraje der.\\
+22 & THR21 & 32,0181 & 34,9002 & 183 & -- & 250 & 208,7 & 7,45 & 0,00 & $-$5,24 & Umbral de la pista 21\\
 \end{longtable}
 \endgroup

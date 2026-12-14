@@ -36,14 +36,32 @@
 	<MultiGeometry>
 		<Point>
 			<altitudeMode>clampToGround</altitudeMode>
-			<coordinates>34.990100,32.157044,0.000000</coordinates>
+			<coordinates>34.989252,32.200678,0.000000</coordinates>
 		</Point>
 		<LineString>
 			<extrude>0</extrude>
 			<tessellate>1</tessellate>
 			<altitudeMode>clampToGround</altitudeMode>
 			<coordinates>
-			35.051806,32.252167,0.000000 
+			34.800000,32.254167,0.000000 
+			34.918889,32.223333,0.000000 
+			34.977063,32.208153,0.000000 
+			34.978456,32.207747,0.000000 
+			34.980273,32.207082,0.000000 
+			34.982014,32.206286,0.000000 
+			34.983667,32.205364,0.000000 
+			34.985219,32.204325,0.000000 
+			34.986657,32.203174,0.000000 
+			34.987972,32.201922,0.000000 
+			34.989152,32.200578,0.000000 
+			34.990190,32.199151,0.000000 
+			34.991076,32.197654,0.000000 
+			34.991805,32.196097,0.000000 
+			34.992371,32.194492,0.000000 
+			34.992770,32.192852,0.000000 
+			34.992998,32.191188,0.000000 
+			34.993053,32.189514,0.000000 
+			34.992983,32.188268,0.000000 
 			34.990000,32.156944,0.000000 
 			34.970542,32.126892,0.000000 
 			34.900225,32.018125,0.000000 
@@ -52,17 +70,179 @@
 	</MultiGeometry>
 </Placemark>
 <Placemark>
-	<name>TOPPU</name>
-	<description>TF 209.0T (mín. 4000); luego ATC (fallo com.: DCT GALGA)</description>
+	<name>TADOV</name>
+	<description>TF 113.2T, viraje der.; IAF ILS 21 y RNP Y 21 (5000-8000)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
-		<coordinates>35.051806,32.252167,0.000000 </coordinates>
+		<coordinates>34.800000,32.254167,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>BETYO</name>
+	<description>TF 106.9T (mín. 4000, máx. 230)</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.918889,32.223333,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-8</name>
+	<description>Aux. viraje de paso HADAS, 17°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.977063,32.208153,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-7</name>
+	<description>Aux. viraje de paso HADAS, 21°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.978456,32.207747,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-6</name>
+	<description>Aux. viraje de paso HADAS, 26°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.980273,32.207082,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-5</name>
+	<description>Aux. viraje de paso HADAS, 31°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.982014,32.206286,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-4</name>
+	<description>Aux. viraje de paso HADAS, 36°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.983667,32.205364,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-3</name>
+	<description>Aux. viraje de paso HADAS, 41°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.985219,32.204325,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-2</name>
+	<description>Aux. viraje de paso HADAS, 46°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.986657,32.203174,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS-1</name>
+	<description>Aux. viraje de paso HADAS, 51°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.987972,32.201922,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS</name>
+	<description>TF 107.0T (mín. 2600, máx. 185); viraje de paso de 77° (r = 1.15 NM), punto medio del arco; fijo de carta: lat 32.203611, lon 34.994444</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.989152,32.200578,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+1</name>
+	<description>Aux. viraje de paso HADAS, 61°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.990190,32.199151,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+2</name>
+	<description>Aux. viraje de paso HADAS, 66°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.991076,32.197654,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+3</name>
+	<description>Aux. viraje de paso HADAS, 71°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.991805,32.196097,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+4</name>
+	<description>Aux. viraje de paso HADAS, 76°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.992371,32.194492,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+5</name>
+	<description>Aux. viraje de paso HADAS, 81°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.992770,32.192852,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+6</name>
+	<description>Aux. viraje de paso HADAS, 86°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.992998,32.191188,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+7</name>
+	<description>Aux. viraje de paso HADAS, 91°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.993053,32.189514,0.000000 </coordinates>
+	</Point>
+</Placemark>
+<Placemark>
+	<name>HADAS+8</name>
+	<description>Aux. viraje de paso HADAS, 95°</description>
+	<styleUrl>#inline1</styleUrl>
+	<Point>
+		<altitudeMode>clampToGround</altitudeMode>
+		<coordinates>34.992983,32.188268,0.000000 </coordinates>
 	</Point>
 </Placemark>
 <Placemark>
 	<name>GALGA</name>
-	<description>IF ILS 21 (mín. 2600)</description>
+	<description>IF ILS 21, TF 184.6T, viraje der. (mín. 2600)</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>
@@ -71,7 +251,7 @@
 </Placemark>
 <Placemark>
 	<name>BG074</name>
-	<description>FAP ILS 21 (7.4 DME BN)</description>
+	<description>FAP ILS 21 (7.4 DME BN), TF 208.9T, viraje der.</description>
 	<styleUrl>#inline1</styleUrl>
 	<Point>
 		<altitudeMode>clampToGround</altitudeMode>

@@ -1,7 +1,7 @@
 \begin{table}[htbp]
 \centering
 \footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Virajes de paso modelados (\texttt{VIRAJES-*.xlsx}). IAS máx: límite de la tabla del fijo (-- = sin límite: se vuela la IAS de ascenso o descenso de la APD; en-ruta, TAS de crucero). TAS a la altitud mínima de la tabla (ISA); $r = \mathrm{TAS}^2/(g\tan\phi)$, con la inclinación lateral $\phi$ de la sección~\ref{sec:flyby}; puntos aux.: FIJO$-k$ y FIJO$+k$, tangentes incluidas; ahorro: $2r\tan(\Delta/2) - r\Delta$ frente al vértice. GINTU: inversión tras sobrevolarlo, no viraje de paso (sección~\ref{sec:rnp}).}\label{tab:virajes}
+\caption{Virajes de paso modelados (\texttt{VIRAJES-*.xlsx}). IAS máx: límite de la tabla del fijo (-- = sin límite: se vuela la IAS de ascenso o descenso de la APD; en-ruta, TAS de crucero). TAS a la altitud mínima de la tabla (ISA); $r = \mathrm{TAS}^2/(g\tan\phi)$, con la inclinación lateral $\phi$ de la sección~\ref{sec:flyby}; puntos aux.: FIJO$-k$ y FIJO$+k$, tangentes incluidas; ahorro: $2r\tan(\Delta/2) - r\Delta$ frente al vértice. HADAS, de la ILS, figura en \texttt{VIRAJES-LLEGADA.xlsx}.}\label{tab:virajes}
 \begin{tabular}{llrrrrrrr}
 \toprule
 Fase & Fijo & $\Delta$ derrota (°) & \makecell{IAS máx\\(kt)} & \makecell{TAS\\(kt)} & \makecell{$r$\\(NM)} & \makecell{Anticipación\\$r\tan(\Delta/2)$ (NM)} & \makecell{Puntos\\aux.} & \makecell{Ahorro\\(NM)}\\
@@ -10,12 +10,13 @@ SID & MD048 & 86,9 der. & 220 & 245 & 1,88 & 1,78 & 18 & 0,71\\
 SID & MD049 & 30,8 der. & 250 & 285 & 2,54 & 0,70 & 8 & 0,03\\
 SID & MD922 & 32,8 izq. & -- & 349 & 3,81 & 1,12 & 8 & 0,06\\
 En-ruta & LASPO & 33,9 izq. & -- & 450 & 6,33 & 1,93 & 8 & 0,11\\
-Llegada & KONFO & 62,1 izq. & -- & 323 & 3,26 & 1,96 & 14 & 0,39\\
-Llegada & LEGOH & 114,1 der. & 250 & 284 & 2,53 & 3,90 & 24 & 2,77\\
-RNP Y 21 & TOPPU & 58,1 izq. & 250 & 272 & 2,32 & 1,29 & 12 & 0,22\\
-RNP Y 21 & GINTU & 243,1 der. & 250 & 272 & 2,32 & 0,00 & 49 & $-$9,42\\
-RNP Y 21 & RABIN & 88,0 izq. & 250 & 265 & 2,19 & 2,11 & 18 & 0,86\\
-RNP Y 21 & VATAT & 109,9 izq. & 210 & 221 & 1,52 & 2,17 & 22 & 1,42\\
+AMMOS1B + ILS 21 & KONFO & 31,6 izq. & -- & 323 & 3,26 & 0,92 & 8 & 0,05\\
+AMMOS1B + ILS 21 & VETEK & 70,7 der. & 250 & 268 & 2,25 & 1,60 & 16 & 0,42\\
+AMMOS1B + ILS 21 & BAGAG & 61,4 izq. & 230 & 247 & 1,91 & 1,13 & 14 & 0,22\\
+AMMOS1B + ILS 21 & PITAT & 50,7 izq. & 230 & 247 & 1,91 & 0,90 & 12 & 0,12\\
+AMMOS1B + ILS 21 & DIVLA & 52,4 der. & 250 & 268 & 2,25 & 1,11 & 12 & 0,16\\
+AMMOS1B + ILS 21 & HADAS & 77,4 der. & 185 & 192 & 1,15 & 0,92 & 16 & 0,29\\
+RNP Y 21 & VATAT & 72,9 der. & 250 & 263 & 2,16 & 1,59 & 16 & 0,44\\
 \bottomrule
 \end{tabular}
 \end{table}

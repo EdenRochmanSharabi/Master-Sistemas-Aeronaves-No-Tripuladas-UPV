@@ -1,7 +1,8 @@
 function plot_vertical_limits(wp, ttl, pngfile, fromFix)
 % Limits of a phase against the distance flown from one of its fixes:
 % minimum and maximum altitude at each fix (top) and maximum IAS (bottom),
-% drawn as a step on the leg that ends at each fix.
+% drawn as a step: on a descending procedure (arrival, approach) an IAS limit
+% holds from its fix on, on a climbing one (SID, missed approach) up to it.
 % Input: wp (alt_min, alt_max, ias_max, Total_dist in m, flown), ttl = title,
 %        pngfile = output, fromFix = name of the fix at distance 0
 FIG_IN = [5.4 4.2];
@@ -26,7 +27,10 @@ hold(axI, 'on');
 grid(axI, 'on');
 ias = [wp.ias_max];
 ias(ias >= NL.ias_max_kt) = NaN;
-[xs, ys, iFix] = leg_steps(d, ias);
+amin = [wp.alt_min];
+amin = amin(amin > NL.alt_min_ft);
+descending = numel(amin) > 1 && amin(end) < amin(1);
+[xs, ys, iFix] = leg_steps(d, ias, descending);
 plot(axI, xs, ys, IAS_STYLE{:}, 'MarkerIndices', iFix, 'DisplayName', 'IAS máxima');
 xlim(axI, xl);
 ylabel(axI, 'IAS máx. (kt)');
