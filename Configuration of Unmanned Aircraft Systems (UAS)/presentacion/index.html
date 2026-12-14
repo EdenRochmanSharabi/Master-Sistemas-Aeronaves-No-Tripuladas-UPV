@@ -229,10 +229,10 @@ svg text{font-family:var(--tec)}
   </div>
   <figure class="fig r">
    <svg id="svgNsga" width="1070" height="500" viewBox="0 0 1070 500"></svg>
-   <figcaption>Población de una semilla, generación a generación (gris; hueco: no factible), frente conjunto de las <span data-valor="NsgaSemillas"></span> semillas (rojo), diseño elegido (anillo rojo) y de partida (rombo cian). <b>Fuente:</b> cs/datos/animacion_nsga2.csv y resultado_optimizacion.csv.</figcaption>
+   <figcaption>Población de una semilla, generación a generación (gris; hueco: no factible), frente conjunto de las <span data-valor="NsgaSemillas"></span> semillas (rojo), diseño elegido (anillo rojo) y de partida (rombo cian). <b>Fuente:</b> paper, sección 3.10 y apéndice C (resultados de la optimización).</figcaption>
   </figure>
  </div>
- <aside class="notas">La matriz elige la bibiga y el NSGA-II ajusta sus proporciones. La bibiga propulsora gana la matriz de decisión por 3,80 a 3,65 frente a la tractora convencional, sobre todo por el aire limpio para las sondas. Después, el algoritmo genético NSGA-II, siguiendo el proceso de Raymer, busca el compromiso entre la energía de la misión y la respuesta a la ráfaga: 221 100 evaluaciones y un frente de 319 diseños. Elijo el de mínima energía, 849 vatios hora, que a cambio responde más a la ráfaga. Esa respuesta a la ráfaga vuelve en la CS.</aside>
+ <aside class="notas">La matriz elige la bibiga y el NSGA-II ajusta sus proporciones. La bibiga propulsora gana la matriz de decisión por 3,80 a 3,65 frente a la tractora convencional, sobre todo por el aire limpio para las sondas. Después, el algoritmo genético NSGA-II busca el compromiso entre la energía de la misión y la respuesta a la ráfaga: 221 100 evaluaciones y un frente de 319 diseños. Elijo el de mínima energía, 849 vatios hora, que a cambio responde más a la ráfaga. Esa respuesta a la ráfaga vuelve en la CS.</aside>
 </section>
 
 <!-- 5 CS-BRISA -->
@@ -242,21 +242,21 @@ svg text{font-family:var(--tec)}
   <p class="r sub"><span id="totalReq"></span> requisitos en nueve subpartes, de la A a la I, más <span id="totalApA"></span> en el apéndice A; cada uno declara su base y si copia, adapta o crea el apartado.</p></header>
  <div class="cuerpo">
   <svg id="svgCS" class="r" width="1680" height="530" viewBox="0 0 1680 530"></svg>
-  <p class="r peq muted" style="font-size:20px;margin-top:6px">EASA: Agencia de la Unión Europea para la Seguridad Aérea · SC: condición especial · JARUS: Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados · SORA: evaluación de riesgo de operaciones específicas · AMC: medio aceptable de cumplimiento · FAA: Administración Federal de Aviación de EE. UU. · RTCA, EUROCAE, ASTM: organismos de normas · IATA: Asociación Internacional de Transporte Aéreo. <b style="color:var(--txt);font-weight:500">Fuente:</b> tabla de trazabilidad del paper; recuento de los requisitos del texto de la CS.</p>
+  <p class="r peq muted" style="font-size:20px;margin-top:6px">EASA: Agencia de la Unión Europea para la Seguridad Aérea · SC: condición especial · JARUS: Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados · SORA: evaluación de riesgo de operaciones específicas · AMC: medio aceptable de cumplimiento · FAA: Administración Federal de Aviación de EE. UU. · RTCA, EUROCAE, ASTM: organismos de normas · IATA: transporte aéreo. <b style="color:var(--txt);font-weight:500">Fuente:</b> paper, sección 4.3 (trazabilidad) y secciones 5 a 13 (requisitos); títulos de A a G traducidos de la CS-23.</p>
  </div>
- <aside class="notas">CS-BRISA sigue la CS-23 y añade dos subpartes propias de un UAS. Son 79 requisitos en nueve subpartes, de la A a la I, más 3 en el apéndice A; cada uno declara su base y si copia, adapta o crea el apartado. De la A a la G se conserva la estructura de la CS-23 enmienda 6 de EASA; la H, enlace de mando y control, y la I, detección y evitación, salen de la condición especial para UAS ligeros y de las recomendaciones de JARUS. La SORA justifica la categoría en la subparte A. La subparte C, estructuras, es la del ejemplo.</aside>
+ <aside class="notas">CS-BRISA sigue la CS-23 y añade dos subpartes propias de un UAS. Son 79 requisitos en nueve subpartes, de la A a la I, más 3 en el apéndice A. De la A a la G sigue la CS-23 enmienda 6 de EASA; la H, enlace de mando y control, y la I, detección y evitación, salen de la condición especial para UAS ligeros y de las recomendaciones de JARUS. La SORA justifica la categoría en la subparte A. La subparte C, estructuras, es la del ejemplo.</aside>
 </section>
 
 <!-- 6 RÁFAGA (NOCHE) -->
 <section class="slide noche" id="rafaga" data-corto="Ráfaga" data-viene="cs" data-lleva="energia" data-fondo="carta" data-corrientes="34 16 3" data-barbas="1620 960 245;1700 925 245;1780 960 245">
  <video class="transicion" muted playsinline preload="auto" src="assets/3d/transicion_corrientes.webm"></video>
- <header class="cab"><div class="kicker r"><span class="paso">Apéndice B · AMC BRISA.2215</span><span class="sep"></span><span class="preg">¿Qué dimensiona el ala?</span></div>
-  <h2 class="r">La ráfaga dimensiona el ala: factor último de diseño <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span></h2>
-  <p class="r sub">Con la ráfaga de <span data-valor="RafagaVc"></span> m/s a la velocidad de crucero de diseño, el factor límite llega a <span data-valor="FactorLimitePositivoOperativa"></span> a la MTOM, por encima del <span data-valor="FactorManiobraPositivo"></span> de maniobra; a la masa mínima de vuelo, <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg, el último sube a <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span>.</p></header>
+ <header class="cab"><div class="kicker r"><span class="paso">Apéndice B · AMC BRISA.2215</span><span class="sep"></span><span class="preg">¿Qué factor de carga se diseña?</span></div>
+  <h2 class="r">La ráfaga a V<sub class="i">C</sub> fija el factor de diseño: <span data-valor="FactorLimitePositivoOperativa"></span> límite a la MTOM y <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span> último a <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg</h2>
+  <p class="r sub">Con la ráfaga de <span data-valor="RafagaVc"></span> m/s a la velocidad de crucero de diseño, el factor límite llega a <span data-valor="FactorLimitePositivoOperativa"></span> a la MTOM, por encima del <span data-valor="FactorManiobraPositivo"></span> de maniobra; con menos masa responde más y el último sube a <span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span>. El flector sigue a la MTOM.</p></header>
  <div class="cuerpo" style="display:grid;grid-template-columns:1000px 1fr;gap:50px;align-items:start">
   <figure class="fig r">
    <svg id="svgVn" width="1000" height="520" viewBox="0 0 1000 520"></svg>
-   <figcaption>Diagrama V-n con la velocidad de crucero de diseño operativa: maniobra y pérdida (gris), ráfaga a la MTOM de <span data-valor="RafagaVc"></span> m/s hasta V<sub class="i">C</sub> (rojo discontinuo) y de <span data-valor="RafagaVd"></span> m/s hasta V<sub class="i">D</sub> (rojo punteado), envolvente de ráfaga (rojo continuo) y ráfagas a <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg (cian). <b>Fuente:</b> cs/figuras/vn.tex.</figcaption>
+   <figcaption>Diagrama V-n con la velocidad de crucero de diseño operativa: pérdida y maniobra n<sub class="i">1</sub> (gris), ráfaga a la MTOM de <span data-valor="RafagaVc"></span> m/s hasta V<sub class="i">C</sub> (rojo discontinuo) y de <span data-valor="RafagaVd"></span> m/s hasta V<sub class="i">D</sub> (rojo punteado), envolvente de ráfaga (rojo continuo) y ráfagas a <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg (cian). <b>Fuente:</b> paper, apéndice B, diagrama V-n del ejemplo de cargas por ráfaga.</figcaption>
   </figure>
   <div>
    <div class="r dato"><div class="et">Factor límite a la MTOM</div><div class="cifra" style="font-size:84px"><span data-valor="FactorLimitePositivoOperativa"></span></div><p>ráfaga a V<sub class="i">C</sub> = <span data-valor="VcOperativa"></span> m/s; maniobra n<sub class="i">1</sub> = <span data-valor="FactorManiobraPositivo"></span> (CS-LUAS.337)</p></div>
@@ -264,7 +264,7 @@ svg text{font-family:var(--tec)}
    <div class="r dato" style="margin-top:24px"><div class="et acento">Factor último de diseño</div><div class="cifra" style="font-size:84px;color:#fff"><span data-valor="OptEnvolventeMasasFactorUltimoDiseno"></span></div><p>a la masa mínima de vuelo, <span data-valor="OptEnvolventeMasasMasaCritica"></span> kg: menos masa, más respuesta a la ráfaga</p></div>
   </div>
  </div>
- <aside class="notas">La ráfaga dimensiona el ala: el factor último de diseño es 7,86. Con la ráfaga de 15,24 metros por segundo a la velocidad de crucero de diseño, el factor límite llega a 4,16 a la masa máxima, por encima del 3,80 de maniobra; a la masa mínima de vuelo, 34,1 kilos, el último sube a 7,86. Es el medio aceptable de cumplimiento del requisito de cargas por ráfaga, trabajado de principio a fin en el apéndice B. Ahora, la energía y el mantenimiento.</aside>
+ <aside class="notas">La ráfaga a la velocidad de crucero de diseño fija el factor de diseño: 4,16 límite a la masa máxima y 7,86 último a 34,1 kilos. Con la ráfaga de 15,24 metros por segundo, el factor límite supera al de maniobra, 3,80; con menos masa la respuesta crece, y el último sube de 6,24 a la masa máxima a 7,86 a la masa mínima de vuelo. El flector se sigue calculando a la masa máxima. Es el ejemplo trabajado del apéndice B. Ahora, la energía y el mantenimiento.</aside>
 </section>
 
 <!-- 7 ENERGÍA Y MANTENIMIENTO -->
@@ -293,7 +293,7 @@ svg text{font-family:var(--tec)}
 <!-- 8 CIERRE (NOCHE) -->
 <section class="slide noche" id="cierre" data-corto="Cierre" data-viene="energia" data-fondo="carta" data-corrientes="600 260 5" data-brisa="430 830 .085 -18">
  <header class="cab"><div class="kicker r"><span class="paso">Cierre</span><span class="sep"></span><span class="preg">¿Qué queda?</span></div>
-  <h2 class="r">Una CS propia y trazable, dimensionada por la ráfaga</h2>
+  <h2 class="r">Una CS propia y trazable, con las cargas de ráfaga resueltas</h2>
   <p class="r sub">Misión, forma, energía, requisitos y mantenimiento salen de un mismo conjunto de parámetros; lo siguiente es medir en vuelo la potencia real, que decide el margen de energía.</p></header>
  <div class="cuerpo" style="display:grid;grid-template-columns:820px 1fr;gap:60px;align-items:start">
   <div>
@@ -306,7 +306,7 @@ svg text{font-family:var(--tec)}
   </div>
   <img class="r" src="assets/3d/dron_heroe_cristal.webp" alt="BRISA en vuelo" style="width:780px;margin-top:-30px">
  </div>
- <aside class="notas">BRISA tiene una CS propia y trazable, dimensionada por la ráfaga. Misión, forma, energía, requisitos y mantenimiento salen de un mismo conjunto de parámetros. Lo siguiente es medir en vuelo la potencia real, que decide el margen de energía: con una hélice que rinda 0,70, el margen baja al 9,2 por ciento. Gracias.</aside>
+ <aside class="notas">BRISA tiene una CS propia y trazable, con las cargas de ráfaga resueltas. Misión, forma, energía, requisitos y mantenimiento salen de un mismo conjunto de parámetros. Lo siguiente es medir en vuelo la potencia real, que decide el margen de energía: con una hélice que rinda 0,70, el margen baja al 9,2 por ciento. Gracias.</aside>
 </section>
 
 </main>
@@ -428,7 +428,7 @@ const nsga=(function(){
 /* diapositiva 5: estructura de CS-BRISA por subpartes, requisitos y documentos base (tabla de trazabilidad) */
 (function(){
   const s=document.getElementById('svgCS');
-  const COL=[['A','General'],['B','Flight'],['C','Structures'],['D','Design and','Construction'],['E','Powerplant'],['F','Systems and','Equipment'],['G','Flight crew','interface'],['H','Enlace C2',''],['I','DAA y equipos','auxiliares'],['ApA','Apéndice A','ICA']];
+  const COL=[['A','General'],['B','Vuelo'],['C','Estructuras'],['D','Diseño y','construcción'],['E','Grupo','motopropulsor'],['F','Sistemas y','equipos'],['G','Interfaz de la','tripulación'],['H','Enlace C2',''],['I','DAA y equipos','auxiliares'],['ApA','Apéndice A','ICA']];
   const DOC=[['CS-23, enmiendas 6 y 4 (EASA)','easa','A B C D E F G ApA'],
     ['SC Light-UAS (EASA)','easa','A B C D E F G H ApA'],
     ['Otras CS, SC y MOC de EASA (CS-VLA, CS-27, SC-VTOL)','easa','C D E F ApA'],
@@ -483,6 +483,10 @@ const nsga=(function(){
   const COLOR={upvgrisosc:'#E7EBEE',upvrojo:'#E5554F',brisaazul:'#22A9DD'}, RAYA={solid:'none',dashed:'12 8','densely dotted':'3 5',dashdotted:'12 6 3 6'};
   VN.trazos.forEach(t=>el('path',{d:'M'+t.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L'),fill:'none',stroke:COLOR[t.color],
     'stroke-width':t.color==='upvrojo'&&t.tipo==='solid'?3.4:2.4,'stroke-dasharray':RAYA[t.tipo]},s));
+  const x1=X(VN.marcas[2]);
+  el('line',{x1:L,y1:Y(num('FactorManiobraPositivo')),x2:x1,y2:Y(num('FactorManiobraPositivo')),stroke:'#E7EBEE','stroke-width':1.4,'stroke-dasharray':'2 6'},s);
+  el('text',{x:L+10,y:Y(num('FactorManiobraPositivo'))-8,'font-size':20,'font-weight':600,fill:'#E7EBEE'},s,'n₁ = '+VALORES.FactorManiobraPositivo.v+' (maniobra)');
+  el('text',{x:X(17.2),y:Y(1.05)-16,'font-size':20,'font-weight':600,fill:'#E7EBEE',stroke:'#111C24','stroke-width':6,'paint-order':'stroke','text-anchor':'end'},s,'pérdida');
   const vc=VN.marcas[1], mark=(n,txt,col,dy)=>{el('circle',{cx:X(vc),cy:Y(n),r:7,fill:col},s);
     el('text',{x:X(vc)-14,y:Y(n)+dy,'text-anchor':'end','font-size':22,'font-weight':600,fill:col,stroke:'#111C24','stroke-width':6,'paint-order':'stroke'},s,txt);};
   mark(num('FactorLimitePositivoOperativa'),'n límite '+VALORES.FactorLimitePositivoOperativa.v,'#E5554F',8);
