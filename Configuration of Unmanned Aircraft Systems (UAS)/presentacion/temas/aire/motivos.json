@@ -1,0 +1,133 @@
+{
+ "_unidades": "px de la diapositiva de 1920 x 1080 salvo que se diga; opacidades de 0 a 1; perfil en cuerdas",
+ "lienzo": {
+  "ancho": 1920,
+  "alto": 1080
+ },
+ "reticula": {
+  "paso": 120,
+  "cruz": 7,
+  "op": 0.2
+ },
+ "marco": {
+  "margen": 18,
+  "alto": 7,
+  "paso": 60,
+  "op": 0.28
+ },
+ "corriente": {
+  "trazo": 1.4,
+  "op": 0.26,
+  "onda": 760,
+  "pasos": 48,
+  "sobra": 40,
+  "amp_base": 0.35,
+  "amp_var": 0.25,
+  "amp_frec": 1.7,
+  "fase": 2.3
+ },
+ "naca": {
+  "factor": 5,
+  "a0": 0.2969,
+  "coef": [
+   -0.126,
+   -0.3516,
+   0.2843,
+   -0.1015
+  ],
+  "_fuente": "ecuación del espesor de los perfiles NACA de 4 cifras (Abbott y von Doenhoff, 1959)"
+ },
+ "perfil": {
+  "puntos": 60,
+  "lineas": 9,
+  "sep": 0.085,
+  "op": 0.5,
+  "trazo": 2,
+  "x0": -1.2,
+  "dx": 3.6,
+  "campana_x": 0.35,
+  "campana_ancho": 0.9,
+  "campana_caida": 3,
+  "holgura": 0.02,
+  "raya": [
+   6,
+   5
+  ]
+ },
+ "isolineas": {
+  "base": 890,
+  "capas": [
+   0,
+   46,
+   96
+  ],
+  "interiores": [
+   14,
+   28
+  ],
+  "paso": 40,
+  "ondas": [
+   [
+    22,
+    210,
+    1
+   ],
+   [
+    14,
+    97,
+    2
+   ]
+  ],
+  "op_borde": 0.3,
+  "op_interior": 0.16,
+  "trazo": 1.2
+ },
+ "senda": {
+  "grados": 3,
+  "exageracion": 9,
+  "op": 0.55,
+  "suelo_extra": 60,
+  "raya_nivel": 0.55,
+  "rotulo_dx": 10,
+  "rotulo_dy": 6,
+  "_fuente": "senda de 3 grados del LEEME de blender (escena de aproximación); exageración vertical de dibujo",
+  "trazo_suelo": 1.4,
+  "trazo_senda": 1.6,
+  "rotulo_tam": 17,
+  "rotulo_peso": 600
+ },
+ "barba": {
+  "largo": 74,
+  "pluma": 26,
+  "sep": 11,
+  "op": 0.45,
+  "punto": 3.5,
+  "banderola": 1.4,
+  "nudos_pluma": 10,
+  "nudos_media": 5,
+  "nudos_banderola": 50,
+  "ms_por_kt": 0.514444,
+  "_fuente": "símbolo de viento de la OMM; 1 kt = 0,514444 m/s",
+  "trazo": 1.8
+ },
+ "brisa": {
+  "op_luz": 0.85,
+  "radio_luz": 2.4
+ },
+ "grados_media_vuelta": 180,
+ "rosa": {
+  "interior": 0.72,
+  "paso_grados": 10,
+  "marca_norte": 18,
+  "marca_30": 11,
+  "marca": 6,
+  "op": 0.35,
+  "rotulo_tam": 18,
+  "rotulo_dy": 12,
+  "aguja": [
+   0.9,
+   10,
+   0.35
+  ]
+ }
+}
