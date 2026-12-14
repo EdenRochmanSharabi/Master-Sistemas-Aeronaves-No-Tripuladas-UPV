@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-14 · [main.tex](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.tex>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-14 · [main.pdf](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/main.pdf>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria
-- 2026-12-14 · [ge-ruta-B.jpg](<Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig/ge-ruta-B.jpg>) · Air Transport, Air Navigation, and Air Traffic Management/trabajo/memoria/fig
-- 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_trasero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_trasero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_tres_cuartos_delantero.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_tres_cuartos_delantero.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_render_ambiental.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_render_ambiental.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_planta.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_planta.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_inferior.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_inferior.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_frontal.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_frontal.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_corte_tres_cuartos.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_corte_tres_cuartos.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_corte_longitudinal.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_corte_longitudinal.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_alzado.png](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas/ala_fija_BRISA_v2_alzado.png>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/vistas
-- 2026-12-14 · [ala_fija_BRISA_v2_propiedades.json](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_propiedades.json>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
-- 2026-12-14 · [ala_fija_BRISA_v2_exterior.stl](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.stl>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
-- 2026-12-14 · [ala_fija_BRISA_v2_exterior.step](<Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2/ala_fija_BRISA_v2_exterior.step>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/modelo3d/v2
+- 2026-12-14 · [test_verificacion.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_verificacion.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-14 · [test_tres_vistas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tests/test_tres_vistas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tests
+- 2026-12-14 · [valores.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/valores.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [sondas_motor.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sondas_motor.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [sensibilidad_modelo.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/sensibilidad_modelo.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [rafaga_masas.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/rafaga_masas.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [rafaga.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/rafaga.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [opt_formulacion.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/opt_formulacion.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [matriz_decision.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/matriz_decision.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [cotas.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/cotas.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [centrado.tex](<Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas/centrado.tex>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/tablas
+- 2026-12-14 · [siglas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/siglas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
+- 2026-12-14 · [salidas.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/salidas.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
+- 2026-12-14 · [resultado.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/resultado.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
+- 2026-12-14 · [optimizacion_tex.py](<Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output/optimizacion_tex.py>) · Configuration of Unmanned Aircraft Systems (UAS)/cs/scripts/output
 
 ## Asignaturas
 
