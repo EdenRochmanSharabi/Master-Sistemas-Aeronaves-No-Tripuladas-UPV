@@ -1,4 +1,4 @@
-% BORRADOR: el diseño cambiará y el texto se rehará. Compilar desde cs/ (o con enlaces simbólicos si la ruta tiene espacios).
+% BORRADOR hasta la auditoría final. Compilar desde cs/ (o con enlaces simbólicos si la ruta tiene espacios).
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.3cm]{geometry}
 \PassOptionsToPackage{english}{babel}
@@ -29,7 +29,7 @@
 \vspace*{2.5cm}
 {\Large\bfseries\color{upvrojo}BORRADOR\par}
 \vspace{0.3cm}
-{\small\color{upvgris}Versión provisional: el diseño de la aeronave cambiará y el texto se rehará.\par}
+{\small\color{upvgris}Versión provisional pendiente de la auditoría final.\par}
 \vspace{2cm}
 {\LARGE\bfseries\color{upvgrisosc}\tituloBrisa\par}
 \vspace{2.5cm}
@@ -46,14 +46,14 @@
 \pagenumbering{roman}
 \section*{Resumen}
 \addcontentsline{toc}{section}{Resumen}
-Este documento propone CS-BRISA, una especificación de certificación para BRISA, un sistema de aeronave no tripulada (UAS) de ala fija eléctrica que perfila el viento y la cizalladura por debajo de 500\,m en la senda de aproximación de un aeropuerto. Define la misión y el concepto de operación, justifica la categoría certificada y la elección de ala fija eléctrica, y organiza la especificación con la estructura de las CS de EASA, con requisitos propios que declaran su base normativa y si copian, adaptan o crean el apartado. Las subpartes A a I se desarrollan con sus requisitos, y los apéndices recogen las instrucciones de aeronavegabilidad continuada y los medios aceptables de cumplimiento, con un ejemplo trabajado de principio a fin de cargas por ráfaga y otro de energía y reserva. Una nota de mantenimiento cierra el documento. Esta es una versión borrador: la sección de diseño de la aeronave y optimización está en redacción.
+Este documento propone CS-BRISA, una especificación de certificación para BRISA, un sistema de aeronave no tripulada (UAS) de ala fija eléctrica que perfila el viento y la cizalladura por debajo de 500\,m en la senda de aproximación de un aeropuerto. Define la misión y el concepto de operación, justifica la categoría certificada y la elección de ala fija eléctrica, elige con una matriz de decisión una bibiga propulsora con las sondas en un mástil de morro, optimiza sus proporciones con un algoritmo genético de ordenación por no dominación (NSGA-II) sobre modelos del libro de diseño de Raymer, y organiza la especificación con la estructura de las CS de EASA, con requisitos propios que declaran su base normativa y si copian, adaptan o crean el apartado. Las subpartes A a I se desarrollan con sus requisitos, y los apéndices recogen las instrucciones de aeronavegabilidad continuada y los medios aceptables de cumplimiento, con un ejemplo trabajado de principio a fin de cargas por ráfaga y otro de energía y reserva, y el detalle de la optimización. Una nota de mantenimiento cierra el documento. Esta es una versión borrador pendiente de auditoría.
 
 \medskip\noindent\textbf{Palabras clave:} UAS, certificación, CS, ala fija eléctrica, cargas por ráfaga, cizalladura.
 
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 \begin{otherlanguage}{english}
-This document proposes CS-BRISA, a certification specification for BRISA, a fixed-wing electric unmanned aircraft system (UAS) that profiles wind and wind shear below 500\,m on the approach path of an airport. It defines the mission and the concept of operations, justifies the certified category and the choice of an electric fixed wing, and organises the specification with the structure of the EASA CS, using original requirements that state their regulatory basis and whether each paragraph is copied, adapted or created. Subparts A to I are developed with their requirements, and the appendices collect the instructions for continued airworthiness and the acceptable means of compliance, with a worked example from start to finish for gust loads and another for energy and reserve. A maintenance note closes the document. This is a draft version: the section on aircraft design and optimisation is still being written.
+This document proposes CS-BRISA, a certification specification for BRISA, a fixed-wing electric unmanned aircraft system (UAS) that profiles wind and wind shear below 500\,m on the approach path of an airport. It defines the mission and the concept of operations, justifies the certified category and the choice of an electric fixed wing, selects with a decision matrix a twin-boom pusher with the probes on a nose mast, optimises its proportions with the NSGA-II algorithm on models from Raymer's design textbook, and organises the specification with the structure of the EASA CS, using original requirements that state their regulatory basis and whether each paragraph is copied, adapted or created. Subparts A to I are developed with their requirements, and the appendices collect the instructions for continued airworthiness and the acceptable means of compliance, with a worked example from start to finish for gust loads and another for energy and reserve, and the details of the optimisation. A maintenance note closes the document. This is a draft version pending audit.
 
 \medskip\noindent\textbf{Keywords:} UAS, certification, CS, electric fixed wing, gust loads, wind shear.
 \end{otherlanguage}
@@ -68,31 +68,26 @@ This document proposes CS-BRISA, a certification specification for BRISA, a fixe
 \input{texto/01_introduccion}
 \input{texto/02_mision}
 \input{texto/03_diseno}
-
-\subsection{Tablas y figuras de diseño generadas (borrador)}
 \input{tablas/ficha_diseno}
 \input{figuras/tres_vistas}
-\input{figuras/vista_3d}
 \input{tablas/cotas}
 \input{tablas/geometria}
-\input{tablas/masas}
-\input{tablas/bodegas}
 \input{tablas/mandos}
-\input{tablas/antenas_luces}
 \input{tablas/sondas_motor}
+\input{tablas/antenas_luces}
+\input{tablas/bodegas}
+\input{tablas/masas}
+\input{tablas/centrado}
 \input{tablas/validacion}
 \input{tablas/sensibilidad}
-\input{tablas/opt_formulacion}
-\input{tablas/opt_zdt}
-\input{tablas/opt_comparacion}
-\input{figuras/opt_pareto}
-\input{figuras/opt_convergencia}
+\clearpage
 
 \input{texto/04_intro_cs}
 \input{texto/05a_cs_ab}
-\input{texto/05b_cs_dhi}
 \input{texto/05c_cs_c}
+\input{texto/05b_cs_dhi}
 \input{texto/06_apendices}
+\input{texto/08_anexo_optimizador}
 \input{texto/07_mantenimiento}
 
 \clearpage
