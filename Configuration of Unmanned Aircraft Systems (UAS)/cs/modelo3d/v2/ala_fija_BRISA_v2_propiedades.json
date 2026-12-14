@@ -1,0 +1,819 @@
+{
+ "cuerpos": [
+  {
+   "nombre": "Gondola",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.4214716325862281,
+   "volumen_cm3": 1875.8593831813669,
+   "cg_m": [
+    0.6662475030885462,
+    8.485137885598097e-07,
+    0.009434692795790844
+   ]
+  },
+  {
+   "nombre": "Compuerta_bateria",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.020757104441830328,
+   "volumen_cm3": 92.38441243591149,
+   "cg_m": [
+    0.38292431183685366,
+    6.522727164999541e-08,
+    -0.10895672126489386
+   ]
+  },
+  {
+   "nombre": "Compuerta_carga_util",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.026827707767848673,
+   "volumen_cm3": 119.40307117886675,
+   "cg_m": [
+    0.6309669408548861,
+    2.9887137028628685e-06,
+    -0.09982182290764907
+   ]
+  },
+  {
+   "nombre": "Compuerta_avionica",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.01051408370322115,
+   "volumen_cm3": 46.795421198855195,
+   "cg_m": [
+    0.5600914439685614,
+    -1.7920228474393825e-07,
+    0.10584926770266073
+   ]
+  },
+  {
+   "nombre": "Morro_azul",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.034819288519931955,
+   "volumen_cm3": 154.97149519891047,
+   "cg_m": [
+    0.04936146711786105,
+    -3.2600386718978915e-07,
+    8.955024255463684e-08
+   ]
+  },
+  {
+   "nombre": "Ala",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 8.607901263698245,
+   "volumen_cm3": 45650.21421066635,
+   "cg_m": [
+    0.8206700708114393,
+    9.121245421015195e-08,
+    0.16991772994039822
+   ]
+  },
+  {
+   "nombre": "Flap_interior_izq",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.1587232022613127,
+   "volumen_cm3": 841.7554943374,
+   "cg_m": [
+    1.08696043152903,
+    -0.2597293302727367,
+    0.15825868708880741
+   ]
+  },
+  {
+   "nombre": "Flap_exterior_izq",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.36262194240626194,
+   "volumen_cm3": 1923.0900589142814,
+   "cg_m": [
+    1.0254047850750239,
+    -0.9036290959735948,
+    0.16832266491443204
+   ]
+  },
+  {
+   "nombre": "Aleron_izq",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.07892839960230669,
+   "volumen_cm3": 418.5803529538117,
+   "cg_m": [
+    0.9402205911719286,
+    -1.8927237002096045,
+    0.18336817063538635
+   ]
+  },
+  {
+   "nombre": "Punta_ala_izq",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.055742417139857114,
+   "volumen_cm3": 295.6183168348202,
+   "cg_m": [
+    0.8032569865256366,
+    -2.434024769926917,
+    0.1932068204263444
+   ]
+  },
+  {
+   "nombre": "Flap_interior_der",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.15872320226130313,
+   "volumen_cm3": 841.7554943373492,
+   "cg_m": [
+    1.0869604315290304,
+    0.2597293302727375,
+    0.15825868708880764
+   ]
+  },
+  {
+   "nombre": "Flap_exterior_der",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.3626219424062655,
+   "volumen_cm3": 1923.0900589143,
+   "cg_m": [
+    1.0254047850750247,
+    0.9036290959735885,
+    0.16832266491443204
+   ]
+  },
+  {
+   "nombre": "Aleron_der",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.07892839960231196,
+   "volumen_cm3": 418.5803529538397,
+   "cg_m": [
+    0.9402205911719287,
+    1.8927237002096096,
+    0.18336817063538613
+   ]
+  },
+  {
+   "nombre": "Punta_ala_der",
+   "grupo": "ala",
+   "componente": "Exterior",
+   "masa_kg": 0.05574241713755733,
+   "volumen_cm3": 295.61831682262374,
+   "cg_m": [
+    0.803256986522569,
+    2.4340247699270536,
+    0.19320682042675785
+   ]
+  },
+  {
+   "nombre": "Botalon_izq",
+   "grupo": "botalones",
+   "componente": "Exterior",
+   "masa_kg": 0.7688979999999999,
+   "volumen_cm3": 380.17133775143793,
+   "cg_m": [
+    1.8177254999999983,
+    -0.42779064999999883,
+    0.110778300000002
+   ]
+  },
+  {
+   "nombre": "Botalon_der",
+   "grupo": "botalones",
+   "componente": "Exterior",
+   "masa_kg": 0.7688979999999999,
+   "volumen_cm3": 380.17133775143793,
+   "cg_m": [
+    1.8177254999999983,
+    0.42779065000000005,
+    0.110778300000002
+   ]
+  },
+  {
+   "nombre": "Cola_V",
+   "grupo": "colas",
+   "componente": "Exterior",
+   "masa_kg": 0.2996353929423108,
+   "volumen_cm3": 4289.074729763748,
+   "cg_m": [
+    2.881291440971925,
+    5.183953307659238e-10,
+    0.27370015721572916
+   ]
+  },
+  {
+   "nombre": "Timon_cola_izq",
+   "grupo": "colas",
+   "componente": "Exterior",
+   "masa_kg": 0.05036008955164901,
+   "volumen_cm3": 720.8700726692975,
+   "cg_m": [
+    2.9895334974383685,
+    -0.25804743199002816,
+    0.26386862807620903
+   ]
+  },
+  {
+   "nombre": "Timon_cola_der",
+   "grupo": "colas",
+   "componente": "Exterior",
+   "masa_kg": 0.05036013750462972,
+   "volumen_cm3": 720.8707590832614,
+   "cg_m": [
+    2.9895334647043668,
+    0.25804722816323467,
+    0.26386880869723517
+   ]
+  },
+  {
+   "nombre": "Carenado_motor",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.07357297820013114,
+   "volumen_cm3": 327.45397515472985,
+   "cg_m": [
+    1.2592578928528981,
+    0.0,
+    0.14767310000000045
+   ]
+  },
+  {
+   "nombre": "Pilon_motor",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.07223275551108639,
+   "volumen_cm3": 321.48899646477537,
+   "cg_m": [
+    1.316839889416486,
+    -1.4790332025404133e-09,
+    0.0747150769711411
+   ]
+  },
+  {
+   "nombre": "Toma_refrigeracion",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.004697183103395154,
+   "volumen_cm3": 20.905926562500248,
+   "cg_m": [
+    1.2563252978141646,
+    -3.3987622296283557e-18,
+    0.09931944172124685
+   ]
+  },
+  {
+   "nombre": "Ojiva",
+   "grupo": "helice",
+   "componente": "Exterior",
+   "masa_kg": 0.501944157300754,
+   "volumen_cm3": 312.81954328763265,
+   "cg_m": [
+    1.4315837099378186,
+    7.268525267111126e-18,
+    0.14767310000088463
+   ]
+  },
+  {
+   "nombre": "Helice",
+   "grupo": "helice",
+   "componente": "Exterior",
+   "masa_kg": 0.12805584269924042,
+   "volumen_cm3": 79.8064279578559,
+   "cg_m": [
+    1.405,
+    1.780665427439812e-18,
+    0.1476731000000001
+   ]
+  },
+  {
+   "nombre": "Mastil_sondas",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.05428055530756984,
+   "volumen_cm3": 241.5884750610548,
+   "cg_m": [
+    -0.3795000000000001,
+    0.0,
+    1.1102230246251565e-16
+   ]
+  },
+  {
+   "nombre": "Sonda_cinco_orificios",
+   "grupo": "carga_util",
+   "componente": "Exterior",
+   "masa_kg": 0.006657440039174291,
+   "volumen_cm3": 4.110250388446593,
+   "cg_m": [
+    -0.7912292993630586,
+    0.0,
+    -8.021361352916756e-14
+   ]
+  },
+  {
+   "nombre": "Sonda_T_HR",
+   "grupo": "carga_util",
+   "componente": "Exterior",
+   "masa_kg": 0.06869460422587574,
+   "volumen_cm3": 42.41150082346221,
+   "cg_m": [
+    -0.7680000000000001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nombre": "Pata_delantera",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.10468042128761257,
+   "volumen_cm3": 65.85600187311445,
+   "cg_m": [
+    0.13999999999999996,
+    0.0,
+    -0.2035410196624969
+   ]
+  },
+  {
+   "nombre": "Rueda_delantera",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.8054624168469944,
+   "volumen_cm3": 506.72832398006426,
+   "cg_m": [
+    0.14000000000000004,
+    2.2435461437929945e-18,
+    -0.32
+   ]
+  },
+  {
+   "nombre": "Carenado_rueda_delantera",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.9508318510790122,
+   "volumen_cm3": 598.1823859270831,
+   "cg_m": [
+    0.14000014972540586,
+    2.2142485799894664e-09,
+    -0.31037623324895797
+   ]
+  },
+  {
+   "nombre": "Pata_principal_izq",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.21672182607926288,
+   "volumen_cm3": 136.34290738099713,
+   "cg_m": [
+    0.9201361999999992,
+    -0.2060928999999998,
+    -0.19486648463490938
+   ]
+  },
+  {
+   "nombre": "Rueda_principal_izq",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.8054624168469944,
+   "volumen_cm3": 506.72832398006426,
+   "cg_m": [
+    0.9201362000000001,
+    -0.4121858000000001,
+    -0.32
+   ]
+  },
+  {
+   "nombre": "Carenado_rueda_principal_izq",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.9508284716717512,
+   "volumen_cm3": 598.1802598919738,
+   "cg_m": [
+    0.9201357927004057,
+    -0.41218573263112923,
+    -0.3103761730381076
+   ]
+  },
+  {
+   "nombre": "Pata_principal_der",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.21672182607926288,
+   "volumen_cm3": 136.34290738099713,
+   "cg_m": [
+    0.9201361999999992,
+    0.20609289999999977,
+    -0.19486648463490938
+   ]
+  },
+  {
+   "nombre": "Rueda_principal_der",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.8054624168469944,
+   "volumen_cm3": 506.72832398006426,
+   "cg_m": [
+    0.9201362000000001,
+    0.4121858000000001,
+    -0.32
+   ]
+  },
+  {
+   "nombre": "Carenado_rueda_principal_der",
+   "grupo": "tren",
+   "componente": "Exterior",
+   "masa_kg": 0.9508314726833139,
+   "volumen_cm3": 598.1821478727506,
+   "cg_m": [
+    0.9201359513830017,
+    0.4121858002690131,
+    -0.310376202846875
+   ]
+  },
+  {
+   "nombre": "Antena_GNSS",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.14648515233039747,
+   "volumen_cm3": 32.43007191438493,
+   "cg_m": [
+    0.77,
+    0.0,
+    0.19764630000000005
+   ]
+  },
+  {
+   "nombre": "Antena_enlace_C2_superior",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.0009541883801291092,
+   "volumen_cm3": 0.21124596790302913,
+   "cg_m": [
+    0.3500000000004183,
+    0.0,
+    0.12514640674649435
+   ]
+  },
+  {
+   "nombre": "Antena_enlace_C2_inferior",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.0009541883801290951,
+   "volumen_cm3": 0.21124596790302602,
+   "cg_m": [
+    1.1200000000004184,
+    0.0,
+    -0.06308910772750936
+   ]
+  },
+  {
+   "nombre": "Antena_ADS_B",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.004016444662831602,
+   "volumen_cm3": 0.8891931174156767,
+   "cg_m": [
+    0.966000000000209,
+    0.0,
+    -0.1074161511028528
+   ]
+  },
+  {
+   "nombre": "Luz_navegacion_roja_izq",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.01892057386884918,
+   "volumen_cm3": 4.1887902047863905,
+   "cg_m": [
+    0.8162882000000002,
+    -2.4986545000000002,
+    0.19128729999999994
+   ]
+  },
+  {
+   "nombre": "Luz_navegacion_verde_der",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.01892057386884918,
+   "volumen_cm3": 4.1887902047863905,
+   "cg_m": [
+    0.8162882000000002,
+    2.4986544999999993,
+    0.19128729999999994
+   ]
+  },
+  {
+   "nombre": "Luz_cola_blanca",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.01892057386884918,
+   "volumen_cm3": 4.1887902047863905,
+   "cg_m": [
+    2.980689,
+    0.0,
+    0.49676770000000003
+   ]
+  },
+  {
+   "nombre": "Luz_anticolision",
+   "grupo": "avionica",
+   "componente": "Exterior",
+   "masa_kg": 0.01892057386884918,
+   "volumen_cm3": 4.1887902047863905,
+   "cg_m": [
+    2.9038629999999994,
+    0.0,
+    0.505986706
+   ]
+  },
+  {
+   "nombre": "Carenado_dorsal",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.24123356730767176,
+   "volumen_cm3": 1073.6671599833699,
+   "cg_m": [
+    1.0628327102607942,
+    -4.087727186100884e-08,
+    0.18037692664917881
+   ]
+  },
+  {
+   "nombre": "Compuerta_paracaidas",
+   "grupo": "fuselaje",
+   "componente": "Exterior",
+   "masa_kg": 0.030884483787294633,
+   "volumen_cm3": 137.45871424752798,
+   "cg_m": [
+    1.05,
+    -8.2706169880867e-18,
+    0.2529818116479676
+   ]
+  },
+  {
+   "nombre": "Motor",
+   "grupo": "motor",
+   "componente": "Interior",
+   "masa_kg": 0.41697369999998196,
+   "volumen_cm3": 228.4352970515032,
+   "cg_m": [
+    1.3736020000000002,
+    -4.9767631880455025e-18,
+    0.1476731
+   ]
+  },
+  {
+   "nombre": "Controlador",
+   "grupo": "controlador",
+   "componente": "Interior",
+   "masa_kg": 0.6300000000000001,
+   "volumen_cm3": 105.0,
+   "cg_m": [
+    1.295,
+    0.0,
+    0.1476730999999999
+   ]
+  },
+  {
+   "nombre": "Bateria",
+   "grupo": "bateria",
+   "componente": "Interior",
+   "masa_kg": 7.49904,
+   "volumen_cm3": 4115.903155199998,
+   "cg_m": [
+    0.38306129999999994,
+    0.0,
+    -0.012847890000000028
+   ]
+  },
+  {
+   "nombre": "Carga_util_perfilador",
+   "grupo": "carga_util",
+   "componente": "Interior",
+   "masa_kg": 5.924647955734953,
+   "volumen_cm3": 3657.8303999999985,
+   "cg_m": [
+    0.63,
+    0.0,
+    -0.013247250000000044
+   ]
+  },
+  {
+   "nombre": "Avionica",
+   "grupo": "avionica",
+   "componente": "Interior",
+   "masa_kg": 2.921907730771122,
+   "volumen_cm3": 646.8756480000013,
+   "cg_m": [
+    0.5600000000000002,
+    0.0,
+    0.059613709999999986
+   ]
+  },
+  {
+   "nombre": "Paracaidas",
+   "grupo": "paracaidas",
+   "componente": "Interior",
+   "masa_kg": 2.231975000000095,
+   "volumen_cm3": 4778.383586621552,
+   "cg_m": [
+    1.0499999999999998,
+    0.0,
+    0.18600000000000005
+   ]
+  }
+ ],
+ "grupos": {
+  "ala": {
+   "masa_fusion": 9.919933186515422,
+   "masa_csv": 9.919944,
+   "cg_fusion": [
+    0.8458664184147091,
+    7.914793416169602e-08,
+    0.16990378745939058
+   ],
+   "x_csv": 0.8357712,
+   "z_csv": 0.1476731
+  },
+  "colas": {
+   "masa_fusion": 0.4003556199985895,
+   "masa_csv": 0.4003551,
+   "cg_fusion": [
+    2.908522638215736,
+    5.656790253312029e-09,
+    0.27122679428117946
+   ],
+   "x_csv": 2.865451,
+   "z_csv": 0.2823291
+  },
+  "botalones": {
+   "masa_fusion": 1.5377959999999997,
+   "masa_csv": 1.537796,
+   "cg_fusion": [
+    1.817725499999998,
+    6.136636920185663e-16,
+    0.110778300000002
+   ],
+   "x_csv": 1.817725,
+   "z_csv": 0.1107783
+  },
+  "fuselaje": {
+   "masa_fusion": 0.9912913402362091,
+   "masa_csv": 0.9913027,
+   "cg_fusion": [
+    0.7819855254627877,
+    4.196098227395555e-07,
+    0.06880326342354026
+   ],
+   "x_csv": 0.63,
+   "z_csv": 0.0
+  },
+  "tren": {
+   "masa_fusion": 5.807003119421199,
+   "masa_csv": 5.806965,
+   "cg_fusion": [
+    0.6701252780521514,
+    2.2445170591192945e-07,
+    -0.3038331230486648
+   ],
+   "x_csv": 0.77,
+   "z_csv": -0.22
+  },
+  "motor": {
+   "masa_fusion": 0.41697369999998196,
+   "masa_csv": 0.4169737,
+   "cg_fusion": [
+    1.3736020000000002,
+    -4.9767631880455025e-18,
+    0.1476731
+   ],
+   "x_csv": 1.4,
+   "z_csv": 0.1476731
+  },
+  "controlador": {
+   "masa_fusion": 0.6300000000000001,
+   "masa_csv": 0.63,
+   "cg_fusion": [
+    1.295,
+    0.0,
+    0.1476730999999999
+   ],
+   "x_csv": 1.4,
+   "z_csv": 0.1476731
+  },
+  "helice": {
+   "masa_fusion": 0.6299999999999945,
+   "masa_csv": 0.63,
+   "cg_fusion": [
+    1.4261802188613748,
+    6.153045082373928e-18,
+    0.14767310000070483
+   ],
+   "x_csv": 1.4,
+   "z_csv": 0.1476731
+  },
+  "avionica": {
+   "masa_fusion": 3.1500000000000057,
+   "masa_csv": 3.15,
+   "cg_fusion": [
+    0.6020866102105213,
+    -4.4056469231156926e-18,
+    0.07269111479031629
+   ],
+   "x_csv": 0.56,
+   "z_csv": 0.05961371
+  },
+  "paracaidas": {
+   "masa_fusion": 2.231975000000095,
+   "masa_csv": 2.231975,
+   "cg_fusion": [
+    1.0499999999999998,
+    0.0,
+    0.18600000000000005
+   ],
+   "x_csv": 1.05,
+   "z_csv": 0.186
+  },
+  "bateria": {
+   "masa_fusion": 7.49904,
+   "masa_csv": 7.49904,
+   "cg_fusion": [
+    0.38306129999999994,
+    0.0,
+    -0.012847890000000028
+   ],
+   "x_csv": 0.3830613,
+   "z_csv": -0.01284789
+  },
+  "carga_util": {
+   "masa_fusion": 6.000000000000003,
+   "masa_csv": 6.0,
+   "cg_fusion": [
+    0.6124171990749665,
+    0.0,
+    -0.013080882105268433
+   ],
+   "x_csv": 0.63,
+   "z_csv": -0.01324725
+  }
+ },
+ "total": {
+  "masa_kg": 39.2143679661715,
+  "cg_m": [
+   0.7673618264611263,
+   6.392438326760824e-08,
+   0.02512232601349773
+  ],
+  "volumen_cm3": 81186.78223380614,
+  "inercia_origen_kg_cm2": [
+   199915.39876781192,
+   386601.3379165022,
+   433647.0637395606,
+   -0.023015574961794103,
+   -0.006725815134297895,
+   -134036.7369530579
+  ],
+  "inercia_principal_kg_cm2": [
+   132352.95109081117,
+   89731.1239778013,
+   204339.2974778579
+  ]
+ },
+ "csv": {
+  "masa_cuerpos": 39.2143515,
+  "masa_despegue": 50.0,
+  "holgura_masa": 10.78565,
+  "x_cg": 0.776172579284268,
+  "z_cg": 0.029211422873293712,
+  "x_cg_con_carga_delante": 0.772348,
+  "x_cg_con_carga_detras": 0.7799972,
+  "z_cg_con_carga": 0.02921143
+ },
+ "cotas": {
+  "caja_min_cm": [
+   -86.4,
+   -250.86544999999998,
+   0.0
+  ],
+  "caja_max_cm": [
+   309.59262250000006,
+   250.86544999999998,
+   90.09867059999999
+  ],
+  "envergadura_ala": 4.9973090000000004,
+  "longitud_total": 3.9599262250000002,
+  "altura_total_caja": 0.9009867059999999,
+  "via_tren": 0.8243716000000001,
+  "diametro_helice": 0.38100000000000006,
+  "z_min_cm": 0.0
+ },
+ "cotas_csv": {
+  "envergadura": 4.997309,
+  "longitud_total": 3.959926,
+  "altura_total": 0.8817676999999999,
+  "via_tren": 0.8243716,
+  "diametro_helice": 0.381
+ }
+}
