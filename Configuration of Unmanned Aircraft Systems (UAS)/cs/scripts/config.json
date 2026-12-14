@@ -26,7 +26,23 @@
   "fuente": "Fuente: elaboración propia a partir de",
   "siglas": "Siglas:",
   "siglas_nombre_propio": "Nombre propio",
-  "siglas_espanol": {"MTOM": "masa máxima de despegue", "MAC": "cuerda media aerodinámica", "CG": "centro de gravedad"}
+  "siglas_espanol": {"MTOM": "masa máxima de despegue", "MAC": "cuerda media aerodinámica", "CG": "centro de gravedad",
+   "AC": "circular de asesoramiento", "ADS-B": "vigilancia dependiente automática por radiodifusión", "AMC": "medios aceptables de cumplimiento",
+   "ARC": "certificado de revisión de la aeronavegabilidad", "ARM": "programa de Medida de la Radiación Atmosférica", "BLDC": "corriente continua sin escobillas",
+   "BVLOS": "operación más allá del alcance visual", "C2": "mando y control", "CMU": "unidad de control y supervisión", "CS": "especificaciones de certificación",
+   "DAA": "detección y evitación", "EASA": "Agencia de la Unión Europea para la Seguridad Aérea", "ESC": "controlador electrónico de velocidad",
+   "EUROCAE": "Organización Europea para el Equipamiento de la Aviación Civil", "FAA": "Administración Federal de Aviación de Estados Unidos",
+   "GM": "material guía", "GNSS": "sistema global de navegación por satélite", "GRC": "clase de riesgo en tierra", "HIRF": "campos radiados de alta intensidad",
+   "IATA": "Asociación Internacional de Transporte Aéreo", "ICA": "instrucciones de aeronavegabilidad continuada",
+   "JARUS": "Autoridades Conjuntas para la Reglamentación de Sistemas No Tripulados", "LUAS": "sistemas de avión no tripulado ligero",
+   "MOC": "medios de cumplimiento", "NSGA-II": "algoritmo genético de ordenación por no dominación II", "RLP": "prestación requerida del enlace C2",
+   "RPAS": "sistema de aeronave pilotada a distancia", "SAIL": "nivel de garantía e integridad específico", "SC": "condición especial",
+   "SORA": "evaluación de riesgo de operaciones específicas", "TSO": "orden de norma técnica", "UA": "aeronave no tripulada",
+   "UAS": "sistema de aeronave no tripulada", "VTOL": "despegue y aterrizaje vertical", "SBX": "cruce binario simulado",
+   "ZDT": "familia de problemas de prueba de Zitzler, Deb y Thiele", "LiPo": "polímero de litio", "Li-ion": "ion de litio",
+   "TKE": "energía cinética turbulenta", "STS": "escenario estándar", "TMA": "área de control terminal", "CTR": "zona de control",
+   "ATZ": "zona de tránsito de aeródromo", "AIP": "publicación de información aeronáutica", "WMO": "Organización Meteorológica Mundial",
+   "D&R": "durabilidad y fiabilidad", "RMSVD": "diferencia vectorial cuadrática media"}
  },
  "tablas": {
   "ficha_diseno": {
@@ -204,7 +220,7 @@
     {"id": "oswald", "titulo": "Factor de Oswald, $e$"}
    ],
    "marcar_etiquetas": true,
-   "nota": "Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Las variables marcadas NSGA-II son las del diseño elegido por el optimizador (resultado del estudio, sin copiar a mano). Volúmenes de cola de Raymer (cap.~6, ec.~6.28 y 6.29): la cola en V invertida tiene el área real $S_{cola}$ igual a la suma de las equivalentes y el diedro cuya tangente es la raíz de su cociente (cap.~6, p.~160); así su área efectiva, $S_{cola}\\cos^2\\Gamma = S_H$ en planta y $S_{cola}\\sin^2\\Gamma = S_V$ en alzado, cumple los dos volúmenes, y las proyectadas son mayores. La separación de los botalones da a la cola proyectada el alargamiento horizontal equivalente del modelo. Los brazos de cola se miden entre los centros aerodinámicos (CA) del ala y de la cola; la longitud de referencia es la del Penguin BE escalada con la envergadura. Pendiente de sustentación por la ecuación 12.6 de Raymer y factor de Oswald de Nita y Scholz, los del modelo del optimizador. El subíndice de $c_{MAC}$ corresponde a mean aerodynamic chord (MAC), la cuerda media aerodinámica."
+   "nota": "Etiquetas: (E) decisión de escenario; (C) valor citado; (D) derivado por cálculo. Las variables marcadas NSGA-II son las del diseño elegido por el optimizador (resultado del estudio, sin copiar a mano). Volúmenes de cola de Raymer (cap.~6, ec.~6.28 y 6.29): la cola en V invertida tiene el área real $S_{cola}$ igual a la suma de las equivalentes y el diedro cuya tangente es la raíz de su cociente (cap.~6, p.~160); así su área efectiva, $S_{cola}\\cos^2\\Gamma = S_H$ en planta y $S_{cola}\\sin^2\\Gamma = S_V$ en alzado, cumple los dos volúmenes, y las proyectadas son mayores. La separación de los botalones da a la cola proyectada el alargamiento horizontal equivalente del modelo. Los brazos de cola se miden entre los centros aerodinámicos (CA) del ala y de la cola; la longitud de referencia es la del Penguin BE escalada con la envergadura. Pendiente de sustentación por la ecuación 12.6 de Raymer y factor de Oswald de Nita y Scholz, los del modelo del optimizador. El subíndice de $c_{MAC}$ es la sigla de la cuerda media aerodinámica (MAC, \\emph{mean aerodynamic chord})."
   },
   "rafaga": {
    "titulo": "Envolvente de maniobra y cargas por ráfaga con dos velocidades de crucero de diseño: la operativa y la mínima del apartado 23.335(a) de CS-23",
@@ -235,7 +251,7 @@
     {"id": "carga_ultima", "titulo": "Carga última sobre el ala (N)"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $c_{mg}$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de la Joint Authorities for Rulemaking on Unmanned Systems (JARUS) deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora. Esta tabla es a la masa máxima; el factor último de diseño es el mayor de las masas de vuelo, \\vOptEnvolventeMasasFactorUltimoDiseno{} a \\vOptEnvolventeMasasMasaCritica\\,kg (\\cref{tab:rafaga_masas})."
+   "nota": "Apartados de la especificación de certificación (CS) CS-23 de la EASA, enmienda 4, y de CS-LUAS. Velocidades equivalentes. Entradas comunes: masa \\vMasaDespegue\\,kg; carga alar $W/S$ = \\vCargaAlarPeso\\,N/m\\textsuperscript{2} (\\vCargaAlarLibras\\,lb/ft\\textsuperscript{2}); cuerda media geométrica $c_{mg}$ = \\vCuerdaMedia\\,m; pendiente $a$ = \\vPendienteSustentacion\\,rad$^{-1}$; densidad $\\rho$ = \\vDensidadTecho\\,kg/m\\textsuperscript{3} a \\vTecho\\,m (la más desfavorable de la misión) y $\\rho_0$ = \\vDensidadNivelMar\\,kg/m\\textsuperscript{3}; relación másica $\\mu_g$ = \\vRelacionMasica{} y factor de alivio $K_g$ = \\vAlivioRafaga. Columna operativa: $V_C$ igual al crucero de \\vVelocidadCrucero\\,m/s, que CS-LUAS.335 de JARUS deja a los requisitos de la operación, y $V_D$ = \\vFactorVdVc\\,$V_C$. Columna CS-23: $V_C$ mínima de \\vCoeficienteVcMinima$\\sqrt{W/S}$ = \\vVcMinimaNormativaKt\\,kt y $V_D$ = \\vFactorVdVcMinima\\,$V_{C,\\min}$. La fórmula de maniobra da \\vFactorManiobraFormula, que se limita a \\vManiobraMaximo. Con la $V_C$ operativa el ala limpia entra en pérdida antes de llegar al factor de ráfaga de la fórmula, que queda como cota conservadora. Esta tabla es a la masa máxima; el factor último de diseño es el mayor de las masas de vuelo, \\vOptEnvolventeMasasFactorUltimoDiseno{} a \\vOptEnvolventeMasasMasaCritica\\,kg (\\cref{tab:rafaga_masas})."
   },
   "cotas": {
    "titulo": "Cotas del dibujo de tres vistas y del modelo tridimensional (3D) de la bibiga propulsora BRISA",
@@ -294,7 +310,7 @@
     {"id": "ht", "titulo": "Altura total"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo, aquí casi siempre del diseño elegido por el optimizador. CA, centro aerodinámico; $x_{THR}$, sensor de temperatura y humedad relativa; $\\Lambda_{BA}$, flecha del borde de ataque; $x_{BS}$, borde de salida. Ejes: $x$ hacia atrás desde el morro de la góndola, $z$ hacia arriba desde su eje e $y$ a la derecha; $\\lambda_V$, $S_{cola}$ y $L_{ref}$ son los de la \\cref{tab:geometria}. Perfiles de 4 cifras del National Advisory Committee for Aeronautics (NACA). Son las cotas que acota la \\cref{fig:tres_vistas} y las del archivo de dimensiones del modelo de Autodesk Fusion; el cálculo de mandos, sondas, hélice y compuertas está en la \\cref{tab:mandos,tab:sondas_motor,tab:bodegas}, y el del tren y el centrado en la \\cref{tab:centrado}."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado, casi siempre del diseño elegido. Ejes: $x$ hacia atrás desde el morro de la góndola, $y$ a la derecha y $z$ hacia arriba desde su eje. CA, centro aerodinámico; $x_{THR}$, sensor de temperatura y humedad relativa; $\\Lambda_{BA}$, flecha del borde de ataque; $x_{BS}$, borde de salida; $\\lambda_V$, $S_{cola}$ y $L_{ref}$ como en la \\cref{tab:geometria}. Perfiles NACA de 4 cifras. Cálculo de mandos, sondas, hélice y compuertas en las \\cref{tab:mandos,tab:sondas_motor,tab:bodegas}; tren y centrado en la \\cref{tab:centrado}."
   },
   "mandos": {
    "titulo": "Superficies de mando de la bibiga BRISA: flaps sencillos cortados en los botalones, alerones y un timón por panel de la cola en V invertida",
@@ -328,7 +344,7 @@
     {"id": "smf", "titulo": "Timones entre área de la cola"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela (plain flap) en el borde de salida desde el costado de la góndola hasta $\\eta_{f,e}$, cortado a cada lado del botalón por su diámetro $d_b$, y alerón por fuera hasta cerca de la punta; $\\eta$ es la fracción de la semienvergadura $b/2$, $\\Delta\\eta$ el tramo y $c_{\\Delta\\eta}$ su cuerda media geométrica. El coeficiente de sustentación máximo con flaps, \\vClMaxFlaps, es el del modelo del optimizador con el flap continuo (Raymer ec. 12.21); el corte en el botalón le resta el \\vDiametroBotalonCola\\,m de cada lado. Los alerones ocupan el \\vFraccionSuperficieAlerones\\,\\% de la superficie alar, dentro del 5 al 10\\,\\% de Sadraey. Cada panel de la V lleva un timón desde el botalón hasta cerca del vértice, que hace de profundidad y de dirección con la mezcla del control de vuelo. Las líneas de charnela son las de la \\cref{fig:tres_vistas}."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Flap sencillo de charnela en el borde de salida desde el costado de la góndola hasta $\\eta_{f,e}$, cortado en cada botalón, y alerón por fuera hasta cerca de la punta; $\\eta$, fracción de la semienvergadura $b/2$; $\\Delta\\eta$, tramo; $c_{\\Delta\\eta}$, su cuerda media geométrica. El coeficiente de sustentación máximo con flaps, \\vClMaxFlaps, es el del optimizador con el flap continuo (Raymer ec. 12.21) y no descuenta la franja sin flap de cada botalón, de ancho igual a su diámetro $d_b$ = \\vDiametroBotalonCola\\,m, la mitad a cada lado de su eje. Los alerones ocupan el \\vFraccionSuperficieAlerones\\,\\% de la superficie alar, dentro del 5 al 10\\,\\% de Sadraey. Un timón por panel de la V hace de profundidad y de dirección por mezcla; charnelas en la \\cref{fig:tres_vistas}."
   },
   "sondas_motor": {
    "titulo": "Mástil de morro con la sonda de cinco orificios y el sensor de temperatura y humedad relativa, y planta propulsora de la bibiga BRISA: motor, hélice propulsora, ojiva y entrada de refrigeración",
@@ -375,10 +391,10 @@
     {"id": "ae", "titulo": "Área de la entrada de refrigeración"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. BRISA es propulsora: la hélice va detrás del ala y las sondas en un mástil de morro, aguas arriba de todo, a \\vRadiosHeliceSonda{} radios de hélice del disco, como en MASC-3 y ALADINA; $x_{THR}$ es la posición del sensor de temperatura y humedad relativa. $\\varepsilon_s$ es una cota alta del ángulo inducido por el ala en la punta de la sonda (vórtice ligado bidimensional en el centro aerodinámico (CA), con $C_L$ = \\vClCrucero{} de crucero); se corrige en la calibración en servicio. $w_s/w_h$ es la velocidad inducida por la hélice en la sonda según el disco actuador, en tanto por ciento de la del disco. Motor escalado por potencia específica desde el T-MOTOR AT7215 KV200 (\\vMotorReferenciaPotencia\\,W durante 180\\,s con \\vMotorReferenciaMasa\\,g) con la potencia de ascenso a la masa máxima; va en un carenado sobre el cierre de la góndola, con el eje en la línea de cuerdas, y la ojiva cierra el carenado tras la hélice. El diámetro de la hélice es el mayor que deja la holgura mínima de Raymer con la cola apoyada en el suelo, girando sobre el tren principal, redondeado a pulgadas enteras; el estadístico de Raymer para la potencia pico es mayor y no cabe con la pata del modelo de masas."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Sondas en el mástil de morro, aguas arriba de la hélice, a \\vRadiosHeliceSonda{} radios del disco; $x_{THR}$, sensor de temperatura y humedad relativa. $\\varepsilon_s$, cota alta del ángulo que induce el ala en la punta de la sonda (vórtice ligado en el centro aerodinámico con $C_L$ = \\vClCrucero{} de crucero), que corrige la calibración; $w_s/w_h$, velocidad inducida por la hélice en la sonda en porcentaje de la del disco (disco actuador). Escalado del motor y diámetro de la hélice: sección~\\ref{sec:diseno_actuaciones}."
   },
   "antenas_luces": {
-   "titulo": "Antenas del enlace de mando y control (C2), de la vigilancia dependiente automática por radiodifusión (ADS-B) y del sistema global de navegación por satélite (GNSS), luces exteriores y carenados de rueda del dron BRISA",
+   "titulo": "Antenas del enlace de mando y control (C2), de la vigilancia dependiente automática por radiodifusión (ADS-B) y del sistema global de navegación por satélite (GNSS), luces exteriores y carenados de rueda de BRISA",
    "tamano": "\\small",
    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X c r c c >{\\raggedright\\arraybackslash}p{4.4cm}@{}",
    "cabecera_filas": "Magnitud",
@@ -407,7 +423,7 @@
     {"id": "carenado_a", "titulo": "Ancho de los carenados de rueda"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Enlace de mando y control (C2) en la banda C de \\vFrecuenciaEnlaceInferior{} a \\vFrecuenciaEnlaceSuperior\\,MHz, con dos antenas de cuarto de onda para los dos canales independientes de BRISA.2710: una en el lomo de la góndola, delante de la compuerta de aviónica, y otra en el vientre, detrás del tren principal; vigilancia dependiente automática por radiodifusión (ADS-B) de salida, subíndice $A$, con antena inferior entre el tren y la del enlace y la frecuencia del título 14 del Code of Federal Regulations (CFR) de Estados Unidos; antena helicoidal del sistema global de navegación por satélite (GNSS) sobre el extradós de la sección central, a cielo abierto y delante del carenado del paracaídas. $c$ es la velocidad de la luz, $x$ se mide desde el morro y $z$ desde el eje de la góndola. Luces de BRISA.2530: de navegación roja en la punta izquierda y verde en la derecha, blanca de cola en el borde de salida del vértice de la V y anticolisión estroboscópica sobre el vértice. Tres ruedas con carenado."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Enlace de mando y control (C2) en la banda C de \\vFrecuenciaEnlaceInferior{} a \\vFrecuenciaEnlaceSuperior\\,MHz, con dos antenas de cuarto de onda para los dos canales independientes de BRISA.2710: una en el lomo de la góndola, delante de la compuerta de aviónica, y otra en el vientre, detrás del tren principal; vigilancia dependiente automática por radiodifusión (ADS-B) de salida, subíndice $A$, con antena inferior entre el tren y la del enlace y la frecuencia del título 14 del Código de Reglamentos Federales de Estados Unidos (CFR, \\emph{Code of Federal Regulations}); antena helicoidal del sistema global de navegación por satélite (GNSS) sobre el extradós de la sección central, a cielo abierto y delante del carenado del paracaídas. $c$ es la velocidad de la luz, $x$ se mide desde el morro y $z$ desde el eje de la góndola. Luces de BRISA.2530: de navegación roja en la punta izquierda y verde en la derecha, blanca de cola en el borde de salida del vértice de la V y anticolisión estroboscópica sobre el vértice. Tres ruedas con carenado."
   },
   "bodegas": {
    "titulo": "Bodegas y compuertas de la góndola de BRISA: cartucho de batería de cambio automático y carga útil con compuerta inferior, aviónica con compuerta superior y paracaídas de terminación de vuelo en el carenado dorsal",
@@ -455,7 +471,7 @@
     {"id": "fin_par", "titulo": "Fin de la compuerta del paracaídas"}
    ],
    "marcar_etiquetas": false,
-   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. Volumen de la batería por su energía, $E_b$ = \\vEnergiaBateria\\,Wh (la batería justa del optimizador), y la densidad de energía volumétrica del pack de diseño, que combina su energía específica $e$ = \\vEnergiaEspecifica\\,Wh/kg con la densidad másica del pack de referencia (Tattu G-Tech de Grepow). El cartucho tiene sección cuadrada de lado $a$ y su centro es el que deja el margen estático en el centro de la banda admitida (\\cref{tab:centrado}). Las cajas de batería y de carga útil apoyan en su compuerta inferior con un juego $\\delta$ = \\vJuegoBodega\\,m entre sus esquinas y la piel; la bandeja de aviónica va encima de la carga útil, bajo la compuerta superior; cada holgura es el menor radio $r_{min}$ de la góndola en el tramo menos la distancia al eje de la esquina más alejada: si es positiva, la caja cabe en la góndola de \\vDiametroGondola\\,m. Compuerta inferior de batería para el cambio automático en la base (BRISA.2445). Paracaídas anular de BRISA.2512 dimensionado para bajar la masa máxima a \\vVelocidadDescensoParacaidas\\,ft/s a nivel del mar, en un contenedor apoyado en el lomo de la góndola dentro de un carenado dorsal sobre la sección central, tras el larguero y delante de la hélice, con compuerta superior; $m_u$ es la carga útil, $x$ se mide desde el morro y $z$ desde el eje de la góndola."
+   "nota": "Etiquetas: (C) valor citado; (E) decisión de escenario; (D) derivado por cálculo. $E_b$, energía de la batería justa del optimizador; $e$, energía específica del pack; $a$, lado del cartucho de sección cuadrada, cuyo centro deja el margen estático en el centro de su banda (\\cref{tab:centrado}); $\\delta$, juego entre las esquinas de las cajas y la piel; $r_{min}$, menor radio de la góndola en el tramo: la caja cabe si la holgura es positiva; $m_u$, carga útil; $x$ desde el morro y $z$ desde el eje de la góndola. Disposición de bodegas y paracaídas: sección~\\ref{sec:diseno_estabilidad}."
   },
   "masas": {
    "titulo": "Presupuesto de masas de la bibiga BRISA por subsistema con el modelo de masas del optimizador, con la suma igual a la masa máxima de despegue",
@@ -540,7 +556,7 @@
   "tres_vistas": {
    "tipo": "tres_vistas",
    "titulo": "Tres vistas acotadas de la bibiga propulsora BRISA a la misma escala: vista frontal, planta y alzado lateral izquierdo, generadas por código desde el diseño elegido por el optimizador",
-   "nota": "Cotas en metros, y en grados las angulares, con el valor de su macro (\\cref{tab:cotas}): en rojo las principales y en cian las de detalle. Ejes: $x$ hacia atrás desde el morro de la góndola, $y$ a la derecha y $z$ hacia arriba desde su eje. Góndola, botalones, mástil y carenado del motor en azul; ala y cola en blanco; trazo y punto, eje de la góndola; círculos sobre el eje, centros aerodinámicos (CA) del ala y de la cola. Ala alta de envergadura $b$, cuerdas de raíz $c_r$, de punta $c_t$ y media geométrica $c_{mg}$, flecha del borde de ataque $\\Lambda_{BA}$ y CA a $x_{CA}$ del morro. Cola en V invertida de diedro $\\Gamma$ entre dos botalones separados $s$, con brazo $l_H$ y cuerdas $c_{rV}$ en el botalón y $c_{tV}$ en el vértice. Mástil de morro de longitud $l_m$ con la sonda de cinco orificios en la punta y la cápsula de temperatura y humedad relativa a $x_{THR}$ del morro. Hélice propulsora bipala de diámetro $D_h$ (disco a trazos en la vista frontal) con holgura $h_h$ al suelo; tren triciclo fijo carenado de vía $v$ y batalla $B$; ángulo de toque de cola $\\theta$; altura total $H$; longitud total $L$ de la punta de la sonda al borde de salida de la cola; góndola de longitud $L_g$ y diámetro $d_g$. En gris claro, las superficies de mando con su charnela a trazos: flaps sencillos cortados en el botalón ($b_{fi}$ y $b_{fe}$), alerones ($b_a$) y un timón por panel de la V. En gris oscuro grueso, las compuertas: inferiores de la batería de cambio automático ($l_b$) y de la carga útil ($l_c$) y superiores de la aviónica ($l_{av}$) y del paracaídas en el carenado dorsal ($l_p$); a trazos en la planta, las ocultas y las ruedas; a puntos en el alzado, el interior (cartucho de batería, carga útil, aviónica, contenedor del paracaídas y motor). Antenas en gris oscuro: la del sistema global de navegación por satélite (GNSS) sobre la sección central, las dos del enlace de mando y control (C2) arriba y abajo y la de vigilancia dependiente automática por radiodifusión (ADS-B) abajo. Luces: roja (izquierda) y verde (derecha) en las puntas del ala (en la vista frontal la izquierda queda a la derecha), blanca de cola y anticolisión de borde rojo en el vértice de la V; círculo blanco en el alzado, centro de masas con carga útil.",
+   "nota": "Cotas en metros y en grados (valores en la \\cref{tab:cotas}): en rojo las principales y en cian las de detalle; ejes y símbolos como en esa tabla. Góndola, botalones, mástil y carenado del motor en azul; ala y cola en blanco; mandos en gris claro con su charnela a trazos; compuertas en gris oscuro grueso; ocultas a trazos y equipos interiores a puntos. Luces roja y verde en las puntas del ala, blanca de cola y anticolisión en el vértice de la V; círculo blanco, centro de masas con carga útil. Leyenda completa en la sección~\\ref{sec:diseno_geometria}.",
    "fuente": "Fuente: elaboración propia con el diseño elegido por el optimizador y las tablas de detalles (C), (D), (E).",
    "escala": 48,
    "colores": {"brisaAzul": "2F68B0"},
@@ -592,7 +608,7 @@
     {"imagen": "modelo3d/v2/vistas/blender_tres_cuartos.png", "opciones": "width=0.85\\linewidth", "fuente": "Fuente: elaboración propia, render en Blender del modelo de Autodesk Fusion."},
     {"imagen": "modelo3d/v2/vistas/ala_fija_BRISA_v2_render_ambiental.png", "opciones": "width=0.85\\linewidth", "fuente": "Fuente: elaboración propia, render del modelo de Autodesk Fusion."}
    ],
-   "titulo": "Modelo de la bibiga con cotas de la tabla de cotas (\\cref{tab:cotas}), azul y blanco"
+   "titulo": "Modelo tridimensional de BRISA en azul y blanco, con las cotas de la \\cref{tab:cotas}"
   },
   "vista_corte": {
    "tipo": "imagen",
@@ -783,7 +799,7 @@
    {"id": "opt_hipervolumen_final", "bloque": "estudio", "indice": "estudio", "magnitud": "hipervolumen_final_mediana", "unidad": "", "decimales": 4}
   ],
   "tabla_zdt": {
-   "titulo": "Validación de NSGA-II en ZDT1: hipervolumen con referencia (1; 1), relación con el exacto y distancia generacional media al frente analítico, por semilla",
+   "titulo": "Validación del NSGA-II en ZDT1: hipervolumen con referencia (1; 1), relación con el exacto y distancia generacional media al frente analítico, por semilla",
    "tamano": "\\small",
    "columnas_tex": "@{}>{\\raggedright\\arraybackslash}X*{3}{>{\\centering\\arraybackslash}p{2.4cm}}@{}",
    "cabecera_filas": "Ejecución",
@@ -824,7 +840,7 @@
      {"id": "flector", "titulo": "Momento flector último en la raíz (N\\,m)", "celdas": {"minimo": "", "maximo": "opt_momento_admisible_actual", "actual": "opt_momento_raiz_actual"}}
     ],
     "marcar_etiquetas": true,
-    "nota": "NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño de partida se evalúa con la suya. El fin del flap queda fijo en el del diseño de partida. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de \\vFactorVelocidadMinima{} veces la de pérdida limpia a la altura de techo es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \\vResistenciaCompresionCarbono\\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas."
+    "nota": "El NSGA-II trabaja con las variables normalizadas entre sus cotas. La fracción de batería no es variable: se calcula como la justa para el margen de energía mínimo, con la misión volada a la masa real (vacío, batería y carga útil, ec. 20.11 de Raymer); el diseño de partida se evalúa con la suya. El fin del flap queda fijo en el del diseño de partida. Límites del modelo: los coeficientes de volumen de cola tienen por cota inferior la del rango típico de Raymer (p. 160) porque el modelo no incluye controlabilidad; la velocidad de medida mínima de \\vFactorVelocidadMinima{} veces la de pérdida limpia a la altura de techo es una decisión del autor (Raymer cap. 5, p. 125). El máximo del momento flector es el admisible del larguero de cada diseño, con los cordones de carbono a \\vResistenciaCompresionCarbono\\,ksi de resistencia a compresión (tabla 14.5 de Raymer). El cartucho de batería, que se coloca para centrar el margen estático, debe quedar además dentro de su bodega en la góndola: las dos holguras no pueden ser negativas. Margen estático: menor y mayor de las cuatro esquinas."
    },
    "rafaga_masas": {
     "titulo": "Ráfaga a $V_C$ operativa del diseño elegido a la masa máxima, a la masa de vuelo y a la masa mínima de vuelo, y factor de carga último de diseño",
@@ -933,7 +949,7 @@
    },
    "opt_convergencia": {
     "tipo": "convergencia",
-    "titulo": "Convergencia de NSGA-II sobre la aeronave: hipervolumen de los diseños factibles por generación, normalizado con los objetivos del diseño de partida y referencia de 1,1 veces cada uno; mediana, mínimo y máximo de las semillas",
+    "titulo": "Convergencia del NSGA-II sobre la aeronave: hipervolumen de los diseños factibles por generación, normalizado con los objetivos del diseño de partida y referencia de 1,1 veces cada uno; mediana, mínimo y máximo de las semillas",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.9\\linewidth, height=6cm, xlabel={Generación}, ylabel={Hipervolumen normalizado}, legend style={at={(0.98,0.02)}, anchor=south east}",
     "series": {
@@ -945,7 +961,7 @@
    },
    "opt_generaciones": {
     "tipo": "generaciones",
-    "titulo": "Población de NSGA-II sobre la aeronave en varias generaciones de la semilla 0: diseños factibles en el plano de los dos objetivos",
+    "titulo": "Población del NSGA-II sobre la aeronave en varias generaciones de la semilla 0: diseños factibles en el plano de los dos objetivos",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.9\\linewidth, height=6.5cm, xlabel={Energía de la misión con reserva (Wh)}, ylabel={Incremento de ráfaga $\\Delta n$}, legend style={at={(0.98,0.98)}, anchor=north east}",
     "series": {
@@ -958,7 +974,7 @@
    },
    "opt_zdt_frente": {
     "tipo": "zdt",
-    "titulo": "Validación de NSGA-II en ZDT1: población final de la semilla 0 sobre el frente de Pareto analítico $f_2 = 1 - \\sqrt{f_1}$",
+    "titulo": "Validación del NSGA-II en ZDT1: población final de la semilla 0 sobre el frente de Pareto analítico $f_2 = 1 - \\sqrt{f_1}$",
     "color": {"nombre": "brisaazul", "html": "2F68B0"},
     "eje": "ejeBrisa, width=0.8\\linewidth, height=6cm, xlabel={$f_1$}, ylabel={$f_2$}, xmin=0, xmax=1, ymin=0, ymax=1.05, legend style={at={(0.98,0.98)}, anchor=north east}",
     "exacto": {"estilo": "upvgrisosc, line width=1pt, domain=0:1, samples=200", "expresion": "1 - sqrt(x)", "leyenda": "Frente analítico"},
