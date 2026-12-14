@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+\centering
+\caption{Sensibilidad de la energía de la misión y del margen de energía del diseño elegido a cuatro parámetros del modelo, con su batería fija}
+\label{tab:sensibilidad_modelo}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.7cm}}@{}}
+\toprule
+Caso & Valor & Variación (\%) & Energía necesaria (Wh) & Margen de energía (\%) \\
+\midrule
+Diseño elegido con el modelo de referencia &  &  & \mbox{768} & \mbox{20{,}0} \\
+\midrule
+Rendimiento de hélice $\eta_p$ bajo & \mbox{0{,}70} & \mbox{$-$12{,}5} & \mbox{871} & \mbox{9{,}3} \\
+Rendimiento de hélice $\eta_p$ alto & \mbox{0{,}85} & \mbox{6{,}3} & \mbox{726} & \mbox{24{,}4} \\
+\midrule
+Factor de calibración de la resistencia parásita bajo & \mbox{1{,}64} & \mbox{$-$20{,}0} & \mbox{683} & \mbox{28{,}9} \\
+Factor de calibración de la resistencia parásita alto & \mbox{2{,}45} & \mbox{20{,}0} & \mbox{853} & \mbox{11{,}1} \\
+\midrule
+Energía específica de la batería (Wh/kg) baja & \mbox{144} & \mbox{$-$10{,}0} & \mbox{768} & \mbox{11{,}1} \\
+Energía específica de la batería (Wh/kg) alta & \mbox{176} & \mbox{10{,}0} & \mbox{768} & \mbox{27{,}3} \\
+\midrule
+Factor de calibración de la masa de la estructura bajo & \mbox{0{,}97} & \mbox{$-$20{,}0} & \mbox{723} & \mbox{24{,}6} \\
+Factor de calibración de la masa de la estructura alto & \mbox{1{,}46} & \mbox{20{,}0} & \mbox{816} & \mbox{15{,}0} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Batería del elegido fija (\vOptMasaBateriaElegido\,kg) y misión con reserva a su masa de vuelo; cada parámetro se cambia solo. Rendimiento de hélice entre \vSensibilidadRendimientoHeliceMinimo{} y \vSensibilidadRendimientoHeliceMaximo{}, porque la hélice de 15 pulgadas está limitada por la pata del tren y \vRendimientoHelice{} puede ser optimista; factores de calibración de la resistencia parásita y de la masa de la estructura a $\pm$\vSensibilidadFactorResistenciaPaso\,\% y $\pm$\vSensibilidadFactorMasaPaso\,\%; energía específica de la batería a $\pm$\vSensibilidadEnergiaEspecificaPaso\,\%. El margen de diseño de \vMargenEnergiaMinimo\,\% es la holgura frente a estos errores del modelo: en el caso más desfavorable queda un margen de \vOptSensibilidadModeloPeorMargenEnergia\,\%, no negativo, y la misión con su reserva se completa. Fuente: elaboración propia a partir de \citep{red278c69,rc4adbe7a}.\par}
+\end{table}

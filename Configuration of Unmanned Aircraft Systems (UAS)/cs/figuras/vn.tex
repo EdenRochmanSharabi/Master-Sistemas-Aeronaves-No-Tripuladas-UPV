@@ -1,7 +1,8 @@
 \begin{figure}[tbp]
 \centering
+\definecolor{brisaazul}{HTML}{2F68B0}
 \begin{tikzpicture}
-\begin{axis}[ejeBrisa, width=0.9\linewidth, height=5.4cm, xlabel={Velocidad equivalente (m/s)}, ylabel={Factor de carga $n$}, title style={font=\footnotesize\bfseries, yshift=1.3em}, name=operativa, xmin=0, xmax=30.9721, ymin=-3.5, ymax=5.5, title={$V_C$ operativa de 23{,}4\,m/s (CS-LUAS.335)}, extra x ticks={17.5517,23.3752,29.219}, extra x tick labels={{$V_S$},{$V_A$ = $V_C$},{$V_D$}}, extra x tick style={grid=major, major grid style={upvgris, densely dashed}, tick label style={font=\footnotesize, yshift=0.1cm}, xticklabel pos=upper}]
+\begin{axis}[ejeBrisa, width=0.9\linewidth, height=5.4cm, xlabel={Velocidad equivalente (m/s)}, ylabel={Factor de carga $n$}, title style={font=\footnotesize\bfseries, yshift=1.3em}, name=operativa, xmin=0, xmax=30.9721, ymin=-4.5, ymax=6.5, title={$V_C$ operativa de 23{,}4\,m/s (CS-LUAS.335)}, extra x ticks={17.5517,23.3752,29.219}, extra x tick labels={{$V_S$},{$V_A$ = $V_C$},{$V_D$}}, extra x tick style={grid=major, major grid style={upvgris, densely dashed}, tick label style={font=\footnotesize, yshift=0.1cm}, xticklabel pos=upper}]
 \addplot[upvgrisosc, line width=1.2pt, forget plot] coordinates {(0,0) (0.730475,0.0017321) (1.46095,0.0069284) (2.19143,0.0155889) (2.9219,0.0277136) (3.65238,0.0433025) (4.38285,0.0623556) (5.11333,0.0848729) (5.8438,0.110854) (6.57428,0.1403) (7.30475,0.17321) (8.03523,0.209584) (8.7657,0.249423) (9.49618,0.292725) (10.2267,0.339492) (10.9571,0.389723) (11.6876,0.443418) (12.4181,0.500577) (13.1486,0.561201) (13.879,0.625288) (14.6095,0.69284) (15.34,0.763856) (16.0705,0.838337) (16.8009,0.916281) (17.5314,0.99769) (18.2619,1.08256) (18.9924,1.1709) (19.7228,1.2627) (20.4533,1.35797) (21.1838,1.4567) (21.9143,1.55889) (22.6447,1.66455) (23.3752,1.77367) (24.1057,1.88626) (24.8362,2.00231) (25.5666,2.12182) (26.2971,2.2448) (27.0276,2.37125) (27.7581,2.50115) (28.4885,2.63453) (29.219,2.77136) (29.219,0)};
 \addplot[upvgrisosc, line width=1.2pt, forget plot] coordinates {(17.5517,-1.52) (23.3752,-1.52) (29.219,0)};
 \addplot[upvrojo, line width=0.8pt, dashed, forget plot] coordinates {(0,1) (23.3752,4.1566)};
@@ -10,8 +11,14 @@
 \addplot[upvrojo, line width=0.8pt, dashed, forget plot] coordinates {(0,1) (23.3752,-2.1566)};
 \addplot[upvrojo, line width=0.8pt, densely dotted, forget plot] coordinates {(0,1) (29.219,-0.972876)};
 \addplot[upvrojo, line width=1.4pt, forget plot] coordinates {(23.3752,-2.1566) (29.219,-0.972876)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (23.3752,5.31669)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(23.3752,5.31669) (29.219,3.69793)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (29.219,3.69793)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (23.3752,-3.31669)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(23.3752,-3.31669) (29.219,-1.69793)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (29.219,-1.69793)};
 \end{axis}
-\begin{axis}[ejeBrisa, width=0.9\linewidth, height=5.4cm, xlabel={Velocidad equivalente (m/s)}, ylabel={Factor de carga $n$}, title style={font=\footnotesize\bfseries, yshift=1.3em}, name=normativa, at={(operativa.south west)}, anchor=north west, yshift=-2.6cm, xmin=0, xmax=57.0232, ymin=-5.5, ymax=7.5, title={$V_C$ mínima de CS 23.335(a): 38{,}4\,m/s}, extra x ticks={17.5517,34.2145,38.4253,53.7955}, extra x tick labels={{$V_S$},{$V_A$},{$V_C$},{$V_D$}}, extra x tick style={grid=major, major grid style={upvgris, densely dashed}, tick label style={font=\footnotesize, yshift=0.1cm}, xticklabel pos=upper}, legend style={at={(0.5,-0.34)}, anchor=north, legend columns=2}]
+\begin{axis}[ejeBrisa, width=0.9\linewidth, height=5.4cm, xlabel={Velocidad equivalente (m/s)}, ylabel={Factor de carga $n$}, title style={font=\footnotesize\bfseries, yshift=1.3em}, name=normativa, at={(operativa.south west)}, anchor=north west, yshift=-2.6cm, xmin=0, xmax=57.0232, ymin=-7.5, ymax=9.5, title={$V_C$ mínima de CS 23.335(a): 38{,}4\,m/s}, extra x ticks={17.5517,34.2145,38.4253,53.7955}, extra x tick labels={{$V_S$},{$V_A$},{$V_C$},{$V_D$}}, extra x tick style={grid=major, major grid style={upvgris, densely dashed}, tick label style={font=\footnotesize, yshift=0.1cm}, xticklabel pos=upper}, legend style={at={(0.5,-0.34)}, anchor=north, legend columns=2}]
 \addplot[upvgrisosc, line width=1.2pt] coordinates {(0,0) (1.34489,0.00587129) (2.68977,0.0234852) (4.03466,0.0528417) (5.37955,0.0939407) (6.72443,0.146782) (8.06932,0.211367) (9.41421,0.287693) (10.7591,0.375763) (12.104,0.475575) (13.4489,0.587129) (14.7938,0.710427) (16.1386,0.845466) (17.4835,0.992249) (18.8284,1.15077) (20.1733,1.32104) (21.5182,1.50305) (22.8631,1.6968) (24.208,1.9023) (25.5529,2.11954) (26.8977,2.34852) (28.2426,2.58924) (29.5875,2.84171) (30.9324,3.10591) (32.2773,3.38187) (33.6222,3.66956) (34.9671,3.8) (36.3119,3.8) (37.6568,3.8) (39.0017,3.8) (40.3466,3.8) (41.6915,3.8) (43.0364,3.8) (44.3813,3.8) (45.7262,3.8) (47.071,3.8) (48.4159,3.8) (49.7608,3.8) (51.1057,3.8) (52.4506,3.8) (53.7955,3.8) (53.7955,0)};
 \addlegendentry{Maniobra: pérdida, $n_1$ y $n_2$}
 \addplot[upvgrisosc, line width=1.2pt, forget plot] coordinates {(17.5517,-1.52) (38.4253,-1.52) (53.7955,0)};
@@ -24,6 +31,13 @@
 \addplot[upvrojo, line width=0.8pt, dashed, forget plot] coordinates {(0,1) (38.4253,-4.18898)};
 \addplot[upvrojo, line width=0.8pt, densely dotted, forget plot] coordinates {(0,1) (53.7955,-2.63229)};
 \addplot[upvrojo, line width=1.4pt, forget plot] coordinates {(38.4253,-4.18898) (53.7955,-2.63229)};
+\addplot[brisaazul, line width=1.1pt, dashdotted] coordinates {(0,1) (38.4253,8.096)};
+\addlegendentry{Ráfagas a la masa de vuelo crítica, 33{,}2\,kg}
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(38.4253,8.096) (53.7955,5.9672)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (53.7955,5.9672)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (38.4253,-6.096)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(38.4253,-6.096) (53.7955,-3.9672)};
+\addplot[brisaazul, line width=1.1pt, dashdotted, forget plot] coordinates {(0,1) (53.7955,-3.9672)};
 \end{axis}
 \end{tikzpicture}
 \caption{Diagrama V-n del ala fija con la velocidad de crucero de diseño operativa (arriba) y con la mínima del apartado 23.335(a) de la especificación de certificación (CS) CS-23 (abajo). La rama negativa de maniobra se traza desde $V_S$, sin la curva de pérdida negativa; ráfagas de \vRafagaVc\,m/s hasta $V_C$ y de \vRafagaVd\,m/s hasta $V_D$ desde $n = 1$, con variación lineal entre $V_C$ y $V_D$ (CS 23.333(c)). Velocidades equivalentes}

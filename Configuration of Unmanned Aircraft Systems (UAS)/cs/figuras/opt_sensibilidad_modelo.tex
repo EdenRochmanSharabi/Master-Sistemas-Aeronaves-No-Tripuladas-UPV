@@ -1,0 +1,16 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{brisaazul}{HTML}{2F68B0}
+\begin{tikzpicture}
+\begin{axis}[ejeBrisa, xbar, bar width=5pt, width=0.75\linewidth, height=6cm, xlabel={Margen de energía (\%)}, ymajorgrids=false, extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={upvgrisosc, thick}}, legend style={at={(0.5,-0.24)}, anchor=north, legend columns=2}, ytick={1,...,4}, yticklabels={{Rendimiento de hélice},{Factor de resistencia},{Energía específica},{Factor de masa}}, xmin=0]
+\addplot[fill=upvgris, draw=none, area legend] coordinates {(9.2645,1) (28.8612,2) (11.1112,3) (24.6435,4)};
+\addlegendentry{Valor bajo}
+\addplot[fill=brisaazul, draw=none, area legend] coordinates {(24.4143,1) (11.14,2) (27.2728,3) (14.9884,4)};
+\addlegendentry{Valor alto}
+\end{axis}
+\end{tikzpicture}
+\caption{Margen de energía del diseño elegido, con su batería, al llevar cada parámetro del modelo a su valor bajo y alto}
+\label{fig:opt_sensibilidad_modelo}
+\par\smallskip
+{\footnotesize\raggedright Línea vertical: margen nulo, en el que la misión con reserva gasta toda la energía utilizable. Valores de cada caso en la tabla de sensibilidad del modelo (\cref{tab:sensibilidad_modelo}). Fuente: elaboración propia a partir de \citep{red278c69,rc4adbe7a}.\par}
+\end{figure}
