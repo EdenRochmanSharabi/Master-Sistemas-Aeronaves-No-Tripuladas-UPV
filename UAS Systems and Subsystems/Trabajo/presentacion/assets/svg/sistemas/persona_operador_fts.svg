@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120" width="240" height="480" color="#424A50" font-family="Dosis, Arial, sans-serif">
-<title>Operador del sistema de terminación de vuelo con su pulsador</title>
-<desc>Dibujo propio de línea en rejilla de icono (60 × 120). Uso: Tripulación con función de terminación (FTS).</desc>
-<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="32.2" r="8.2" fill="currentColor" stroke="none"/><path d="M30,42.6 L30,72.4" stroke-width="2.8" vector-effect="non-scaling-stroke"/><path d="M30,72.4 L21.9,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M30,72.4 L38.1,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M19.7,64.6 L30,47 L40.3,64.6" stroke-width="2.2" vector-effect="non-scaling-stroke"/><rect x="23" y="48" width="14" height="14" stroke-width="1.5" rx="2" vector-effect="non-scaling-stroke"/><circle cx="30" cy="55" r="3.5" stroke-width="1" fill="#D73333" fill-opacity="1" stroke="#D73333" vector-effect="non-scaling-stroke"/><path d="M34,48 L34,38" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>
-</svg>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 80" width="170" height="80">
-<title>Icono: helicóptero (aeronave tripulada) con luz roja</title>
-<g transform="translate(60 30)" fill="none" stroke="#424A50" stroke-width="2"><ellipse cx="0" cy="18" rx="30" ry="14"/><path d="M 28 16 L 92 10 M 88 2 L 96 18"/><line x1="-46" y1="0" x2="46" y2="0"/><line x1="0" y1="0" x2="0" y2="4"/><path d="M -18 34 L -24 42 M 18 34 L 24 42 M -30 42 L 30 42"/><circle cx="-30" cy="22" r="4" fill="#E5554F" stroke="none"/></g>
-</svg>

@@ -1,0 +1,1928 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric}
+\sisetup{output-decimal-marker={,}, group-digits=false, per-mode=symbol, detect-all, range-phrase={ a }}
+\setlist{itemsep=3pt, topsep=4pt, leftmargin=*}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\definecolor{acento}{HTML}{1F4E79}
+\definecolor{suave}{HTML}{DCE6F1}
+\definecolor{pendfondo}{HTML}{FFF1C2}
+\definecolor{pendtexto}{HTML}{92540C}
+\newcommand{\pendiente}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{pendfondo}{\color{pendtexto}\small #1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Trabajo UAS. Caso D: pulverizador agrícola}
+\fancyhead[R]{\small\color{gray}Memoria del grupo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=false, columns=fullflexible,
+  keepspaces=true, frame=single, rulecolor=\color{gray!50}, numbers=left, numberstyle=\tiny\color{gray},
+  stringstyle=\color{acento}, showstringspaces=false, upquote=true, inputencoding=utf8, extendedchars=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {–}{{-}}1 {·}{{$\cdot$}}1 {→}{{$\to$}}1
+    {‑}{{-}}1 {−}{{-}}1 {×}{{$\times$}}1 {±}{{$\pm$}}1 {°}{{\textdegree}}1 {-}{{$-$}}1}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}\setcounter{totalnumber}{4}
+\newcommand{\vPayload}{395}
+\newcommand{\vMTOW}{971}
+\newcommand{\vMTOWpiston}{615}
+\newcommand{\vEmptyFraction}{0{,}353}
+\newcommand{\vRefBattery}{111}
+\newcommand{\vRefSet}{18}
+\newcommand{\vPackWhkg}{162}
+\newcommand{\vCellWhkg}{231}
+\newcommand{\vBatteryMass}{221}
+\newcommand{\vStructure}{292}
+\newcommand{\vPropulsionMass}{50{,}4}
+\newcommand{\vEmptyMass}{576}
+\newcommand{\vBatteryShare}{23}
+\newcommand{\vPayloadShare}{41}
+\newcommand{\vRhoHot}{1{,}146}
+\newcommand{\vSoundHot}{351{,}9}
+\newcommand{\vWingLoading}{466}
+\newcommand{\vWingLoadingKg}{47{,}5}
+\newcommand{\vWingArea}{20{,}5}
+\newcommand{\vSpan}{13{,}6}
+\newcommand{\vChord}{1{,}51}
+\newcommand{\vCDzero}{0{,}030}
+\newcommand{\vOswald}{0{,}78}
+\newcommand{\vKind}{0{,}0452}
+\newcommand{\vLDmax}{13{,}6}
+\newcommand{\vGroundFactor}{0{,}93}
+\newcommand{\vCLcruise}{0{,}73}
+\newcommand{\vDragStraight}{682}
+\newcommand{\vDragTurn}{1020}
+\newcommand{\vDragReserve}{705}
+\newcommand{\vClimbThrust}{1623}
+\newcommand{\vLDcruise}{14{,}0}
+\newcommand{\vStallTAS}{20{,}7}
+\newcommand{\vStallKmh}{72}
+\newcommand{\vStallKt}{39}
+\newcommand{\vTurnStall}{24{,}6}
+\newcommand{\vTurnRadius}{113}
+\newcommand{\vSprayMs}{33{,}3}
+\newcommand{\vClimbSpeed}{26{,}9}
+\newcommand{\vPStraight}{28{,}0}
+\newcommand{\vPTurn}{42{,}8}
+\newcommand{\vPReserve}{29{,}0}
+\newcommand{\vPClimb}{59{,}5}
+\newcommand{\vPElecCruise}{31{,}5}
+\newcommand{\vPElecPeak}{168}
+\newcommand{\vEtaChain}{0{,}903}
+\newcommand{\vEtaProp}{0{,}81}
+\newcommand{\vShaftEnergy}{23{,}1}
+\newcommand{\vElecEnergy}{25{,}8}
+\newcommand{\vNominalEnergy}{19{,}5}
+\newcommand{\vSizingExtra}{32}
+\newcommand{\vSizingBattery}{54}
+\newcommand{\vSizingMtow}{83}
+\newcommand{\vWindow}{0{,}72}
+\newcommand{\vRequiredEnergy}{35{,}9}
+\newcommand{\vTotalTime}{40{,}7}
+\newcommand{\vClimbTime}{40}
+\newcommand{\vNP}{24}
+\newcommand{\vNPpack}{6}
+\newcommand{\vCells}{2304}
+\newcommand{\vModulesPack}{8}
+\newcommand{\vCellsModule}{72}
+\newcommand{\vVnom}{345{,}6}
+\newcommand{\vVmax}{403{,}2}
+\newcommand{\vVmin}{288}
+\newcommand{\vVcut}{240}
+\newcommand{\vCapacityAh}{108}
+\newcommand{\vCapacityPackAh}{27{,}0}
+\newcommand{\vEnergyKwh}{37{,}3}
+\newcommand{\vUsableKwh}{26{,}9}
+\newcommand{\vPackEnergy}{9{,}3}
+\newcommand{\vCellMass}{161}
+\newcommand{\vPackMassTotal}{230}
+\newcommand{\vPackMassEach}{57{,}6}
+\newcommand{\vPackVolume}{118}
+\newcommand{\vPackVolumeEach}{29}
+\newcommand{\vBatMaxPower}{311}
+\newcommand{\vIpeak}{583}
+\newcommand{\vIcellpeak}{24{,}3}
+\newcommand{\vIcruise}{91}
+\newcommand{\vCpeak}{5{,}4}
+\newcommand{\vCcruise}{0{,}84}
+\newcommand{\vSag}{35}
+\newcommand{\vRpack}{60}
+\newcommand{\vHeatCruise}{497}
+\newcommand{\vRpmCruise}{2797}
+\newcommand{\vRpmMax}{3619}
+\newcommand{\vRpmClimb}{3597}
+\newcommand{\vTipMachCruise}{0{,}55}
+\newcommand{\vFelecCruise}{466}
+\newcommand{\vFelecMax}{603}
+\newcommand{\vTqStraight}{24}
+\newcommand{\vTqTurn}{37}
+\newcommand{\vTqClimb}{40}
+\newcommand{\vTqClimbOEI}{53}
+\newcommand{\vMotorContKw}{18{,}1}
+\newcommand{\vRpmAtVmin}{4784}
+\newcommand{\vTOshaft}{151}
+\newcommand{\vTOthrust}{5147}
+\newcommand{\vTOshaftProp}{38}
+\newcommand{\vPStraightProp}{7{,}0}
+\newcommand{\vTOTW}{0{,}54}
+\newcommand{\vVlof}{22{,}8}
+\newcommand{\vGroundRoll}{81}
+\newcommand{\vClimbRate}{2{,}5}
+\newcommand{\vClimbRateOEI}{1{,}5}
+\newcommand{\vFlow}{13{,}3}
+\newcommand{\vAppRate}{3{,}7}
+\newcommand{\vAreaHa}{81}
+\newcommand{\vFuelMass}{4{,}4}
+\newcommand{\vFuelLitres}{6}
+\newcommand{\vEngineMass}{36}
+\newcommand{\vPistonPenalty}{356}
+\newcommand{\vMTOWtwin}{711}
+\newcommand{\vTwinPenalty}{260}
+\newcommand{\vTwinExtra}{96}
+\newcommand{\vHubMass}{12}
+\newcommand{\vTurnClimbKwh}{1{,}7}
+\newcommand{\vPayloadExcess}{32}
+\newcommand{\vSpeedStallRatio}{1{,}6}
+\newcommand{\vTurnN}{1{,}41}
+\newcommand{\vTurnDragIncrease}{50}
+\newcommand{\vSprayTime}{22{,}5}
+\newcommand{\vModuleVoltage}{43{,}2}
+\newcommand{\vRefPower}{21{,}1}
+\newcommand{\vRefEnergy}{15{,}8}
+\newcommand{\vRefMinutes}{45}
+\newcommand{\vRefEnergyFlight}{12{,}3}
+\newcommand{\vRefUsable}{16{,}2}
+\newcommand{\vRefUsableEOL}{13{,}0}
+\newcommand{\vRefGap}{2}
+\newcommand{\vRefGapEOL}{22}
+\newcommand{\vRefMinutesEOL}{37}
+\newcommand{\vTurnHeight}{20}
+\newcommand{\vTurnRise}{17}
+\newcommand{\vTipDropTurn}{4{,}8}
+\newcommand{\vTipClearTurn}{15{,}2}
+\newcommand{\vTipBelowCropAtPass}{1{,}8}
+\newcommand{\vPassTipClearance}{1}
+\newcommand{\vPassBankMax}{17}
+\newcommand{\vTurnCount}{30}
+\newcommand{\vPassLengthBOne}{1500}
+\newcommand{\vPullUpRate}{2{,}4}
+\newcommand{\vPullUpTime}{7}
+\newcommand{\vTurnMinSpeed}{29{,}5}
+\newcommand{\vZoomHeight}{12}
+\newcommand{\vNitrogenKgHa}{1{,}6}
+\newcommand{\vNitrogenFraction}{32}
+\newcommand{\vRateLow}{10}
+\newcommand{\vAreaRateLow}{30}
+\newcommand{\vSprayMinRateLow}{8{,}3}
+\newcommand{\vRateHigh}{20}
+\newcommand{\vAreaRateHigh}{15}
+\newcommand{\vSprayMinRateHigh}{4{,}2}
+ \newcommand{\vBdosTurnRadius}{113}
+\newcommand{\vBdosTurnDiameter}{227}
+\newcommand{\vBdosDiameterSwaths}{12{,}6}
+\newcommand{\vBdosBulbLength}{809}
+\newcommand{\vBdosBulbTime}{24{,}3}
+\newcommand{\vBdosBulbOverrun}{304}
+\newcommand{\vBdosBulbShare}{34}
+\newcommand{\vBdosMinJump}{13}
+\newcommand{\vBdosMinJumpM}{234}
+\newcommand{\vBdosSkipPasses}{15}
+\newcommand{\vBdosSkipBack}{14}
+\newcommand{\vBdosSkipOutCount}{15}
+\newcommand{\vBdosSkipBackCount}{14}
+\newcommand{\vBdosPlotTurns}{29}
+\newcommand{\vBdosSkipOutLength}{399}
+\newcommand{\vBdosSkipOutTime}{12{,}0}
+\newcommand{\vBdosSkipBackLength}{381}
+\newcommand{\vBdosSkipBackTime}{11{,}4}
+\newcommand{\vBdosSkipLength}{391}
+\newcommand{\vBdosSkipTime}{11{,}7}
+\newcommand{\vBdosSkipShare}{20}
+\newcommand{\vBdosSkipOverrun}{113}
+\newcommand{\vBdosEnvelopeMargin}{250}
+\newcommand{\vBdosPassLength}{1500}
+\newcommand{\vBdosPlotWidth}{540}
+\newcommand{\vBdosPlotPasses}{30}
+\newcommand{\vBdosPassTime}{45{,}0}
+\newcommand{\vBdosBOneTurnShare}{25}
+\newcommand{\vBdosLidarRangeLow}{190}
+\newcommand{\vBdosLidarRangeHigh}{450}
+\newcommand{\vBdosLidarWarn}{5{,}7}
+\newcommand{\vBdosLidarWarnHigh}{13{,}5}
+\newcommand{\vBdosWarnClimb}{14}
+\newcommand{\vBdosRadarMax}{120}
+\newcommand{\vBdosTransitHeight}{100}
+\newcommand{\vBdosGeofenceHalfSpan}{6{,}8}
+\newcommand{\vBdosPropRotHz}{47}
+\newcommand{\vBdosBladePassHz}{140}
+\newcommand{\vBdosTankInertia}{36}
+\newcommand{\vBdosRollInertia}{2430}
+\newcommand{\vBdosTankInertiaShare}{1{,}5}
+\newcommand{\vBdosTankRadiusGyration}{0{,}3}
+\newcommand{\vBdosPlotHa}{81}
+\newcommand{\vBdosMassRatio}{1{,}69}
+\newcommand{\vBdosAvionicsBudgetW}{400}
+\newcommand{\vBdosRadarEur}{742}
+\newcommand{\vBdosRadarEurVat}{898}
+\newcommand{\vBdosPitotEur}{56}
+\newcommand{\vBdosPitotEurVat}{67}
+\newcommand{\vBdosMassPixhawk}{74}
+\newcommand{\vBdosDimsPixhawk}{52{,}4\,$\times$\,103{,}4\,$\times$\,16{,}7}
+\newcommand{\vBdosPowerPixhawk}{no publicado}
+\newcommand{\vBdosPricePixhawk}{sin precio comprobado}
+\newcommand{\vBdosMassGnss}{40{,}3}
+\newcommand{\vBdosDimsGnss}{34{,}8\,$\times$\,58{,}9\,$\times$\,14{,}4}
+\newcommand{\vBdosPowerGnss}{1{,}75}
+\newcommand{\vBdosPriceGnss}{249{,}99 USD}
+\newcommand{\vBdosMassRadar}{140}
+\newcommand{\vBdosDimsRadar}{101\,$\times$\,76\,$\times$\,24{,}71}
+\newcommand{\vBdosPowerRadar}{3{,}5}
+\newcommand{\vBdosPriceRadar}{620 GBP}
+\newcommand{\vBdosMassLidar}{498}
+\newcommand{\vBdosDimsLidar}{91\,$\times$\,61{,}2\,$\times$\,64{,}8}
+\newcommand{\vBdosPowerLidar}{9}
+\newcommand{\vBdosPriceLidar}{1599 USD}
+\newcommand{\vBdosMassPitot}{2{,}6}
+\newcommand{\vBdosDimsPitot}{no publicado}
+\newcommand{\vBdosPowerPitot}{no publicado}
+\newcommand{\vBdosPricePitot}{59{,}99 USD}
+\newcommand{\vBdosSensorMass}{755}
+\newcommand{\vBdosSensorPower}{14{,}2}
+\newcommand{\vBdosPowerMissing}{2}
+\newcommand{\vBdosPriceMissing}{1}
+\newcommand{\vBdosTikzR}{113.3}
+\newcommand{\vBdosTikzBeta}{57.3}
+\newcommand{\vBdosTikzSwath}{18}
+\newcommand{\vBdosTikzSpan}{13.57}
+\newcommand{\vBdosTikzChord}{1.51}
+\newcommand{\vBdosTikzProp}{1.3}
+\newcommand{\vBdosTikzLength}{7.08}
+\newcommand{\vBdosTikzTailArm}{3.7}
+\newcommand{\vBdosTikzTailSpan}{3.85}
+\newcommand{\vBdosTikzTailChord}{0.96}
+\newcommand{\vBdosPropDiameter}{1{,}3}
+\newcommand{\vBdosTankLitres}{300}
+\newcommand{\vBdosSwath}{18}
+\newcommand{\vBdosSensorPrice}{620 GBP + 1908{,}98 USD}
+ \newcommand{\vBtresEnvKm}{2{,}50}
+\newcommand{\vBtresCentralKm}{1{,}30}
+\newcommand{\vBtresCentralSlantKm}{1{,}307}
+\newcommand{\vBtresPire}{19}
+\newcommand{\vBtresEnvFspl}{108{,}14}
+\newcommand{\vBtresEnvPr}{-83{,}14}
+\newcommand{\vBtresEnvMargin}{9{,}86}
+\newcommand{\vBtresEnvSnr}{17{,}82}
+\newcommand{\vBtresCenFspl}{102{,}48}
+\newcommand{\vBtresCenPr}{-77{,}48}
+\newcommand{\vBtresCenMargin}{15{,}52}
+\newcommand{\vBtresLambda}{0{,}123}
+\newcommand{\vBtresNoise}{-100{,}96}
+\newcommand{\vBtresClearFlat}{0{,}89}
+\newcommand{\vBtresClearMound}{-0{,}11}
+\newcommand{\vBtresClearCentral}{0{,}94}
+\newcommand{\vBtresReflLoss}{6{,}02}
+\newcommand{\vBtresPolLoss}{3{,}01}
+\newcommand{\vBtresAdverseMargin}{0{,}83}
+\newcommand{\vBtresTestMargin}{-2{,}17}
+\newcommand{\vBtresTestMarginCentral}{3{,}49}
+\newcommand{\vBtresExRange}{7{,}04}
+\newcommand{\vBtresExRangeAlt}{2{,}91}
+\newcommand{\vBtresExDouble}{6{,}02}
+\newcommand{\vBtresUpNom}{3{,}33}
+\newcommand{\vBtresDownNom}{3{,}20}
+\newcommand{\vBtresUpStress}{24{,}45}
+\newcommand{\vBtresDownStress}{6{,}40}
+\newcommand{\vBtresOccNom}{1{,}88}
+\newcommand{\vBtresOccStress}{9{,}08}
+\newcommand{\vBtresOccRepeat}{18{,}17}
+\newcommand{\vBtresAirMass}{278}
+\newcommand{\vBtresAirMassBudget}{478}
+\newcommand{\vBtresGroundMass}{662}
+\newcommand{\vBtresBusW}{5{,}81}
+\newcommand{\vBtresBusWLow}{6{,}25}
+\newcommand{\vBtresBusWh}{3{,}88}
+\newcommand{\vBtresReserveWh}{0{,}97}
+\newcommand{\vBtresGroundW}{6{,}25}
+\newcommand{\vBtresUsdAir}{248}
+\newcommand{\vBtresUsdGround}{358}
+\newcommand{\vBtresCommsSensorsW}{20{,}1}
+\newcommand{\vBtresCommsSensorsShare}{5}
+\newcommand{\vBtresBkFreq}{869{,}525}
+\newcommand{\vBtresBkPra}{27}
+\newcommand{\vBtresBkPraLimit}{27}
+\newcommand{\vBtresBkDutyMax}{10}
+\newcommand{\vBtresBkFspl}{99{,}2}
+\newcommand{\vBtresBkPr}{-67{,}9}
+\newcommand{\vBtresBkMargin}{53{,}1}
+\newcommand{\vBtresBkSens}{-121}
+\newcommand{\vBtresBkRate}{12}
+\newcommand{\vBtresBkDutyDown}{5{,}8}
+\newcommand{\vBtresBkDutyUp}{2{,}3}
+\newcommand{\vBtresBkMass}{14{,}5}
+\newcommand{\vBtresBkW}{4{,}65}
+\newcommand{\vBtresBkGbp}{116{,}67}
+\newcommand{\vBtresBkUsd}{150}
+\newcommand{\vBtresAirMassTotal}{542}
+\newcommand{\vBtresAirPowerTotal}{10{,}47}
+\newcommand{\vBtresUsdAirTotal}{422}
+\newcommand{\vBtresUsdPerEur}{1{,}0754}
+\newcommand{\vBtresGbpPerEur}{0{,}83538}
+\newcommand{\vBtresReqLatencyMs}{40}
+\newcommand{\vBtresReqAckS}{1}
+\newcommand{\vBtresReqRtkS}{2}
+\newcommand{\vBtresReqHoldS}{5}
+\newcommand{\vBtresReqReturnS}{30}
+\newcommand{\vBtresReqDelivery}{99{,}9}
+\newcommand{\vBtresReqMassG}{1000}
+\newcommand{\vBtresReqPowerW}{15}
+\newcommand{\vBtresReqUsd}{500}
+\newcommand{\vBtresPlotFarKm}{0{,}99}
+ 
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\centering
+{\small\color{gray}Sistemas y Subsistemas de Aeronaves no Tripuladas (UAS)\\Universitat Politècnica de València}\par
+\vspace{1.0cm}
+{\Huge\bfseries\color{acento} CASO D}\par
+\vspace{0.3cm}
+{\LARGE\bfseries Pulverizador agrícola no tripulado}\par
+\vspace{0.2cm}
+{\large Avión eléctrico de \vMTOW\,kg para \SI{300}{\litre} de fertilizante a \SI{120}{km/h}}\par
+\vspace{0.7cm}
+\IfFileExists{figuras/portada_avion.png}{\includegraphics[width=0.85\textwidth]{figuras/portada_avion.png}}{\begin{tikzpicture}[scale=0.62, line join=round, >={Stealth[length=1.8mm]}, font=\small]
+  \pgfmathsetmacro{\semib}{\vBdosTikzSpan/2}\pgfmathsetmacro{\cuerda}{\vBdosTikzChord}
+  \pgfmathsetmacro{\dhel}{\vBdosTikzProp}\pgfmathsetmacro{\lfus}{\vBdosTikzLength}
+  \pgfmathsetmacro{\hw}{\vBdosTikzSwath/2}\pgfmathsetmacro{\semit}{\vBdosTikzTailSpan/2}
+  \pgfmathsetmacro{\bataque}{-0.22*\lfus}\pgfmathsetmacro{\bsalida}{\bataque-\cuerda}
+  \pgfmathsetmacro{\tle}{\bataque-\cuerda/4-\vBdosTikzTailArm+\vBdosTikzTailChord/4}
+  \pgfmathsetmacro{\fw}{0.55}
+\fill[green!45!black, opacity=0.12] (-\hw,\bsalida) rectangle (\hw,-\lfus-1.6);
+  \draw[green!45!black, densely dashed] (-\hw,\bsalida) -- (-\hw,-\lfus-1.6) (\hw,\bsalida) -- (\hw,-\lfus-1.6);
+  \draw[green!45!black, <->] (-\hw,-\lfus-1.2) -- (\hw,-\lfus-1.2)
+    node[midway, fill=white, inner sep=1.5pt] {franja de \vBdosSwath\,m};
+\fill[suave] (-\semib,\bataque) rectangle (\semib,\bsalida);
+  \draw[acento, thick] (-\semib,\bataque) rectangle (\semib,\bsalida);
+  \node[acento, font=\footnotesize] at (-\semib/2-0.6,\bataque-\cuerda/2) {$S=\vWingArea$\,m$^2$};
+\draw[red!60!black, densely dotted, very thick] (-\semib+0.3,\bsalida-0.15) -- (\semib-0.3,\bsalida-0.15);
+\fill[white] (0,0) .. controls (\fw,0) and (\fw,-0.5) .. (\fw,-1.1) -- (\fw,\bsalida-0.5) -- (0.15,-\lfus) -- (-0.15,-\lfus)
+    -- (-\fw,\bsalida-0.5) -- (-\fw,-1.1) .. controls (-\fw,-0.5) and (-\fw,0) .. (0,0);
+  \draw[acento, thick] (0,0) .. controls (\fw,0) and (\fw,-0.5) .. (\fw,-1.1) -- (\fw,\bsalida-0.5) -- (0.15,-\lfus) -- (-0.15,-\lfus)
+    -- (-\fw,\bsalida-0.5) -- (-\fw,-1.1) .. controls (-\fw,-0.5) and (-\fw,0) .. (0,0);
+\draw[acento, dashed, fill=white] (-\fw+0.12,\bataque+0.1) rectangle (\fw-0.12,\bsalida-0.1);
+  \draw[acento, <-] (0.1,\bataque-\cuerda/2) -- (\hw+0.3,\bataque-\cuerda/2-1.6)
+    node[right, align=left, font=\footnotesize] {depósito de \vBdosTankLitres\,L\\y baterías sobre el CG};
+\fill[suave] (-\semit,\tle) rectangle (\semit,\tle-\vBdosTikzTailChord);
+  \draw[acento, thick] (-\semit,\tle) rectangle (\semit,\tle-\vBdosTikzTailChord);
+  \draw[acento, very thick] (0,\tle+0.5) -- (0,-\lfus);
+\foreach \x in {-1.2*\dhel-0.9,-0.9,0.9,1.2*\dhel+0.9} {
+    \draw[acento, thick, fill=white] (\x-0.18,\bataque) -- (\x-0.13,\bataque+0.8) -- (\x+0.13,\bataque+0.8) -- (\x+0.18,\bataque);
+    \draw[acento, very thick] (\x-\dhel/2,\bataque+0.88) -- (\x+\dhel/2,\bataque+0.88);
+  }
+  \pgfmathsetmacro{\xo}{1.2*\dhel+0.9}
+  \draw[gray, <->] (\xo-\dhel/2,\bataque+1.35) -- (\xo+\dhel/2,\bataque+1.35) node[above, midway, font=\footnotesize] {4 hélices de \vBdosPropDiameter\,m};
+\draw[gray, <->] (-\semib,1.0) -- (\semib,1.0) node[midway, fill=white, inner sep=1.5pt] {$b=\vSpan$\,m};
+  \draw[gray] (-\semib,\bataque) -- (-\semib,1.2) (\semib,\bataque) -- (\semib,1.2);
+\end{tikzpicture}
+ }\par
+\vspace{0.2cm}
+{\small\color{gray} \IfFileExists{figuras/portada_avion.png}{Nuestro avión, con las cifras de B1}{Planta de nuestro avión a escala, con las cifras de B1}: ala alta recta, cuatro motores EMRAX 188 con hélices tractoras, depósito y baterías sobre el centro de gravedad, barra de pulverización en el borde de salida (punteado) y franja pulverizada (verde).}\par
+\vspace{0.6cm}
+{\large Grupo n.º 1}\par
+\vspace{0.5cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l l c c}
+  \toprule
+  Autores del trabajo & Bloque & Participación (\%) & Horas \\
+  \midrule
+  Eden Rochman Sharabi & B1 & 33,3 & 25 \\
+  Lucas E. Carrizo Ruggeri & B2 & 33,3 & 25 \\
+  Alejandro Martínez Herrero & B3 & 33,3 & 25 \\
+  \midrule
+  \multicolumn{2}{r}{TOTAL} & 100 & 75 \\
+  \bottomrule
+\end{tabular}\par
+\vfill
+{\large Fecha: 16/12/2026}
+\end{titlepage}
+ \newcommand{\encuesta}[1]{\begin{center}
+{\small\bfseries ENCUESTA SOBRE EL TRABAJO REALIZADO. Alumno: #1}\\[2pt]
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|p{10.4cm}|c|c|c|c|c|}
+  \hline
+  \textbf{Cuestión} (marque una cruz en cada cuestión en la tabla de valoración a la derecha) & 1 & 2 & 3 & 4 & 5 \\
+  & \multicolumn{2}{l|}{BAJO, NO} & & \multicolumn{2}{r|}{ALTO, SÍ} \\
+  \hline
+  Claridad en el planteamiento (trabajo a realizar, objetivos...) & & & & & \\ \hline
+  Interés suscitado. & & & & & \\ \hline
+  Dificultad en la asimilación de conceptos. & & & & & \\ \hline
+  Dificultad en la metodología seguida. & & & & & \\ \hline
+  ¿Considera que ha facilitado la comprensión de la asignatura? & & & & & \\ \hline
+  ¿Considera de interés el trabajo en su formación en UAS? & & & & & \\ \hline
+  ¿Considera que el trabajo le ha permitido complementar su formación? & & & & & \\ \hline
+  El volumen de trabajo ha sido adecuado. & & & & & \\ \hline
+  ¿Ha utilizado las tutorías (u otra forma de consulta)? & & & & & \\ \hline
+  El plazo de entrega ha sido adecuado. & & & & & \\ \hline
+  Nivel global de satisfacción. & & & & & \\ \hline
+\end{tabular}
+\end{center}\vspace{-2pt}}
+
+\section*{Encuesta}
+Se ruega rellenar una encuesta por cada alumno del grupo.
+\encuesta{Eden Rochman Sharabi}
+\encuesta{Lucas E. Carrizo Ruggeri}
+\encuesta{Alejandro Martínez Herrero}
+\clearpage
+ \section*{Resumen}
+
+La misión D pide un sistema de aeronave no tripulada (UAS) capaz de llevar \SI{300}{\litre} de fertilizante y pulverizar durante \SI{30}{min} a más de \SI{100}{km/h}. La memoria define la aeronave, su control de vuelo y sus comunicaciones, con todas las cifras calculadas por scripts reproducibles (anexo de código).
+
+\textbf{B1. Aeronave.} Avión de ala fija de la clase táctica (TUAS) por masa y alcance, de uso civil, y semiautónomo (SA-UAS), en operación más allá del alcance visual (BVLOS) de categoría específica, con evaluación de riesgos SORA. Con \vPayload\,kg de carga (solución de urea y nitrato amónico, UAN-32) y un caso de dimensionado con el depósito lleno durante \vTotalTime\,min y virajes de cabecera a \vTurnHeight\,m, el peso máximo al despegue es de \vMTOW\,kg, con \vSpan\,m de envergadura. Lleva cuatro motores eléctricos EMRAX 188 con hélices de paso variable y una batería de iones de litio de \vEnergyKwh\,kWh (96S\vNP P en 4 packs, \vVnom\,V, \vBatteryMass\,kg). Un bimotor de combustión sería \vTwinPenalty\,kg más ligero; se elige la propulsión eléctrica por la seguridad de cuatro motores y packs intercambiables, el ruido, las emisiones y la operación sin gasolina junto a productos químicos.
+
+\textbf{B2. Control de vuelo.} Cinco sensores (autopiloto Pixhawk 6X, receptor de navegación por satélite con corrección cinemática en tiempo real, GNSS RTK, UM982, radar altímetro, LiDAR y Pitot), fusionados por un filtro de Kalman extendido (EKF2 de PX4). La ruta se planifica sobre la parcela con una función de coste; con un radio de viraje de \vTurnRadius\,m frente a \SI{18}{m} de franja, alterna saltos de \vBdosSkipPasses\ y \vBdosSkipBack\ pasadas en lugar de giros en «bombilla». El guiado sigue el camino con la ley no lineal L1 (en PX4, su sucesor NPFG) con alabeo limitado a \vPassBankMax\si{\degree} en pasada, y con el control de energía total (TECS); la evitación local adapta la ventana dinámica y el método de curvatura y velocidad, con el ascenso como maniobra por defecto. El control es una cascada de lazos P y PI con prealimentación, con ocho modos de vuelo.
+
+\textbf{B3. Comunicaciones.} Un enlace Wi-Fi punto a punto a \SI{2.4}{GHz} (802.11g, \SI{6}{Mbit/s}) entre dos radios MikroTik GrooveA 52 ac lleva mando, telemetría y correcciones RTK con MAVLink 2 sobre UDP, cifrado WPA2 y firma MAVLink. A \vBtresEnvKm\,km el margen ideal del enlace principal es de \vBtresEnvMargin\,dB, y desde la estación lateral central, a \vBtresCentralKm\,km, de \vBtresCenMargin\,dB. A bordo añade unos \vBtresAirMassBudget\,g y \vBtresBusW\,W.
+
+\textbf{Conclusiones.} El diseño es viable pero pesado (\vMTOW\,kg frente a \vMTOWtwin\,kg con un bimotor de combustión) y su enlace a baja cota queda condicionado por el terreno. Contribuye a los ODS 2, 3, 9, 12, 13 y 15 con dosis variable sin emisiones directas, sin compactar el suelo y sin piloto expuesto.
+\clearpage
+ 
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{B1. Diseño y características del sistema propulsivo, aerodinámico y energético}
+
+Todas las cifras de este bloque salen del script \texttt{B1/calculos\_B1.py} (anexo de código), que lee los datos de entrada de \texttt{B1/datos\_B1.json}. En ese fichero cada valor lleva su unidad y su fuente, y las hipótesis de diseño están marcadas como tales. El cálculo es de diseño conceptual: busca órdenes de magnitud coherentes entre sí, no la definición de detalle.
+
+\subsection{Requisitos de la misión y caso de dimensionado}
+
+La misión D exige transportar \SI{300}{\litre} de fertilizante y pulverizar durante \SI{30}{\minute} a más de \SI{100}{\kilo\metre\per\hour} (tabla~\ref{tab:b1-req}). Para fijar la masa de carga se toma el fertilizante líquido más denso de uso común, la solución de urea y nitrato amónico con un \vNitrogenFraction\,\% de nitrógeno (UAN-32, \SI{1.318}{\kilo\gram\per\litre} a \SI{20}{\celsius} \cite{nutrien}). La carga de pago es entonces de \vPayload\,\si{kg}. La aeronave de referencia más cercana es la Pyka Pelican 2, un avión eléctrico autónomo de aplicación aérea con \SI{300}{kg} de carga, \SI{635}{kg} de peso máximo, una velocidad de aplicación de 60 a \SI{70}{kt}, \SI{20}{m} de anchura de pasada y \SI{35}{min} de vuelo más \SI{10}{min} de reserva por juego de baterías \cite{pyka}.
+
+\begin{table}[h]
+  \centering
+  \caption{Requisitos de la misión D y valores de diseño adoptados. ISA: atmósfera estándar internacional.}\label{tab:b1-req}
+  \begin{tabularx}{\textwidth}{@{}l l Y@{}}
+    \toprule
+    Magnitud & Requisito & Diseño \\
+    \midrule
+    Volumen del depósito & \SI{300}{\litre} & \SI{300}{\litre} (UAN-32: \vPayload\,kg) \\
+    Velocidad de operación & $>\SI{100}{\kilo\metre\per\hour}$ & \SI{120}{\kilo\metre\per\hour} (\vSprayMs\,m/s) \\
+    Tiempo de operación & \SI{30}{\minute} & \SI{30}{\minute} + \SI{10}{\minute} de reserva \\
+    Altura de pasada & no fijado & \SI{3}{m} sobre el cultivo \\
+    Anchura de pasada & no fijado & \SI{18}{m} (algo menos que los \SI{20}{m} de la Pelican 2 \cite{pyka}, conservador) \\
+    Virajes en cabecera & no fijado & \SI{25}{\percent} del tiempo, a \vTurnHeight\,m y \SI{45}{\degree} de alabeo \\
+    Alabeo en pasada & no fijado & máximo \vPassBankMax\si{\degree} (punta de ala a \vPassTipClearance\,m del cultivo) \\
+    Atmósfera de cálculo & no fijado & ISA+\SI{20}{\celsius} al nivel del mar ($\rho=\vRhoHot$\,kg/m$^3$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Se dimensiona con un caso envolvente: el depósito permanece lleno durante toda la misión (despegue, ascenso a \SI{100}{m}, \SI{30}{min} de operación y \SI{10}{min} de reserva). Es el caso de una aplicación abortada por viento o deriva en la que la aeronave debe volver con la carga, y es obligado porque el diseño no tiene vaciado de emergencia: la bomba da \vFlow\,L/min, pensados para pulverizar, y tardaría \vSprayTime\,min en vaciar el depósito. En la misión nominal el depósito se vacía al pulverizar y la energía necesaria baja de \vElecEnergy\ a \vNominalEnergy\,kWh. El caso envolvente pide, por tanto, un \vSizingExtra\,\% más de energía, del orden de \vSizingBattery\,kg más de batería y unos \vSizingMtow\,kg más de MTOW (estimación de primer orden, sin volver a iterar el balance de masas). Un sistema de vaciado rápido permitiría dimensionar con la misión nominal; se deja como mejora.
+
+\subsection{Tipo de UAV}
+
+\subsubsection{Generación de sustentación: ala fija}
+La velocidad mínima de \SI{100}{\kilo\metre\per\hour} y la duración de \SI{30}{min} con unos \SI{400}{kg} de carga descartan el globo o dirigible (más ligero que el aire, LTA): su velocidad es baja y su superficie frontal lo hace inviable con viento. Entre ala rotatoria y ala fija decide la potencia necesaria. Un avión de este tamaño alcanza una eficiencia aerodinámica $L/D$ de \vLDmax\ (apartado~\ref{sec:aero}); un helicóptero en vuelo de avance tiene una eficiencia equivalente varias veces menor, y un multirrotor aún menos, porque sostiene todo el peso con potencia inducida. El único pulverizador de ala rotatoria con una capacidad comparable, el R44 Sprayhawk (un Robinson R44 no tripulado con un depósito de \SI{100}{gal} según su ficha y \SI{110}{gal} de capacidad útil según el texto del fabricante), necesita un motor de combustión y \SI{1134}{kg} de peso máximo \cite{sprayhawk}. La misión D no exige despegue vertical, a diferencia de las misiones A, B y F. El avión puede operar desde una pista agrícola de tierra o hierba, la misma que usan los aviones de fumigación tripulados; la carrera de despegue estimada es de \vGroundRoll\,m (apartado~\ref{sec:prop}). Por ello se elige \textbf{ala fija} convencional: ala alta recta, tren triciclo fijo y barras de pulverización en el borde de salida.
+
+\subsubsection{Tamaño}
+La clasificación por tamaño agrupa los UAS en microvehículos aéreos (MAV, de gramos a unos cientos de gramos y alcance de cientos de metros), UAS pequeños (SUAV, hasta unas decenas de kilogramos, que operan a baja cota y a pocos kilómetros), UAS tácticos (TUAS, de unos cientos de kilogramos y alcance de decenas de kilómetros), y los de altitud media y gran autonomía (MALE) o gran altitud y gran autonomía (HALE), de varias toneladas y decenas de horas de vuelo. Con un peso máximo al despegue (MTOW) de \vMTOW\,kg y \vSpan\,m de envergadura, por masa y alcance entra en la clase táctica (\textbf{TUAS}) de esta clasificación, que procede del ámbito militar; por su uso es un \textbf{UAS civil} de trabajo aéreo agrícola, operado a muy baja cota. No es un MALE ni un HALE: vuela a pocos metros del suelo y su autonomía es de unos \SI{40}{min}.
+
+\subsubsection{Nivel de autonomía}
+Se elige un \textbf{SA-UAS} (UAS semiautónomo). La aeronave ejecuta sola el patrón de pasadas, los virajes de cabecera y la apertura y cierre de boquillas a partir del plano de la parcela, porque a \SI{3}{m} del suelo y \vSprayMs\,m/s un piloto remoto no podría mantener la altura y el solape con la precisión necesaria. Un piloto remoto supervisa la operación y puede abortar, mandar regresar o ejecutar la terminación de vuelo. Un sistema pilotado a distancia en todo momento (RPAS) no es viable a esa altura y velocidad. Un UAS totalmente autónomo (FA-UAS), sin posibilidad de intervención del piloto, no está prohibido en la categoría específica: el Reglamento (UE) 2019/947 define la operación autónoma (art.~2.17) y la admite con la autorización y la evaluación de riesgos correspondientes; solo la categoría abierta la excluye \cite{ue947}. Se elige el SA-UAS por diseño y mitigación: la supervisión humana cubre lo que los sensores de a bordo no resuelven, como el tráfico tripulado o personas que entran en la parcela.
+
+\subsubsection{Categoría EASA}
+La operación es \textbf{BVLOS} (más allá del alcance visual del piloto): el avión trabaja hasta a \SI{2.5}{km} de la estación a \SI{3}{m} del suelo, donde no se le ve de forma continua. Eso exige en la evaluación de riesgos una estrategia frente al tráfico tripulado; este diseño no lleva detección de tráfico a bordo (apartado~\ref{sec:b2-obst}), así que esa mitigación es operacional.
+\begin{itemize}
+  \item \textbf{No es categoría abierta}: esta exige menos de \SI{25}{kg} de MTOW (art.~4.1.b), vuelo en alcance visual (art.~4.1.d) y que la aeronave no suelte ningún material (art.~4.1.f) \cite{ue947}. Pulverizar es soltar material.
+  \item \textbf{No es obligatoria la categoría certificada}: la operación no se realiza sobre aglomeraciones de personas ni transporta personas \cite{ue947,ue945}. Tampoco transporta mercancías peligrosas: la ficha de seguridad de las soluciones UAN las declara no reguladas para el transporte \cite{uansds}.
+  \item \textbf{Categoría específica}: la operación requiere una autorización basada en una evaluación de riesgos (art.~11), con la metodología SORA (evaluación de riesgos de operaciones específicas) del grupo de autoridades JARUS en su versión 2.5, que EASA adoptó como medio aceptable de cumplimiento (AMC1 del art.~11) en la Decisión 2025/018/R \cite{sora}. Con la tabla oficial, una dimensión característica de \vSpan\,m (columna de \SI{20}{m}, que decide frente a una velocidad máxima muy inferior a \SI{75}{m/s}) dan una clase de riesgo en tierra intrínseca (GRC) de 5 en zona rural poco poblada (menos de 5 personas/km$^2$) y de 3 si el área de operación está controlada en tierra (la finca sin terceros). En espacio aéreo no controlado, por debajo de \SI{500}{ft} y sobre zona rural, la clase de riesgo aéreo inicial (ARC) es la b. Con ARC-b, la tabla de nivel de garantía e integridad (SAIL) da SAIL IV con GRC 5 y SAIL II con GRC 3. Es una estimación sin aplicar mitigaciones ni evaluar las de contención; la determinación final corresponde a la evaluación completa.
+\end{itemize}
+Además, la Directiva 2009/128/CE prohíbe la pulverización aérea de \emph{plaguicidas} salvo excepciones autorizadas caso por caso \cite{dir128}. La misión D aplica fertilizantes, que no están afectados por esa prohibición. Si la aeronave se usase también para fitosanitarios, cada aplicación necesitaría esa autorización.
+
+\subsection{Estimación de pesos}\label{sec:pesos}
+
+El MTOW se obtiene cerrando el balance de masas:
+\begin{equation}
+  \mathrm{MTOW} = \frac{m_{pl} + m_{bat} + m_{h}}{1 - f_e},
+\end{equation}
+donde $m_{pl}$ es la carga de pago, $m_{bat}$ la batería (que depende de la energía de la misión y, por tanto, del propio MTOW), $m_{h}$ la masa que este diseño añade sobre la referencia (los cubos de paso variable, apartado~\ref{sec:prop}) y $f_e$ la fracción de masa de estructura, sistemas, motores y equipo de pulverización. La fracción $f_e$ se deduce de la Pelican 2 \cite{pyka}: tiene \SI{335}{kg} en vacío con batería y \SI{635}{kg} de peso máximo. Con 90\,kWh repartidos en 5 juegos intercambiables \cite{pyka}, un juego a bordo son \vRefSet\,kWh. Con la energía específica de pack de este diseño (\vPackWhkg\,Wh/kg, apartado~\ref{sec:bat}) ese juego pesa \vRefBattery\,kg, así que $f_e=\vEmptyFraction$. La ecuación se itera hasta que la masa converge; la tabla~\ref{tab:b1-masas} da el desglose resultante.
+
+\begin{table}[h]
+  \centering
+  \caption{Desglose de masas del diseño.}\label{tab:b1-masas}
+  \begin{tabular}{l r r}
+    \toprule
+    Partida & Masa (kg) & Fracción del MTOW \\
+    \midrule
+    Fertilizante (\SI{300}{\litre} de UAN-32) & \vPayload & \vPayloadShare\,\% \\
+    Batería (4 packs) & \vBatteryMass & \vBatteryShare\,\% \\
+    Motores e inversores (4 + 4) & \vPropulsionMass & \\
+    Cubos de paso variable y actuadores (4) & \vHubMass & \\
+    Estructura, depósito, pulverización y aviónica & \vStructure & \\
+    \midrule
+    \textbf{MTOW} & \textbf{\vMTOW} & 100\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Comprobación con la Pelican 2.} Con la polar del apartado~\ref{sec:aero}, al peso máximo de la Pelican 2 y a \SI{120}{\kilo\metre\per\hour}, el modelo predice una potencia eléctrica de \vRefPower\,kW. Su juego de baterías debe cubrir los \SI{35}{min} de vuelo y los \SI{10}{min} de reserva que publica Pyka \cite{pyka}: \vRefMinutes\,min y \vRefEnergy\,kWh (\vRefEnergyFlight\,kWh solo para los \SI{35}{min}). Con la ventana de estado de carga de este diseño (0,90) y la batería nueva, el juego ofrece \vRefUsable\,kWh útiles: la diferencia es del \vRefGap\,\%, lo que da confianza en la polar y en la cadena de rendimientos. Si se aplica además el criterio de final de vida de este diseño (\SI{80}{\percent} de capacidad), quedan \vRefUsableEOL\,kWh, y la energía necesaria los supera en un \vRefGapEOL\,\%: la Pelican 2 volaría unos \vRefMinutesEOL\,min en total. La comparación coherente es con la batería nueva, porque la autonomía de catálogo se da para ella; este diseño, en cambio, se dimensiona al final de la vida de la batería.
+
+El MTOW es mayor que el de la Pelican 2 por cuatro motivos: hay un \vPayloadExcess\,\% más de carga (\vPayload\ frente a \SI{300}{kg}), el caso de dimensionado mantiene el depósito lleno durante toda la misión y añade reserva, la batería se dimensiona al final de su vida útil y cada viraje de cabecera se hace en altura (apartado~\ref{sec:virajes}).
+
+\subsection{Aerodinámica: sustentación y resistencia}\label{sec:aero}
+
+\textbf{Ala.} La carga alar se fija con la velocidad de pérdida. Con flaps y a MTOW se impone $V_S=\SI{20}{m/s}$ de velocidad equivalente (EAS, la velocidad que daría la misma presión dinámica al nivel del mar; \vStallKmh\,km/h, \vStallKt\,kt), similar a los \SI{35}{kt} de la Pelican 2 \cite{pyka}, y $C_{L,max}=1{,}9$ con flap ranurado simple \cite{raymer}. Con la densidad ISA al nivel del mar, $\rho_0=\SI{1.225}{kg/m^3}$:
+\begin{equation}
+  \frac{W}{S} = \tfrac{1}{2}\rho_0 V_S^2 C_{L,max} = \vWingLoading\ \si{N/m^2}\ (\vWingLoadingKg\ \si{kg/m^2}).
+\end{equation}
+Resultan $S=\vWingArea$\,m$^2$ y, con alargamiento $A=9$, una envergadura de \vSpan\,m y una cuerda media de \vChord\,m. La velocidad de operación (\vSprayMs\,m/s) es \vSpeedStallRatio\ veces la de pérdida (\vStallTAS\,m/s de velocidad verdadera en el día caluroso), y en viraje de \SI{45}{\degree} la pérdida sube a \vTurnStall\,m/s, con margen suficiente. El radio de viraje es de \vTurnRadius\,m.
+
+\textbf{Polar.} Se usa una polar parabólica $C_D = C_{D0} + \phi\,k\,C_L^2$. La resistencia parásita sale del coeficiente de fricción equivalente de una avioneta monomotor ($C_{fe}=0{,}0055$) por una relación de área mojada de 4 \cite{raymer}, más un incremento de 0,008 por el tren fijo y las barras de pulverización: $C_{D0}=\vCDzero$. El factor de Oswald de Raymer para $A=9$ da $e=\vOswald$ y $k=1/(\pi e A)=\vKind$. Volando a \SI{3}{m} sobre una envergadura de \vSpan\,m, el efecto suelo reduce la resistencia inducida con el factor $\phi=(16h/b)^2/(1+(16h/b)^2)=\vGroundFactor$ \cite{mccormick}.
+
+\begin{table}[h]
+  \centering
+  \caption{Empuje necesario (resistencia más componente del peso en ascenso), factor de carga $n$ y potencia al eje por fase, a MTOW e ISA+\SI{20}{\celsius}.}\label{tab:b1-fases}
+  \begin{tabular}{l r r r r}
+    \toprule
+    Fase & $V$ (m/s) & $n$ & Empuje (N) & $P_{eje}$ (kW) \\
+    \midrule
+    Pasada (efecto suelo, $C_L=\vCLcruise$) & \vSprayMs & 1 & \vDragStraight & \vPStraight \\
+    Viraje de cabecera (\SI{45}{\degree}, a \vTurnHeight\,m) & \vSprayMs & \vTurnN & \vDragTurn & \vPTurn \\
+    Reserva (fuera de efecto suelo) & \vSprayMs & 1 & \vDragReserve & \vPReserve \\
+    Ascenso a \SI{2.5}{m/s} & \vClimbSpeed & 1 & \vClimbThrust & \vPClimb \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+En pasada (tabla~\ref{tab:b1-fases}), la sustentación iguala el peso (\vMTOW\,kg) y la eficiencia es $L/D=\vLDcruise$, algo por encima de la máxima fuera de efecto suelo (\vLDmax). El viraje aumenta la resistencia un \vTurnDragIncrease\,\%, por eso su peso en la energía de la misión es grande. La figura~\ref{fig:potencia} compara la potencia útil necesaria ($D\,V$) con la que entregan las hélices a la potencia continua de los motores. Hay exceso de potencia en todo el rango de velocidades de operación, con el depósito lleno y vacío.
+
+\subsubsection{Virajes de cabecera en altura}\label{sec:virajes}
+Con \vSpan\,m de envergadura, un alabeo de \SI{45}{\degree} baja la punta del ala $\tfrac{b}{2}\sin\phi=\vTipDropTurn$\,m. A \SI{3}{m} sobre el cultivo la punta quedaría \vTipBelowCropAtPass\,m por debajo de él, así que el viraje de cabecera no se hace a la altura de pasada. Al terminar cada pasada, con las boquillas cerradas, el avión sube a \vTurnHeight\,m, vira y vuelve a bajar a \SI{3}{m} antes de la pasada siguiente. A \vTurnHeight\,m y \SI{45}{\degree} la punta queda a \vTipClearTurn\,m del cultivo, con holgura frente a setos y árboles de linde. La subida de \vTurnRise\,m dura unos \vPullUpTime\,s a la potencia continua (\vPullUpRate\,m/s a la velocidad de pasada); en la práctica el control de energía total (TECS, apartado~\ref{sec:b2-guiado}) combina potencia y una reducción de velocidad hasta \vTurnMinSpeed\,m/s ($1{,}2$ veces la pérdida en viraje), que por sí sola da unos \vZoomHeight\,m, de modo que la subida cabe en el primer tramo del viraje. Dentro de la pasada el alabeo se limita a \vPassBankMax\si{\degree}, el que deja \vPassTipClearance\,m entre la punta y el cultivo; es el límite que usa el guiado lateral en pasada (B2).
+
+La energía de esas subidas no se recupera al bajar (se supone que en la bajada se mantiene la potencia del viraje). Con pasadas de \vPassLengthBOne\,m, las de la parcela de estudio de B3, en los \vSprayTime\,min de pulverización hay \vTurnCount\ virajes, que suman \vTurnClimbKwh\,kWh al eje a MTOW. Esta energía entra en el dimensionado y es una de las causas de que el MTOW crezca respecto a un diseño con virajes a la altura de pasada.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.8\textwidth, height=6cm, xlabel={Velocidad (km/h)}, ylabel={Potencia útil (kW)},
+      xmin=70, xmax=185, ymin=0, ymax=60, grid=major, grid style={gray!25},
+      legend columns=3, legend style={font=\footnotesize, draw=none, at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=8pt}}]
+      \addplot[acento, very thick] table[x=v_kmh, y=mtow, col sep=comma] {figuras/curva_potencia.csv};
+      \addplot[acento, thick, dashed] table[x=v_kmh, y=empty_tank, col sep=comma] {figuras/curva_potencia.csv};
+      \addplot[red!70!black, thick] table[x=v_kmh, y=available, col sep=comma] {figuras/curva_potencia.csv};
+      \draw[gray, dashed] (axis cs:100,0) -- (axis cs:100,60) node[pos=0.08, left, font=\small] {requisito};
+      \draw[gray] (axis cs:120,0) -- (axis cs:120,60) node[pos=0.08, right, font=\small] {diseño};
+      \legend{Necesaria a MTOW, Necesaria con depósito vacío, {Disponible (potencia continua)}}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Potencia útil necesaria y disponible en vuelo recto fuera de efecto suelo, desde la velocidad de pérdida a MTOW (\vStallTAS\,m/s de velocidad verdadera). Las líneas verticales marcan el requisito de \SI{100}{km/h} y la velocidad de diseño de \SI{120}{km/h}.}
+  \label{fig:potencia}
+\end{figure}
+
+\subsection{Fuente de energía}\label{sec:bat}
+
+\subsubsection{Baterías frente a combustible}
+El script cierra el balance de masas con tres opciones y la misma misión (tabla~\ref{tab:b1-fuentes}). Para la combustión se usa un motor de gasolina con un consumo específico de \SI{0.30}{kg/kWh} y \SI{1}{kW/kg} \cite{raymer}, dimensionado para la potencia de ascenso, con su sistema de combustible en lugar de los motores eléctricos. El bimotor lleva dos motores iguales, cada uno capaz de mantener el ascenso por sí solo, más una instalación de \SI{10}{kg} por el segundo motor (bancada, capó, mandos y línea de combustible; valor de escenario).
+
+\begin{table}[h]
+  \centering
+  \caption{Comparación de las fuentes de energía para la misma misión.}\label{tab:b1-fuentes}
+  \begin{tabular}{@{}l r r r@{}}
+    \toprule
+    & Eléctrica & Gasolina, 1 motor & Gasolina, 2 motores \\
+    \midrule
+    MTOW (kg) & \vMTOW & \vMTOWpiston & \vMTOWtwin \\
+    Energía a bordo (kg) & \vBatteryMass\ (batería) & \vFuelMass\ (\vFuelLitres\,L) & similar \\
+    Motores (kg) & \vPropulsionMass\ (e inversores) & \vEngineMass & dos e instalación \\
+    Fallo de un motor & sigue ascendiendo & aterrizaje forzoso & sigue ascendiendo \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El monomotor de combustión da un avión \vPistonPenalty\,kg más ligero: con solo \SI{30}{min} de misión, el combustible necesario es mínimo. Para igualar la seguridad de los cuatro motores eléctricos frente a una parada de motor hace falta un bimotor; el segundo motor y su instalación suben el MTOW \vTwinExtra\,kg, y el bimotor sigue siendo \vTwinPenalty\,kg más ligero que el eléctrico. La ventaja de masa de la combustión es, por tanto, real y grande. Aun así se elige la \textbf{propulsión eléctrica con baterías}, por estos motivos, que no son de masa:
+\begin{itemize}
+  \item \textbf{Seguridad.} Con cuatro motores, un fallo deja tres en funcionamiento y un reparto de par sencillo; con dos, el que queda debe dar toda la potencia con un momento de guiñada grande. Los cuatro packs intercambiables se aíslan por separado (apartado~\ref{sec:bat}).
+  \item \textbf{Operación.} Una misión de \SI{40}{min} encaja con baterías intercambiables: se cambian los packs a la vez que se rellena el depósito, como hace la Pelican 2 \cite{pyka}, y no se reposta gasolina junto a fertilizantes y fitosanitarios.
+  \item \textbf{Ruido y emisiones.} El motor eléctrico no tiene emisiones locales ni olores, hace mucho menos ruido cerca de explotaciones y viviendas rurales y tiene muy pocas piezas móviles.
+  \item \textbf{Precedente.} La Pelican 2 demuestra que la solución eléctrica es viable para \SI{300}{kg} de carga y está aprobada para operación comercial \cite{pyka}.
+\end{itemize}
+El precio de esta elección son unos \vTwinPenalty\,kg más de MTOW y la energía cinética que llevan consigo en caso de accidente.
+
+\subsubsection{Energía necesaria}
+La cadena eléctrica tiene un rendimiento $\eta_{motor}\,\eta_{inversor}\,\eta_{cableado}=0{,}94\times0{,}97\times0{,}99=\vEtaChain$, y las hélices un rendimiento de \vEtaProp\ en pasada. La misión de dimensionado (\vTotalTime\,min) consume \vShaftEnergy\,kWh al eje, incluidas las subidas de los virajes, y \vElecEnergy\,kWh en bornes de batería, incluidos \SI{0.4}{kW} de aviónica, actuadores y bomba. La batería solo puede usar una parte de su energía nominal:
+\begin{itemize}
+  \item el sistema de gestión de baterías (BMS, apartado~\ref{sec:bms}) limita el estado de carga entre el 5 y el \SI{95}{\percent} (ventana de 0,90), y
+  \item la batería se sustituye cuando su capacidad cae al \SI{80}{\percent}, criterio de vida de la propia celda \cite{molicel}.
+\end{itemize}
+La energía nominal necesaria es por tanto $\vElecEnergy/(0{,}90\times0{,}80)=\vRequiredEnergy$\,kWh.
+
+\subsubsection{Celda y configuración}
+Se usa la celda cilíndrica Molicel INR-21700-P45B, de iones de litio con cátodo de níquel, manganeso y cobalto (NMC): \SI{4.5}{Ah}, \SI{3.6}{V} nominal, \SIrange{2.5}{4.2}{V}, \SI{70}{g} como máximo, \SI{45}{A} continuos y menos de \SI{15}{m\ohm} de resistencia en corriente continua a \SI{10}{s} \cite{molicel}. Tiene una energía específica de \vCellWhkg\,Wh/kg y admite descargas de 10\,C, necesarias para el despegue. Con un \SI{70}{\percent} de la masa del pack en celdas (el resto es estructura, refrigeración, caja ignífuga, BMS y contactores), el pack queda en \vPackWhkg\,Wh/kg. La tabla~\ref{tab:b1-bateria} resume la batería resultante.
+
+\begin{itemize}
+  \item \textbf{Tensión}: 96 celdas en serie (96S), \vVnom\,V nominales y de \vVmin\ a \vVmax\,V en servicio, dentro del rango de la familia EMRAX 188 (\SIrange{50}{830}{V}) y adecuados a su bobinado de media tensión (apartado~\ref{sec:prop}) \cite{emrax}.
+  \item \textbf{Paralelo}: para \vRequiredEnergy\,kWh hacen falta \vNP\ ramas en paralelo (96S\vNP P, \vCells\ celdas).
+  \item \textbf{Packs}: 4 packs iguales en paralelo de 96S\vNPpack P, uno por motor, de \vPackMassEach\,kg y \vPackVolumeEach\,L cada uno. Así se pueden cambiar entre dos personas con un carro, y un pack aislado por fallo no deja a la aeronave sin energía.
+  \item \textbf{Módulos}: cada pack tiene \vModulesPack\ módulos de 12S\vNPpack P (\vCellsModule\ celdas, \vModuleVoltage\,V), por debajo del umbral de muy baja tensión para manipularlos con seguridad durante el montaje.
+\end{itemize}
+
+\begin{table}[h]
+  \centering
+  \caption{Características de la batería (96S\vNP P en 4 packs de 96S\vNPpack P).}\label{tab:b1-bateria}
+  \begin{tabular}{l r l}
+    \toprule
+    Magnitud & Valor & Nota \\
+    \midrule
+    Tensión nominal / máxima & \vVnom\ / \vVmax\,V & 3,6 / 4,2\,V por celda \\
+    Tensión mínima (corte del BMS) & \vVmin\,V & 3,0\,V/celda (fabricante: \vVcut\,V) \\
+    Capacidad total / por pack & \vCapacityAh\ / \vCapacityPackAh\,Ah & \\
+    Energía nominal / útil al final de vida & \vEnergyKwh\ / \vUsableKwh\,kWh & necesaria: \vElecEnergy\,kWh \\
+    Energía por pack & \vPackEnergy\,kWh & \\
+    Potencia máxima & \vBatMaxPower\,kW & \SI{45}{A} por celda a tensión mínima \\
+    Potencia de pico en despegue & \vPElecPeak\,kW & \vIpeak\,A, \vIcellpeak\,A por celda (\vCpeak\,C) \\
+    Potencia en pasada & \vPElecCruise\,kW & \vIcruise\,A (\vCcruise\,C) \\
+    Resistencia interna del conjunto & \vRpack\,m$\Omega$ & caída de \vSag\,V en el pico \\
+    Calor generado en pasada & \vHeatCruise\,W & $I^2R$ \\
+    Masa de celdas / total & \vCellMass\ / \vPackMassTotal\,kg & \\
+    Volumen total & \vPackVolume\,L & \SI{50}{\percent} de ocupación por celdas \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los packs van en el fuselaje, bajo el ala y junto al depósito, ambos sobre el centro de gravedad. Así el centro de gravedad casi no se desplaza al vaciarse el depósito, y los packs quedan accesibles por trampillas laterales.
+
+\subsubsection{Sistema de gestión de baterías (BMS)}\label{sec:bms}
+Cada pack lleva su propio BMS, y un BMS maestro los coordina y se comunica con el controlador de vuelo por bus CAN (red de área de controlador, el bus de datos serie de uso industrial y en automoción). Sus funciones son:
+\begin{itemize}
+  \item \textbf{Medida}: tensión de cada uno de los 96 grupos en serie, temperatura en cada módulo, corriente del pack (sensor de efecto Hall o shunt) y aislamiento del bus de alta tensión respecto a la estructura.
+  \item \textbf{Estimación}: estado de carga (contaje de culombios corregido con la tensión en circuito abierto mediante un filtro de Kalman), estado de salud y potencia disponible en cada instante. El controlador de vuelo usa la energía restante para decidir el regreso, y la potencia disponible para limitar el empuje.
+  \item \textbf{Protección}: abre los contactores ante sobretensión (\SI{4.2}{V}), subtensión (\SI{3.0}{V}), sobrecorriente, sobretemperatura o fallo de aislamiento. Gestiona la precarga del bus al conectar y aísla solo el pack en fallo, de modo que los otros tres siguen alimentando los cuatro motores.
+  \item \textbf{Equilibrado} de las celdas en serie durante la carga.
+  \item \textbf{Seguridad térmica}: detecta la fuga térmica (temperatura, presión y gases) y la contiene en la caja ignífuga de cada pack, con salida de gases al exterior.
+  \item \textbf{Registro y carga}: guarda los ciclos y las incidencias de cada pack, y gestiona la carga rápida en tierra.
+\end{itemize}
+
+\subsection{Propulsión, sustentación y control}\label{sec:prop}
+
+\subsubsection{Arquitectura}
+La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque del ala, cada uno con su inversor y su hélice tractora (figura~\ref{fig:arquitectura}). Los cuatro packs alimentan un bus común de alta tensión, cada uno a través de su fusible y su contactor. Dos convertidores DC/DC redundantes generan el bus de \SI{28}{V} de aviónica, actuadores (incluidos los del paso de las hélices) y bomba de pulverización. Un convertidor DC/DC adicional, de \SI{28}{V} a \SI{12}{V}, alimenta el radar altímetro, que necesita entre 9 y \SI{16}{V}. Una batería auxiliar de \SI{28}{V} mantiene el control de vuelo y la terminación de vuelo si se pierde el bus de alta tensión.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[font=\small, node distance=4mm and 9mm,
+      blk/.style={draw=acento, fill=suave, rounded corners=2pt, minimum height=7mm, minimum width=19mm, align=center},
+      lv/.style={draw=gray, fill=gray!10, rounded corners=2pt, minimum height=7mm, minimum width=19mm, align=center},
+      >={Stealth[length=2mm]}]
+    \node[blk] (p1) {Pack 1 + BMS};
+    \node[blk, below=of p1] (p2) {Pack 2 + BMS};
+    \node[blk, below=of p2] (p3) {Pack 3 + BMS};
+    \node[blk, below=of p3] (p4) {Pack 4 + BMS};
+    \node[draw=acento, very thick, minimum height=40mm, minimum width=3mm, right=10mm of p2.south east, anchor=west, yshift=-2mm,
+      label={[align=center]above:Bus AT\\\vVnom\,V}] (bus) {};
+    \foreach \i/\y in {1/1,2/2,3/3,4/4} {
+      \draw[->, acento] (p\i.east) -- (p\i.east -| bus.west);
+      \node[blk, right=12mm of p\i -| bus.east, anchor=west] (inv\i) {Inversor \i};
+      \draw[->, acento] (p\i.east -| bus.east) -- (inv\i.west);
+      \node[blk, right=of inv\i] (m\i) {Motor \i\\EMRAX 188};
+      \draw[->, acento] (inv\i) -- (m\i);
+      \node[blk, minimum width=14mm, right=of m\i] (h\i) {Hélice \i};
+      \draw[->, acento, thick] (m\i) -- (h\i);
+    }
+    \node[lv, below=10mm of p4] (dc) {2 $\times$ DC/DC\\AT $\to$ 28\,V};
+    \draw[->, gray] (bus.south) |- (dc.east);
+    \node[lv, right=of dc] (b28) {Bus 28\,V};
+    \draw[->, gray] (dc) -- (b28);
+    \node[lv, right=of b28] (av) {Controlador de vuelo, actuadores,\\paso de hélice, bomba};
+    \draw[->, gray] (b28) -- (av);
+    \node[lv, below=of av] (rad) {DC/DC 28\,$\to$\,12\,V\\radar altímetro};
+    \draw[->, gray] (b28.south east) -- (rad.west);
+    \node[lv, below=of b28] (aux) {Batería aux.\\28\,V};
+    \draw[->, gray] (aux) -- (b28);
+  \end{tikzpicture}
+  \caption{Arquitectura eléctrica y propulsiva. Azul: alta tensión; gris: baja tensión.}
+  \label{fig:arquitectura}
+\end{figure}
+
+\subsubsection{Motores}
+Se eligen cuatro motores EMRAX 188 \cite{emrax}: síncronos de imanes permanentes de flujo axial y sin escobillas, con 10 pares de polos (20 polos) y rendimiento de hasta el \SI{96}{\percent}. La ficha ofrece tres refrigeraciones y varios bobinados. Se elige la variante \textbf{CC} (refrigeración combinada por aire y líquido), la de mayor par continuo: \SI{48}{N.m} y \SI{33}{kW} continuos con \SI{7.6}{kg} (la de refrigeración líquida, LC, da \SI{43}{N.m} con \SI{7.9}{kg}). El pico es de \SI{100}{N.m} y \SI{60}{kW}, con la potencia de pico especificada para \SI{30}{s} (servicio S2). El bobinado es el de media tensión (\textbf{MV}): pide \SI{390}{V} para la potencia de pico a \SI{6500}{rpm}, régimen que aquí no se usa, y su constante en carga de pico, \SI{16.61}{rpm/V}, da \vRpmAtVmin\,rpm con la tensión mínima de la batería (\vVmin\,V), por encima de las \vRpmMax\,rpm que se necesitan; el de alta tensión necesitaría \SI{660}{V} y el de baja tensión, más corriente para el mismo par. El flujo axial da un par alto a pocas revoluciones, lo que permite mover la hélice directamente, sin reductora. En el cálculo se toma un rendimiento de \SI{94}{\percent}, porque en pasada el motor trabaja a carga parcial. La tabla~\ref{tab:b1-motor} da sus puntos de funcionamiento.
+
+\begin{table}[h]
+  \centering
+  \caption{Puntos de funcionamiento de cada motor. El ascenso con un motor parado es el par que pediría mantener \SI{2.5}{m/s}; con el límite continuo el ascenso se reduce (texto).}\label{tab:b1-motor}
+  \begin{tabular}{l r r r}
+    \toprule
+    Condición & Régimen (rpm) & Par por motor (N\,m) & Límite (N\,m) \\
+    \midrule
+    Pasada & \vRpmCruise & \vTqStraight & 48 continuo \\
+    Viraje de cabecera & \vRpmCruise & \vTqTurn & 48 continuo \\
+    Ascenso, 4 motores & \vRpmClimb & \vTqClimb & 48 continuo \\
+    Ascenso, 1 motor parado & \vRpmClimb & \vTqClimbOEI & 48 continuo \\
+    Despegue (pico) & \vRpmMax & 100 & 100 pico \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A \vRpmClimb\,rpm el par continuo limita cada motor a \vMotorContKw\,kW. Con los cuatro motores la velocidad de ascenso máxima con potencia continua es de \vClimbRate\,m/s, justo la de diseño. \textbf{Con un motor parado} el ascenso se calcula también con el par continuo, no con el de pico: la potencia de pico solo está garantizada durante \SI{30}{s}, y subir \SI{100}{m} con un motor parado lleva más tiempo. Mantener \SI{2.5}{m/s} pediría \vTqClimbOEI\,N\,m por motor, por encima de los 48 continuos, así que con tres motores a par continuo el ascenso baja a \vClimbRateOEI\,m/s, todavía positivo. Esa cifra es optimista: no incluye la resistencia de la hélice parada, que con paso variable se pone en bandera (palas alineadas con la corriente) para reducirla, ni la resistencia del trimado de guiñada. Si falla un motor exterior, el más alejado del eje del avión, el empuje asimétrico se compensa con el timón de dirección y con par diferencial en el motor simétrico, y ambos cuestan potencia. En el despegue los motores dan su par de pico durante unos segundos: \vTOshaft\,kW al eje, un empuje estático de \vTOthrust\,N y una relación empuje/peso de \vTOTW. La velocidad de despegue es $1{,}1\,V_S=\vVlof$\,m/s, y la carrera en hierba ($\mu=0{,}08$) a ISA+\SI{20}{\celsius} es de unos \vGroundRoll\,m \cite{raymer}. La Pelican 2 anuncia menos de \SI{180}{m} de despegue con su carga máxima y \SI{60}{kW} de potencia conjunta \cite{pyka}; la carrera menor de este diseño se debe a su mayor potencia instalada.
+
+\textbf{Electrónica.} Cada motor tiene un inversor trifásico de carburo de silicio con control vectorial (FOC) a partir del resolver del motor, refrigerado por líquido junto con el motor. La frecuencia eléctrica es $f = p\,n$, con $p=10$ pares de polos y $n$ el régimen en revoluciones por segundo: \vFelecCruise\,Hz en pasada y \vFelecMax\,Hz a régimen máximo. El inversor recibe la consigna de par por bus CAN desde el controlador de vuelo y devuelve régimen, corriente y temperaturas.
+
+\subsubsection{Hélices}
+Cada motor mueve una hélice tractora tripala de \SI{1.3}{m} de diámetro y \textbf{paso variable} con control de velocidad constante. Es una decisión de diseño: la potencia por hélice va de \vPStraightProp\,kW en pasada a \vTOshaftProp\,kW en el despegue, y una pala de paso fijo solo absorbe la potencia adecuada en una condición; en las otras, o no deja girar al motor al régimen elegido o lo deja embalarse. Con paso variable el régimen de cada fase es una elección y el paso se ajusta para absorber la potencia pedida, de modo que el rendimiento del disco actuador que usa el cálculo vale en todas las fases. El régimen máximo lo fija la velocidad en la punta de pala: con un Mach en punta de 0,70 en un día caluroso ($a=\vSoundHot$\,m/s) se obtienen \vRpmMax\,rpm en estático y \vRpmClimb\,rpm en ascenso. En pasada se elige un coeficiente de avance $J=V/(nD)=0{,}55$: la hélice gira a \vRpmCruise\,rpm y su Mach en punta es de \vTipMachCruise. El rendimiento propulsivo, estimado con la teoría de cantidad de movimiento y un factor de pérdidas de perfil de 0,85, es de \vEtaProp\ en pasada. Cada cubo lleva un actuador eléctrico de paso alimentado a \SI{28}{V}; el conjunto suma \vHubMass\,kg a la masa del avión (valor de escenario, tabla~\ref{tab:b1-masas}). El paso variable permite además poner en bandera la hélice de un motor parado.
+
+\subsubsection{Superficies de control y actuadores}
+\begin{itemize}
+  \item \textbf{Superficies}: alerones, flaps ranurados simples, timón de profundidad y timón de dirección. Los alerones y el timón de profundidad se dividen en dos segmentos por lado, cada uno con su actuador, para que un actuador bloqueado no deje la aeronave sin control. Además se actúan la dirección de la rueda de morro y los frenos.
+  \item \textbf{Actuadores}: electromecánicos (EMA), con motor sin escobillas, reductora y sensor de posición absoluta. Se descartan los servos de radiocontrol por los momentos de charnela de un avión de \vMTOW\,kg, y la hidráulica por la masa y el mantenimiento que añade.
+  \item \textbf{Comunicación}: doble bus CAN con el controlador de vuelo. El actuador recibe la posición ordenada y devuelve la posición real, la corriente y la temperatura, lo que permite detectar fallos.
+  \item \textbf{Alimentación}: bus de \SI{28}{V} (con respaldo de la batería auxiliar), y la mitad de los actuadores en cada convertidor DC/DC.
+\end{itemize}
+
+\subsubsection{Sistema de pulverización}
+Para vaciar los \SI{300}{\litre} durante las pasadas de la misión (\vSprayTime\,min), la bomba eléctrica debe dar \vFlow\,L/min. A \vSprayMs\,m/s y con \SI{18}{m} de anchura, eso equivale a \vAppRate\,L/ha sobre \vAreaHa\,ha. Con UAN-32 son unos \vNitrogenKgHa\,kg de nitrógeno por hectárea, sin sentido agronómico: un abonado nitrogenado de cereal se mide en decenas o cientos de kilogramos de nitrógeno por hectárea; por ejemplo, 120 libras por acre (unos \SI{135}{kg/ha}) piden unos 34 galones por acre de UAN-32, más de \SI{300}{L/ha} \cite{msuan}. Treinta minutos de pasada con \SI{300}{\litre} solo corresponden, por tanto, a productos foliares de volumen ultrabajo o a dosis de unos pocos litros por hectárea. Con las dosis de trabajo que publica Pyka para la Pelican 2, de \vRateLow\ a \vRateHigh\,L/ha \cite{pyka}, una carga trata de \vAreaRateLow\ a \vAreaRateHigh\,ha en \vSprayMinRateLow\ a \vSprayMinRateHigh\,min de pasada, y una parcela es una misión de varias cargas. El dimensionado con el depósito lleno durante toda la misión cubre cualquier dosis: con dosis mayores el depósito se vacía antes y la carga dura menos que la de dimensionado. Las boquillas se abren y cierran de forma automática según la posición del sistema global de navegación por satélite (GNSS) sobre el plano de la parcela.
+
+\subsection{Resumen del diseño}
+
+La tabla~\ref{tab:b1-resumen} resume las características principales de la aeronave.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Características principales de la aeronave.}\label{tab:b1-resumen}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    Tipo & Ala fija, clase TUAS por masa y alcance, de uso civil, SA-UAS, operación BVLOS en categoría específica (SORA) \\
+    Masas & MTOW \vMTOW\,kg; carga \vPayload\,kg; batería \vBatteryMass\,kg \\
+    Ala & $S=\vWingArea$\,m$^2$, $b=\vSpan$\,m, $A=9$, $W/S=\vWingLoadingKg$\,kg/m$^2$, $V_S=\vStallKmh$\,km/h con flaps \\
+    Aerodinámica & $C_{D0}=\vCDzero$, $e=\vOswald$, $(L/D)_{max}=\vLDmax$ \\
+    Energía & Li-ion NMC 21700, 96S\vNP P en 4 packs, \vVnom\,V, \vEnergyKwh\,kWh, \vBatMaxPower\,kW \\
+    Propulsión & 4 EMRAX 188 MV CC de flujo axial (\SI{60}{kW} de pico y \SI{33}{kW} continuos cada uno) con inversores SiC y hélices tripala de paso variable de \SI{1.3}{m} \\
+    Actuaciones & Pasada a \SI{120}{km/h} con \vPElecCruise\,kW; despegue en \vGroundRoll\,m; ascenso a \vClimbRate\,m/s (\vClimbRateOEI\,m/s con un motor parado) \\
+    Autonomía & \SI{30}{min} de operación + \SI{10}{min} de reserva con el depósito lleno; virajes a \vTurnHeight\,m \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+ \clearpage
+\section{B2. Definición de los sistemas principales para el control de vuelo}\label{sec:b2}
+
+\subsection{Introducción y requisitos de misión}\label{sec:b2-intro}
+
+La aeronave es un UAS civil de ala fija eléctrico para pulverizar fertilizante, inspirado en el Pyka Pelican 2. Por su autonomía (ejecuta sola las pasadas a partir de puntos de paso, evita obstáculos de forma básica y un piloto remoto supervisa) se clasifica como SA-UAS según la taxonomía de la asignatura (T3.1) \cite{b2:t31}, y opera en la categoría específica de EASA con SORA. La tabla~\ref{tab:b2-datos} reúne los datos de B1 que usa este bloque.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Datos de la aeronave (B1) que condicionan la navegación, el guiado y el control.}\label{tab:b2-datos}
+  \begin{tabularx}{\textwidth}{@{}L{5.2cm} Y@{}}
+    \toprule
+    Dato (B1) & Valor \\
+    \midrule
+    Envergadura y superficie alar & \vSpan\,m; \vWingArea\,m\textsuperscript{2} \\
+    Masa máxima al despegue & \vMTOW\,kg (unos \vEmptyMass\,kg vacío de líquido) \\
+    Propulsión & 4 $\times$ EMRAX 188 con hélices tripala de paso variable de \vBdosPropDiameter\,m \\
+    Depósito & \SI{300}{L} de fertilizante ($\approx$ \vPayload\,kg, \SI{1.32}{kg/L}) \\
+    Energía & 4 packs de \vPackMassEach\,kg, \vEnergyKwh\,kWh, intercambiables \\
+    Despegue & unos \vGroundRoll\,m en pista de tierra \\
+    Pulverización & \SI{120}{km/h}, \SI{3}{m} sobre el cultivo, franja de \SI{18}{m} \\
+    Misión & \SI{30}{min} de operación (unos \vSprayTime\,min pulverizando) más \SI{10}{min} de reserva; de \vAreaRateLow\ a \vAreaRateHigh\,ha por carga con dosis de \vRateLow\ a \vRateHigh\,L/ha \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A \SI{120}{km/h} (\vSprayMs\,m/s) el avión recorre \SI{60}{km} en \SI{30}{min}, y estas cifras condicionan la selección de sensores (tabla~\ref{tab:b2-magnitudes}):
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Magnitudes de la misión que fijan los requisitos de los sensores.}\label{tab:b2-magnitudes}
+  \begin{tabularx}{\textwidth}{@{}L{2.6cm} L{3.7cm} L{2.9cm} Y@{}}
+    \toprule
+    Magnitud & Cálculo & Resultado & Consecuencia \\
+    \midrule
+    Distancia recorrida & \vSprayMs\,m/s $\times$ \SI{1800}{s} & \SI{60}{km} (\SI{50}{km} a \SI{100}{km/h}) & La deriva de la IMU no es aceptable sin corrección; hace falta RTK continuo. \\
+    Salto entre posiciones RTK & \vSprayMs\,m/s $\div$ \SI{8}{Hz} (F9P) o $\div$ \SI{20}{Hz} (UM982) & \SI{4.2}{m} o \SI{1.7}{m} & El EKF debe interpolar con la IMU. \\
+    Presión dinámica & $\tfrac12\cdot\vRhoHot$\,kg/m\textsuperscript{3}$\cdot\vSprayMs^2$ (ISA+\SI{20}{\celsius}) & $\approx$ \SI{636}{Pa} ($\approx$ \SI{995}{Pa} a \SI{150}{km/h}) & Fija el rango del sensor diferencial del Pitot. \\
+    Tiempo hasta un obstáculo detectado a \vBdosLidarRangeLow\,m & \vBdosLidarRangeLow\,m $\div$ \vSprayMs\,m/s & \vBdosLidarWarn\,s & Fija el alcance mínimo del LiDAR. \\
+    Masa del líquido & \SI{300}{L} $\times$ \SI{1.32}{kg/L} & $\approx$ \vPayload\,kg & La masa baja de \vMTOW\ a unos \vEmptyMass\,kg durante la misión; el centro de gravedad casi no se mueve (B1). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Navegación y estudio de la posición}\label{sec:b2-nav}
+
+La posición y la orientación salen del filtro EKF2, que fusiona GNSS e IMU; el radar altímetro, el LiDAR y el Pitot alimentan cada uno su propio lazo.
+
+\subsubsection{Análisis de cada sensor}
+
+\paragraph{GNSS / RTK.}
+Función: determinar la posición y la velocidad respecto al suelo. Recibe señales de varias constelaciones y calcula la posición por trilateración; con correcciones RTK la precisión pasa de métrica a centimétrica.
+
+Ventajas:
+\begin{itemize}
+  \item Da la posición absoluta y permite seguir rutas con precisión de pocos centímetros.
+  \item Con doble antena da el rumbo sin depender del campo magnético.
+\end{itemize}
+Puntos débiles:
+\begin{itemize}
+  \item Es vulnerable a interferencias y suplantación (jamming y spoofing) y pierde precisión cerca de estructuras.
+  \item Las correcciones RTK necesitan un enlace de datos con una base a menos de unos \SI{20}{km} (T3.2), que cubre B3.
+  \item Por sí solo no da una actitud rápida ni robusta.
+\end{itemize}
+Aplicación al Pelican 2: Pyka declara GNSS de precisión centimétrica combinado con IMU, navegación visual y protección frente a interferencias, sin publicar el receptor \cite{b2:pykatech}.
+
+\paragraph{IMU.}
+Función: medir aceleraciones y velocidades angulares en tres ejes, base de la estimación de actitud y de la estabilización.
+
+Ventajas:
+\begin{itemize}
+  \item Alta frecuencia y sin señales externas.
+  \item Sigue midiendo si se pierde el GNSS.
+\end{itemize}
+Puntos débiles:
+\begin{itemize}
+  \item Deriva al integrar y es sensible a vibraciones y temperatura.
+\end{itemize}
+Aplicación al Pelican 2: Pyka combina GNSS e IMU y ejecuta el control en un computador de vuelo propio (FPGA + SoC) \cite{b2:pykatech}.
+
+\paragraph{Magnetómetro.}
+Función: dar el rumbo respecto al norte magnético.
+
+Ventajas: referencia absoluta de rumbo, pequeño y de bajo consumo.
+
+Puntos débiles: lo perturban los motores y los cables de potencia, y necesita calibración.
+
+Aplicación: Pyka no lo declara. En nuestro diseño es respaldo, porque el rumbo principal viene del GNSS de doble antena.
+
+\paragraph{Barómetro.}
+Función: estimar la altitud a partir de la presión estática.
+
+Ventajas: muy sensible a pequeños cambios de altitud, ligero y de bajo consumo.
+
+Puntos débiles: depende de la meteorología y de la presión dinámica en la toma, y no mide la distancia al terreno.
+
+Aplicación: Pyka no lo especifica; es apoyo de altitud y de velocidad vertical en el EKF2.
+
+\paragraph{Radar altímetro.}
+Función: medir la altura sobre el cultivo, que es la referencia de la pasada de pulverización.
+
+Ventajas: mide directamente la distancia al terreno, funciona de noche y soporta polvo y neblina de pulverizado.
+
+Puntos débiles: su alcance y precisión dependen de la superficie, y la huella del haz a \SI{3}{m} (unos $2{,}2\times2{,}2$\,m con el campo de $\pm\SI{20}{\degree}$ del US-D1 Pro) mezcla cultivo y suelo, con un sesgo por calibrar.
+
+Aplicación al Pelican 2: Pyka documenta un radar hacia abajo que mide la altura sobre el cultivo \cite{b2:pykatech}.
+
+\paragraph{LiDAR.}
+Función: detectar obstáculos y construir un mapa 3D de ocupación delante del avión.
+
+Ventajas: gran precisión espacial, funciona de día y de noche y detecta postes y árboles.
+
+Puntos débiles: se degrada con lluvia, niebla y polvo, exige un computador de a bordo, y los cables finos devuelven señal parcial y se detectan a menos distancia, a determinar en pruebas.
+
+Aplicación al Pelican 2: Pyka usa un LiDAR 3D frontal con alcance declarado de \SI{200}{m} y cita árboles, postes, cables y estructuras \cite{b2:pykatech}.
+
+Complemento opcional: un radar de obstáculos (Echodyne EchoFlight: \SI{24}{GHz}, $\SI{120}{\degree}\times\SI{80}{\degree}$, de 730 a \SI{817}{g}, menos de \SI{40}{W}, precio no público) detecta drones pequeños (DJI Phantom 4) a más de \SI{750}{m} y avionetas a más de \SI{2}{km} \cite{b2:echoflight}; además, funciona con polvo, niebla y pulverización, aunque la hoja técnica solo indica IP67 (resistencia al polvo y \SI{1}{m} de profundidad bajo el agua). Se suele utilizar el radar para el entorno agrícola pero no se puede comprobar la eficacia completa de detección de cables, por lo que ante esta situación, se prevé la reconstrucción 3D del terreno para la localización previa de cables. Como conclusión, el LiDAR y el radar son complementarios.
+
+\paragraph{Tubo Pitot-estático.}
+Función: medir la velocidad respecto al aire, necesaria en ala fija para controlar la velocidad y el margen frente a la pérdida (\vStallKmh\,km/h con \vMTOW\,kg, según B1).
+
+Ventajas: velocidad aerodinámica real y viento estimado junto con el GNSS.
+
+Puntos débiles: se obstruye con polvo, insectos o agua (debe ir lejos del rocío de las boquillas) y necesita calibración e instalación sin perturbaciones.
+
+Aplicación: Pyka no lo especifica; PX4 recomienda sensor de velocidad aerodinámica en ala fija \cite{b2:px4airspeed}.
+
+\subsubsection{Resumen y relación entre sensores}
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Qué aporta cada sensor y a qué parte del sistema va. Las celdas vacías indican que el sensor no aporta esa magnitud.}\label{tab:b2-fusion}
+  \begin{tabularx}{\textwidth}{@{}L{2.3cm} Y L{2.2cm} L{1.7cm} L{2.4cm} L{2.4cm}@{}}
+    \toprule
+    Sensor & Posición & Orientación & Obstáculos & Altura o velocidad & Destino \\
+    \midrule
+    GNSS RTK UM982 & Principal & Rumbo (doble antena) & & Velocidad sobre el suelo & EKF2 \\
+    IMU (3 $\times$) & Estima la posición entre dos medidas del GNSS & Actitud: principal & & & EKF2 \\
+    Magnetómetro & & Rumbo de respaldo & & & EKF2 \\
+    Barómetro & Altitud: apoyo & & & Velocidad vertical: apoyo & EKF2 \\
+    Radar altímetro & & & & Altura sobre el cultivo & Lazo de altura \\
+    LiDAR & & & Principal & & Percepción y evasión \\
+    Pitot-estático & & & & Velocidad aerodinámica & Lazo de velocidad y EKF2 (viento) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+GNSS, IMU, radar y LiDAR (tabla~\ref{tab:b2-fusion}) figuran en la documentación de Pyka; el magnetómetro, el barómetro y el Pitot son incorporaciones propuestas por nosotros. La redundancia está en el rumbo (GNSS de doble antena y magnetómetro) y en la altitud (GNSS y barómetro); la posición depende del GNSS y, si falla, solo queda la IMU, que deriva.
+
+\subsubsection{Fusión de sensores (EKF)}
+
+El EKF2 de PX4 combina IMU (rápida, pero con deriva) con GNSS (absoluto, pero lento y con cortes), y con barómetro, magnetómetro y velocidad aerodinámica, ponderando cada medida por su incertidumbre. Estima posición, velocidad, actitud, sesgos de los sensores y viento, y descarta las medidas que no concuerdan con su predicción: si una medida se aleja de lo que el filtro esperaba más de lo que permite su incertidumbre (prueba de innovación), no se usa. El radar, el LiDAR y el Pitot no corrigen la posición, sino que alimentan sus propios lazos.
+
+\subsubsection{Dimensionamiento de sensores}
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Masa, potencia y precio de los sensores elegidos.}\label{tab:b2-dim}
+  \begin{tabularx}{\textwidth}{@{}L{3.3cm} Y L{1.9cm} L{1.9cm} L{3.4cm}@{}}
+    \toprule
+    Función & Sensor elegido & Masa (g) & Potencia (W) & Precio \\
+    \midrule
+    Autopiloto, 3 IMU, 2 barómetros & Holybro Pixhawk 6X (módulo + base estándar) & \vBdosMassPixhawk & No encontrado & 515,50\,\texteuro{} (set con GPS M9N y módulo de potencia) \\
+    Posición y rumbo (RTK, doble antena) & Holybro H-RTK UM982 & 38 (sin antenas) & \vBdosPowerGnss & 332\,\texteuro \\
+    Altura sobre el cultivo & Ainstein US-D1 Pro & 140 & 3,5 & \vBdosRadarEurVat\,\texteuro{} (\vBdosRadarEur\,\texteuro{} + 21\,\% IVA) \\
+    Obstáculos & Livox Avia & 498 & 9 (16 en arranque) & 2.315\,\texteuro{} (1.913\,\texteuro{} + 21\,\% IVA) \\
+    Velocidad aerodinámica & Holybro MS5525DSO + Pitot & hasta 80 & 0,007 & \vBdosPitotEurVat\,\texteuro{} (\vBdosPitotEur\,\texteuro{} + 21\,\% IVA) \\
+    \midrule
+    Total aproximado & & $\approx$ 830 & $\approx$ 14 & $\approx$ 4,1\,k\texteuro{} con IVA \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La tabla~\ref{tab:b2-dim} no incluye antenas, cableado ni el computador de a bordo para el LiDAR (Pyka usa una GPU Nvidia Jetson). El radar se valora al precio del US-D1 Pro. Los precios en dólares y en libras se convierten con los tipos de referencia del Banco Central Europeo del 14-12-2026 (\vBtresUsdPerEur\,USD y \vBtresGbpPerEur\,GBP por euro) \cite{b3:bce}. La potencia es la de la ficha o, si no la da, el consumo de corriente por la tensión de trabajo. Los precios de la tabla incluyen IVA: el Pixhawk y el UM982 son de una tienda española con IVA, y a los demás (tiendas de fuera de la UE, sin IVA) se les ha añadido el 21\,\% como estimación. No incluyen envío ni aranceles de importación.
+
+\subsection{Selección de componentes}\label{sec:b2-seleccion}
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Sensores elegidos, alternativas descartadas y justificación. Precios de las alternativas sin IVA.}\label{tab:b2-seleccion}
+  \begin{tabularx}{\textwidth}{@{}L{2cm} Y Y Y@{}}
+    \toprule
+    Función & Elegido & Alternativas descartadas & Justificación \\
+    \midrule
+    GNSS / RTK & Holybro H-RTK UM982: 2 antenas, \SI{0.1}{\degree} RMS con \SI{1}{m} de línea base, RTK a \SI{20}{Hz}, \SI{38}{g} sin antenas, 332\,\texteuro{} con IVA \cite{b2:um982,b3:um982,b2:rcum982} & H-RTK F9P (1 antena, RTK a \SI{8}{Hz}, 201\,\texteuro) \cite{b2:f9p}; Septentrio mosaic-H (745\,\texteuro, resistente a inhibidores) \cite{b2:mosaich,b2:mosaicgo,b2:px4mosaic} & Rumbo sin campo magnético y salto de \SI{1.7}{m} entre posiciones. El mosaic-H es la mejora si se exige resistencia a suplantación, por más del doble del precio. \\
+    IMU, barómetro, autopiloto & Holybro Pixhawk 6X (PX4): 3 $\times$ ICM-45686, 2 barómetros, \vBdosMassPixhawk\,g, 515,50\,\texteuro{} con IVA (set de RC-Innovations con GPS M9N y módulo de potencia; los \vBdosMassPixhawk\,g no incluyen el GPS) \cite{b3:pixhawk,b2:pixhawk,b2:rc6x} & ADIS16470 (desde 349\,\texteuro) \cite{b2:adis}; VectorNav VN-200 (\SI{16}{g}, precio no publicado) \cite{b2:vn200} & Triple redundancia con EKF2 integrado. El VN-200 sería la mejora si se exigiera una solución inercial de mayor grado. \\
+    Radar altímetro & Ainstein US-D1 Pro: de 0,5 a \SI{120}{m}, de 0,7 a \SI{120}{m} en ala fija, IP69K, \SI{140}{g}, \SI{3.5}{W}, $\pm\SI{0.1}{m}$ hasta \SI{10}{m}, \SI{20}{Hz}, alimentación de 9 a \SI{16}{V}, \vBdosRadarEur\,\texteuro{} sin IVA, \vBdosRadarEurVat\,\texteuro{} con IVA (620\,GBP) \cite{b2:usd1pro,b2:usd1} & US-D1 (de 0,5 a \SI{50}{m}, IP67) \cite{b2:usd1sheet} & IP69K resiste el lavado tras pulverizar fertilizante, y el alcance sobra para \SI{3}{m}. \\
+    LiDAR & Livox Avia: \SI{190}{m} al \SI{10}{\percent} de reflectividad, $\SI{70.4}{\degree}\times\SI{77.2}{\degree}$, \SI{498}{g}, IP67, 1.913\,\texteuro{} sin IVA, 2.315\,\texteuro{} con IVA \cite{b2:avia,b2:aifit} & Ouster OS1 (\SI{90}{m}) \cite{b2:os1}; Ouster OS2 (\SI{360}{\degree}) \cite{b2:os2}; Livox Avia 2 (de 1,5 a \SI{1.8}{kg}, de 45 a \SI{55}{W}) \cite{b2:avia2} & Único candidato ligero que mira al frente con ese alcance: \vBdosLidarWarn\,s a \SI{120}{km/h}. \\
+    Velocidad aerodinámica & Holybro MS5525DSO + Pitot: \SI{1}{psi}, presión de rotura \SI{20}{psi}, \vBdosPitotEur\,\texteuro{} sin IVA, \vBdosPitotEurVat\,\texteuro{} con IVA (tubo PT40, 59,99\,USD) \cite{b2:airspeed,b2:ms5525std} & Holybro MS4525DO (tubo de \SI{40}{cm} agotado; el de \SI{100}{cm}, disponible) \cite{b2:airspeed} & El rango de \SI{1}{psi} cubre hasta unos \SI{395}{km/h}. A \SI{120}{km/h} la presión es el \SI{9}{\percent} del fondo de escala, por lo que hay que comprobar la precisión de ese tramo. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La tabla~\ref{tab:b2-seleccion} resume la elección. Los precios de las alternativas descartadas son sin IVA. Sin investigar: sensor de nivel y caudal del depósito, computador de a bordo para el LiDAR, Pitot calefactado, navegación con GNSS degradado, sensores cooperativos de tráfico (ADS-B In, FLARM) y magnetómetros o barómetros discretos. Las páginas web se abrieron entre el 1 y el 13 de diciembre de 2026.
+
+\subsection{Guiado y toma de decisiones}\label{sec:b2-guiado}
+
+El guiado y la toma de decisiones deciden por dónde vuela el avión y qué hace ante un obstáculo. Siguiendo el tema 3 (T3.3) \cite{b2:t33}, se organizan en tres capas complementarias, de la más lenta a la más rápida (tabla~\ref{tab:b2-capas}). Aquí solo se definen los elementos y su función; no se dimensionan.
+
+\subsubsection{Jerarquía: planificar, evitar y guiar}
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Capas del guiado y de la toma de decisiones.}\label{tab:b2-capas}
+  \begin{tabularx}{\textwidth}{@{}L{3cm} Y L{3cm} L{3.2cm}@{}}
+    \toprule
+    Capa & Qué hace & Ritmo (T3.3) & Salida \\
+    \midrule
+    Planificación (global, deliberativa) & calcula la ruta de todo el campo con el mapa conocido y los límites del avión & lento, de 0,1 a \SI{1}{Hz}; en tierra y al replanificar & camino \\
+    Evasión (local, reactiva) & desvía el camino si el sensor detecta un obstáculo que el mapa no tenía & medio, de 5 a \SI{20}{Hz} & camino corregido \\
+    Guiado & compara dónde está el avión con el camino planificado y calcula qué rumbo, altura y velocidad debe pedirle al control para volver a la línea y seguirla & rápido, de 10 a \SI{50}{Hz} & señales de referencia de rumbo (o alabeo), altura y velocidad \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cadena de bloques: Misión $\to$ Planificador global $\to$ Camino $\to$ (Evasión local) $\to$ Guiado $\to$ Control de vuelo (apartado~\ref{sec:b2-control}). El planificador usa el mapa previo del campo y los límites del avión (B1); la evasión usa el mapa que construye el LiDAR; el guiado usa el estado del EKF2 del apartado~\ref{sec:b2-nav}.
+
+\subsubsection{Tipo de guiado}
+
+T3.3 distingue dos problemas: guiar hacia un punto (persecución pura, navegación proporcional) y seguir un camino predefinido (punto de anticipación, campo vectorial, guiado L1 no lineal, inversión dinámica). Ir de punto en punto no sirve aquí, porque la franja es de \SI{18}{m} y el avión debe quedar sobre la línea de la pasada para no dejar huecos ni duplicar la dosis. Por eso el guiado es de seguimiento de camino: la misión se define por puntos (inicio y fin de cada pasada), pero el camino entre ellos es una geometría completa de rectas y arcos (tabla~\ref{tab:b2-fases}).
+
+La ley elegida es el guiado L1 no lineal, que T3.3 da como estándar en ala fija (PX4 y ArduPilot). Idea: el avión mira un punto del camino situado a una distancia L1 por delante de él y se inclina hacia ese punto; si está lejos de la línea, apunta más hacia ella, y si está sobre la línea, vuela recto. L1 corto da una convergencia rápida pero más oscilante; L1 largo, una más suave. En los arcos se añade la curvatura del camino para no ir retrasado. PX4 implementa esta ley desde la versión 1.14 como NPFG (guiado no lineal de seguimiento de trayectoria), su sucesor, cuyo parámetro NPFG\_PERIOD sustituye a FW\_L1\_PERIOD \cite{b2:fwtuning,b2:px4114}. Para la altura y la velocidad se usa TECS (T3.3), que reparte la energía del avión entre empuje y cabeceo para controlar ambas a la vez.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Definición del camino y forma de seguirlo en cada fase.}\label{tab:b2-fases}
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm} L{4.6cm} Y@{}}
+    \toprule
+    Fase & Cómo se define & Seguimiento \\
+    \midrule
+    Despegue y subida & recta de pista y puntos de ascenso & rumbo de pista y actitud \\
+    Traslado al campo & puntos de paso & seguimiento de camino (L1 + TECS) \\
+    Pasadas & recta entre el punto inicial y el final & seguimiento de camino con poco error lateral; \SI{3}{m} de altura con el radar; pulverizador activo \\
+    Giro de cabecera & arco fuera del cultivo & seguimiento de arco, subiendo a \vTurnHeight\,m \\
+    Aproximación y aterrizaje & recta de descenso & seguimiento de camino con rampa de altura \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Planificación de la ruta}
+
+La ruta es un problema de cobertura: hay que cubrir todo el campo con pasadas paralelas de \SI{18}{m}. T3.3 propone la descomposición en celdas (boustrophedon para cobertura) y los pasos son:
+\begin{itemize}
+  \item Descomponer el campo en celdas y restar las zonas prohibidas (líneas eléctricas, lindes, edificios).
+  \item Orientar las pasadas paralelas al lado más largo, para tener menos giros.
+  \item Unir las pasadas con giros de Dubins (rectas y arcos de radio mínimo), que es el camino suavizado que T3.3 indica para ala fija.
+  \item Repartir el campo en vuelos según el depósito (\SI{300}{L}) y la energía.
+\end{itemize}
+
+Desviación respecto a la teoría: el radio de giro del avión (\vTurnRadius\,m, B1) es muy grande frente a la separación de \SI{18}{m} entre pasadas, así que las pasadas no pueden ser consecutivas. El orden de las pasadas alterna saltos de \vBdosSkipPasses\ y \vBdosSkipBack\ franjas; un giro en forma de bombilla saldría \vBdosBulbOverrun\,m de la parcela. Cuántas pasadas caben por vuelo depende de la dosis (B1).
+
+Cuando hay que buscar un camino sobre un mapa de rejilla u octree (por ejemplo, para rodear una zona prohibida o ir al campo), se usa A*, que T3.3 presenta como estándar: explora el mapa priorizando los nodos con menor coste recorrido más coste estimado hasta la meta. Si el mapa cambia en vuelo, D* Lite reutiliza la búsqueda anterior y replanifica rápido.
+
+\textbf{Función de coste.} El planificador elige entre rutas posibles la que minimiza una suma ponderada (T3.3 pondera igual los criterios en sus métodos de evasión). Los términos son el tiempo de vuelo, la energía, el recorrido sin pulverizar (giros y traslado), el riesgo por cercanía a obstáculos y las zonas del campo sin tratar o tratadas dos veces (huecos y solapes de cobertura). El riesgo y los huecos y solapes llevan pesos altos, porque actúan casi como restricciones (tabla~\ref{tab:b2-restricciones}).
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Restricciones del planificador y su origen.}\label{tab:b2-restricciones}
+  \begin{tabularx}{\textwidth}{@{}Y L{4.5cm}@{}}
+    \toprule
+    Restricción & Origen \\
+    \midrule
+    Cobertura completa del polígono, con solape dentro de una tolerancia & misión (por definir) \\
+    Dosis constante y como máximo \SI{300}{L} por vuelo & B1 \\
+    Energía del vuelo menor que la utilizable menos la reserva & B1 \\
+    Velocidad de pulverización de \SI{120}{km/h} y siempre con margen sobre la pérdida & B1 \\
+    Alabeo limitado a \SI{45}{\degree} en los giros a \vTurnHeight\,m y a \vPassBankMax\si{\degree} sobre el cultivo a \SI{3}{m} & B1 y límite de la punta del ala \\
+    Altura de \SI{3}{m} en pasada y de \vTurnHeight\,m en los giros; altura segura en traslado & B1; por definir \\
+    Distancia a obstáculos mayor que la semienvergadura más la incertidumbre de posición & diseño \\
+    Viento máximo de pulverización & por definir \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Mapas y espacio libre}
+
+T3.3 trabaja en el espacio de configuraciones: el avión se reduce a un punto y los obstáculos se agrandan con su tamaño (dilatación de Minkowski). Aquí cada obstáculo se agranda con la semienvergadura, el error de posición y el error del mapa; así el planificador puede tratar al avión como un punto.
+
+El guiado usa dos mapas con papeles distintos (tabla~\ref{tab:b2-mapas}):
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Mapas que usa el guiado.}\label{tab:b2-mapas}
+  \begin{tabularx}{\textwidth}{@{}L{1.6cm} Y L{3cm} Y@{}}
+    \toprule
+    Mapa & Qué contiene & Cómo se representa (T3.3) & Para qué sirve \\
+    \midrule
+    Previo & tendidos, postes, torres, árboles, lindes, estructuras de riego y zonas prohibidas & geovallas (polígonos) & planificar rutas y alturas seguras; es la única defensa fiable contra cables finos \\
+    En vuelo & ocupación 3D que construye el LiDAR con la posición RTK del EKF2 & rejilla de ocupación y octree & detectar objetos grandes no previstos \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Los obstáculos nuevos que se detecten se guardan para el mapa de la misión siguiente. Un cable fino que no esté en el mapa previo y que el LiDAR no vea a tiempo es un riesgo residual, que se reduce con una inspección previa del campo y se declara en la evaluación de riesgos (SORA). Queda por definir quién hace el levantamiento previo y con qué resolución.
+
+\subsubsection{Evasión de obstáculos}\label{sec:b2-obst}
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Tipos de obstáculo y su tratamiento. DAA: detección y evitación.}\label{tab:b2-obstaculos}
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm} Y Y@{}}
+    \toprule
+    Tipo de obstáculo & Ejemplos & Tratamiento \\
+    \midrule
+    Fijo y conocido & líneas eléctricas, torres, edificios, lindes & mapa previo y planificación \\
+    Fijo y no cartografiado & cables finos, postes nuevos & LiDAR y evasión local \\
+    Móvil & otras aeronaves, aves, maquinaria, personas & LiDAR a corta distancia; radar opcional; DAA de T3.2 para aeronaves tripuladas \\
+    Terreno y cultivo & relieve, altura del cultivo & radar altímetro y lazo de altura; no es evasión \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+T3.3 presenta varios métodos de evasión local para los obstáculos de la tabla~\ref{tab:b2-obstaculos}. Se comparan con el criterio de este avión, que a \SI{120}{km/h} no puede frenar ni girar en seco (tabla~\ref{tab:b2-evasion}):
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Métodos de evasión local. VFH: histograma de campo vectorial; CVM: método de curvatura y velocidad; DWA: ventana dinámica.}\label{tab:b2-evasion}
+  \begin{tabularx}{\textwidth}{@{}L{2.6cm} Y Y L{2.8cm}@{}}
+    \toprule
+    Método (T3.3) & Idea & Problema para este avión & Veredicto \\
+    \midrule
+    Campos potenciales & la meta atrae y los obstáculos repelen & mínimos locales; ignora la dinámica & descartado \\
+    VFH & elige un hueco libre en un histograma polar de obstáculos & no modela la dinámica & descartado \\
+    Banda de burbujas & deforma el camino alrededor del obstáculo sin replanificar & indirecta con la dinámica & idea útil para reincorporarse al camino \\
+    CVM y DWA & eligen entre velocidades alcanzables y descartan las que chocan & garantizan el frenado, que un ala fija no tiene & elegido, adaptado \\
+    Obstáculos de velocidad & excluyen las velocidades que llevan a colisión con objetos móviles & necesita la velocidad del obstáculo & complemento si se añade radar \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Adaptación.} Se mantiene la idea de DWA y CVM (elegir entre movimientos que el avión puede hacer en el siguiente instante y descartar los que chocan), pero en lugar de frenar, las opciones son subir, bajar y virar a cada lado, con los límites de B1. El ascenso es la maniobra por defecto, porque es la que menos distancia necesita.
+
+\textbf{Funcionamiento.} En cada ciclo el LiDAR actualiza el mapa 3D; se descartan las maniobras que chocan y se elige la de menor coste con margen suficiente; después el avión se reincorpora al camino. Si todas chocan, se ejecuta el ascenso máximo permitido. Si el desvío es grande o no hay camino libre, se pide una replanificación global (D* Lite).
+
+\textbf{Alcance de detección.} Siguiendo T3.2 \cite{b2:t32}, el obstáculo debe detectarse con una distancia mayor que la recorrida durante la latencia del sistema más la que necesita la maniobra, con margen de seguridad. A \SI{120}{km/h} esa distancia es grande, y el alcance del LiDAR solo la cubre con objetos grandes; por eso los cables y tendidos deben ir en el mapa previo y la altura de traslado y de giro debe superarlos. El valor exacto queda por dimensionar con los datos de B1.
+
+\subsection{Sistema de control}\label{sec:b2-control}
+
+El control convierte las consignas del guiado en órdenes a superficies y motores. Este apartado responde a cinco preguntas: cuál es la estructura del algoritmo de control, qué modos de vuelo hay, qué lazos cerrados y abiertos usa cada modo y por qué, cuáles son sus entradas y salidas, y qué hacen las ganancias de los lazos cerrados. Se definen de forma conceptual, siguiendo T3.4 \cite{b2:t34} y con los datos de B1.
+
+\subsubsection{Datos de B1 que usa el control}
+
+\begin{itemize}
+  \item Superficies: alerones, flaps ranurados, timón de profundidad y de dirección, rueda de morro y frenos. Alerones y timón de profundidad van en dos segmentos por lado, cada uno con su actuador electromecánico (EMA) y doble bus CAN.
+  \item Motores: 4 $\times$ EMRAX 188 con inversor y control vectorial (FOC) en modo par por CAN; hélice de paso variable.
+  \item Actuaciones: pérdida con flaps de \vStallKmh\,km/h, viraje con \SI{45}{\degree} de alabeo, ascenso con un motor parado y despegue en \vGroundRoll\,m.
+  \item Masa: de \vMTOW\,kg a unos \vEmptyMass\,kg al vaciar el depósito. El centro de gravedad casi no se desplaza.
+  \item Energía: el BMS informa por CAN de la energía restante y de la potencia disponible, que limita el par.
+\end{itemize}
+
+Límites que el control debe respetar: alabeo máximo de \SI{45}{\degree} en cabecera, a \vTurnHeight\,m, y de \vPassBankMax\si{\degree} sobre el cultivo, factor de carga limitado, par continuo por motor, y velocidad mínima con margen sobre la pérdida, que baja al vaciarse el depósito.
+
+\subsubsection{Estructura del algoritmo de control}
+
+El control es una cascada de lazos (T3.4): cada lazo recibe la consigna del lazo que tiene encima y le da una consigna al que tiene debajo. Cuanto más interno es el lazo, más rápido trabaja y menos procesada está su medida. Del más externo al más interno:
+\begin{enumerate}
+  \item \textbf{Planificación} (de 0,1 a \SI{1}{Hz}): calcula el camino a partir de la misión, el viento y el nivel del tanque.
+  \item \textbf{Guiado, L1 + TECS} (de 10 a \SI{50}{Hz}): entra el camino y el estado del avión (posición y velocidad del EKF2, altura y velocidad aerodinámica). Sale el alabeo de consigna (L1), y el cabeceo y el par de consigna (TECS), que pasan al lazo de actitud.
+  \item \textbf{Actitud} (control P): entra la consigna de alabeo y cabeceo y la actitud estimada. Sale la velocidad angular de consigna, que pasa al lazo siguiente.
+  \item \textbf{Velocidad angular} (PI con prealimentación, sin D): entra la velocidad angular de consigna y la medida del giróscopo. Salen las órdenes de superficie, que pasan al mezclador.
+  \item \textbf{Coordinación de giro y amortiguador de guiñada} (P o PI): entra la aceleración lateral y la velocidad de guiñada. Sale una orden al timón de dirección.
+  \item \textbf{Asignación (mezclador)}: reparte las órdenes entre los segmentos de superficie y el par entre los cuatro inversores. Es la salida que llega a los actuadores.
+  \item \textbf{Actuadores e inversores}: cierran sus propios lazos internos (posición en los EMA, corriente en los inversores FOC). El control de vuelo solo les manda posición y par.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small, node distance=5.5mm,
+      loop/.style={draw=gray!70, fill=white, rounded corners=2pt, minimum height=10mm, text width=66mm, align=center},
+      inp/.style={draw=acento, fill=suave, rounded corners=2pt, minimum height=10mm, text width=46mm, align=left, font=\footnotesize},
+      >={Stealth[length=2mm]}]
+    \node[loop] (p) {\textbf{Planificación}, 0,1 a 1\,Hz\\\footnotesize calcula el camino de todo el campo};
+    \node[loop, below=of p] (g) {\textbf{Guiado L1 (NPFG) + TECS}, 10 a 50\,Hz\\\footnotesize sigue el camino; altura y velocidad};
+    \node[loop, below=of g] (a) {\textbf{Actitud}, control P\\\footnotesize alabeo y cabeceo a su consigna};
+    \node[loop, below=of a] (r) {\textbf{Velocidad angular}, PI + prealim.\\\footnotesize sin término D; se cierra con el giróscopo};
+    \node[loop, below=of r] (m) {\textbf{Mezclador} (asignación)\\\footnotesize reparte entre superficies y 4 motores};
+    \node[loop, below=of m] (x) {\textbf{Actuadores e inversores}\\\footnotesize lazos propios: posición (EMA) y par (FOC)};
+    \foreach \u/\v/\t in {p/g/camino, g/a/alabeo y cabeceo de consigna, a/r/velocidad angular de consigna, r/m/órdenes de superficie, m/x/posición de segmento y par por motor}
+      \draw[->] (\u) -- node[right, font=\footnotesize, gray] {\t} (\v);
+    \node[inp, right=12mm of p] (ip) {Misión y nivel del depósito; viento (EKF2, estimado)};
+    \node[inp, right=12mm of g] (ig) {Posición, velocidad y viento (EKF2, estimados); radar y Pitot (medidos)};
+    \node[inp, right=12mm of a] (ia) {Alabeo, cabeceo y rumbo (EKF2, estimados)};
+    \node[inp, right=12mm of r] (ir) {Velocidad angular (giróscopo, medida)};
+    \node[inp, right=12mm of m] (im) {Coordinación de giro: orden al timón de dirección};
+    \node[inp, right=12mm of x] (ix) {BMS (medido): limita el par disponible};
+    \foreach \i/\l in {ip/p, ig/g, ia/a, ir/r, im/m, ix/x} \draw[->, acento] (\i) -- (\l);
+    \draw[->] (g.west) -- ++(-6mm,0) |- node[pos=0.25, left, font=\footnotesize, gray, align=right] {par de\\consigna} (m.west);
+  \end{tikzpicture}
+  \caption{Estructura del control: cada lazo da la consigna al que tiene debajo. Blanco: lazos, de arriba (lento) a abajo (rápido), con su tipo de control y frecuencia. Azul: entradas de cada lazo, medidas o estimadas. Flechas negras: consignas de la cascada; el par de consigna que pide TECS pasa directamente al mezclador. P: proporcional; PI: proporcional e integral; prealim.: prealimentación; D: derivativo.}
+  \label{fig:b2-cascada}
+\end{figure}
+
+Lectura del diagrama (figura~\ref{fig:b2-cascada}): cada lazo da su consigna al que tiene debajo, y el par de consigna del guiado pasa directamente al mezclador.
+
+Por qué esta estructura: el lazo de velocidad angular se cierra con el giróscopo directamente, sin pasar por el estimador, para ser lo más rápido posible. Las medidas externas (GNSS, radar) llegan por el EKF2 o por su propio filtro. El par de los cuatro motores es colectivo para velocidad y altura, y diferencial para ayudar a la guiñada y compensar la pérdida de un motor. Las frecuencias de los lazos internos se fijarán con el ordenador de vuelo elegido.
+
+\subsubsection{Qué hacen las ganancias}\label{sec:b2-ganancias}
+
+Estas son las ganancias que aparecen en los lazos cerrados, explicadas una vez para no repetirlas en cada modo (figura~\ref{fig:b2-ganancias}).
+\begin{itemize}
+  \item \textbf{Ganancia proporcional (Kp):} reacciona al error actual. Más Kp da una respuesta más rápida y rígida; demasiada hace oscilar.
+  \item \textbf{Ganancia integral (Ki):} acumula el error y elimina el que no desaparece solo (viento constante, flaps, centro de gravedad). Demasiada produce sobreoscilación, por lo que el integrador lleva anti-windup (se limita, y va a cero en tierra).
+  \item \textbf{Prealimentación:} parte de la orden que se calcula sin esperar al error (por ejemplo, el mando del piloto en manual y asistido, la curvatura del camino en un giro o el par programado en el despegue). Da rapidez sin subir Kp.
+  \item \textbf{Sin derivativa (D):} ningún lazo la usa. En el lazo de velocidad angular, porque el avión ya se amortigua de forma natural y el ruido de las hélices amplificaría la derivada. En los lazos de más arriba (actitud, TECS), porque el lazo interno ya hace de amortiguador.
+  \item \textbf{Distancia L1:} no es un PID. Es la distancia, medida a lo largo del camino, a la que está el punto que el avión toma como objetivo en cada instante: el avión se inclina para dirigirse a ese punto. Con L1 corta el punto está muy cerca, el avión gira con fuerza hacia la línea y la corrige rápido, pero puede pasarse y oscilar a un lado y a otro. Con L1 larga el punto está lejos, el avión se acerca a la línea con suavidad, pero tarda más en volver a ella tras un desvío. En PX4 no se ajusta la distancia sino un periodo, NPFG\_PERIOD, y la distancia crece con la velocidad \cite{b2:fwtuning}.
+  \item \textbf{Ganancias de TECS:} dos controladores PI. Uno controla la energía total del avión (con el par) y otro el reparto entre altura y velocidad (con el cabeceo). Fijan la rapidez de la respuesta en velocidad y altura.
+  \item \textbf{Ganancia de coordinación de giro:} lleva la aceleración lateral a cero en el viraje, para que el avión no derrape.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small, node distance=6mm and 7mm,
+      b/.style={draw=gray!70, rounded corners=2pt, minimum height=9mm, text width=25mm, align=center},
+      ff/.style={draw=acento, fill=suave, rounded corners=2pt, minimum height=9mm, text width=25mm, align=center},
+      sum/.style={draw=gray!70, circle, inner sep=0pt, minimum size=4.5mm},
+      >={Stealth[length=2mm]}]
+    \node[text width=16mm, align=center] (ref) {consigna\\\footnotesize(velocidad angular)};
+    \node[sum, right=6mm of ref] (s1) {};
+    \node[b, right=10mm of s1, yshift=13mm, text width=34mm] (kp) {$K_p$\\\footnotesize reacciona al error actual};
+    \node[b, right=10mm of s1, yshift=-13mm, text width=34mm] (ki) {$K_i\!\int$\\\footnotesize anula el error que persiste; anti-windup};
+    \node[sum, right=8mm of kp, yshift=-13mm] (s2) {};
+    \node[ff, above=5mm of kp, text width=34mm] (pf) {Prealimentación\\\footnotesize orden sin esperar al error};
+    \node[b, right=6mm of s2, text width=22mm] (av) {Avión\\\footnotesize superficies};
+    \node[right=5mm of av, text width=16mm, align=center] (out) {velocidad angular};
+    \node[b, text width=56mm] (gy) at ($(s2)+(-12mm,-30mm)$) {Giróscopo (medida); sin término D por el ruido de las hélices};
+    \draw[->] (ref) -- node[above, pos=0.7, font=\scriptsize] {$+$} (s1);
+    \draw[->] (s1) |- node[above, pos=0.75, font=\footnotesize] {error} (kp.west);
+    \draw[->] (s1) |- (ki.west);
+    \draw[->] (kp.east) -| (s2.north west);
+    \draw[->] (ki.east) -| (s2.south west);
+    \draw[->, acento] (ref.north) |- (pf.west);
+    \draw[->, acento] (pf.east) -| (s2.north);
+    \draw[->] (s2) -- (av);
+    \draw[->] (av) -- (out);
+    \draw[->] ($(av.east)!0.5!(out.west)$) |- (gy.east);
+    \draw[->] (gy.west) -| node[left, pos=0.95, font=\scriptsize] {$-$} (s1.south);
+  \end{tikzpicture}
+  \caption{Qué hace cada ganancia en un lazo cerrado (PI con prealimentación), sobre el lazo de velocidad angular. Blanco: lazo cerrado, con la ganancia proporcional $K_p$, la integral $K_i$ y la realimentación del giróscopo. Azul: prealimentación, que se suma a la orden sin pasar por el error. Círculos: suma de señales; el primero compara la consigna ($+$) con la medida ($-$).}
+  \label{fig:b2-ganancias}
+\end{figure}
+
+\subsubsection{Modos de vuelo}
+
+Hay ocho modos de vuelo. Para cada uno se indica qué lazos cierra y cuáles deja abiertos, con el motivo; sus entradas, separadas en medidas y estimadas; sus salidas; y sus ganancias.
+\begin{itemize}
+  \item \textbf{Manual y asistido:} el piloto remoto interviene.
+  \item \textbf{Despegue:} de la pista hasta salir del suelo.
+  \item \textbf{Ascenso:} hasta la altura de traslado.
+  \item \textbf{Traslado:} hasta el campo y de vuelta.
+  \item \textbf{Pasada de pulverización:} vuelo a \SI{3}{m} con el pulverizador activo.
+  \item \textbf{Giro de cabecera:} viraje entre pasadas.
+  \item \textbf{Aproximación y aterrizaje:} descenso hasta la pista y toma de tierra.
+  \item \textbf{Retorno y emergencias:} vuelta al punto de despegue o respuesta a un fallo.
+\end{itemize}
+
+\paragraph{Manual y asistido.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} en manual, el de velocidad angular (el piloto manda una velocidad de giro y el avión la mantiene); en asistido, el de actitud (el piloto manda un ángulo). Son los más adecuados porque el piloto no tiene que estabilizar el avión a mano.
+  \item \textbf{Lazo abierto:} el mando del piloto se convierte directamente en consigna, y el par se manda con la palanca. No hay nada que realimentar en la orden del piloto.
+  \item \textbf{Entradas:} medidas: giróscopo, acelerómetro y velocidad aerodinámica. Estimada: la actitud.
+  \item \textbf{Salidas:} en manual, a los actuadores a través del mezclador. En asistido, en cascada: la actitud genera la velocidad angular de consigna.
+  \item \textbf{Ganancias:} las de los lazos internos (apartado~\ref{sec:b2-ganancias}): Kp para la rapidez y Ki para anular el error por viento y centro de gravedad.
+\end{itemize}
+
+\paragraph{Despegue.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} el rumbo de pista (con la rueda de morro y el timón) y la actitud tras la rotación. Son adecuados porque el viento lateral y la rodadura desvían el avión de forma impredecible, y solo la realimentación lo corrige.
+  \item \textbf{Lazo abierto:} el par máximo, programado durante unos segundos, y los flaps de despegue. Es adecuado porque la carrera es corta y la respuesta del motor al par ordenado es conocida; no hace falta realimentar para acelerar.
+  \item \textbf{Entradas:} medidas: velocidad aerodinámica, velocidad GNSS y giróscopo. Estimadas: el rumbo (doble antena GNSS y EKF2) y la actitud.
+  \item \textbf{Salidas:} el rumbo va al timón y a la rueda de morro (a los actuadores). La actitud va en cascada: cabeceo de consigna, velocidad angular de consigna y timón de profundidad. El par va a los inversores.
+  \item \textbf{Ganancias:} en el rumbo, Kp mantiene el avión sobre la pista y Ki corrige el viento lateral constante. A baja velocidad las superficies son poco eficaces, así que las ganancias son más altas (apartado~\ref{sec:b2-ajuste}).
+\end{itemize}
+
+\paragraph{Ascenso.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} la velocidad (con el par) y la altura (con el cabeceo), ambas con TECS. Es adecuado porque TECS controla las dos a la vez, y así subir no hace perder velocidad.
+  \item \textbf{Lazo abierto:} la compensación de cabeceo al retraer los flaps. Es adecuado porque el efecto es conocido y repetible, y compensarlo de antemano evita esperar a que aparezca el error.
+  \item \textbf{Entradas:} medidas: velocidad aerodinámica y barómetro. Estimadas: la altitud y la velocidad vertical (EKF2).
+  \item \textbf{Salidas:} en cascada, TECS da el cabeceo de consigna al lazo de actitud. El par colectivo va al mezclador y a los inversores.
+  \item \textbf{Ganancias:} las dos PI de TECS. Si son bajas, el avión tarda en alcanzar la altura; si son altas, puede oscilar entre subir y perder velocidad.
+\end{itemize}
+
+\paragraph{Traslado.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} L1 para seguir el camino y TECS para la altura y la velocidad. Es adecuado porque aquí no hay una precisión extrema que exigir y la realimentación basta.
+  \item \textbf{Lazo abierto:} ninguno relevante.
+  \item \textbf{Entradas:} medida: velocidad aerodinámica. Estimadas: posición, velocidad y viento, que da el EKF2 con el GNSS RTK.
+  \item \textbf{Salidas:} en cascada: L1 da el alabeo de consigna y TECS el cabeceo y el par.
+  \item \textbf{Ganancias:} la distancia L1 (rapidez frente a suavidad al seguir el camino) y las PI de TECS.
+\end{itemize}
+
+\paragraph{Pasada de pulverización.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} L1 para el error lateral, el radar altímetro para mantener \SI{3}{m} sobre el cultivo y el Pitot para la velocidad (figura~\ref{fig:b2-pasada}). Son adecuados porque con una franja de \SI{18}{m} un error lateral pequeño ya deja huecos o duplica la dosis, y el viento no se puede predecir. Llevar la medida del radar a TECS no lo hace PX4 de serie: es un desarrollo propio de este diseño.
+  \item \textbf{Lazo abierto:} la altura de referencia que viene del mapa previo (prealimentación) y la dosis según el mapa. Es adecuado porque el radar da una medida cada \SI{50}{ms} y tiene retardo: anticipar el relieve conocido evita reaccionar tarde, y el radar solo corrige. La dosis se manda abierta porque las boquillas se abren y cierran según la posición GNSS sobre el plano de la parcela (B1). Un lazo de caudal solo sería posible si se añade un sensor.
+  \item \textbf{Entradas:} medidas: radar altímetro (\SI{20}{Hz}) y velocidad aerodinámica. Estimadas: posición (EKF2 con RTK), error lateral, viento y masa (por el caudal acumulado de la bomba).
+  \item \textbf{Salidas:} en cascada: L1 da el alabeo de consigna y la altura pasa por TECS, que da cabeceo y par. Las boquillas y la bomba se mandan directamente a los actuadores.
+  \item \textbf{Ganancias:} distancia L1 corta para pegarse a la línea, con cuidado de no oscilar, y alabeo limitado a \vPassBankMax\si{\degree}. La ganancia de altura del radar es moderada, porque el retardo de la medida limita lo rápido que puede corregir. La pendiente de terreno que el avión puede seguir está limitada por su capacidad de ascenso: para cambios mayores hay que usar el mapa previo.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small, node distance=7mm and 8mm,
+      b/.style={draw=gray!70, rounded corners=2pt, minimum height=8mm, text width=22mm, align=center},
+      ol/.style={draw=acento, fill=suave, rounded corners=2pt, minimum height=8mm, text width=22mm, align=center},
+      sum/.style={draw=gray!70, circle, inner sep=0pt, minimum size=4.5mm},
+      fb/.style={draw=gray!70, rounded corners=2pt, minimum height=6mm, text width=40mm, align=center, font=\footnotesize},
+      >={Stealth[length=2mm]}]
+    \node[b] (r1) {Camino\\\footnotesize línea a seguir};
+    \node[sum, right=of r1] (s1) {};
+    \node[b, right=of s1] (c1) {L1 (NPFG)\\\footnotesize error lateral};
+    \node[b, right=of c1] (p1) {Cascada y avión\\\footnotesize recibe alabeo};
+    \node[right=6mm of p1] (o1) {posición};
+    \node[fb, below=4mm of c1, xshift=12mm] (f1) {EKF2 (estimado)};
+    \node[ol, below=17mm of c1, xshift=8mm] (map) {Mapa previo\\\footnotesize anticipado};
+    \node[b, below=30mm of r1] (r2) {Altura\\\footnotesize 3\,m del cultivo};
+    \node[sum, right=of r2] (s2) {};
+    \node[b, right=of s2] (c2) {TECS\\\footnotesize altura};
+    \node[sum, right=5mm of c2] (s2b) {};
+    \node[b, right=5mm of s2b] (p2) {Cascada y avión\\\footnotesize recibe cabeceo};
+    \node[right=6mm of p2] (o2) {altura};
+    \node[fb, below=4mm of c2, xshift=12mm] (f2) {Radar altímetro (medido)};
+    \node[b, below=20mm of r2] (r3) {Velocidad\\\footnotesize de pasada};
+    \node[sum, right=of r3] (s3) {};
+    \node[b, right=of s3] (c3) {TECS\\\footnotesize velocidad};
+    \node[b, right=of c3] (p3) {Motores y avión\\\footnotesize recibe par};
+    \node[right=6mm of p3] (o3) {velocidad};
+    \node[fb, below=4mm of c3, xshift=12mm] (f3) {Pitot (medido)};
+    \node[ol, below=16mm of r3] (r4) {Mapa de dosis\\\footnotesize y posición GNSS};
+    \node[ol, right=of r4, xshift=4.5mm] (c4) {Dosis\\\footnotesize lazo abierto};
+    \node[ol, right=of c4] (p4) {Boquillas y bomba\\\footnotesize directo al actuador};
+    \node[right=6mm of p4, gray, font=\footnotesize] {sin realimentación};
+    \foreach \k in {1,3} {
+      \draw[->] (r\k) -- node[above, pos=0.8, font=\scriptsize] {$+$} (s\k);
+      \draw[->] (s\k) -- (c\k); \draw[->] (c\k) -- (p\k); \draw[->] (p\k) -- (o\k);
+      \draw[->] ($(p\k.east)!0.5!(o\k.west)$) |- (f\k.east);
+      \draw[->] (f\k.west) -| node[left, pos=0.9, font=\scriptsize] {$-$} (s\k.south);
+    }
+    \draw[->] (r2) -- node[above, pos=0.8, font=\scriptsize] {$+$} (s2);
+    \draw[->] (s2) -- (c2); \draw[->] (c2) -- (s2b); \draw[->] (s2b) -- (p2); \draw[->] (p2) -- (o2);
+    \draw[->] ($(p2.east)!0.5!(o2.west)$) |- (f2.east);
+    \draw[->] (f2.west) -| node[left, pos=0.9, font=\scriptsize] {$-$} (s2.south);
+    \draw[->, acento] (map.south) -| node[right, pos=0.9, font=\scriptsize] {$+$} (s2b.north);
+    \draw[->, acento] (r4) -- (c4); \draw[->, acento] (c4) -- (p4);
+  \end{tikzpicture}
+  \caption{Pasada de pulverización: lazos cerrados con su sensor de realimentación y dosis en lazo abierto. Blanco: lazos cerrados, con el sensor que cierra cada uno, medido directamente o estimado por el EKF2. Azul: lazo abierto o valor anticipado, que actúa sin esperar al error: el mapa previo suma una consigna de altura y la dosis va directa a las boquillas y la bomba. Círculos: comparación de la consigna ($+$) con la realimentación ($-$).}
+  \label{fig:b2-pasada}
+\end{figure}
+
+\paragraph{Giro de cabecera.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} el arco con L1 y la actitud con el alabeo limitado, con limitadores de factor de carga y de velocidad mínima. Son adecuados porque el giro debe seguir el arco planificado sin entrar en pérdida; los limitadores protegen la envolvente.
+  \item \textbf{Lazo abierto:} el ascenso previo hasta una altura segura y el par programado. Es adecuado porque al inclinar el avión aumenta la resistencia y la velocidad de pérdida, y subir el par antes evita perder velocidad. A \SI{3}{m} la punta del ala tocaría el cultivo con \SI{45}{\degree} de alabeo, así que hay que subir a \vTurnHeight\,m antes de inclinar del todo (B1).
+  \item \textbf{Entradas:} medidas: velocidad aerodinámica y giróscopo. Estimadas: actitud, factor de carga y masa.
+  \item \textbf{Salidas:} en cascada: L1 da el alabeo de consigna. El par va a los inversores y el timón de dirección recibe la orden de coordinación de giro.
+  \item \textbf{Ganancias:} las de L1 y la de coordinación de giro. Los limitadores actúan como saturaciones.
+\end{itemize}
+
+\paragraph{Aproximación y aterrizaje.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} una rampa de altura (barómetro y GNSS, y radar en el redondeo) y la velocidad, con margen sobre la pérdida. Son adecuados porque hay que llegar a la pista a una altura y velocidad precisas.
+  \item \textbf{Lazo abierto:} la tabla de redondeo y los flaps de aterrizaje. Es adecuado porque en los últimos metros el radar y su retardo limitan la realimentación, y la maniobra final es conocida y repetible.
+  \item \textbf{Entradas:} medidas: velocidad aerodinámica y radar. Estimadas: altura y velocidad vertical.
+  \item \textbf{Salidas:} en cascada: TECS da cabeceo y par. Los flaps se mandan directamente al actuador.
+  \item \textbf{Ganancias:} las de TECS, más altas a baja velocidad porque las superficies son menos eficaces (apartado~\ref{sec:b2-ajuste}).
+\end{itemize}
+
+\paragraph{Retorno y emergencias.}
+\begin{itemize}
+  \item \textbf{Lazos cerrados:} el retorno al punto de despegue usa L1 y TECS, con la energía que informa el BMS. Es adecuado porque es la misma estructura del traslado.
+  \item \textbf{Lazo abierto:} el reparto de par ante un motor parado y la reasignación entre segmentos de superficie si falla un actuador. Es adecuado porque un fallo exige una respuesta predefinida, más rápida y segura que esperar a que un lazo corrija.
+  \item \textbf{Entradas:} medidas: par, rpm y temperatura de los inversores, posición y corriente de los actuadores, y energía del BMS. Estimado: el estado de fallo.
+  \item \textbf{Salidas:} el reparto va al mezclador y de ahí a los actuadores. El retorno va en cascada, como el traslado.
+  \item \textbf{Ganancias:} las del traslado. Con un motor parado se aborta la pasada: el motor simétrico baja par y el timón compensa la guiñada. El fallo de un motor a \SI{3}{m} de altura es un caso crítico para el análisis de riesgos.
+\end{itemize}
+
+\subsubsection{Ajuste y programación de ganancias}\label{sec:b2-ajuste}
+
+Método (T3.4): partir de un modelo estimado, ajustar de dentro hacia fuera (primero velocidad angular, luego actitud, luego guiado) y afinar en vuelo con el autoajuste de PX4. Como punto de partida pueden servir las reglas de Ziegler-Nichols o el autoajuste por relé. El objetivo de márgenes es el de T3.4: margen de fase de al menos \SI{45}{\degree} y de ganancia de al menos \SI{6}{dB}. Los retardos del sistema (muestreo, filtros, bus CAN y actuador EMA) restan margen de fase, por lo que un actuador lento obliga a bajar el ancho de banda. B1 ha dado estimaciones de las inercias y de la cola; faltan las derivadas de estabilidad y la dinámica de los actuadores.
+
+La eficacia de las superficies crece con la velocidad, así que un mismo PID no sirve en toda la envolvente. Siguiendo T3.4, las ganancias se escalan con la velocidad respecto a la de pasada, con un valor máximo y mínimo (saturado): suben a baja velocidad (despegue, ascenso, aterrizaje) y bajan a alta velocidad. Además, la masa baja mucho al vaciarse el depósito, y con ella la velocidad de pérdida, y la maniobrabilidad aumenta. Por eso la masa estimada (con el caudal acumulado de la bomba) se usa para limitar el alabeo y la velocidad mínima y para ajustar las ganancias, y el término integral absorbe el resto.
+ \clearpage
+\section{B3. Sistema de comunicaciones}\label{sec:b3}
+
+\subsection{Requisitos de comunicación}
+
+El avión pulveriza fertilizante de forma semiautónoma y el piloto remoto supervisa la operación. Se toma el perfil de B1 y B2: parcela sintética de \vBdosPlotHa\,ha, velocidad de pasada de \SI{120}{km/h}, altura de \SI{3}{m} sobre el cultivo, \SI{30}{min} de operación con giros y \SI{10}{min} de reserva. B1 fija el criterio: de los \SI{30}{min}, un \SI{25}{\percent} son virajes de cabecera, así que la aplicación efectiva dura \vSprayTime\,min, y la misión completa, con el ascenso, \vTotalTime\,min. Los \vBtresEnvKm\,km se adoptan como distancia aire-tierra de estudio. Los \SI{60}{km} corresponden al recorrido acumulado del avión.
+
+La tabla~\ref{tab:b3-flujos} agrupa los datos que necesita la misión. La estación de control terrestre (GCS) envía órdenes y recibe el estado del avión. El posicionamiento cinemático en tiempo real (RTK) utiliza correcciones que genera un receptor fijo en tierra para mejorar la precisión de la navegación por satélite (GNSS) del avión. Los sensores y actuadores mantienen sus comunicaciones dentro de la aeronave.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Flujos de B3 y criterio de servicio. Los tiempos son objetivos de estudio.}\label{tab:b3-flujos}
+\begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}Y Y@{}}
+\toprule
+Función & Información y sentido & Criterio de verificación \\
+\midrule
+Mando y control & De tierra al avión: cambios de modo y órdenes de contingencia. El avión devuelve el resultado. & Confirmar la orden y comprobar el estado resultante. En mando manual se estudian actualizaciones a \SI{50}{Hz} y una latencia orientativa de \vBtresReqLatencyMs\,ms. \\
+Telemetría y alarmas & Del avión a tierra: posición y modo a \SI{5}{Hz}, salud de sistemas a \SI{2}{Hz} y alarmas cuando se producen. & Durante el vuelo, identificar mensajes perdidos o caducados y mantener la prioridad de las alarmas. \\
+Correcciones RTK & De la base local al receptor de a bordo: correcciones a \SI{1}{Hz} como entrada nominal del cálculo. & Comprobar la edad en el receptor y la calidad de la solución. Se toman \vBtresReqRtkS\,s como límite de estudio durante la pasada. \\
+Datos de misión & Carga de ruta, geovallas y mapas antes de salir. Resúmenes en vuelo y descarga de registros en tierra. & Confirmar plan y versión antes de iniciar la misión. \\
+Lazos internos & Sensores, computador de percepción, gestión de baterías (BMS), inversores y actuadores con el autopiloto. & Conservar los lazos y la percepción dentro del avión. Comprobar las interfaces heredadas. \\
+Identificación directa & Difusión local de identificación y estado según el requisito aplicable. & Verificar la emisión del módulo y su coexistencia con la radio principal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se toma como criterio provisional de prueba del mando el \vBtresReqDelivery\,\% de entregas en plazo. Se cuentan las entregas válidas dentro del plazo aplicable respecto al total esperado y se registra el corte más largo por fase y sentido. La fiabilidad queda por medir. Las órdenes deben proceder de una fuente autorizada y tener un resultado observable. La estación señala los datos atrasados.
+
+\subsection{Diseño del sistema}
+
+Se elige un enlace Wi-Fi punto a punto de \SI{2.4}{GHz} entre la GCS y el avión (figura~\ref{fig:b3-arq}). Comparte mando, telemetría y RTK porque el tráfico previsto es bajo y la misión se carga antes del vuelo. La nube de puntos del LiDAR se procesa en el computador de B2. El sistema propuesto no incorpora vídeo. Un módem por debajo de \SI{1}{GHz} ofrece menor pérdida en espacio libre a igualdad de ganancias y potencias, pero obliga a comprobar los límites de acceso y el caudal efectivo en su subbanda. La opción móvil de cuarta generación (LTE) depende de la cobertura y de la latencia de una red de operador. El enlace punto a punto puede funcionar sin esa red.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figuras/b3_arquitectura.pdf}
+\caption{Enlace de supervisión compartido entre la estación de tierra (GCS con QGroundControl, base RTK F9P y radio en mástil) y el avión (radio embarcada, Pixhawk 6X con PX4, GNSS UM982 y LiDAR), y funciones que permanecen en la aeronave. La identificación remota directa emite por separado.}\label{fig:b3-arq}
+\end{figure}
+
+La base de tierra se conecta por USB a QGroundControl, el programa de la GCS. La estación envía los datos de corrección en formato RTCM (el estándar de correcciones diferenciales de la Radio Technical Commission for Maritime Services) al Pixhawk, que los pasa al receptor UM982. El ritmo de esas correcciones y el de salida de posición del receptor son distintos. Holybro indica hasta \SI{20}{Hz} para posición o rumbo y \SI{5}{Hz} de fábrica. Se debe comprobar la tasa configurada y usar una base fija con coordenadas compatibles con el mapa de aplicación \cite{b3:pxrtk,b3:um982,b2:um982spec}. Un servicio de red puede sustituir la fuente local de correcciones donde exista acceso estable. El avión seguiría dependiendo de la radio común para recibirlas.
+
+La pérdida del enlace común interrumpe órdenes, telemetría y correcciones al mismo tiempo. El autopiloto conserva el control a bordo y el plan cargado. Si solo se pierde el RTK, el receptor puede seguir proporcionando una posición de menor calidad. La pasada depende de que esa calidad sea suficiente. Si se pierde el enlace, el avión cierra las boquillas y pasa al modo de retorno y emergencias de B2 (apartado~\ref{sec:b2-control}). Se reserva una segunda radio para el caso en que las pruebas o la evaluación de la operación exijan mantener mando o estado básico tras un fallo. La identificación remota directa se difunde por separado \cite{b3:aesa}.
+
+\subsection{Diseño de la capa física}
+
+El cálculo utiliza el canal de referencia centrado en \SI{2437}{MHz} con \SI{20}{MHz} de ancho. Se adopta el modo de \SI{6}{Mbit/s} de IEEE~802.11g, con multiplexación por división en frecuencias ortogonales (OFDM), modulación por desplazamiento de fase binaria (BPSK) y codificación de tasa $1/2$. OFDM usa varias subportadoras. BPSK representa los datos con dos estados de fase y la codificación añade redundancia. La ficha de la radio publica $-93$\,dBm de sensibilidad para \SI{6}{Mbit/s} \cite{b3:groove,b3:cisco}. La tasa nominal sirve para estimar la ocupación. El caudal útil se comprueba por separado.
+
+Las dos radios llevan su antena omnidireccional de polarización lineal, con ganancia máxima de \SI{6}{dBi} en \SI{2.4}{GHz}. La potencia conducida objetivo es de \SI{13}{dBm} en cada extremo. Para conexión directa sin pérdida de inserción en el modelo, la potencia isotrópica radiada equivalente (PIRE) máxima nominal es de \vBtresPire\,dBm. La nota UN-85 del Cuadro Nacional de Atribución de Frecuencias (CNAF) establece un máximo de \SI{100}{mW} de PIRE (\SI{20}{dBm}) y \SI{10}{mW/MHz} de densidad de PIRE para el modo sin salto de frecuencia. La configuración final se debe comprobar en potencia, densidad y condiciones de acceso \cite{b3:cnaf}.
+
+Para el balance se usa la ecuación de Friis. En espacio libre, con $d$ en metros, frecuencia $f$ y velocidad de la luz $c$, se obtiene
+\begin{equation}
+\lambda=\frac{c}{f},\qquad
+L_{\mathrm{EL}}=20\log_{10}\!\left(\frac{4\pi d}{\lambda}\right),\qquad
+P_r=P_t+G_t+G_r-L_{\mathrm{EL}}-L_{\mathrm{ad}},
+\label{eq:b3-friis}
+\end{equation}
+donde $P_t$ y $P_r$ se expresan en dBm, $G_t$ y $G_r$ en dBi y las pérdidas en dB. $G_t$ y $G_r$ corresponden a la dirección entre antenas. $L_{\mathrm{ad}}$ reúne pérdidas adicionales. Para el límite ideal se usan las ganancias máximas y $L_{\mathrm{ad}}=0$. El margen es $P_r-P_{\mathrm{sens}}$, siendo $P_{\mathrm{sens}}$ la sensibilidad del receptor. Los dos sentidos ideales coinciden porque usan la misma potencia, antena y sensibilidad (tabla~\ref{tab:b3-balance}). El montaje puede romper esa simetría.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Balance ideal a \SI{2437}{MHz}. $d$: distancia; $L_{\mathrm{EL}}$: pérdida en espacio libre; $P_r$: potencia recibida; margen sobre la sensibilidad de $-93$\,dBm. La estación lateral central reduce la distancia en el escenario sintético.}\label{tab:b3-balance}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sentido & $d$ (km) & $L_{\mathrm{EL}}$ (dB) & $P_r$ (dBm) & Margen (dB) \\
+\midrule
+Tierra a avión & \vBtresEnvKm & \vBtresEnvFspl & $\vBtresEnvPr$ & \vBtresEnvMargin \\
+Avión a tierra & \vBtresEnvKm & \vBtresEnvFspl & $\vBtresEnvPr$ & \vBtresEnvMargin \\
+Ambos, lateral central & \vBtresCentralKm & \vBtresCenFspl & $\vBtresCenPr$ & \vBtresCenMargin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La longitud de onda es de \vBtresLambda\,m. Con $N=kTB$, $T=\SI{290}{K}$, la constante de Boltzmann $k$ y un ancho $B=\SI{20}{MHz}$, el ruido térmico de referencia es de $\vBtresNoise$\,dBm. A \vBtresEnvKm\,km resulta una relación señal/ruido ideal de \vBtresEnvSnr\,dB. El ruido interno del receptor y la interferencia pueden reducirla. La sensibilidad de ficha ya incorpora sus condiciones de ensayo.
+
+La primera zona de Fresnel tiene en un punto el radio $r_1=\sqrt{\lambda d_1 d_2/(d_1+d_2)}$, donde $d_1$ y $d_2$ son las distancias a los extremos. Se comprueba como referencia el despeje de $0{,}6\,r_1$ \cite{b3:p526}. A \vBtresEnvKm\,km, con el avión a \SI{3}{m} sobre el cultivo y la antena de tierra a \SI{15}{m} sobre el terreno, la holgura mínima es de \vBtresClearFlat\,m con dosel plano. Un lomo sintético de \SI{1}{m} en el último tramo deja una holgura de $\vBtresClearMound$\,m, es decir, invade el despeje (figura~\ref{fig:b3-fresnel}). Desde el lateral central, el mismo caso de lomo conserva \vBtresClearCentral\,m. El perfil real y la ubicación de las antenas determinan el resultado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figuras/b3_fresnel.pdf}
+\caption{Despeje de Fresnel en el caso sintético de \vBtresEnvKm\,km con un lomo de \SI{1}{m}: perfil del obstáculo (cultivo y lomo), rayo directo entre la antena de tierra a \SI{15}{m} y el avión, y borde inferior del \SI{60}{\percent} de la primera zona de Fresnel.}\label{fig:b3-fresnel}
+\end{figure}
+
+Se estudia además un trayecto directo y otro reflejado en el suelo. Si la amplitud reflejada es la mitad de la directa y ambas llegan en oposición de fase, se pierden unos \vBtresReflLoss\,dB en el modelo. El suelo y su humedad cambian la reflexión. Un desajuste de \SI{45}{\degree} entre polarizaciones lineales reduce la potencia según $\cos^2(\SI{45}{\degree})$, equivalente a \vBtresPolLoss\,dB. Con ambas pérdidas quedan \vBtresAdverseMargin\,dB a \vBtresEnvKm\,km. Si el montaje y la dirección añaden otros \SI{3}{dB} de pérdida, el margen pasa a $\vBtresTestMargin$\,dB. En esas mismas condiciones adversas de propagación y montaje se obtienen \vBtresTestMarginCentral\,dB desde el lateral central. Estos resultados justifican situar allí la primera estación y elevar su antena. El alcance de \vBtresEnvKm\,km a baja cota queda condicionado por el perfil y las pérdidas de instalación.
+
+\subsection{Diseño de capas superiores}
+
+Ambos sentidos comparten el canal Wi-Fi. La radio escucha el medio y puede repetir una trama si falta confirmación. El acceso y los reenvíos añaden espera, por lo que se propone ensayar el tráfico de mando y alarmas mientras se reciben correcciones. Para evitar competencia, la GCS carga la misión en tierra y deja para después del vuelo los registros completos.
+
+La red local lleva MAVLink~2 (el protocolo de mensajes de PX4 y QGroundControl) sobre UDP/IP (protocolo de datagramas de usuario sobre el protocolo de Internet). Las órdenes discretas esperan confirmación de PX4. La confirmación indica aceptación o rechazo y el cambio efectivo se comprueba en la telemetría. Las consignas periódicas demasiado antiguas pierden validez. Se propone cifrar el tramo Wi-Fi con WPA2-AES (acceso protegido Wi-Fi 2 con cifrado estándar avanzado) y autenticar con la firma de MAVLink~2 donde la combinación de versiones lo permita. La configuración y el rechazo de órdenes no autorizadas se comprobarán antes de usar el mando \cite{b3:pxlink,b3:command,b3:signing}.
+
+La pasada autónoma requiere \vBtresUpNom/\vBtresDownNom\,kbit/s útiles de subida y bajada. El caso de estrés incluye mando manual, ráfagas de órdenes, correcciones y alarmas y llega a \vBtresUpStress/\vBtresDownStress\,kbit/s útiles. A los datos de cada trama se añaden \SI{25}{B} de MAVLink~2 firmado, \SI{28}{B} de IPv4/UDP y \SI{56}{B} estimados para cabeceras, comprobación de errores y protección Wi-Fi. Se divide la longitud en bits por \SI{6}{Mbit/s} y se suman \SI{0.5}{ms} estimados de preámbulo, acceso, pausas y confirmación de radio. El tiempo de todas las tramas de ambos sentidos en un segundo da el \vBtresOccNom\,\% de ocupación en pasada y el \vBtresOccStress\,\% en estrés. Una repetición de cada trama de estrés eleva la estimación al \vBtresOccRepeat\,\%. Se comprobarán mediante captura las tramas RTCM y los tiempos de acceso, y se medirán por separado la latencia, la continuidad y la edad de las correcciones.
+
+\subsection{Diseño del hardware}
+
+Las dos radios GrooveA~52~ac internacionales montan la antena omnidireccional suministrada. La ficha da las cotas de la radio; la longitud y el diámetro de ambas antenas Wi-Fi quedan por medir \cite{b3:groove}. Para el mástil Clark SQT15-7/HP de \SI{15}{m} se comprobarán la altura del centro de la antena, el anclaje y la carga en punta \cite{b3:clark}.
+
+La antena GNSS de la Holybro H-RTK F9P Base mide \SI{152}{mm} de diámetro y \SI{62.2}{mm} de altura y se instala en un punto fijo de coordenadas conocidas y con visión del cielo. Cada antena del H-RTK UM982 de B2 mide \SI{27.5}{mm} de diámetro y \SI{59}{mm} de altura \cite{b3:base,b2:um982spec}. Las antenas de la Dronetag Beacon gen.2 están integradas en su carcasa \cite{b3:beacon,b3:beacondoc}. La tabla~\ref{tab:b3-hw} reúne las partidas de la instalación.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Partidas y estimaciones de la instalación considerada.}\label{tab:b3-hw}
+\begin{tabularx}{\linewidth}{@{}L{0.16\linewidth}Y Y@{}}
+\toprule
+Instalación & Equipo y dimensiones de referencia & Presupuesto parcial \\
+\midrule
+A bordo & Radio de $177\times44\times44$\,mm, convertidor DDR-15G-24 y Beacon de $37\times26\times16$\,mm. & Radio \SI{193}{g} (distribuidor), convertidor \SI{68}{g} y Beacon \SI{17}{g} (fichas). Masa estimada de \vBtresAirMassBudget\,g con una previsión de \SI{200}{g} para antena Wi-Fi, inyector, cables y sujeción. \\
+En tierra & Radio del mismo tipo, base F9P (\SI{469}{g}) y mástil de \SI{15}{m}, de \SI{2.8}{m} plegado. & Masa parcial de \vBtresGroundMass\,g para radio y base. Consumo parcial de \vBtresGroundW\,W, sin PC ni pérdidas de la fuente. \\
+Coste & Precios de referencia consultados en diciembre de 2026. & A bordo: \vBtresUsdAir\,USD y 22,12\,EUR (convertidor). Tierra: \vBtresUsdGround\,USD. Faltan accesorios, mástil y cotización de instalación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El Mean Well DDR-15G-24 toma \SI{28}{V} de B1 y entrega \SI{24}{V} a la radio mediante el inyector pasivo. La radio admite de 10 a \SI{30}{V} y su consumo máximo de ficha es de \SI{5}{W}. Con el rendimiento típico del convertidor (\SI{86}{\percent}) se estiman \vBtresBusW\,W a la entrada de la rama y \vBtresBusWh\,Wh en \SI{40}{min}. Si la radio se mantiene durante los \SI{10}{min} de reserva, el respaldo debe cubrir \vBtresReserveWh\,Wh \cite{b3:mean,b3:masaradio,b3:precio}.
+
+La masa y la potencia estimadas excluyen los equipos de B1 y B2, el respaldo y posibles equipos adicionales de integración, como un adaptador activo o un conmutador Ethernet. La baliza se incluye en la masa y tiene batería propia. Quedan por comprobar el arranque y las pérdidas de cables e inyector. Los \SI{400}{W} de B1 se comparten entre aviónica, actuadores y bomba.
+
+El Pixhawk 6X admite Ethernet de \SI{100}{Mbit/s} y PX4 documenta MAVLink por UDP. Quedan por confirmar su placa base exacta, el adaptador y el acoplamiento eléctrico con la radio. La alimentación pasiva se aplica solo al tramo de la radio. Si el puerto también se necesita para percepción, B2 debe confirmar la separación del tráfico de LiDAR y la interfaz alternativa. Se mantienen los buses CAN (red de área de controlador) para BMS e inversores y el doble CAN de los actuadores; sus mensajes, el reparto de buses y la respuesta a fallos quedan abiertos \cite{b3:pixhawk,b3:pxlink}.
+
+\paragraph{Resultado del estudio.} El enlace Wi-Fi punto a punto seleccionado tiene capacidad nominal suficiente para el tráfico estimado y el balance favorece la ubicación lateral central. Para confirmar la prestación a baja cota se necesitan el perfil real, una comprobación de la instalación y medidas de latencia y pérdida. El anexo de código acompaña la memoria con los datos, el programa Python y los resultados reproducibles de B3, incluida la comprobación del método con un balance de enlace de referencia.
+ \clearpage
+\section{Análisis crítico y conclusiones}\label{sec:conclusiones}
+
+\subsection{Limitaciones del diseño}
+
+\begin{itemize}
+  \item \textbf{Masa.} El avión eléctrico pesa \vMTOW\,kg, frente a \vMTOWpiston\,kg de la variante de combustión monomotor y \vMTOWtwin\,kg de la bimotor con la misma misión, y frente a los \SI{635}{kg} de la Pelican 2 con \SI{300}{kg} de carga \cite{pyka}. La batería supone \vBatteryMass\,kg (\vBatteryShare\,\% del MTOW) y se dimensiona al final de su vida, con el depósito lleno toda la misión (no hay vaciado de emergencia) y con la subida de cada viraje de cabecera a \vTurnHeight\,m. Más masa significa más energía cinética en caso de accidente, lo que eleva el riesgo en tierra en la evaluación SORA.
+  \item \textbf{Vida de la batería.} La batería se sustituye cuando conserva el \SI{80}{\percent} de su capacidad. La ficha de la celda garantiza ese \SI{80}{\percent} a los 500 ciclos con descargas de \SI{4.5}{A} (1\,C), y solo el \SI{75}{\percent} con \SI{10}{A} \cite{molicel}. En pasada la celda trabaja a \vCcruise\,C, pero los picos de \vCpeak\,C del despegue y el calor de cada ciclo acortarán esa vida; el número real de ciclos se mide en banco, y es el término que más pesa en el coste por hectárea de una aeronave eléctrica.
+  \item \textbf{Enlace a baja cota.} A \vBtresEnvKm\,km el margen ideal del enlace principal es de \vBtresEnvMargin\,dB, pero con reflexión en el suelo, alabeo y \SI{3}{dB} de pérdidas de instalación cae a $\vBtresTestMargin$\,dB. Desde la estación lateral central, a \vBtresCentralKm\,km, en esas mismas condiciones quedan \vBtresTestMarginCentral\,dB.
+  \item \textbf{Detección de obstáculos y tráfico.} A \SI{120}{km/h} y \SI{3}{m} del cultivo, el tiempo para reaccionar ante un obstáculo detectado por el LiDAR es corto. Los tendidos no cartografiados siguen siendo el riesgo principal, y ningún sensor de a bordo detecta a tiempo una aeronave tripulada, algo que la operación BVLOS debe mitigar de forma operacional.
+  \item \textbf{Categoría específica.} La operación necesita autorización con SORA \cite{sora}. Con la tabla oficial, la clase de riesgo en tierra intrínseca es 5 en zona rural poco poblada y 3 con el área controlada en tierra, y el nivel SAIL, IV o II con ARC-b, antes de mitigaciones.
+  \item \textbf{Coste.} Solo se conocen los precios de los sensores de navegación (unos 4,1\,k\texteuro{} con IVA, tabla~\ref{tab:b2-dim}) y los de referencia del equipo de comunicaciones (\vBtresUsdAir\,USD a bordo y \vBtresUsdGround\,USD en tierra, sin accesorios). El coste de la aeronave completa, dominado por estructura, motores y baterías, no se ha estimado.
+  \item \textbf{Datos estimados y desarrollo propio.} Los pesos de la función de coste del planificador no están fijados; la dosis se aplica en lazo abierto, y el seguimiento de la altura sobre el cultivo con el radar dentro de TECS no existe en PX4 de serie.
+\end{itemize}
+
+\subsection{Mejoras propuestas}
+\begin{itemize}
+  \item Un vaciado rápido del depósito, que permitiría dimensionar con la misión nominal y ahorrar del orden de \vSizingBattery\,kg de batería; y estudiar una variante híbrida que recupere parte de la diferencia de \vTwinPenalty\,kg con el bimotor de combustión manteniendo la propulsión distribuida.
+  \item Caudalímetro en la línea de la bomba para cerrar el lazo de dosis.
+  \item Receptor de vigilancia del tráfico tripulado (ADS-B, la vigilancia dependiente automática por radiodifusión que emiten muchas aeronaves) para detectar aeronaves agrícolas.
+  \item Programación con la masa estimada de las ganancias de TECS y del trimado, porque la masa cambia de \vMTOW\ a \vEmptyMass\,kg al vaciarse el depósito.
+  \item Medidas en vuelo de la latencia, la pérdida de paquetes y la edad de las correcciones RTK, y del perfil real de cada parcela.
+\end{itemize}
+
+\subsection{Contribución a los Objetivos de Desarrollo Sostenible}
+La Agenda 2030 \cite{ods} fija 17 objetivos. El diseño contribuye a los siguientes, con las cifras del propio trabajo:
+\begin{itemize}
+  \item \textbf{ODS 2, hambre cero.} Con las dosis de \vRateLow\ a \vRateHigh\,L/ha de la Pelican 2, cada carga trata de \vAreaRateLow\ a \vAreaRateHigh\,ha a \SI{120}{km/h} sin pisar el cultivo, de modo que se puede abonar en el momento agronómico adecuado aunque el suelo esté húmedo o el cultivo, alto. Un abonado nitrogenado completo necesita mucho más volumen por hectárea, así que el avión encaja en aplicaciones foliares y de complemento, no en sustituir el abonado de fondo.
+  \item \textbf{ODS 12, producción y consumo responsables.} La dosis variable por mapa y el corte de boquillas por posición RTK evitan solapes y zonas sin tratar (término de cobertura de la función de coste de B2). Volar a \SI{3}{m} sobre el cultivo reduce la deriva hacia parcelas vecinas y cauces.
+  \item \textbf{ODS 13, acción por el clima.} La propulsión eléctrica no tiene emisiones directas: la misión consume \vElecEnergy\,kWh de batería, frente a unos \vFuelLitres\,L de gasolina de la variante de combustión. Las emisiones indirectas dependen del origen de la electricidad de carga.
+  \item \textbf{ODS 15, vida de ecosistemas terrestres.} El avión no pisa la parcela, así que no compacta el suelo ni abre rodadas en el cultivo como un tractor con pulverizador.
+  \item \textbf{ODS 9, industria, innovación e infraestructura.} Integra propulsión eléctrica distribuida, navegación RTK y guiado autónomo con componentes abiertos (PX4, MAVLink), y opera desde pistas agrícolas existentes.
+  \item \textbf{ODS 3, salud y bienestar.} No hay piloto a bordo expuesto a vuelos a \SI{3}{m} del suelo cerca de tendidos, ni a la nube de producto; el piloto remoto supervisa desde la estación de tierra.
+\end{itemize}
+
+\subsection{Conclusión}
+El caso D es viable con un avión eléctrico de ala fija de \vMTOW\,kg, controlado por PX4 con navegación RTK y comunicado por un enlace Wi-Fi punto a punto. El diseño cumple la misión con margen en energía, potencia y capacidad de enlace, pero paga la elección eléctrica con unos \vTwinPenalty\,kg más que un bimotor de combustión, y su operación segura depende de tres condiciones que este trabajo no puede cerrar en papel: el perfil de cada parcela para el enlace, el mapa de tendidos para la evitación y la vida real de las baterías para el coste.
+ 
+\renewcommand{\refname}{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small\raggedright\begin{thebibliography}{10}
+
+\bibitem{nutrien}
+{Nutrien}.
+\newblock {UAN-32 Product Information: densidad 1,318 kg/L a 20 °C}.
+\newblock \url{https://products.nutrien.com/docs/67}, 2024.
+
+\bibitem{pyka}
+{Pyka}.
+\newblock {Pelican 2 Spray System: especificaciones}.
+\newblock \url{https://flypyka.com/pelican-2}, 2026.
+
+\bibitem{sprayhawk}
+{Robinson Helicopter Company}.
+\newblock {R44 Sprayhawk: ficha (100 gal, 1134 kg de peso máximo)}.
+\newblock \url{https://www.robinsonheli.com/unmanned/uas/r44-sprayhawk}, 2026.
+
+\bibitem{ue947}
+{Comisión Europea}.
+\newblock {Reglamento de Ejecución (UE) 2019/947, relativo a las normas y los
+  procedimientos aplicables a la utilización de aeronaves no tripuladas}.
+\newblock DOUE L 152, 11/06/2019, 2019.
+
+\bibitem{ue945}
+{Comisión Europea}.
+\newblock {Reglamento Delegado (UE) 2019/945, sobre los sistemas de aeronaves
+  no tripuladas y los operadores de terceros países de sistemas de aeronaves
+  no tripuladas}.
+\newblock DOUE L 152, 11/06/2019, 2019.
+
+\bibitem{uansds}
+{Dyno Nobel}.
+\newblock {Safety Data Sheet 1138: Urea-Ammonium Nitrate Solution (UAN 23 \%,
+  26 \%, 32 \%), sección 14: no regulado para el transporte}.
+\newblock
+  \url{https://www.dynonobel.com/~/media/Files/Dyno/ResourceHub/Safety\%20Data\%20Sheets/North\%20America/1138\%20UAN.pdf},
+  2025.
+
+\bibitem{sora}
+{EASA}.
+\newblock {ED Decision 2025/018/R: AMC y GM al Reglamento (UE) 2019/947, Issue
+  1, Amendment 3; AMC1 Article 11, SORA (fuente: JARUS SORA v2.5)}.
+\newblock
+  \url{https://www.easa.europa.eu/en/document-library/agency-decisions/ed-decision-2025018r},
+  2025.
+
+\bibitem{dir128}
+{Parlamento Europeo y Consejo}.
+\newblock {Directiva 2009/128/CE, por la que se establece el marco de la
+  actuación comunitaria para conseguir un uso sostenible de los plaguicidas,
+  art. 9}.
+\newblock DOUE L 309, 24/11/2009, 2009.
+
+\bibitem{raymer}
+D.~P. Raymer.
+\newblock {Aircraft Design: A Conceptual Approach}.
+\newblock 6.ª ed., AIAA, 2018.
+
+\bibitem{mccormick}
+B.~W. McCormick.
+\newblock {Aerodynamics, Aeronautics and Flight Mechanics}.
+\newblock 2.ª ed., Wiley, 1995.
+
+\bibitem{molicel}
+{Molicel}.
+\newblock {Cell Specifications of INR-21700-P45B, doc. INR21700P45B-01 (copia
+  de distribuidor; no se ha encontrado una copia en el sitio de Molicel)}.
+\newblock \url{https://www.kronium.cz/uploads/p45b-datasheet.pdf}.
+
+\bibitem{emrax}
+{EMRAX}.
+\newblock {EMRAX 188 Datasheet v1.7}.
+\newblock
+  \url{https://emrax.com/wp-content/uploads/2025/03/EMRAX-188_datasheet_v1.7.pdf},
+  2025.
+
+\bibitem{msuan}
+{Mississippi State University Extension}.
+\newblock {Fluid Fertilizers, publicación P1466}.
+\newblock
+  \url{https://extension.msstate.edu/sites/default/files/publications/P1466_web.pdf}.
+
+\bibitem{b2:t31}
+{Universitat Politècnica de València}.
+\newblock {Sistemas y subsistemas de aeronaves no tripuladas, apuntes de la
+  asignatura, tema 3.1: Introducción (taxonomía RPAS, SA-UAS y FA-UAS)},
+  2026.
+
+\bibitem{b2:pykatech}
+{Pyka}.
+\newblock {Technology (Pelican 2)}.
+\newblock \url{https://flypyka.com/technology}.
+
+\bibitem{b2:echoflight}
+{Echodyne}.
+\newblock {EchoFlight: producto y hoja técnica}.
+\newblock \url{https://echodyne.com/products/echoflight} y
+  \url{https://www.echodyne.com/media/4qvkbwyx/echodyne-ts-echoflight.pdf}.
+
+\bibitem{b2:px4airspeed}
+{PX4}.
+\newblock {Airspeed sensors}.
+\newblock \url{https://docs.px4.io/v1.16/en/sensor/airspeed}.
+
+\bibitem{b3:bce}
+{Banco Central Europeo}.
+\newblock {Tipos de cambio de referencia del euro, 14-12-2026}.
+\newblock \url{https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml},
+  2026.
+
+\bibitem{b2:um982}
+{Holybro}.
+\newblock {H-RTK Unicore UM982}.
+\newblock \url{https://holybro.com/products/h-rtk-um982}.
+
+\bibitem{b3:um982}
+{PX4}.
+\newblock {Holybro H-RTK Unicore UM982 GPS}.
+\newblock
+  \url{https://docs.px4.io/main/en/gps_compass/rtk_gps_holybro_unicore_um982}.
+
+\bibitem{b2:rcum982}
+{RC-Innovations}.
+\newblock {Holybro H-RTK Unicore UM982 (doble antena): 332,50 € con IVA, 37,9
+  g sin antenas, 350 mA, 20 Hz}.
+\newblock
+  \url{https://rc-innovations.es/shop/12036-002-240619-holybro-h-rtk-unicore-um982-doble-antena-6423}.
+
+\bibitem{b2:f9p}
+{Holybro}.
+\newblock {H-RTK F9P Helical}.
+\newblock \url{https://holybro.com/collections/all/products/h-rtk-f9p-helical}.
+
+\bibitem{b2:mosaich}
+{Septentrio}.
+\newblock {mosaic-H}.
+\newblock
+  \url{https://www.septentrio.com/en/products/gnss-receivers/gnss-modules/mosaic-h}.
+
+\bibitem{b2:mosaicgo}
+{Septentrio}.
+\newblock {mosaic-go H evaluation kit}.
+\newblock
+  \url{https://shop.septentrio.com/en/shop/mosaic-go-h-heading-gnss-module-evaluation-kit}.
+
+\bibitem{b2:px4mosaic}
+{PX4}.
+\newblock {Septentrio mosaic-go}.
+\newblock
+  \url{https://docs.px4.io/v1.18/en/gps_compass/septentrio_mosaic-go.html}.
+
+\bibitem{b3:pixhawk}
+{Holybro}.
+\newblock {Pixhawk 6X: interfaces y condiciones Ethernet}.
+\newblock \url{https://holybro.com/products/pixhawk-6x}.
+
+\bibitem{b2:pixhawk}
+{PX4}.
+\newblock {Holybro Pixhawk 6X}.
+\newblock \url{https://docs.px4.io/main/en/flight_controller/pixhawk6x.html}.
+
+\bibitem{b2:rc6x}
+{RC-Innovations}.
+\newblock {Holybro Pixhawk 6X Standard v2A Set + M9N GPS + PM02D HV: 515,50 €
+  con IVA, incluye GPS M9N}.
+\newblock
+  \url{https://rc-innovations.es/shop/20302-holybro-pixhawk-6x-standard-v2a-set-m9n-gps-pm02d-hv-19554}.
+
+\bibitem{b2:adis}
+{Analog Devices}.
+\newblock {ADIS16470}.
+\newblock \url{https://www.analog.com/en/products/adis16470.html}.
+
+\bibitem{b2:vn200}
+{VectorNav}.
+\newblock {VN-200}.
+\newblock \url{https://www.vectornav.com/products/detail/vn-200}.
+
+\bibitem{b2:usd1pro}
+{Ainstein}.
+\newblock {US-D1 Pro: hoja de datos}.
+\newblock
+  \url{https://ainstein.ai/wp-content/uploads/US-D1-Pro-Data-Sheet-8.5x11-1-1.pdf}.
+
+\bibitem{b2:usd1}
+{Sundance}.
+\newblock {Ainstein US-D1 Pro: especificaciones y precio}.
+\newblock \url{https://store.sundance.com/product/us-d1-pro/}.
+
+\bibitem{b2:usd1sheet}
+{Ainstein}.
+\newblock {US-D1 data sheet (Sundance)}.
+\newblock
+  \url{https://store.sundance.com/docs/Ainstein/US-D1-Data-Sheetv2.pdf}.
+
+\bibitem{b2:avia}
+{Livox}.
+\newblock {Avia: especificaciones}.
+\newblock \url{https://www.livoxtech.com/avia/specs}.
+
+\bibitem{b2:aifit}
+{AiFit Lab}.
+\newblock {Livox Avia LiDAR: precio}.
+\newblock \url{https://aifitlab.com/products/livox-avia-lidar}.
+
+\bibitem{b2:os1}
+{Ouster}.
+\newblock {OS1 Rev 7 datasheet}.
+\newblock
+  \url{https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf}.
+
+\bibitem{b2:os2}
+{Clearpath Robotics}.
+\newblock {Ouster OS2 Rev 7}.
+\newblock \url{https://store.clearpathrobotics.com/products/os2-rev-7}.
+
+\bibitem{b2:avia2}
+{Livox}.
+\newblock {Avia 2: especificaciones (masa de 1,5 a 1,8 kg; potencia de 45 a 55
+  W)}.
+\newblock \url{https://www.livoxtech.com/avia-2/specs}.
+
+\bibitem{b2:airspeed}
+{Holybro}.
+\newblock {Digital Air Speed Sensor (MS4525DO, MS5525DSO)}.
+\newblock \url{https://holybro.com/products/digital-air-speed-sensor}.
+
+\bibitem{b2:ms5525std}
+{Holybro}.
+\newblock {Standard Precision Digital Airspeed Sensors (MS5525DSO con tubo
+  PT40: 59,99 USD)}.
+\newblock \url{https://holybro.com/products/digital-air-speed-sensor-standard}.
+
+\bibitem{b2:t33}
+{Universitat Politècnica de València}.
+\newblock {Sistemas y subsistemas de aeronaves no tripuladas, apuntes de la
+  asignatura, tema 3.3: Planificación, evasión y guiado (L1, TECS, Dubins, D*
+  Lite, CVM, DWA, octree)}, 2026.
+
+\bibitem{b2:fwtuning}
+{PX4}.
+\newblock {Fixed-wing Altitude/Position Controller Tuning Guide (TECS y NPFG)}.
+\newblock
+  \url{https://docs.px4.io/main/en/config_fw/position_tuning_guide_fixedwing.html}.
+
+\bibitem{b2:px4114}
+{PX4}.
+\newblock {PX4-Autopilot v1.14 Release Notes: FW Position control, switch from
+  L1 to NPFG guidance}.
+\newblock \url{https://docs.px4.io/main/en/releases/1.14}.
+
+\bibitem{b2:t32}
+{Universitat Politècnica de València}.
+\newblock {Sistemas y subsistemas de aeronaves no tripuladas, apuntes de la
+  asignatura, tema 3.2: Sensores y navegación (RTK, EKF, radar, DAA, sensores
+  cooperativos)}, 2026.
+
+\bibitem{b2:t34}
+{Universitat Politècnica de València}.
+\newblock {Sistemas y subsistemas de aeronaves no tripuladas, apuntes de la
+  asignatura, tema 3.4: Control en bucle cerrado (PID, márgenes, latencia,
+  programación de ganancias)}, 2026.
+
+\bibitem{b3:pxrtk}
+{PX4}.
+\newblock {RTK GNSS/GPS: PX4 Integration}.
+\newblock \url{https://docs.px4.io/main/en/advanced/rtk_gps}.
+
+\bibitem{b2:um982spec}
+{Holybro}.
+\newblock {H-RTK Unicore UM982: especificaciones}.
+\newblock
+  \url{https://docs.holybro.com/gps-and-rtk-system/h-rtk-unicore-um982/specification}.
+
+\bibitem{b3:aesa}
+{AESA}.
+\newblock {Operaciones con UAS en categoría específica. Identificación a
+  distancia directa}.
+\newblock \url{https://www.seguridadaerea.gob.es/es/node/1526}.
+
+\bibitem{b3:groove}
+{MikroTik}.
+\newblock {GrooveA 52 ac, RBGrooveGA-52HPacn: especificaciones}.
+\newblock \url{https://mikrotik.com/product/RBGrooveGA-52HPacn}.
+
+\bibitem{b3:cisco}
+{IEEE}.
+\newblock {IEEE Std 802.11-2020, cláusula 17 (capa física OFDM), 17.3.10.2 y
+  tabla 17-18: BPSK con codificación 1/2 a 6 Mbit/s en canal de 20 MHz}.
+\newblock IEEE Standards Association, 2021.
+
+\bibitem{b3:cnaf}
+{BOE}.
+\newblock {Orden TDF/732/2026, CNAF, nota UN-85 a)}.
+\newblock
+  \url{https://www.boe.es/boe/dias/2026/07/17/pdfs/BOE-A-2026-15661.pdf\#page=271},
+  2026.
+
+\bibitem{b3:p526}
+{UIT-R}.
+\newblock {Recomendación P.526-16: Propagación por difracción}.
+\newblock \url{https://www.itu.int/rec/R-REC-P.526-16-202511-I/en}, 2025.
+
+\bibitem{b3:pxlink}
+{PX4}.
+\newblock {Ethernet setup}.
+\newblock \url{https://docs.px4.io/main/en/advanced_config/ethernet_setup}.
+
+\bibitem{b3:command}
+{MAVLink}.
+\newblock {Command Protocol}.
+\newblock \url{https://mavlink.io/en/services/command.html}.
+
+\bibitem{b3:signing}
+{PX4}.
+\newblock {MAVLink Message Signing}.
+\newblock \url{https://docs.px4.io/main/en/mavlink/message_signing}.
+
+\bibitem{b3:clark}
+{Clark Masts}.
+\newblock {QT Series, modelo SQT15-7/HP}.
+\newblock
+  \url{https://www.clarkmasts.com/media/dyn-docs/products/qt-range-mk6-uk-details.pdf\#page=4}.
+
+\bibitem{b3:base}
+{Holybro}.
+\newblock {H-RTK F9P Base: ficha y precio de referencia}.
+\newblock \url{https://holybro.com/products/h-rtk-f9p-base}.
+
+\bibitem{b3:beacon}
+{Dronetag}.
+\newblock {Beacon gen.2: especificaciones}.
+\newblock \url{https://help.dronetag.com/dronetag-beacon-gen2/specification/}.
+
+\bibitem{b3:beacondoc}
+{Dronetag}.
+\newblock {Beacon: declaración UE y precio de referencia}.
+\newblock \url{https://help.dronetag.com/dronetag-beacon-gen2/downloads/} y
+  \url{https://shop.dronetag.com/products/21-dronetag-beacon.html}.
+
+\bibitem{b3:mean}
+{Mean Well}.
+\newblock {Serie DDR-15, ficha del DDR-15G-24}.
+\newblock \url{https://www.meanwell.com/Upload/PDF/DDR-15/DDR-15-SPEC.PDF}.
+
+\bibitem{b3:masaradio}
+{MHz Shop}.
+\newblock {RBGrooveGA-52HPacn: masa de referencia del distribuidor}.
+\newblock
+  \url{https://www.mhzshop.com/en/WiFi/CPE-5-x-GHz-WiFi/MikroTik-GrooveA-52-ac-RBGrooveGA-52HPacn-802-11ac-outdoor-access-point-CPE.html}.
+
+\bibitem{b3:precio}
+{TME}.
+\newblock {DDR-15G-24: precio de referencia en España}.
+\newblock
+  \url{https://www.tme.eu/es/details/ddr-15g-24/convertidores-dc-dc/mean-well/}.
+
+\bibitem{ods}
+{Naciones Unidas}.
+\newblock {Transformar nuestro mundo: la Agenda 2030 para el Desarrollo
+  Sostenible}.
+\newblock Resolución A/RES/70/1 de la Asamblea General, 2015.
+
+\end{thebibliography}
+ }
+
+\clearpage
+\appendix
+\section{Anexo de código}\label{sec:anexo}
+
+Código y datos que generan las cifras de B1 y B3. Se ejecutan con el Python del proyecto (\texttt{.venv/bin/python}) y solo usan la biblioteca estándar:
+\texttt{B1/calculos\_B1.py}, \texttt{B3/calcular\_b3.py} y \texttt{B3/macros\_B3.py}, en ese orden. Cada script escribe sus macros en \texttt{latex/generado/}.
+
+\subsection{B1: datos}
+\lstinputlisting[language={}]{codigo/B1/datos_B1.json}
+\subsection{B1: cálculo}
+\lstinputlisting[language=Python]{codigo/B1/calculos_B1.py}
+\subsection{B1: virajes de cabecera, referencia Pelican 2, dosis y combustión}
+\lstinputlisting[language=Python]{codigo/B1/virajes_B1.py}
+\lstinputlisting[language=Python]{codigo/B1/referencia_B1.py}
+\lstinputlisting[language=Python]{codigo/B1/dosis_B1.py}
+\lstinputlisting[language=Python]{codigo/B1/combustion_B1.py}
+\subsection{B3: datos}
+Se omite el bloque de entradas que esta memoria no utiliza.
+\lstinputlisting[language={}, linerange={1-59,72-83}]{codigo/B3/datos.json}
+\subsection{B3: cálculo}
+\lstinputlisting[language=Python]{codigo/B3/calcular_b3.py}
+ \end{document}

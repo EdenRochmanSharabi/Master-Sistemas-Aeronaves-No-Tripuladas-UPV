@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120" width="240" height="480" color="#424A50" font-family="Dosis, Arial, sans-serif">
-<title>Piloto a distancia con el mando</title>
-<desc>Dibujo propio de línea en rejilla de icono (60 × 120). Uso: Tripulación: piloto a distancia (formación, OSO), VLOS.</desc>
-<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="32.2" r="8.2" fill="currentColor" stroke="none"/><path d="M30,42.6 L30,72.4" stroke-width="2.8" vector-effect="non-scaling-stroke"/><path d="M30,72.4 L21.9,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M30,72.4 L38.1,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M19.7,64.6 L30,47 L40.3,64.6" stroke-width="2.2" vector-effect="non-scaling-stroke"/><rect x="22" y="50" width="16" height="10" stroke-width="1.5" rx="2" vector-effect="non-scaling-stroke"/><path d="M24,50 L21,40" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M36,50 L39,40" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>
-</svg>
