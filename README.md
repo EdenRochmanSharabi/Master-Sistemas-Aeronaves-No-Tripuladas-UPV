@@ -6,7 +6,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-15 · [state.md](<UAS Systems and Subsystems/Trabajo/state.md>) · UAS Systems and Subsystems/Trabajo
 - 2026-12-15 · [requirements.txt](<UAS Systems and Subsystems/Trabajo/requirements.txt>) · UAS Systems and Subsystems/Trabajo
 - 2026-12-15 · [valores_desde_latex.py](<UAS Systems and Subsystems/Trabajo/presentacion/valores_desde_latex.py>) · UAS Systems and Subsystems/Trabajo/presentacion
 - 2026-12-15 · [sonido.js](<UAS Systems and Subsystems/Trabajo/presentacion/sonido.js>) · UAS Systems and Subsystems/Trabajo/presentacion
@@ -21,6 +20,7 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-15 · [guiado_l1_tecs.mp4](<UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2/guiado_l1_tecs.mp4>) · UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2
 - 2026-12-15 · [b2_geovalla_estatico.png](<UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2/b2_geovalla_estatico.png>) · UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2
 - 2026-12-15 · [b2_geovalla.mp4](<UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2/b2_geovalla.mp4>) · UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2
+- 2026-12-15 · [b2_evasion_estatico.png](<UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2/b2_evasion_estatico.png>) · UAS Systems and Subsystems/Trabajo/presentacion/figuras/b2
 
 ## Asignaturas
 
