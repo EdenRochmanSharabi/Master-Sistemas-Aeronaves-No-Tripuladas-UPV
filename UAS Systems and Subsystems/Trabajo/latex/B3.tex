@@ -1,0 +1,117 @@
+\section{B3. Sistema de comunicaciones}\label{sec:b3}
+
+\subsection{Requisitos de comunicación}
+
+El avión pulveriza fertilizante de forma semiautónoma y el piloto remoto supervisa la operación. Se toma el perfil de B1 y B2: parcela sintética de \vBdosPlotHa\,ha, velocidad de pasada de \SI{120}{km/h}, altura de \SI{3}{m} sobre el cultivo, \SI{30}{min} de operación con giros y \SI{10}{min} de reserva. B1 fija el criterio: de los \SI{30}{min}, un \SI{25}{\percent} son virajes de cabecera, así que la aplicación efectiva dura \vSprayTime\,min, y la misión completa, con el ascenso, \vTotalTime\,min. Los \vBtresEnvKm\,km se adoptan como distancia aire-tierra de estudio. Los \SI{60}{km} corresponden al recorrido acumulado del avión.
+
+La tabla~\ref{tab:b3-flujos} agrupa los datos que necesita la misión. La estación de control terrestre (GCS) envía órdenes y recibe el estado del avión. El posicionamiento cinemático en tiempo real (RTK) utiliza correcciones que genera un receptor fijo en tierra para mejorar la precisión de la navegación por satélite (GNSS) del avión. Los sensores y actuadores mantienen sus comunicaciones dentro de la aeronave.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Flujos de B3 y criterio de servicio. Los tiempos son objetivos de estudio.}\label{tab:b3-flujos}
+\begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}Y Y@{}}
+\toprule
+Función & Información y sentido & Criterio de verificación \\
+\midrule
+Mando y control & De tierra al avión: cambios de modo y órdenes de contingencia. El avión devuelve el resultado. & Confirmar la orden y comprobar el estado resultante. En mando manual se estudian actualizaciones a \SI{50}{Hz} y una latencia orientativa de \vBtresReqLatencyMs\,ms. \\
+Telemetría y alarmas & Del avión a tierra: posición y modo a \SI{5}{Hz}, salud de sistemas a \SI{2}{Hz} y alarmas cuando se producen. & Durante el vuelo, identificar mensajes perdidos o caducados y mantener la prioridad de las alarmas. \\
+Correcciones RTK & De la base local al receptor de a bordo: correcciones a \SI{1}{Hz} como entrada nominal del cálculo. & Comprobar la edad en el receptor y la calidad de la solución. Se toman \vBtresReqRtkS\,s como límite de estudio durante la pasada. \\
+Datos de misión & Carga de ruta, geovallas y mapas antes de salir. Resúmenes en vuelo y descarga de registros en tierra. & Confirmar plan y versión antes de iniciar la misión. \\
+Lazos internos & Sensores, computador de percepción, gestión de baterías (BMS), inversores y actuadores con el autopiloto. & Conservar los lazos y la percepción dentro del avión. Comprobar las interfaces heredadas. \\
+Identificación directa & Difusión local de identificación y estado según el requisito aplicable. & Verificar la emisión del módulo y su coexistencia con la radio principal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se toma como criterio provisional de prueba del mando el \vBtresReqDelivery\,\% de entregas en plazo. Se cuentan las entregas válidas dentro del plazo aplicable respecto al total esperado y se registra el corte más largo por fase y sentido. La fiabilidad queda por medir. Las órdenes deben proceder de una fuente autorizada y tener un resultado observable. La estación señala los datos atrasados.
+
+\subsection{Diseño del sistema}
+
+Se elige un enlace Wi-Fi punto a punto de \SI{2.4}{GHz} entre la GCS y el avión (figura~\ref{fig:b3-arq}). Comparte mando, telemetría y RTK porque el tráfico previsto es bajo y la misión se carga antes del vuelo. La nube de puntos del LiDAR se procesa en el computador de B2. El sistema propuesto no incorpora vídeo. Un módem por debajo de \SI{1}{GHz} ofrece menor pérdida en espacio libre a igualdad de ganancias y potencias, pero obliga a comprobar los límites de acceso y el caudal efectivo en su subbanda. La opción móvil de cuarta generación (LTE) depende de la cobertura y de la latencia de una red de operador. El enlace punto a punto puede funcionar sin esa red.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figuras/b3_arquitectura.pdf}
+\caption{Enlace de supervisión compartido entre la estación de tierra (GCS con QGroundControl, base RTK F9P y radio en mástil) y el avión (radio embarcada, Pixhawk 6X con PX4, GNSS UM982 y LiDAR), y funciones que permanecen en la aeronave. La identificación remota directa emite por separado.}\label{fig:b3-arq}
+\end{figure}
+
+La base de tierra se conecta por USB a QGroundControl, el programa de la GCS. La estación envía los datos de corrección en formato RTCM (el estándar de correcciones diferenciales de la Radio Technical Commission for Maritime Services) al Pixhawk, que los pasa al receptor UM982. El ritmo de esas correcciones y el de salida de posición del receptor son distintos. Holybro indica hasta \SI{20}{Hz} para posición o rumbo y \SI{5}{Hz} de fábrica. Se debe comprobar la tasa configurada y usar una base fija con coordenadas compatibles con el mapa de aplicación \cite{b3:pxrtk,b3:um982,b2:um982spec}. Un servicio de red puede sustituir la fuente local de correcciones donde exista acceso estable. El avión seguiría dependiendo de la radio común para recibirlas.
+
+La pérdida del enlace común interrumpe órdenes, telemetría y correcciones al mismo tiempo. El autopiloto conserva el control a bordo y el plan cargado. Si solo se pierde el RTK, el receptor puede seguir proporcionando una posición de menor calidad. La pasada depende de que esa calidad sea suficiente. Si se pierde el enlace, el avión cierra las boquillas y pasa al modo de retorno y emergencias de B2 (apartado~\ref{sec:b2-control}). Se reserva una segunda radio para el caso en que las pruebas o la evaluación de la operación exijan mantener mando o estado básico tras un fallo. La identificación remota directa se difunde por separado \cite{b3:aesa}.
+
+\subsection{Diseño de la capa física}
+
+El cálculo utiliza el canal de referencia centrado en \SI{2437}{MHz} con \SI{20}{MHz} de ancho. Se adopta el modo de \SI{6}{Mbit/s} de IEEE~802.11g, con multiplexación por división en frecuencias ortogonales (OFDM), modulación por desplazamiento de fase binaria (BPSK) y codificación de tasa $1/2$. OFDM usa varias subportadoras. BPSK representa los datos con dos estados de fase y la codificación añade redundancia. La ficha de la radio publica $-93$\,dBm de sensibilidad para \SI{6}{Mbit/s} \cite{b3:groove,b3:cisco}. La tasa nominal sirve para estimar la ocupación. El caudal útil se comprueba por separado.
+
+Las dos radios llevan su antena omnidireccional de polarización lineal, con ganancia máxima de \SI{6}{dBi} en \SI{2.4}{GHz}. La potencia conducida objetivo es de \SI{13}{dBm} en cada extremo. Para conexión directa sin pérdida de inserción en el modelo, la potencia isotrópica radiada equivalente (PIRE) máxima nominal es de \vBtresPire\,dBm. La nota UN-85 del Cuadro Nacional de Atribución de Frecuencias (CNAF) establece un máximo de \SI{100}{mW} de PIRE (\SI{20}{dBm}) y \SI{10}{mW/MHz} de densidad de PIRE para el modo sin salto de frecuencia. La configuración final se debe comprobar en potencia, densidad y condiciones de acceso \cite{b3:cnaf}.
+
+Para el balance se usa la ecuación de Friis. En espacio libre, con $d$ en metros, frecuencia $f$ y velocidad de la luz $c$, se obtiene
+\begin{equation}
+\lambda=\frac{c}{f},\qquad
+L_{\mathrm{EL}}=20\log_{10}\!\left(\frac{4\pi d}{\lambda}\right),\qquad
+P_r=P_t+G_t+G_r-L_{\mathrm{EL}}-L_{\mathrm{ad}},
+\label{eq:b3-friis}
+\end{equation}
+donde $P_t$ y $P_r$ se expresan en dBm, $G_t$ y $G_r$ en dBi y las pérdidas en dB. $G_t$ y $G_r$ corresponden a la dirección entre antenas. $L_{\mathrm{ad}}$ reúne pérdidas adicionales. Para el límite ideal se usan las ganancias máximas y $L_{\mathrm{ad}}=0$. El margen es $P_r-P_{\mathrm{sens}}$, siendo $P_{\mathrm{sens}}$ la sensibilidad del receptor. Los dos sentidos ideales coinciden porque usan la misma potencia, antena y sensibilidad (tabla~\ref{tab:b3-balance}). El montaje puede romper esa simetría.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Balance ideal a \SI{2437}{MHz}. $d$: distancia; $L_{\mathrm{EL}}$: pérdida en espacio libre; $P_r$: potencia recibida; margen sobre la sensibilidad de $-93$\,dBm. La estación lateral central reduce la distancia en el escenario sintético.}\label{tab:b3-balance}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sentido & $d$ (km) & $L_{\mathrm{EL}}$ (dB) & $P_r$ (dBm) & Margen (dB) \\
+\midrule
+Tierra a avión & \vBtresEnvKm & \vBtresEnvFspl & $\vBtresEnvPr$ & \vBtresEnvMargin \\
+Avión a tierra & \vBtresEnvKm & \vBtresEnvFspl & $\vBtresEnvPr$ & \vBtresEnvMargin \\
+Ambos, lateral central & \vBtresCentralKm & \vBtresCenFspl & $\vBtresCenPr$ & \vBtresCenMargin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La longitud de onda es de \vBtresLambda\,m. Con $N=kTB$, $T=\SI{290}{K}$, la constante de Boltzmann $k$ y un ancho $B=\SI{20}{MHz}$, el ruido térmico de referencia es de $\vBtresNoise$\,dBm. A \vBtresEnvKm\,km resulta una relación señal/ruido ideal de \vBtresEnvSnr\,dB. El ruido interno del receptor y la interferencia pueden reducirla. La sensibilidad de ficha ya incorpora sus condiciones de ensayo.
+
+La primera zona de Fresnel tiene en un punto el radio $r_1=\sqrt{\lambda d_1 d_2/(d_1+d_2)}$, donde $d_1$ y $d_2$ son las distancias a los extremos. Se comprueba como referencia el despeje de $0{,}6\,r_1$ \cite{b3:p526}. A \vBtresEnvKm\,km, con el avión a \SI{3}{m} sobre el cultivo y la antena de tierra a \SI{15}{m} sobre el terreno, la holgura mínima es de \vBtresClearFlat\,m con dosel plano. Un lomo sintético de \SI{1}{m} en el último tramo deja una holgura de $\vBtresClearMound$\,m, es decir, invade el despeje (figura~\ref{fig:b3-fresnel}). Desde el lateral central, el mismo caso de lomo conserva \vBtresClearCentral\,m. El perfil real y la ubicación de las antenas determinan el resultado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figuras/b3_fresnel.pdf}
+\caption{Despeje de Fresnel en el caso sintético de \vBtresEnvKm\,km con un lomo de \SI{1}{m}: perfil del obstáculo (cultivo y lomo), rayo directo entre la antena de tierra a \SI{15}{m} y el avión, y borde inferior del \SI{60}{\percent} de la primera zona de Fresnel.}\label{fig:b3-fresnel}
+\end{figure}
+
+Se estudia además un trayecto directo y otro reflejado en el suelo. Si la amplitud reflejada es la mitad de la directa y ambas llegan en oposición de fase, se pierden unos \vBtresReflLoss\,dB en el modelo. El suelo y su humedad cambian la reflexión. Un desajuste de \SI{45}{\degree} entre polarizaciones lineales reduce la potencia según $\cos^2(\SI{45}{\degree})$, equivalente a \vBtresPolLoss\,dB. Con ambas pérdidas quedan \vBtresAdverseMargin\,dB a \vBtresEnvKm\,km. Si el montaje y la dirección añaden otros \SI{3}{dB} de pérdida, el margen pasa a $\vBtresTestMargin$\,dB. En esas mismas condiciones adversas de propagación y montaje se obtienen \vBtresTestMarginCentral\,dB desde el lateral central. Estos resultados justifican situar allí la primera estación y elevar su antena. El alcance de \vBtresEnvKm\,km a baja cota queda condicionado por el perfil y las pérdidas de instalación.
+
+\subsection{Diseño de capas superiores}
+
+Ambos sentidos comparten el canal Wi-Fi. La radio escucha el medio y puede repetir una trama si falta confirmación. El acceso y los reenvíos añaden espera, por lo que se propone ensayar el tráfico de mando y alarmas mientras se reciben correcciones. Para evitar competencia, la GCS carga la misión en tierra y deja para después del vuelo los registros completos.
+
+La red local lleva MAVLink~2 (el protocolo de mensajes de PX4 y QGroundControl) sobre UDP/IP (protocolo de datagramas de usuario sobre el protocolo de Internet). Las órdenes discretas esperan confirmación de PX4. La confirmación indica aceptación o rechazo y el cambio efectivo se comprueba en la telemetría. Las consignas periódicas demasiado antiguas pierden validez. Se propone cifrar el tramo Wi-Fi con WPA2-AES (acceso protegido Wi-Fi 2 con cifrado estándar avanzado) y autenticar con la firma de MAVLink~2 donde la combinación de versiones lo permita. La configuración y el rechazo de órdenes no autorizadas se comprobarán antes de usar el mando \cite{b3:pxlink,b3:command,b3:signing}.
+
+La pasada autónoma requiere \vBtresUpNom/\vBtresDownNom\,kbit/s útiles de subida y bajada. El caso de estrés incluye mando manual, ráfagas de órdenes, correcciones y alarmas y llega a \vBtresUpStress/\vBtresDownStress\,kbit/s útiles. A los datos de cada trama se añaden \SI{25}{B} de MAVLink~2 firmado, \SI{28}{B} de IPv4/UDP y \SI{56}{B} estimados para cabeceras, comprobación de errores y protección Wi-Fi. Se divide la longitud en bits por \SI{6}{Mbit/s} y se suman \SI{0.5}{ms} estimados de preámbulo, acceso, pausas y confirmación de radio. El tiempo de todas las tramas de ambos sentidos en un segundo da el \vBtresOccNom\,\% de ocupación en pasada y el \vBtresOccStress\,\% en estrés. Una repetición de cada trama de estrés eleva la estimación al \vBtresOccRepeat\,\%. Se comprobarán mediante captura las tramas RTCM y los tiempos de acceso, y se medirán por separado la latencia, la continuidad y la edad de las correcciones.
+
+\subsection{Diseño del hardware}
+
+Las dos radios GrooveA~52~ac internacionales montan la antena omnidireccional suministrada. La ficha da las cotas de la radio; la longitud y el diámetro de ambas antenas Wi-Fi quedan por medir \cite{b3:groove}. Para el mástil Clark SQT15-7/HP de \SI{15}{m} se comprobarán la altura del centro de la antena, el anclaje y la carga en punta \cite{b3:clark}.
+
+La antena GNSS de la Holybro H-RTK F9P Base mide \SI{152}{mm} de diámetro y \SI{62.2}{mm} de altura y se instala en un punto fijo de coordenadas conocidas y con visión del cielo. Cada antena del H-RTK UM982 de B2 mide \SI{27.5}{mm} de diámetro y \SI{59}{mm} de altura \cite{b3:base,b2:um982spec}. Las antenas de la Dronetag Beacon gen.2 están integradas en su carcasa \cite{b3:beacon,b3:beacondoc}. La tabla~\ref{tab:b3-hw} reúne las partidas de la instalación.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Partidas y estimaciones de la instalación considerada.}\label{tab:b3-hw}
+\begin{tabularx}{\linewidth}{@{}L{0.16\linewidth}Y Y@{}}
+\toprule
+Instalación & Equipo y dimensiones de referencia & Presupuesto parcial \\
+\midrule
+A bordo & Radio de $177\times44\times44$\,mm, convertidor DDR-15G-24 y Beacon de $37\times26\times16$\,mm. & Radio \SI{193}{g} (distribuidor), convertidor \SI{68}{g} y Beacon \SI{17}{g} (fichas). Masa estimada de \vBtresAirMassBudget\,g con una previsión de \SI{200}{g} para antena Wi-Fi, inyector, cables y sujeción. \\
+En tierra & Radio del mismo tipo, base F9P (\SI{469}{g}) y mástil de \SI{15}{m}, de \SI{2.8}{m} plegado. & Masa parcial de \vBtresGroundMass\,g para radio y base. Consumo parcial de \vBtresGroundW\,W, sin PC ni pérdidas de la fuente. \\
+Coste & Precios de referencia consultados en diciembre de 2026. & A bordo: \vBtresUsdAir\,USD y 22,12\,EUR (convertidor). Tierra: \vBtresUsdGround\,USD. Faltan accesorios, mástil y cotización de instalación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El Mean Well DDR-15G-24 toma \SI{28}{V} de B1 y entrega \SI{24}{V} a la radio mediante el inyector pasivo. La radio admite de 10 a \SI{30}{V} y su consumo máximo de ficha es de \SI{5}{W}. Con el rendimiento típico del convertidor (\SI{86}{\percent}) se estiman \vBtresBusW\,W a la entrada de la rama y \vBtresBusWh\,Wh en \SI{40}{min}. Si la radio se mantiene durante los \SI{10}{min} de reserva, el respaldo debe cubrir \vBtresReserveWh\,Wh \cite{b3:mean,b3:masaradio,b3:precio}.
+
+La masa y la potencia estimadas excluyen los equipos de B1 y B2, el respaldo y posibles equipos adicionales de integración, como un adaptador activo o un conmutador Ethernet. La baliza se incluye en la masa y tiene batería propia. Quedan por comprobar el arranque y las pérdidas de cables e inyector. Los \SI{400}{W} de B1 se comparten entre aviónica, actuadores y bomba.
+
+El Pixhawk 6X admite Ethernet de \SI{100}{Mbit/s} y PX4 documenta MAVLink por UDP. Quedan por confirmar su placa base exacta, el adaptador y el acoplamiento eléctrico con la radio. La alimentación pasiva se aplica solo al tramo de la radio. Si el puerto también se necesita para percepción, B2 debe confirmar la separación del tráfico de LiDAR y la interfaz alternativa. Se mantienen los buses CAN (red de área de controlador) para BMS e inversores y el doble CAN de los actuadores; sus mensajes, el reparto de buses y la respuesta a fallos quedan abiertos \cite{b3:pixhawk,b3:pxlink}.
+
+\paragraph{Resultado del estudio.} El enlace Wi-Fi punto a punto seleccionado tiene capacidad nominal suficiente para el tráfico estimado y el balance favorece la ubicación lateral central. Para confirmar la prestación a baja cota se necesitan el perfil real, una comprobación de la instalación y medidas de latencia y pérdida. El anexo de código acompaña la memoria con los datos, el programa Python y los resultados reproducibles de B3, incluida la comprobación del método con un balance de enlace de referencia.

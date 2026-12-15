@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 820 1920 260" width="960" height="130" color="#6E7D52">
+<title>Lomas de cultivo en tres planos con surcos</title>
+<desc>Tres planos opacos de lomas (lejano, medio y cercano) con los surcos siguiendo el contorno en los dos planos cercanos. Mismos trazados que data-lomas del tema campo, en coordenadas de la diapositiva de 1920 × 1080.</desc>
+<defs>
+ <clipPath id="lomascultivo_c2"><path d="M0,940 C260,915 520,910 780,935 S1300,965 1560,935 S1840,915 1920,920 L1920,1080 L0,1080Z"/></clipPath>
+ <clipPath id="lomascultivo_c3"><path d="M0,1000 C300,985 600,980 900,995 S1500,1012 1920,992 L1920,1080 L0,1080Z"/></clipPath>
+ <path id="lomascultivo_b2" d="M0,940 C260,915 520,910 780,935 S1300,965 1560,935 S1840,915 1920,920"/>
+ <path id="lomascultivo_b3" d="M0,1000 C300,985 600,980 900,995 S1500,1012 1920,992"/>
+</defs>
+<path d="M0,880 C220,840 420,830 640,860 S1060,900 1280,860 S1700,820 1920,850 L1920,1080 L0,1080Z" fill="#E8EBE0" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/>
+<path d="M0,940 C260,915 520,910 780,935 S1300,965 1560,935 S1840,915 1920,920 L1920,1080 L0,1080Z" fill="#DEE3D3" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/>
+<g clip-path="url(#lomascultivo_c2)" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.1">
+ <use href="#lomascultivo_b2" y="15"/><use href="#lomascultivo_b2" y="30"/><use href="#lomascultivo_b2" y="45"/><use href="#lomascultivo_b2" y="60"/><use href="#lomascultivo_b2" y="75"/><use href="#lomascultivo_b2" y="90"/>
+</g>
+<path d="M0,1000 C300,985 600,980 900,995 S1500,1012 1920,992 L1920,1080 L0,1080Z" fill="#D3DAC4"/>
+<g clip-path="url(#lomascultivo_c3)" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.1">
+ <use href="#lomascultivo_b3" y="30"/><use href="#lomascultivo_b3" y="60"/>
+</g>
+</svg>

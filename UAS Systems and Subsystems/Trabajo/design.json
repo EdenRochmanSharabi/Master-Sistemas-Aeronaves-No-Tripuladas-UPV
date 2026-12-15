@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "file_lines": 400,
+ "layers": [
+  {
+   "name": "calculo",
+   "purpose": "c\u00e1lculo de cada bloque del trabajo: lee su JSON de datos y escribe macros LaTeX y CSV para la memoria",
+   "paths": [
+    "B1/",
+    "B2/",
+    "B3/"
+   ]
+  },
+  {
+   "name": "presentacion",
+   "purpose": "scripts propios de la presentaci\u00f3n: pasan los valores generados a la presentaci\u00f3n y dibujan sus figuras",
+   "paths": [
+    "presentacion/"
+   ]
+  }
+ ],
+ "roots": [
+  "."
+ ],
+ "capabilities": [
+  {
+   "use": "subprocess",
+   "layers": [
+    "presentacion"
+   ]
+  }
+ ],
+ "exempt": [
+  "archivos_compa\u00f1eros/",
+  "presentacion/capturas.py",
+  "presentacion/exportar_pdf.py",
+  "presentacion/generar_autonomo.py",
+  "presentacion/estilo_figuras.py",
+  "presentacion/figura_ejemplo.py",
+  "presentacion/sincronizar_svg.py",
+  "presentacion/temas/",
+  "presentacion/assets/"
+ ],
+ "ceilings": [
+  {
+   "path": "B1/calculos_B1.py",
+   "lines": 440
+  }
+ ],
+ "declined": null,
+ "decisions": [
+  {
+   "at": "2026-12-14T18:53:45.587700+01:00",
+   "verb": "set",
+   "subject": "ceilings",
+   "why": "B1 ya estaba escrito y probado antes del dise\u00f1o; puede encoger, no crecer"
+  }
+ ]
+}

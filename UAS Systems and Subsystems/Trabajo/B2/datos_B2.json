@@ -1,0 +1,42 @@
+{
+ "catalog": {
+  "description": "Entradas de B2 (navegación, guiado y control). Sensores elegidos por el grupo en su presentación de B2; cifras de ficha con su fuente. null = dato no publicado o pendiente de confirmar.",
+  "units": "masa g, dimensiones mm, precio en la moneda indicada, potencia W, alcance m, frecuencia Hz, tensión V, corriente mA",
+  "sources": {
+   "px4_6x": "https://docs.px4.io/main/en/flight_controller/pixhawk6x.html",
+   "holybro_um982": "https://holybro.com/products/h-rtk-um982",
+   "holybro_um982_spec": "https://docs.holybro.com/gps-and-rtk-system/h-rtk-unicore-um982/specification",
+   "px4_um982": "https://docs.px4.io/main/en/gps_compass/rtk_gps_holybro_unicore_um982.html",
+   "sundance_usd1pro": "https://store.sundance.com/product/us-d1-pro/",
+   "livox_avia": "https://www.livoxtech.com/avia/specs",
+   "livox_news_2020": "https://livoxtech.com/news/12",
+   "holybro_ms5525": "https://holybro.com/products/digital-air-speed-sensor-ms5525dso",
+   "px4_fw_tuning": "https://docs.px4.io/main/en/config_fw/position_tuning_guide_fixedwing.html",
+   "px4_release_114": "https://docs.px4.io/main/en/releases/1.14",
+   "respuesta_b1": "Respuesta_B1_a_B2.tex: inercias y cola estimadas con Raymer, ec. 16.52 a 16.54, tablas 6.3, 6.4 y 16.1",
+   "grupo_b2": "Presentación del grupo «UAS Fertilizante - Proyecto Sistemas», bloque B2"
+  }
+ },
+ "sensors": {
+  "pixhawk_6x": {"role": "autopiloto con IMU triple, barómetro doble y magnetómetro", "mass_g": 74, "mass_note": "módulo 23 g + placa base estándar 51 g", "dims_mm": [52.4, 103.4, 16.7], "price": null, "currency": null, "price_label": "sin precio comprobado", "price_note": "la tienda de Holybro y los distribuidores consultados rechazaron la consulta automática (HTTP 429) el 14-12-2026; los buscadores muestran unos 350 a 420 USD según revisión y juego, sin verificar", "power_w": null, "power_note": "la ficha da tensiones (4,9 a 5,5 V) y límites de corriente de puertos, no el consumo", "source": "px4_6x"},
+  "h_rtk_um982": {"role": "GNSS RTK de doble antena con rumbo", "mass_g": 40.3, "mass_note": "placa sin antenas", "dims_mm": [34.8, 58.9, 14.4], "antenna_dims_mm": [27.5, 59.0], "heading_accuracy_deg": 0.1, "heading_baseline_m": 1.0, "update_rate_hz": 20, "price": 249.99, "currency": "USD", "supply_v": 5.0, "current_ma": 350, "power_w": null, "power_note": "potencia = supply_v x current_ma (ficha: ~350 mA a 4,75-5,25 V)", "source": "holybro_um982", "electrical_source": "holybro_um982_spec"},
+  "us_d1_pro": {"role": "radar altímetro de 24 GHz", "mass_g": 140, "dims_mm": [101, 76, 24.71], "range_min_m": 0.5, "range_max_m": 120, "accuracy_m_below_10m": 0.1, "update_rate_hz": 20, "fov_deg": [40, 40], "supply_v_range": [9, 16], "price": 620, "currency": "GBP", "power_w": 3.5, "source": "sundance_usd1pro"},
+  "livox_avia": {"role": "LiDAR de detección de obstáculos", "mass_g": 498, "dims_mm": [91, 61.2, 64.8], "range_m_80pct_0klx": 450, "range_m_10pct": 190, "fov_deg_nonrepetitive": [70.4, 77.2], "point_rate_per_s": 240000, "wavelength_nm": 905, "price": 1599, "currency": "USD", "price_note": "precio de venta de lanzamiento (Livox, 26-10-2020); hoy sin precio en la tienda oficial de DJI para España", "price_source": "livox_news_2020", "power_w": 9, "power_note": "9 W en barrido repetitivo, 16 W en el arranque", "source": "livox_avia"},
+  "ms5525dso": {"role": "sensor de velocidad aerodinámica con tubo Pitot", "mass_g": 2.6, "dims_mm": null, "price": 59.99, "currency": "USD", "price_note": "precio más bajo de distribuidor con tubo PT40", "power_w": null, "source": "holybro_ms5525"}
+ },
+ "airframe_from_B1": {
+  "inertia_full_kgm2": {"Ixx": [2430, 4490], "Iyy": [955, 1640], "Izz": [3500, 4460], "source": "respuesta_b1", "note": "rango entre las clases monomotor y bimotor de hélice; unos ±40 %"},
+  "inertia_empty_kgm2": {"Ixx": [1370, 2530], "Iyy": [540, 920], "Izz": [1980, 2510], "source": "respuesta_b1", "note": "escalado con la masa; no se usa: con el depósito sobre el CG la inercia casi no cambia al vaciarlo (tank_radius_of_gyration_m)"},
+  "tank_radius_of_gyration_m": {"value": 0.3, "source": "scenario: depósito compacto sobre el CG (B1); radio de giro de su masa respecto a los ejes del avión"},
+  "horizontal_tail_area_m2": {"value": 3.7, "source": "respuesta_b1"},
+  "vertical_tail_area_m2": {"value": 2.7, "source": "respuesta_b1"},
+  "tail_arm_m": {"value": 3.7, "source": "respuesta_b1"},
+  "fuselage_length_m": {"value": 7.08, "source": "respuesta_b1 (Raymer, tabla 6.3)"},
+  "horizontal_tail_aspect_ratio": {"value": 4, "source": "scenario: alargamiento habitual de un estabilizador horizontal (Raymer, tabla 4.3); solo para el dibujo de la planta"}
+ },
+ "guidance": {
+  "lateral_guidance_px4": {"value": "NPFG", "note": "PX4 usa NPFG para el guiado lateral de ala fija y TECS para altura y velocidad; NPFG sustituye a L1 desde la v1.14 («FW Position control: switch from L1 to NPFG guidance») y su NPFG_PERIOD es la antigua distancia L1", "source": "px4_fw_tuning", "version_source": "px4_release_114"},
+  "planning_rate_hz": {"value": [0.1, 1], "source": "grupo_b2"},
+  "guidance_rate_hz": {"value": [10, 50], "source": "grupo_b2"}
+ }
+}

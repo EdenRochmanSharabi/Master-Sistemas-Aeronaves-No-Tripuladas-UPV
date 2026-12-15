@@ -1,0 +1,36 @@
+\section{Análisis crítico y conclusiones}\label{sec:conclusiones}
+
+\subsection{Limitaciones del diseño}
+
+\begin{itemize}
+  \item \textbf{Masa.} El avión eléctrico pesa \vMTOW\,kg, frente a \vMTOWpiston\,kg de la variante de combustión monomotor y \vMTOWtwin\,kg de la bimotor con la misma misión, y frente a los \SI{635}{kg} de la Pelican 2 con \SI{300}{kg} de carga \cite{pyka}. La batería supone \vBatteryMass\,kg (\vBatteryShare\,\% del MTOW) y se dimensiona al final de su vida, con el depósito lleno toda la misión (no hay vaciado de emergencia) y con la subida de cada viraje de cabecera a \vTurnHeight\,m. Más masa significa más energía cinética en caso de accidente, lo que eleva el riesgo en tierra en la evaluación SORA.
+  \item \textbf{Vida de la batería.} La batería se sustituye cuando conserva el \SI{80}{\percent} de su capacidad. La ficha de la celda garantiza ese \SI{80}{\percent} a los 500 ciclos con descargas de \SI{4.5}{A} (1\,C), y solo el \SI{75}{\percent} con \SI{10}{A} \cite{molicel}. En pasada la celda trabaja a \vCcruise\,C, pero los picos de \vCpeak\,C del despegue y el calor de cada ciclo acortarán esa vida; el número real de ciclos se mide en banco, y es el término que más pesa en el coste por hectárea de una aeronave eléctrica.
+  \item \textbf{Enlace a baja cota.} A \vBtresEnvKm\,km el margen ideal del enlace principal es de \vBtresEnvMargin\,dB, pero con reflexión en el suelo, alabeo y \SI{3}{dB} de pérdidas de instalación cae a $\vBtresTestMargin$\,dB. Desde la estación lateral central, a \vBtresCentralKm\,km, en esas mismas condiciones quedan \vBtresTestMarginCentral\,dB.
+  \item \textbf{Detección de obstáculos y tráfico.} A \SI{120}{km/h} y \SI{3}{m} del cultivo, el tiempo para reaccionar ante un obstáculo detectado por el LiDAR es corto. Los tendidos no cartografiados siguen siendo el riesgo principal, y ningún sensor de a bordo detecta a tiempo una aeronave tripulada, algo que la operación BVLOS debe mitigar de forma operacional.
+  \item \textbf{Categoría específica.} La operación necesita autorización con SORA \cite{sora}. Con la tabla oficial, la clase de riesgo en tierra intrínseca es 5 en zona rural poco poblada y 3 con el área controlada en tierra, y el nivel SAIL, IV o II con ARC-b, antes de mitigaciones.
+  \item \textbf{Coste.} Solo se conocen los precios de los sensores de navegación (unos 4,1\,k\texteuro{} con IVA, tabla~\ref{tab:b2-dim}) y los de referencia del equipo de comunicaciones (\vBtresUsdAir\,USD a bordo y \vBtresUsdGround\,USD en tierra, sin accesorios). El coste de la aeronave completa, dominado por estructura, motores y baterías, no se ha estimado.
+  \item \textbf{Datos estimados y desarrollo propio.} Los pesos de la función de coste del planificador no están fijados; la dosis se aplica en lazo abierto, y el seguimiento de la altura sobre el cultivo con el radar dentro de TECS no existe en PX4 de serie.
+\end{itemize}
+
+\subsection{Mejoras propuestas}
+\begin{itemize}
+  \item Un vaciado rápido del depósito, que permitiría dimensionar con la misión nominal y ahorrar del orden de \vSizingBattery\,kg de batería; y estudiar una variante híbrida que recupere parte de la diferencia de \vTwinPenalty\,kg con el bimotor de combustión manteniendo la propulsión distribuida.
+  \item Caudalímetro en la línea de la bomba para cerrar el lazo de dosis.
+  \item Receptor de vigilancia del tráfico tripulado (ADS-B, la vigilancia dependiente automática por radiodifusión que emiten muchas aeronaves) para detectar aeronaves agrícolas.
+  \item Programación con la masa estimada de las ganancias de TECS y del trimado, porque la masa cambia de \vMTOW\ a \vEmptyMass\,kg al vaciarse el depósito.
+  \item Medidas en vuelo de la latencia, la pérdida de paquetes y la edad de las correcciones RTK, y del perfil real de cada parcela.
+\end{itemize}
+
+\subsection{Contribución a los Objetivos de Desarrollo Sostenible}
+La Agenda 2030 \cite{ods} fija 17 objetivos. El diseño contribuye a los siguientes, con las cifras del propio trabajo:
+\begin{itemize}
+  \item \textbf{ODS 2, hambre cero.} Con las dosis de \vRateLow\ a \vRateHigh\,L/ha de la Pelican 2, cada carga trata de \vAreaRateLow\ a \vAreaRateHigh\,ha a \SI{120}{km/h} sin pisar el cultivo, de modo que se puede abonar en el momento agronómico adecuado aunque el suelo esté húmedo o el cultivo, alto. Un abonado nitrogenado completo necesita mucho más volumen por hectárea, así que el avión encaja en aplicaciones foliares y de complemento, no en sustituir el abonado de fondo.
+  \item \textbf{ODS 12, producción y consumo responsables.} La dosis variable por mapa y el corte de boquillas por posición RTK evitan solapes y zonas sin tratar (término de cobertura de la función de coste de B2). Volar a \SI{3}{m} sobre el cultivo reduce la deriva hacia parcelas vecinas y cauces.
+  \item \textbf{ODS 13, acción por el clima.} La propulsión eléctrica no tiene emisiones directas: la misión consume \vElecEnergy\,kWh de batería, frente a unos \vFuelLitres\,L de gasolina de la variante de combustión. Las emisiones indirectas dependen del origen de la electricidad de carga.
+  \item \textbf{ODS 15, vida de ecosistemas terrestres.} El avión no pisa la parcela, así que no compacta el suelo ni abre rodadas en el cultivo como un tractor con pulverizador.
+  \item \textbf{ODS 9, industria, innovación e infraestructura.} Integra propulsión eléctrica distribuida, navegación RTK y guiado autónomo con componentes abiertos (PX4, MAVLink), y opera desde pistas agrícolas existentes.
+  \item \textbf{ODS 3, salud y bienestar.} No hay piloto a bordo expuesto a vuelos a \SI{3}{m} del suelo cerca de tendidos, ni a la nube de producto; el piloto remoto supervisa desde la estación de tierra.
+\end{itemize}
+
+\subsection{Conclusión}
+El caso D es viable con un avión eléctrico de ala fija de \vMTOW\,kg, controlado por PX4 con navegación RTK y comunicado por un enlace Wi-Fi punto a punto. El diseño cumple la misión con margen en energía, potencia y capacidad de enlace, pero paga la elección eléctrica con unos \vTwinPenalty\,kg más que un bimotor de combustión, y su operación segura depende de tres condiciones que este trabajo no puede cerrar en papel: el perfil de cada parcela para el enlace, el mapa de tendidos para la evitación y la vida real de las baterías para el coste.

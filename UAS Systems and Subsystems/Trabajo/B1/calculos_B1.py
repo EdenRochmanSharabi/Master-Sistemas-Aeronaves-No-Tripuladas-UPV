@@ -11,6 +11,11 @@ import sys
 import time
 from pathlib import Path
 
+from combustion_B1 import PistonPlant
+from dosis_B1 import dose_macros
+from referencia_B1 import reference_empty_fraction, reference_macros
+from virajes_B1 import HeadlandTurn
+
 KMH_PER_MS = 3.6
 S_PER_MIN = 60.0
 J_PER_KWH = 3.6e6
@@ -31,7 +36,7 @@ TAKEOFF_MEAN_SPEED_RATIO = 0.7
 GROUND_EFFECT_FACTOR = 16.0
 # Raymer eq. 12.48, Oswald factor of a straight wing
 OSWALD_A, OSWALD_B, OSWALD_EXP, OSWALD_C = 1.78, 0.045, 0.68, 0.64
-CURVE_SPEEDS = range(18, 51)
+CURVE_MAX_SPEED = 51
 
 
 def stamp():
@@ -141,11 +146,12 @@ class Propellers:
 class Mission:
     """Mission D profile: climb, spray passes, headland turns and reserve."""
 
-    def __init__(self, p, atm, aero, props):
-        self.atm, self.aero, self.props = atm, aero, props
+    def __init__(self, p, atm, aero, props, turns):
+        self.atm, self.aero, self.props, self.turns = atm, aero, props, turns
         self.speed = p["spray_speed"] / KMH_PER_MS
         self.t_op = p["operation_time"] * S_PER_MIN
         self.turn_fraction = p["turn_time_fraction"]
+        self.turn_count = turns.count((1 - self.turn_fraction) * self.t_op, self.speed)
         self.turn_n = 1 / math.cos(math.radians(p["turn_bank_angle"]))
         self.t_reserve = p["reserve_time"] * S_PER_MIN
         self.climb_rate = p["climb_rate"]
@@ -173,8 +179,13 @@ class Mission:
         energy = (pw["climb"] * self.t_climb
                   + pw["straight"] * (1 - self.turn_fraction) * self.t_op
                   + pw["turn"] * self.turn_fraction * self.t_op
-                  + pw["reserve"] * self.t_reserve)
+                  + pw["reserve"] * self.t_reserve + self.turn_climb(mass))
         return energy, pw
+
+    def turn_climb(self, mass):
+        """Shaft energy of the pull-ups to the turn height, at the turn propeller efficiency."""
+        thrust = self.aero.drag(mass, self.speed, self.turn_n)
+        return self.turns.climb_work(mass, self.turn_count) / self.props.efficiency(thrust, self.speed)
 
     def total_time(self):
         return self.t_climb + self.t_op + self.t_reserve
@@ -184,8 +195,10 @@ class Mission:
         steps = int(self.t_op)
         energy = 0.0
         for i in range(steps):
-            pw = self.powers(mtow - payload * i / steps)
-            energy += pw["straight"] * (1 - self.turn_fraction) + pw["turn"] * self.turn_fraction
+            mass = mtow - payload * i / steps
+            pw = self.powers(mass)
+            energy += (pw["straight"] * (1 - self.turn_fraction) + pw["turn"] * self.turn_fraction
+                       + self.turn_climb(mass) / steps)
         print(f"{stamp()} [devlog] calculos_B1.Mission.nominal_shaft_energy steps={steps} "
               f"kwh={energy / J_PER_KWH:.2f}", file=sys.stderr)
         empty = self.powers(mtow - payload)
@@ -203,6 +216,7 @@ class ElectricPlant:
         cell_wh = p["cell_capacity"] * p["cell_nominal_voltage"]
         self.pack_wh_per_kg = cell_wh / (p["cell_mass"] / G_PER_KG) * p["pack_cell_mass_fraction"]
         self.fixed_mass = p["motor_count"] * (p["motor_mass"] + p["inverter_mass"])
+        self.added_mass = p["motor_count"] * p["variable_pitch_hub_mass"]
 
     def battery_energy(self, shaft_energy, avionics_energy):
         return (shaft_energy / self.chain + avionics_energy) / self.window
@@ -210,25 +224,6 @@ class ElectricPlant:
     def variable_mass(self, shaft_energy, avionics_energy, climb_power):
         wh = self.battery_energy(shaft_energy, avionics_energy) / J_PER_WH
         return wh / self.pack_wh_per_kg
-
-
-class PistonPlant:
-    """Gasoline piston engine; replaces the electric motors and inverters."""
-
-    name = "piston"
-
-    def __init__(self, p, electric_fixed_mass):
-        self.bsfc = p["piston_bsfc"]
-        self.specific_power = p["piston_specific_power"]
-        self.fuel_system = p["fuel_system_mass"]
-        self.electric_fixed_mass = electric_fixed_mass
-        self.fuel_mass = 0.0
-        self.engine_mass = 0.0
-
-    def variable_mass(self, shaft_energy, avionics_energy, climb_power):
-        self.fuel_mass = self.bsfc * (shaft_energy + avionics_energy) / J_PER_KWH
-        self.engine_mass = climb_power / W_PER_KW / self.specific_power
-        return self.fuel_mass + self.engine_mass + self.fuel_system - self.electric_fixed_mass
 
 
 class Sizer:
@@ -244,7 +239,7 @@ class Sizer:
             shaft, pw = self.mission.shaft_energy(mass)
             avionics = self.mission.avionics * self.mission.total_time()
             variable = plant.variable_mass(shaft, avionics, pw["climb"])
-            new = (payload + variable) / (1 - self.empty_fraction)
+            new = (payload + plant.added_mass + variable) / (1 - self.empty_fraction)
             if abs(new - mass) < SIZING_TOLERANCE_KG:
                 print(f"{stamp()} [devlog] calculos_B1.Sizer.size.converged plant={plant.name} "
                       f"it={it} mtow={new:.1f}", file=sys.stderr)
@@ -326,8 +321,8 @@ class Performance:
         torque = self.p["motor_continuous_torque"]
         return motors * self.motor_power(self.props.max_rps(speed), torque)
 
-    def climb_rate(self, mtow, motors):
-        vc = self.mission.climb_speed()
+    def climb_rate(self, mtow, motors, speed=None):
+        vc = speed or self.mission.climb_speed()
         thrust = self.props.thrust(self.continuous_shaft(motors, vc), vc)
         return (thrust - self.aero.drag(mtow, vc)) * vc / (mtow * self.atm.g)
 
@@ -353,28 +348,9 @@ class Performance:
         }
 
 
-def reference_empty_fraction(p, electric):
-    """Pelican 2 airframe + systems fraction, battery removed with our pack Wh/kg."""
-    set_kwh = p["ref_battery_total"] / p["ref_battery_sets"]
-    battery = set_kwh * W_PER_KW / electric.pack_wh_per_kg
-    fraction = (p["ref_empty_with_battery"] - battery) / p["ref_gross_weight"]
-    print(f"{stamp()} [devlog] calculos_B1.reference_empty_fraction battery_kg={battery:.1f} "
-          f"fe={fraction:.3f}", file=sys.stderr)
-    return fraction, battery, set_kwh
-
-
-def reference_check(p, aero, props, electric):
-    """Energy our polar predicts for Pelican 2 at its gross weight and endurance."""
-    v = p["spray_speed"] / KMH_PER_MS
-    shaft = props.shaft_power(aero.drag(p["ref_gross_weight"], v), v)
-    electric_w = shaft / electric.chain + p["avionics_power"] * W_PER_KW
-    return {"power_kw": electric_w / W_PER_KW,
-            "energy_kwh": electric_w * p["ref_endurance"] * S_PER_MIN / J_PER_KWH}
-
-
-def power_curve(aero, props, perf, masses):
+def power_curve(aero, props, perf, masses, stall):
     rows = []
-    for v in CURVE_SPEEDS:
+    for v in [stall, *range(math.ceil(stall), CURVE_MAX_SPEED)]:
         row = {"v_kmh": v * KMH_PER_MS}
         for label, m in masses.items():
             row[label] = aero.drag(m, v) * v / W_PER_KW
@@ -405,13 +381,16 @@ def size_aircraft(p):
     atm = Atmosphere(p)
     aero = Aerodynamics(p, atm)
     props = Propellers(p, atm)
-    mission = Mission(p, atm, aero, props)
+    turns = HeadlandTurn.from_plot(p)
+    mission = Mission(p, atm, aero, props, turns)
     electric = ElectricPlant(p)
     fe, ref_batt, ref_set = reference_empty_fraction(p, electric)
     sizer = Sizer(mission, fe)
     payload = p["tank_volume"] * p["fertilizer_density"]
 
     elec = sizer.size(payload, electric)
+    twin = PistonPlant(p, electric.fixed_mass, engines=2)
+    gas_twin = sizer.size(payload, twin)
     piston = PistonPlant(p, electric.fixed_mass)
     gas = sizer.size(payload, piston)
     mtow, pw = elec["mtow"], elec["powers"]
@@ -423,8 +402,9 @@ def size_aircraft(p):
     cruise_elec = pw["straight"] / electric.chain + mission.avionics
     bat = BatteryDesign(p, electric).configure(required_j, peak_elec, cruise_elec)
     motors = perf.motor_points(pw)
-    nominal = mission.nominal_shaft_energy(mtow, payload)
-    ref = reference_check(p, aero, props, electric)
+    nominal_kwh = (mission.nominal_shaft_energy(mtow, payload) / electric.chain
+                   + elec["avionics"]) / J_PER_KWH
+    elec_kwh = (elec["shaft"] / electric.chain + elec["avionics"]) / J_PER_KWH
 
     area, span = aero.wing(mtow)
     v = mission.speed
@@ -465,8 +445,10 @@ def size_aircraft(p):
         "PElecCruise": (cruise_elec / W_PER_KW, 1), "PElecPeak": (peak_elec / W_PER_KW, 0),
         "EtaChain": (electric.chain, 3), "EtaProp": (props.efficiency(drag_straight, v), 2),
         "ShaftEnergy": (elec["shaft"] / J_PER_KWH, 1),
-        "ElecEnergy": ((elec["shaft"] / electric.chain + elec["avionics"]) / J_PER_KWH, 1),
-        "NominalEnergy": ((nominal / electric.chain + elec["avionics"]) / J_PER_KWH, 1),
+        "ElecEnergy": (elec_kwh, 1), "NominalEnergy": (nominal_kwh, 1),
+        "SizingExtra": (100 * (elec_kwh / nominal_kwh - 1), 0),
+        "SizingBattery": (batt_mass * (1 - nominal_kwh / elec_kwh), 0),
+        "SizingMtow": (batt_mass * (1 - nominal_kwh / elec_kwh) / (1 - fe), 0),
         "Window": (electric.window, 2), "RequiredEnergy": (bat["required_kwh"], 1),
         "TotalTime": (mission.total_time() / S_PER_MIN, 1), "ClimbTime": (mission.t_climb, 0),
         "NP": (bat["np"], 0), "NPpack": (bat["np_per_pack"], 0), "Cells": (bat["cells"], 0),
@@ -490,7 +472,9 @@ def size_aircraft(p):
         "TqStraight": (motors["torque_straight"], 0), "TqTurn": (motors["torque_turn"], 0),
         "TqClimb": (motors["torque_climb"], 0), "TqClimbOEI": (motors["torque_climb_oei"], 0),
         "MotorContKw": (motors["cont_kw_climb"], 1),
+        "RpmAtVmin": (p["motor_kv_peak_load"] * bat["v_min"], 0),
         "TOshaft": (to["shaft_kw"], 0), "TOthrust": (to["static_thrust"], 0),
+        "TOshaftProp": (to["shaft_kw"] / props.count, 0), "PStraightProp": (pw["straight"] / W_PER_KW / props.count, 1),
         "TOTW": (to["static_thrust"] / (mtow * atm.g), 2), "Vlof": (to["v_lof"], 1),
         "GroundRoll": (to["ground_roll"], 0),
         "ClimbRate": (perf.climb_rate(mtow, props.count), 1),
@@ -499,16 +483,20 @@ def size_aircraft(p):
         "FuelMass": (piston.fuel_mass, 1),
         "FuelLitres": (piston.fuel_mass / p["gasoline_density"], 0),
         "EngineMass": (piston.engine_mass, 0), "PistonPenalty": (mtow - gas["mtow"], 0),
-        "RefPower": (ref["power_kw"], 1), "RefEnergy": (ref["energy_kwh"], 1),
-        "RefUsable": (ref_set * electric.window, 1),
-        "RefGap": (100 * abs(ref["energy_kwh"] / (ref_set * electric.window) - 1), 0),
+        "MTOWtwin": (gas_twin["mtow"], 0), "TwinPenalty": (mtow - gas_twin["mtow"], 0),
+        "TwinExtra": (gas_twin["mtow"] - gas["mtow"], 0), "HubMass": (electric.added_mass, 0),
+        "TurnClimbKwh": (mission.turn_climb(mtow) / J_PER_KWH, 1),
         "PayloadExcess": (100 * (payload / p["ref_payload"] - 1), 0),
         "SpeedStallRatio": (v / stall_tas, 1), "TurnN": (mission.turn_n, 2),
         "TurnDragIncrease": (100 * (aero.drag(mtow, v, mission.turn_n) / drag_straight - 1), 0),
         "SprayTime": ((1 - mission.turn_fraction) * mission.t_op / S_PER_MIN, 1),
         "ModuleVoltage": (p["cells_per_module_series"] * p["cell_nominal_voltage"], 1),
     }
-    curve = power_curve(aero, props, perf, {"mtow": mtow, "empty_tank": mtow - payload})
+    macros.update(reference_macros(p, aero, props, electric, ref_set))
+    macros.update(turns.macros(span, mission.turn_count, perf.climb_rate(mtow, props.count, v), v,
+                               stall_tas * math.sqrt(mission.turn_n)))
+    macros.update(dose_macros(p, rate, macros["SprayTime"][0]))
+    curve = power_curve(aero, props, perf, {"mtow": mtow, "empty_tank": mtow - payload}, stall_tas)
     return macros, curve
 
 

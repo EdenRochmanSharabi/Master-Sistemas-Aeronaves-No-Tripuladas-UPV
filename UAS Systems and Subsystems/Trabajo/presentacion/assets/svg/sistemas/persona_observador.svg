@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120" width="240" height="480" color="#424A50" font-family="Dosis, Arial, sans-serif">
+<title>Observador (VLOS) con la mano de visera</title>
+<desc>Dibujo propio de línea en rejilla de icono (60 × 120). Uso: Observador del espacio aéreo o de la aeronave, EVLOS.</desc>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="32.2" r="8.2" fill="currentColor" stroke="none"/><path d="M26,42.6 L26,72.4" stroke-width="2.8" vector-effect="non-scaling-stroke"/><path d="M26,72.4 L17.9,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M26,72.4 L34.1,112" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="M15.7,69.5 L26,47" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M26,47 L34.8,57.3 L31.1,30" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M34,34 L58,14" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></g>
+</svg>

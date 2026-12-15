@@ -4,12 +4,12 @@ Todas las cifras de este bloque salen del script \texttt{B1/calculos\_B1.py} (an
 
 \subsection{Requisitos de la misión y caso de dimensionado}
 
-La misión D exige transportar \SI{300}{\litre} de fertilizante y pulverizar durante \SI{30}{\minute} a más de \SI{100}{\kilo\metre\per\hour}. Para fijar la masa de carga se toma el fertilizante líquido más denso de uso común, la solución UAN-32 (\SI{1.318}{\kilo\gram\per\litre} a \SI{20}{\celsius} \cite{nutrien}). La carga de pago es entonces de \vPayload\,\si{kg}. La aeronave de referencia más cercana es la Pyka Pelican 2, un avión eléctrico autónomo de aplicación aérea con \SI{300}{kg} de carga, \SI{635}{kg} de peso máximo y una velocidad de aplicación de 60 a \SI{70}{kt} \cite{pyka}, unos \SI{35}{min} de vuelo por carga de batería \cite{avweek}.
+La misión D exige transportar \SI{300}{\litre} de fertilizante y pulverizar durante \SI{30}{\minute} a más de \SI{100}{\kilo\metre\per\hour} (tabla~\ref{tab:b1-req}). Para fijar la masa de carga se toma el fertilizante líquido más denso de uso común, la solución de urea y nitrato amónico con un \vNitrogenFraction\,\% de nitrógeno (UAN-32, \SI{1.318}{\kilo\gram\per\litre} a \SI{20}{\celsius} \cite{nutrien}). La carga de pago es entonces de \vPayload\,\si{kg}. La aeronave de referencia más cercana es la Pyka Pelican 2, un avión eléctrico autónomo de aplicación aérea con \SI{300}{kg} de carga, \SI{635}{kg} de peso máximo, una velocidad de aplicación de 60 a \SI{70}{kt}, \SI{20}{m} de anchura de pasada y \SI{35}{min} de vuelo más \SI{10}{min} de reserva por juego de baterías \cite{pyka}.
 
 \begin{table}[h]
   \centering
-  \caption{Requisitos de la misión D y valores de diseño adoptados.}
-  \begin{tabular}{l l l}
+  \caption{Requisitos de la misión D y valores de diseño adoptados. ISA: atmósfera estándar internacional.}\label{tab:b1-req}
+  \begin{tabularx}{\textwidth}{@{}l l Y@{}}
     \toprule
     Magnitud & Requisito & Diseño \\
     \midrule
@@ -17,31 +17,33 @@ La misión D exige transportar \SI{300}{\litre} de fertilizante y pulverizar dur
     Velocidad de operación & $>\SI{100}{\kilo\metre\per\hour}$ & \SI{120}{\kilo\metre\per\hour} (\vSprayMs\,m/s) \\
     Tiempo de operación & \SI{30}{\minute} & \SI{30}{\minute} + \SI{10}{\minute} de reserva \\
     Altura de pasada & no fijado & \SI{3}{m} sobre el cultivo \\
-    Anchura de pasada & no fijado & \SI{18}{m} (como la Pelican 2 \cite{pyka}) \\
-    Virajes en cabecera & no fijado & \SI{25}{\percent} del tiempo, \SI{45}{\degree} de alabeo \\
+    Anchura de pasada & no fijado & \SI{18}{m} (algo menos que los \SI{20}{m} de la Pelican 2 \cite{pyka}, conservador) \\
+    Virajes en cabecera & no fijado & \SI{25}{\percent} del tiempo, a \vTurnHeight\,m y \SI{45}{\degree} de alabeo \\
+    Alabeo en pasada & no fijado & máximo \vPassBankMax\si{\degree} (punta de ala a \vPassTipClearance\,m del cultivo) \\
     Atmósfera de cálculo & no fijado & ISA+\SI{20}{\celsius} al nivel del mar ($\rho=\vRhoHot$\,kg/m$^3$) \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
-Se dimensiona con un caso conservador: el depósito permanece lleno durante toda la misión (despegue, ascenso a \SI{100}{m}, \SI{30}{min} de operación y \SI{10}{min} de reserva). Es el caso de una aplicación abortada por viento o deriva en la que la aeronave debe volver con la carga. En la misión nominal el depósito se vacía y la energía necesaria baja de \vElecEnergy\ a \vNominalEnergy\,kWh, lo que deja margen adicional.
+Se dimensiona con un caso envolvente: el depósito permanece lleno durante toda la misión (despegue, ascenso a \SI{100}{m}, \SI{30}{min} de operación y \SI{10}{min} de reserva). Es el caso de una aplicación abortada por viento o deriva en la que la aeronave debe volver con la carga, y es obligado porque el diseño no tiene vaciado de emergencia: la bomba da \vFlow\,L/min, pensados para pulverizar, y tardaría \vSprayTime\,min en vaciar el depósito. En la misión nominal el depósito se vacía al pulverizar y la energía necesaria baja de \vElecEnergy\ a \vNominalEnergy\,kWh. El caso envolvente pide, por tanto, un \vSizingExtra\,\% más de energía, del orden de \vSizingBattery\,kg más de batería y unos \vSizingMtow\,kg más de MTOW (estimación de primer orden, sin volver a iterar el balance de masas). Un sistema de vaciado rápido permitiría dimensionar con la misión nominal; se deja como mejora.
 
 \subsection{Tipo de UAV}
 
 \subsubsection{Generación de sustentación: ala fija}
-La velocidad mínima de \SI{100}{\kilo\metre\per\hour} y la duración de \SI{30}{min} con unos \SI{400}{kg} de carga descartan el globo o dirigible (LTA): su velocidad es baja y su superficie frontal lo hace inviable con viento. Entre ala rotatoria y ala fija decide la potencia necesaria. Un avión de este tamaño alcanza una eficiencia aerodinámica $L/D$ de \vLDmax\ (apartado~\ref{sec:aero}); un helicóptero en vuelo de avance tiene una eficiencia equivalente varias veces menor, y un multirrotor aún menos, porque sostiene todo el peso con potencia inducida. El único pulverizador de ala rotatoria con una capacidad comparable, el Rotor Sprayhawk (un Robinson R44 no tripulado con depósito de unos \SI{110}{gal}), necesita un motor de combustión y \SI{1135}{kg} de peso máximo \cite{sprayhawk}. La misión D no exige despegue vertical, a diferencia de las misiones A, B y F. El avión puede operar desde una pista agrícola de tierra o hierba, la misma que usan los aviones de fumigación tripulados; la carrera de despegue estimada es de \vGroundRoll\,m (apartado~\ref{sec:prop}). Por ello se elige \textbf{ala fija} convencional: ala alta recta, tren triciclo fijo y barras de pulverización en el borde de salida.
+La velocidad mínima de \SI{100}{\kilo\metre\per\hour} y la duración de \SI{30}{min} con unos \SI{400}{kg} de carga descartan el globo o dirigible (más ligero que el aire, LTA): su velocidad es baja y su superficie frontal lo hace inviable con viento. Entre ala rotatoria y ala fija decide la potencia necesaria. Un avión de este tamaño alcanza una eficiencia aerodinámica $L/D$ de \vLDmax\ (apartado~\ref{sec:aero}); un helicóptero en vuelo de avance tiene una eficiencia equivalente varias veces menor, y un multirrotor aún menos, porque sostiene todo el peso con potencia inducida. El único pulverizador de ala rotatoria con una capacidad comparable, el R44 Sprayhawk (un Robinson R44 no tripulado con un depósito de \SI{100}{gal} según su ficha y \SI{110}{gal} de capacidad útil según el texto del fabricante), necesita un motor de combustión y \SI{1134}{kg} de peso máximo \cite{sprayhawk}. La misión D no exige despegue vertical, a diferencia de las misiones A, B y F. El avión puede operar desde una pista agrícola de tierra o hierba, la misma que usan los aviones de fumigación tripulados; la carrera de despegue estimada es de \vGroundRoll\,m (apartado~\ref{sec:prop}). Por ello se elige \textbf{ala fija} convencional: ala alta recta, tren triciclo fijo y barras de pulverización en el borde de salida.
 
 \subsubsection{Tamaño}
-Con un peso máximo al despegue (MTOW) de \vMTOW\,kg y \vSpan\,m de envergadura, la aeronave queda muy por encima de los MAV y SUAV, que no superan unas decenas de kilogramos. Por masa y tamaño es un UAS civil de gran tamaño, por encima de los MAV y SUAV, que operan a baja cota. No es un MALE ni un HALE: vuela a pocos metros del suelo y su autonomía es de unos \SI{40}{min}, no de decenas de horas.
+La clasificación por tamaño agrupa los UAS en microvehículos aéreos (MAV, de gramos a unos cientos de gramos y alcance de cientos de metros), UAS pequeños (SUAV, hasta unas decenas de kilogramos, que operan a baja cota y a pocos kilómetros), UAS tácticos (TUAS, de unos cientos de kilogramos y alcance de decenas de kilómetros), y los de altitud media y gran autonomía (MALE) o gran altitud y gran autonomía (HALE), de varias toneladas y decenas de horas de vuelo. Con un peso máximo al despegue (MTOW) de \vMTOW\,kg y \vSpan\,m de envergadura, por masa y alcance entra en la clase táctica (\textbf{TUAS}) de esta clasificación, que procede del ámbito militar; por su uso es un \textbf{UAS civil} de trabajo aéreo agrícola, operado a muy baja cota. No es un MALE ni un HALE: vuela a pocos metros del suelo y su autonomía es de unos \SI{40}{min}.
 
 \subsubsection{Nivel de autonomía}
-Se elige un \textbf{SA-UAS} (semiautónomo). La aeronave ejecuta sola el patrón de pasadas, los virajes de cabecera y la apertura y cierre de boquillas a partir del plano de la parcela, porque a \SI{3}{m} del suelo y \vSprayMs\,m/s un piloto remoto no podría mantener la altura y el solape con la precisión necesaria. Un piloto remoto supervisa la operación y puede abortar, mandar regresar o ejecutar la terminación de vuelo. Un FA-UAS no es compatible con la responsabilidad del piloto remoto que exige el marco europeo, y un RPAS puro no es viable a esa altura y velocidad.
+Se elige un \textbf{SA-UAS} (UAS semiautónomo). La aeronave ejecuta sola el patrón de pasadas, los virajes de cabecera y la apertura y cierre de boquillas a partir del plano de la parcela, porque a \SI{3}{m} del suelo y \vSprayMs\,m/s un piloto remoto no podría mantener la altura y el solape con la precisión necesaria. Un piloto remoto supervisa la operación y puede abortar, mandar regresar o ejecutar la terminación de vuelo. Un sistema pilotado a distancia en todo momento (RPAS) no es viable a esa altura y velocidad. Un UAS totalmente autónomo (FA-UAS), sin posibilidad de intervención del piloto, no está prohibido en la categoría específica: el Reglamento (UE) 2019/947 define la operación autónoma (art.~2.17) y la admite con la autorización y la evaluación de riesgos correspondientes; solo la categoría abierta la excluye \cite{ue947}. Se elige el SA-UAS por diseño y mitigación: la supervisión humana cubre lo que los sensores de a bordo no resuelven, como el tráfico tripulado o personas que entran en la parcela.
 
 \subsubsection{Categoría EASA}
+La operación es \textbf{BVLOS} (más allá del alcance visual del piloto): el avión trabaja hasta a \SI{2.5}{km} de la estación a \SI{3}{m} del suelo, donde no se le ve de forma continua. Eso exige en la evaluación de riesgos una estrategia frente al tráfico tripulado; este diseño no lleva detección de tráfico a bordo (apartado~\ref{sec:b2-obst}), así que esa mitigación es operacional.
 \begin{itemize}
-  \item \textbf{No es categoría abierta}: esta exige menos de \SI{25}{kg} de MTOW \cite{ue947}.
-  \item \textbf{No es obligatoria la categoría certificada}: la operación no se realiza sobre aglomeraciones de personas ni transporta personas \cite{ue947,ue945}. Tampoco transporta mercancías peligrosas: las fichas de seguridad de las soluciones UAN no exigen señalización de transporte \cite{uansds}.
-  \item \textbf{Categoría específica}: la operación requiere una autorización basada en una evaluación de riesgos con la metodología SORA \cite{sora}. La dimensión característica de \vSpan\,m y la energía cinética elevada sitúan el riesgo en tierra en la franja alta. Este riesgo se mitiga con un área de operación controlada (la propia finca, sin terceros) y vuelo por debajo de \SI{120}{m} en espacio aéreo no controlado rural. Cabe esperar un nivel SAIL III o IV; su determinación detallada queda fuera de este bloque.
+  \item \textbf{No es categoría abierta}: esta exige menos de \SI{25}{kg} de MTOW (art.~4.1.b), vuelo en alcance visual (art.~4.1.d) y que la aeronave no suelte ningún material (art.~4.1.f) \cite{ue947}. Pulverizar es soltar material.
+  \item \textbf{No es obligatoria la categoría certificada}: la operación no se realiza sobre aglomeraciones de personas ni transporta personas \cite{ue947,ue945}. Tampoco transporta mercancías peligrosas: la ficha de seguridad de las soluciones UAN las declara no reguladas para el transporte \cite{uansds}.
+  \item \textbf{Categoría específica}: la operación requiere una autorización basada en una evaluación de riesgos (art.~11), con la metodología SORA (evaluación de riesgos de operaciones específicas) del grupo de autoridades JARUS en su versión 2.5, que EASA adoptó como medio aceptable de cumplimiento (AMC1 del art.~11) en la Decisión 2025/018/R \cite{sora}. Con la tabla oficial, una dimensión característica de \vSpan\,m (columna de \SI{20}{m}, que decide frente a una velocidad máxima muy inferior a \SI{75}{m/s}) dan una clase de riesgo en tierra intrínseca (GRC) de 5 en zona rural poco poblada (menos de 5 personas/km$^2$) y de 3 si el área de operación está controlada en tierra (la finca sin terceros). En espacio aéreo no controlado, por debajo de \SI{500}{ft} y sobre zona rural, la clase de riesgo aéreo inicial (ARC) es la b. Con ARC-b, la tabla de nivel de garantía e integridad (SAIL) da SAIL IV con GRC 5 y SAIL II con GRC 3. Es una estimación sin aplicar mitigaciones ni evaluar las de contención; la determinación final corresponde a la evaluación completa.
 \end{itemize}
 Además, la Directiva 2009/128/CE prohíbe la pulverización aérea de \emph{plaguicidas} salvo excepciones autorizadas caso por caso \cite{dir128}. La misión D aplica fertilizantes, que no están afectados por esa prohibición. Si la aeronave se usase también para fitosanitarios, cada aplicación necesitaría esa autorización.
 
@@ -49,13 +51,13 @@ Además, la Directiva 2009/128/CE prohíbe la pulverización aérea de \emph{pla
 
 El MTOW se obtiene cerrando el balance de masas:
 \begin{equation}
-  \mathrm{MTOW} = \frac{m_{pl} + m_{bat}}{1 - f_e},
+  \mathrm{MTOW} = \frac{m_{pl} + m_{bat} + m_{h}}{1 - f_e},
 \end{equation}
-donde $m_{pl}$ es la carga de pago, $m_{bat}$ la batería (que depende de la energía de la misión y, por tanto, del propio MTOW) y $f_e$ la fracción de masa de estructura, sistemas, motores y equipo de pulverización. La fracción $f_e$ se deduce de la Pelican 2 \cite{pyka}: tiene \SI{335}{kg} en vacío con batería y \SI{635}{kg} de peso máximo. Con 90\,kWh repartidos en 5 juegos intercambiables \cite{pyka}, un juego a bordo son \vRefSet\,kWh. Con la energía específica de pack de este diseño (\vPackWhkg\,Wh/kg, apartado~\ref{sec:bat}) ese juego pesa \vRefBattery\,kg, así que $f_e=\vEmptyFraction$. La ecuación se itera hasta que la masa converge.
+donde $m_{pl}$ es la carga de pago, $m_{bat}$ la batería (que depende de la energía de la misión y, por tanto, del propio MTOW), $m_{h}$ la masa que este diseño añade sobre la referencia (los cubos de paso variable, apartado~\ref{sec:prop}) y $f_e$ la fracción de masa de estructura, sistemas, motores y equipo de pulverización. La fracción $f_e$ se deduce de la Pelican 2 \cite{pyka}: tiene \SI{335}{kg} en vacío con batería y \SI{635}{kg} de peso máximo. Con 90\,kWh repartidos en 5 juegos intercambiables \cite{pyka}, un juego a bordo son \vRefSet\,kWh. Con la energía específica de pack de este diseño (\vPackWhkg\,Wh/kg, apartado~\ref{sec:bat}) ese juego pesa \vRefBattery\,kg, así que $f_e=\vEmptyFraction$. La ecuación se itera hasta que la masa converge; la tabla~\ref{tab:b1-masas} da el desglose resultante.
 
 \begin{table}[h]
   \centering
-  \caption{Desglose de masas del diseño.}
+  \caption{Desglose de masas del diseño.}\label{tab:b1-masas}
   \begin{tabular}{l r r}
     \toprule
     Partida & Masa (kg) & Fracción del MTOW \\
@@ -63,6 +65,7 @@ donde $m_{pl}$ es la carga de pago, $m_{bat}$ la batería (que depende de la ene
     Fertilizante (\SI{300}{\litre} de UAN-32) & \vPayload & \vPayloadShare\,\% \\
     Batería (4 packs) & \vBatteryMass & \vBatteryShare\,\% \\
     Motores e inversores (4 + 4) & \vPropulsionMass & \\
+    Cubos de paso variable y actuadores (4) & \vHubMass & \\
     Estructura, depósito, pulverización y aviónica & \vStructure & \\
     \midrule
     \textbf{MTOW} & \textbf{\vMTOW} & 100\,\% \\
@@ -70,42 +73,47 @@ donde $m_{pl}$ es la carga de pago, $m_{bat}$ la batería (que depende de la ene
   \end{tabular}
 \end{table}
 
-\textbf{Comprobación con la Pelican 2.} Con la polar del apartado~\ref{sec:aero}, al peso máximo de la Pelican 2 y a \SI{120}{\kilo\metre\per\hour}, el modelo predice una potencia eléctrica de \vRefPower\,kW y una energía de \vRefEnergy\,kWh para sus \SI{35}{min} de vuelo. Su juego de baterías ofrece unos \vRefUsable\,kWh útiles con los mismos márgenes de este diseño. La diferencia es del \vRefGap\,\%, lo que da confianza en la polar y en la cadena de rendimientos.
+\textbf{Comprobación con la Pelican 2.} Con la polar del apartado~\ref{sec:aero}, al peso máximo de la Pelican 2 y a \SI{120}{\kilo\metre\per\hour}, el modelo predice una potencia eléctrica de \vRefPower\,kW. Su juego de baterías debe cubrir los \SI{35}{min} de vuelo y los \SI{10}{min} de reserva que publica Pyka \cite{pyka}: \vRefMinutes\,min y \vRefEnergy\,kWh (\vRefEnergyFlight\,kWh solo para los \SI{35}{min}). Con la ventana de estado de carga de este diseño (0,90) y la batería nueva, el juego ofrece \vRefUsable\,kWh útiles: la diferencia es del \vRefGap\,\%, lo que da confianza en la polar y en la cadena de rendimientos. Si se aplica además el criterio de final de vida de este diseño (\SI{80}{\percent} de capacidad), quedan \vRefUsableEOL\,kWh, y la energía necesaria los supera en un \vRefGapEOL\,\%: la Pelican 2 volaría unos \vRefMinutesEOL\,min en total. La comparación coherente es con la batería nueva, porque la autonomía de catálogo se da para ella; este diseño, en cambio, se dimensiona al final de la vida de la batería.
 
-El MTOW es mayor que el de la Pelican 2 por tres motivos: hay un \vPayloadExcess\,\% más de carga (\vPayload\ frente a \SI{300}{kg}), el caso de dimensionado mantiene el depósito lleno durante toda la misión y añade reserva, y la batería se dimensiona al final de su vida útil.
+El MTOW es mayor que el de la Pelican 2 por cuatro motivos: hay un \vPayloadExcess\,\% más de carga (\vPayload\ frente a \SI{300}{kg}), el caso de dimensionado mantiene el depósito lleno durante toda la misión y añade reserva, la batería se dimensiona al final de su vida útil y cada viraje de cabecera se hace en altura (apartado~\ref{sec:virajes}).
 
 \subsection{Aerodinámica: sustentación y resistencia}\label{sec:aero}
 
-\textbf{Ala.} La carga alar se fija con la velocidad de pérdida. Con flaps y a MTOW se impone $V_S=\SI{20}{m/s}$ EAS (\vStallKmh\,km/h, \vStallKt\,kt), similar a los \SI{35}{kt} de la Pelican 2 \cite{pyka}, y $C_{L,max}=1{,}9$ con flap ranurado simple \cite{raymer}:
+\textbf{Ala.} La carga alar se fija con la velocidad de pérdida. Con flaps y a MTOW se impone $V_S=\SI{20}{m/s}$ de velocidad equivalente (EAS, la velocidad que daría la misma presión dinámica al nivel del mar; \vStallKmh\,km/h, \vStallKt\,kt), similar a los \SI{35}{kt} de la Pelican 2 \cite{pyka}, y $C_{L,max}=1{,}9$ con flap ranurado simple \cite{raymer}. Con la densidad ISA al nivel del mar, $\rho_0=\SI{1.225}{kg/m^3}$:
 \begin{equation}
   \frac{W}{S} = \tfrac{1}{2}\rho_0 V_S^2 C_{L,max} = \vWingLoading\ \si{N/m^2}\ (\vWingLoadingKg\ \si{kg/m^2}).
 \end{equation}
-Resultan $S=\vWingArea$\,m$^2$ y, con alargamiento $A=9$, una envergadura de \vSpan\,m y una cuerda media de \vChord\,m. La velocidad de operación (\vSprayMs\,m/s) es \vSpeedStallRatio\ veces la de pérdida, y en viraje de \SI{45}{\degree} la pérdida sube a \vTurnStall\,m/s, con margen suficiente. El radio de viraje es de \vTurnRadius\,m.
+Resultan $S=\vWingArea$\,m$^2$ y, con alargamiento $A=9$, una envergadura de \vSpan\,m y una cuerda media de \vChord\,m. La velocidad de operación (\vSprayMs\,m/s) es \vSpeedStallRatio\ veces la de pérdida (\vStallTAS\,m/s de velocidad verdadera en el día caluroso), y en viraje de \SI{45}{\degree} la pérdida sube a \vTurnStall\,m/s, con margen suficiente. El radio de viraje es de \vTurnRadius\,m.
 
 \textbf{Polar.} Se usa una polar parabólica $C_D = C_{D0} + \phi\,k\,C_L^2$. La resistencia parásita sale del coeficiente de fricción equivalente de una avioneta monomotor ($C_{fe}=0{,}0055$) por una relación de área mojada de 4 \cite{raymer}, más un incremento de 0,008 por el tren fijo y las barras de pulverización: $C_{D0}=\vCDzero$. El factor de Oswald de Raymer para $A=9$ da $e=\vOswald$ y $k=1/(\pi e A)=\vKind$. Volando a \SI{3}{m} sobre una envergadura de \vSpan\,m, el efecto suelo reduce la resistencia inducida con el factor $\phi=(16h/b)^2/(1+(16h/b)^2)=\vGroundFactor$ \cite{mccormick}.
 
 \begin{table}[h]
   \centering
-  \caption{Empuje necesario (resistencia más componente del peso en ascenso), factor de carga $n$ y potencia al eje por fase, a MTOW e ISA+\SI{20}{\celsius}.}
+  \caption{Empuje necesario (resistencia más componente del peso en ascenso), factor de carga $n$ y potencia al eje por fase, a MTOW e ISA+\SI{20}{\celsius}.}\label{tab:b1-fases}
   \begin{tabular}{l r r r r}
     \toprule
     Fase & $V$ (m/s) & $n$ & Empuje (N) & $P_{eje}$ (kW) \\
     \midrule
     Pasada (efecto suelo, $C_L=\vCLcruise$) & \vSprayMs & 1 & \vDragStraight & \vPStraight \\
-    Viraje de cabecera (\SI{45}{\degree}) & \vSprayMs & \vTurnN & \vDragTurn & \vPTurn \\
+    Viraje de cabecera (\SI{45}{\degree}, a \vTurnHeight\,m) & \vSprayMs & \vTurnN & \vDragTurn & \vPTurn \\
     Reserva (fuera de efecto suelo) & \vSprayMs & 1 & \vDragReserve & \vPReserve \\
     Ascenso a \SI{2.5}{m/s} & \vClimbSpeed & 1 & \vClimbThrust & \vPClimb \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-En pasada, la sustentación iguala el peso (\vMTOW\,kg) y la eficiencia es $L/D=\vLDcruise$, algo por encima de la máxima fuera de efecto suelo (\vLDmax). El viraje aumenta la resistencia un \vTurnDragIncrease\,\%, por eso su peso en la energía de la misión es grande. La figura~\ref{fig:potencia} compara la potencia útil necesaria ($D\,V$) con la que entregan las hélices a la potencia continua de los motores. Hay exceso de potencia en todo el rango de velocidades de operación, con el depósito lleno y vacío.
+En pasada (tabla~\ref{tab:b1-fases}), la sustentación iguala el peso (\vMTOW\,kg) y la eficiencia es $L/D=\vLDcruise$, algo por encima de la máxima fuera de efecto suelo (\vLDmax). El viraje aumenta la resistencia un \vTurnDragIncrease\,\%, por eso su peso en la energía de la misión es grande. La figura~\ref{fig:potencia} compara la potencia útil necesaria ($D\,V$) con la que entregan las hélices a la potencia continua de los motores. Hay exceso de potencia en todo el rango de velocidades de operación, con el depósito lleno y vacío.
+
+\subsubsection{Virajes de cabecera en altura}\label{sec:virajes}
+Con \vSpan\,m de envergadura, un alabeo de \SI{45}{\degree} baja la punta del ala $\tfrac{b}{2}\sin\phi=\vTipDropTurn$\,m. A \SI{3}{m} sobre el cultivo la punta quedaría \vTipBelowCropAtPass\,m por debajo de él, así que el viraje de cabecera no se hace a la altura de pasada. Al terminar cada pasada, con las boquillas cerradas, el avión sube a \vTurnHeight\,m, vira y vuelve a bajar a \SI{3}{m} antes de la pasada siguiente. A \vTurnHeight\,m y \SI{45}{\degree} la punta queda a \vTipClearTurn\,m del cultivo, con holgura frente a setos y árboles de linde. La subida de \vTurnRise\,m dura unos \vPullUpTime\,s a la potencia continua (\vPullUpRate\,m/s a la velocidad de pasada); en la práctica el control de energía total (TECS, apartado~\ref{sec:b2-guiado}) combina potencia y una reducción de velocidad hasta \vTurnMinSpeed\,m/s ($1{,}2$ veces la pérdida en viraje), que por sí sola da unos \vZoomHeight\,m, de modo que la subida cabe en el primer tramo del viraje. Dentro de la pasada el alabeo se limita a \vPassBankMax\si{\degree}, el que deja \vPassTipClearance\,m entre la punta y el cultivo; es el límite que usa el guiado lateral en pasada (B2).
+
+La energía de esas subidas no se recupera al bajar (se supone que en la bajada se mantiene la potencia del viraje). Con pasadas de \vPassLengthBOne\,m, las de la parcela de estudio de B3, en los \vSprayTime\,min de pulverización hay \vTurnCount\ virajes, que suman \vTurnClimbKwh\,kWh al eje a MTOW. Esta energía entra en el dimensionado y es una de las causas de que el MTOW crezca respecto a un diseño con virajes a la altura de pasada.
 
 \begin{figure}[h]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=0.8\textwidth, height=6cm, xlabel={Velocidad (km/h)}, ylabel={Potencia útil (kW)},
-      xmin=60, xmax=185, ymin=0, ymax=60, grid=major, grid style={gray!25},
+      xmin=70, xmax=185, ymin=0, ymax=60, grid=major, grid style={gray!25},
       legend columns=3, legend style={font=\footnotesize, draw=none, at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=8pt}}]
       \addplot[acento, very thick] table[x=v_kmh, y=mtow, col sep=comma] {generado/curva_potencia.csv};
       \addplot[acento, thick, dashed] table[x=v_kmh, y=empty_tank, col sep=comma] {generado/curva_potencia.csv};
@@ -115,51 +123,52 @@ En pasada, la sustentación iguala el peso (\vMTOW\,kg) y la eficiencia es $L/D=
       \legend{Necesaria a MTOW, Necesaria con depósito vacío, {Disponible (potencia continua)}}
     \end{axis}
   \end{tikzpicture}
-  \caption{Potencia útil necesaria y disponible en vuelo recto fuera de efecto suelo.}
+  \caption{Potencia útil necesaria y disponible en vuelo recto fuera de efecto suelo, desde la velocidad de pérdida a MTOW (\vStallTAS\,m/s de velocidad verdadera). Las líneas verticales marcan el requisito de \SI{100}{km/h} y la velocidad de diseño de \SI{120}{km/h}.}
   \label{fig:potencia}
 \end{figure}
 
 \subsection{Fuente de energía}\label{sec:bat}
 
 \subsubsection{Baterías frente a combustible}
-El script cierra el balance de masas con las dos opciones y la misma misión. Para la opción de combustión se usa un motor de gasolina con un consumo específico de \SI{0.30}{kg/kWh} y \SI{1}{kW/kg} \cite{raymer}, con su sistema de combustible en lugar de los motores eléctricos.
+El script cierra el balance de masas con tres opciones y la misma misión (tabla~\ref{tab:b1-fuentes}). Para la combustión se usa un motor de gasolina con un consumo específico de \SI{0.30}{kg/kWh} y \SI{1}{kW/kg} \cite{raymer}, dimensionado para la potencia de ascenso, con su sistema de combustible en lugar de los motores eléctricos. El bimotor lleva dos motores iguales, cada uno capaz de mantener el ascenso por sí solo, más una instalación de \SI{10}{kg} por el segundo motor (bancada, capó, mandos y línea de combustible; valor de escenario).
 
 \begin{table}[h]
   \centering
-  \caption{Comparación de las dos fuentes de energía para la misma misión.}
-  \begin{tabular}{l r r}
+  \caption{Comparación de las fuentes de energía para la misma misión.}\label{tab:b1-fuentes}
+  \begin{tabular}{@{}l r r r@{}}
     \toprule
-    & Eléctrica (baterías) & Combustión (gasolina) \\
+    & Eléctrica & Gasolina, 1 motor & Gasolina, 2 motores \\
     \midrule
-    MTOW (kg) & \vMTOW & \vMTOWpiston \\
-    Masa de energía a bordo (kg) & \vBatteryMass\ (batería) & \vFuelMass\ (\vFuelLitres\,L de gasolina) \\
-    Masa de motores e inversores (kg) & \vPropulsionMass & \vEngineMass\ (un motor) \\
-    Redundancia de propulsión & sí (4 motores) & no \\
+    MTOW (kg) & \vMTOW & \vMTOWpiston & \vMTOWtwin \\
+    Energía a bordo (kg) & \vBatteryMass\ (batería) & \vFuelMass\ (\vFuelLitres\,L) & similar \\
+    Motores (kg) & \vPropulsionMass\ (e inversores) & \vEngineMass & dos e instalación \\
+    Fallo de un motor & sigue ascendiendo & aterrizaje forzoso & sigue ascendiendo \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-La combustión da un avión unos \vPistonPenalty\,kg más ligero: con solo \SI{30}{min} de misión, el combustible necesario es mínimo. Aun así se elige la \textbf{propulsión eléctrica con baterías}, por estos motivos:
+El monomotor de combustión da un avión \vPistonPenalty\,kg más ligero: con solo \SI{30}{min} de misión, el combustible necesario es mínimo. Para igualar la seguridad de los cuatro motores eléctricos frente a una parada de motor hace falta un bimotor; el segundo motor y su instalación suben el MTOW \vTwinExtra\,kg, y el bimotor sigue siendo \vTwinPenalty\,kg más ligero que el eléctrico. La ventaja de masa de la combustión es, por tanto, real y grande. Aun así se elige la \textbf{propulsión eléctrica con baterías}, por estos motivos, que no son de masa:
 \begin{itemize}
-  \item \textbf{Seguridad a baja altura.} A \SI{3}{m} del suelo no hay tiempo para planear tras una parada de motor. Cuatro motores eléctricos independientes permiten seguir ascendiendo con uno parado (apartado~\ref{sec:prop}). Un bimotor de combustión equivalente perdería buena parte de la ventaja de masa, y la comparación ya favorece a la combustión porque su motor solo cubre el ascenso, sin margen.
-  \item \textbf{Operación.} Una misión de \SI{40}{min} encaja con baterías intercambiables: se cambian los packs a la vez que se rellena el depósito, como hace la Pelican 2 \cite{pyka}, sin repostar combustible junto a productos químicos.
-  \item \textbf{Mantenimiento y entorno.} El motor eléctrico tiene muy pocas piezas móviles y no tiene emisiones locales ni olores, y hace mucho menos ruido cerca de explotaciones y viviendas rurales.
+  \item \textbf{Seguridad.} Con cuatro motores, un fallo deja tres en funcionamiento y un reparto de par sencillo; con dos, el que queda debe dar toda la potencia con un momento de guiñada grande. Los cuatro packs intercambiables se aíslan por separado (apartado~\ref{sec:bat}).
+  \item \textbf{Operación.} Una misión de \SI{40}{min} encaja con baterías intercambiables: se cambian los packs a la vez que se rellena el depósito, como hace la Pelican 2 \cite{pyka}, y no se reposta gasolina junto a fertilizantes y fitosanitarios.
+  \item \textbf{Ruido y emisiones.} El motor eléctrico no tiene emisiones locales ni olores, hace mucho menos ruido cerca de explotaciones y viviendas rurales y tiene muy pocas piezas móviles.
   \item \textbf{Precedente.} La Pelican 2 demuestra que la solución eléctrica es viable para \SI{300}{kg} de carga y está aprobada para operación comercial \cite{pyka}.
 \end{itemize}
+El precio de esta elección son unos \vTwinPenalty\,kg más de MTOW y la energía cinética que llevan consigo en caso de accidente.
 
 \subsubsection{Energía necesaria}
-La cadena eléctrica tiene un rendimiento $\eta_{motor}\,\eta_{inversor}\,\eta_{cableado}=0{,}94\times0{,}97\times0{,}99=\vEtaChain$, y las hélices un rendimiento de \vEtaProp\ en pasada. La misión de dimensionado (\vTotalTime\,min) consume \vShaftEnergy\,kWh al eje y \vElecEnergy\,kWh en bornes de batería, incluidos \SI{0.4}{kW} de aviónica, actuadores y bomba. La batería solo puede usar una parte de su energía nominal:
+La cadena eléctrica tiene un rendimiento $\eta_{motor}\,\eta_{inversor}\,\eta_{cableado}=0{,}94\times0{,}97\times0{,}99=\vEtaChain$, y las hélices un rendimiento de \vEtaProp\ en pasada. La misión de dimensionado (\vTotalTime\,min) consume \vShaftEnergy\,kWh al eje, incluidas las subidas de los virajes, y \vElecEnergy\,kWh en bornes de batería, incluidos \SI{0.4}{kW} de aviónica, actuadores y bomba. La batería solo puede usar una parte de su energía nominal:
 \begin{itemize}
-  \item el BMS limita el estado de carga entre el 5 y el \SI{95}{\percent} (ventana de 0,90), y
+  \item el sistema de gestión de baterías (BMS, apartado~\ref{sec:bms}) limita el estado de carga entre el 5 y el \SI{95}{\percent} (ventana de 0,90), y
   \item la batería se sustituye cuando su capacidad cae al \SI{80}{\percent}, criterio de vida de la propia celda \cite{molicel}.
 \end{itemize}
 La energía nominal necesaria es por tanto $\vElecEnergy/(0{,}90\times0{,}80)=\vRequiredEnergy$\,kWh.
 
 \subsubsection{Celda y configuración}
-Se usa la celda cilíndrica Molicel INR-21700-P45B (NMC, \SI{4.5}{Ah}, \SI{3.6}{V} nominal, \SIrange{2.5}{4.2}{V}, \SI{69}{g}, \SI{45}{A} continuos, \SI{15}{m\ohm}) \cite{molicel}. Tiene una energía específica de \vCellWhkg\,Wh/kg y admite descargas de 10\,C, necesarias para el despegue. Con un \SI{70}{\percent} de la masa del pack en celdas (el resto es estructura, refrigeración, caja ignífuga, BMS y contactores), el pack queda en \vPackWhkg\,Wh/kg.
+Se usa la celda cilíndrica Molicel INR-21700-P45B, de iones de litio con cátodo de níquel, manganeso y cobalto (NMC): \SI{4.5}{Ah}, \SI{3.6}{V} nominal, \SIrange{2.5}{4.2}{V}, \SI{70}{g} como máximo, \SI{45}{A} continuos y menos de \SI{15}{m\ohm} de resistencia en corriente continua a \SI{10}{s} \cite{molicel}. Tiene una energía específica de \vCellWhkg\,Wh/kg y admite descargas de 10\,C, necesarias para el despegue. Con un \SI{70}{\percent} de la masa del pack en celdas (el resto es estructura, refrigeración, caja ignífuga, BMS y contactores), el pack queda en \vPackWhkg\,Wh/kg. La tabla~\ref{tab:b1-bateria} resume la batería resultante.
 
 \begin{itemize}
-  \item \textbf{Tensión}: 96 celdas en serie (96S), \vVnom\,V nominales, compatibles con los motores (\SIrange{50}{660}{V} \cite{emrax}).
+  \item \textbf{Tensión}: 96 celdas en serie (96S), \vVnom\,V nominales y de \vVmin\ a \vVmax\,V en servicio, dentro del rango de la familia EMRAX 188 (\SIrange{50}{830}{V}) y adecuados a su bobinado de media tensión (apartado~\ref{sec:prop}) \cite{emrax}.
   \item \textbf{Paralelo}: para \vRequiredEnergy\,kWh hacen falta \vNP\ ramas en paralelo (96S\vNP P, \vCells\ celdas).
   \item \textbf{Packs}: 4 packs iguales en paralelo de 96S\vNPpack P, uno por motor, de \vPackMassEach\,kg y \vPackVolumeEach\,L cada uno. Así se pueden cambiar entre dos personas con un carro, y un pack aislado por fallo no deja a la aeronave sin energía.
   \item \textbf{Módulos}: cada pack tiene \vModulesPack\ módulos de 12S\vNPpack P (\vCellsModule\ celdas, \vModuleVoltage\,V), por debajo del umbral de muy baja tensión para manipularlos con seguridad durante el montaje.
@@ -167,7 +176,7 @@ Se usa la celda cilíndrica Molicel INR-21700-P45B (NMC, \SI{4.5}{Ah}, \SI{3.6}{
 
 \begin{table}[h]
   \centering
-  \caption{Características de la batería (96S\vNP P en 4 packs de 96S\vNPpack P).}
+  \caption{Características de la batería (96S\vNP P en 4 packs de 96S\vNPpack P).}\label{tab:b1-bateria}
   \begin{tabular}{l r l}
     \toprule
     Magnitud & Valor & Nota \\
@@ -190,8 +199,8 @@ Se usa la celda cilíndrica Molicel INR-21700-P45B (NMC, \SI{4.5}{Ah}, \SI{3.6}{
 
 Los packs van en el fuselaje, bajo el ala y junto al depósito, ambos sobre el centro de gravedad. Así el centro de gravedad casi no se desplaza al vaciarse el depósito, y los packs quedan accesibles por trampillas laterales.
 
-\subsubsection{Sistema de gestión de baterías (BMS)}
-Cada pack lleva su propio BMS, y un BMS maestro los coordina y se comunica por bus CAN con el controlador de vuelo. Sus funciones son:
+\subsubsection{Sistema de gestión de baterías (BMS)}\label{sec:bms}
+Cada pack lleva su propio BMS, y un BMS maestro los coordina y se comunica con el controlador de vuelo por bus CAN (red de área de controlador, el bus de datos serie de uso industrial y en automoción). Sus funciones son:
 \begin{itemize}
   \item \textbf{Medida}: tensión de cada uno de los 96 grupos en serie, temperatura en cada módulo, corriente del pack (sensor de efecto Hall o shunt) y aislamiento del bus de alta tensión respecto a la estructura.
   \item \textbf{Estimación}: estado de carga (contaje de culombios corregido con la tensión en circuito abierto mediante un filtro de Kalman), estado de salud y potencia disponible en cada instante. El controlador de vuelo usa la energía restante para decidir el regreso, y la potencia disponible para limitar el empuje.
@@ -204,7 +213,7 @@ Cada pack lleva su propio BMS, y un BMS maestro los coordina y se comunica por b
 \subsection{Propulsión, sustentación y control}\label{sec:prop}
 
 \subsubsection{Arquitectura}
-La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque del ala, cada uno con su inversor y su hélice tractora (figura~\ref{fig:arquitectura}). Los cuatro packs alimentan un bus común de alta tensión, cada uno a través de su fusible y su contactor. Dos convertidores DC/DC redundantes generan el bus de \SI{28}{V} de aviónica, actuadores y bomba de pulverización. Un convertidor DC/DC adicional alimenta el radar altímetro, que necesita entre 9 y \SI{16}{V}. Una batería auxiliar de \SI{28}{V} mantiene el control de vuelo y la terminación de vuelo si se pierde el bus de alta tensión.
+La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque del ala, cada uno con su inversor y su hélice tractora (figura~\ref{fig:arquitectura}). Los cuatro packs alimentan un bus común de alta tensión, cada uno a través de su fusible y su contactor. Dos convertidores DC/DC redundantes generan el bus de \SI{28}{V} de aviónica, actuadores (incluidos los del paso de las hélices) y bomba de pulverización. Un convertidor DC/DC adicional, de \SI{28}{V} a \SI{12}{V}, alimenta el radar altímetro, que necesita entre 9 y \SI{16}{V}. Una batería auxiliar de \SI{28}{V} mantiene el control de vuelo y la terminación de vuelo si se pierde el bus de alta tensión.
 
 \begin{figure}[h]
   \centering
@@ -231,8 +240,10 @@ La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque d
     \draw[->, gray] (bus.south) |- (dc.east);
     \node[lv, right=of dc] (b28) {Bus 28\,V};
     \draw[->, gray] (dc) -- (b28);
-    \node[lv, right=of b28] (av) {Controlador de vuelo,\\actuadores, bomba};
+    \node[lv, right=of b28] (av) {Controlador de vuelo, actuadores,\\paso de hélice, bomba};
     \draw[->, gray] (b28) -- (av);
+    \node[lv, below=of av] (rad) {DC/DC 28\,$\to$\,12\,V\\radar altímetro};
+    \draw[->, gray] (b28.south east) -- (rad.west);
     \node[lv, below=of b28] (aux) {Batería aux.\\28\,V};
     \draw[->, gray] (aux) -- (b28);
   \end{tikzpicture}
@@ -241,11 +252,11 @@ La propulsión es eléctrica distribuida: cuatro motores en el borde de ataque d
 \end{figure}
 
 \subsubsection{Motores}
-Se eligen cuatro motores EMRAX 188 \cite{emrax}: síncronos de imanes permanentes de flujo axial y sin escobillas, con 10 pares de polos (20 polos), un pico de \SI{60}{kW} y \SI{100}{N.m}, \SI{48}{N.m} continuos con refrigeración líquida, rendimiento de hasta el \SI{96}{\percent} y \SI{7.9}{kg}. El flujo axial da un par alto a pocas revoluciones, lo que permite mover la hélice directamente, sin reductora. En el cálculo se toma un rendimiento de \SI{94}{\percent}, porque en pasada el motor trabaja a carga parcial.
+Se eligen cuatro motores EMRAX 188 \cite{emrax}: síncronos de imanes permanentes de flujo axial y sin escobillas, con 10 pares de polos (20 polos) y rendimiento de hasta el \SI{96}{\percent}. La ficha ofrece tres refrigeraciones y varios bobinados. Se elige la variante \textbf{CC} (refrigeración combinada por aire y líquido), la de mayor par continuo: \SI{48}{N.m} y \SI{33}{kW} continuos con \SI{7.6}{kg} (la de refrigeración líquida, LC, da \SI{43}{N.m} con \SI{7.9}{kg}). El pico es de \SI{100}{N.m} y \SI{60}{kW}, con la potencia de pico especificada para \SI{30}{s} (servicio S2). El bobinado es el de media tensión (\textbf{MV}): pide \SI{390}{V} para la potencia de pico a \SI{6500}{rpm}, régimen que aquí no se usa, y su constante en carga de pico, \SI{16.61}{rpm/V}, da \vRpmAtVmin\,rpm con la tensión mínima de la batería (\vVmin\,V), por encima de las \vRpmMax\,rpm que se necesitan; el de alta tensión necesitaría \SI{660}{V} y el de baja tensión, más corriente para el mismo par. El flujo axial da un par alto a pocas revoluciones, lo que permite mover la hélice directamente, sin reductora. En el cálculo se toma un rendimiento de \SI{94}{\percent}, porque en pasada el motor trabaja a carga parcial. La tabla~\ref{tab:b1-motor} da sus puntos de funcionamiento.
 
 \begin{table}[h]
   \centering
-  \caption{Puntos de funcionamiento de cada motor.}
+  \caption{Puntos de funcionamiento de cada motor. El ascenso con un motor parado es el par que pediría mantener \SI{2.5}{m/s}; con el límite continuo el ascenso se reduce (texto).}\label{tab:b1-motor}
   \begin{tabular}{l r r r}
     \toprule
     Condición & Régimen (rpm) & Par por motor (N\,m) & Límite (N\,m) \\
@@ -253,18 +264,18 @@ Se eligen cuatro motores EMRAX 188 \cite{emrax}: síncronos de imanes permanente
     Pasada & \vRpmCruise & \vTqStraight & 48 continuo \\
     Viraje de cabecera & \vRpmCruise & \vTqTurn & 48 continuo \\
     Ascenso, 4 motores & \vRpmClimb & \vTqClimb & 48 continuo \\
-    Ascenso, 1 motor parado & \vRpmClimb & \vTqClimbOEI & 100 pico \\
+    Ascenso, 1 motor parado & \vRpmClimb & \vTqClimbOEI & 48 continuo \\
     Despegue (pico) & \vRpmMax & 100 & 100 pico \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-A \vRpmClimb\,rpm el par continuo limita cada motor a \vMotorContKw\,kW. Con los cuatro motores la velocidad de ascenso máxima es de \vClimbRate\,m/s, y con uno parado sigue siendo positiva (\vClimbRateOEI\,m/s). En el despegue los motores dan su par de pico durante unos segundos: \vTOshaft\,kW al eje, un empuje estático de \vTOthrust\,N y una relación empuje/peso de \vTOTW. La velocidad de despegue es $1{,}1\,V_S=\vVlof$\,m/s, y la carrera en hierba ($\mu=0{,}08$) a ISA+\SI{20}{\celsius} es de unos \vGroundRoll\,m \cite{raymer}. La Pelican 2 necesita \SI{180}{m} con \SI{100}{kW} \cite{pyka}.
+A \vRpmClimb\,rpm el par continuo limita cada motor a \vMotorContKw\,kW. Con los cuatro motores la velocidad de ascenso máxima con potencia continua es de \vClimbRate\,m/s, justo la de diseño. \textbf{Con un motor parado} el ascenso se calcula también con el par continuo, no con el de pico: la potencia de pico solo está garantizada durante \SI{30}{s}, y subir \SI{100}{m} con un motor parado lleva más tiempo. Mantener \SI{2.5}{m/s} pediría \vTqClimbOEI\,N\,m por motor, por encima de los 48 continuos, así que con tres motores a par continuo el ascenso baja a \vClimbRateOEI\,m/s, todavía positivo. Esa cifra es optimista: no incluye la resistencia de la hélice parada, que con paso variable se pone en bandera (palas alineadas con la corriente) para reducirla, ni la resistencia del trimado de guiñada. Si falla un motor exterior, el más alejado del eje del avión, el empuje asimétrico se compensa con el timón de dirección y con par diferencial en el motor simétrico, y ambos cuestan potencia. En el despegue los motores dan su par de pico durante unos segundos: \vTOshaft\,kW al eje, un empuje estático de \vTOthrust\,N y una relación empuje/peso de \vTOTW. La velocidad de despegue es $1{,}1\,V_S=\vVlof$\,m/s, y la carrera en hierba ($\mu=0{,}08$) a ISA+\SI{20}{\celsius} es de unos \vGroundRoll\,m \cite{raymer}. La Pelican 2 anuncia menos de \SI{180}{m} de despegue con su carga máxima y \SI{60}{kW} de potencia conjunta \cite{pyka}; la carrera menor de este diseño se debe a su mayor potencia instalada.
 
-\textbf{Electrónica.} Cada motor tiene un inversor trifásico de carburo de silicio con control vectorial (FOC) a partir del resolver del motor, refrigerado por líquido junto con el motor. La frecuencia eléctrica es $f = p\,n$: \vFelecCruise\,Hz en pasada y \vFelecMax\,Hz a régimen máximo. El inversor recibe la consigna de par por bus CAN desde el controlador de vuelo y devuelve régimen, corriente y temperaturas.
+\textbf{Electrónica.} Cada motor tiene un inversor trifásico de carburo de silicio con control vectorial (FOC) a partir del resolver del motor, refrigerado por líquido junto con el motor. La frecuencia eléctrica es $f = p\,n$, con $p=10$ pares de polos y $n$ el régimen en revoluciones por segundo: \vFelecCruise\,Hz en pasada y \vFelecMax\,Hz a régimen máximo. El inversor recibe la consigna de par por bus CAN desde el controlador de vuelo y devuelve régimen, corriente y temperaturas.
 
 \subsubsection{Hélices}
-Cada motor mueve una hélice tractora tripala de paso fijo y \SI{1.3}{m} de diámetro. El régimen máximo lo fija la velocidad en la punta de pala: con un Mach en punta de 0,70 en un día caluroso ($a=\vSoundHot$\,m/s) se obtienen \vRpmMax\,rpm en estático. En pasada, con un coeficiente de avance $J=V/(nD)=0{,}55$, la hélice gira a \vRpmCruise\,rpm y su Mach en punta es de \vTipMachCruise. El rango de trabajo queda entre \vRpmCruise\,rpm en pasada y \vRpmMax\,rpm en despegue. El rendimiento propulsivo, estimado con la teoría de cantidad de movimiento y un factor de pérdidas de perfil de 0,85, es de \vEtaProp\ en pasada. El paso fijo es más simple y ligero; una hélice de paso variable mejoraría el despegue y la pasada a la vez, y queda como posible mejora.
+Cada motor mueve una hélice tractora tripala de \SI{1.3}{m} de diámetro y \textbf{paso variable} con control de velocidad constante. Es una decisión de diseño: la potencia por hélice va de \vPStraightProp\,kW en pasada a \vTOshaftProp\,kW en el despegue, y una pala de paso fijo solo absorbe la potencia adecuada en una condición; en las otras, o no deja girar al motor al régimen elegido o lo deja embalarse. Con paso variable el régimen de cada fase es una elección y el paso se ajusta para absorber la potencia pedida, de modo que el rendimiento del disco actuador que usa el cálculo vale en todas las fases. El régimen máximo lo fija la velocidad en la punta de pala: con un Mach en punta de 0,70 en un día caluroso ($a=\vSoundHot$\,m/s) se obtienen \vRpmMax\,rpm en estático y \vRpmClimb\,rpm en ascenso. En pasada se elige un coeficiente de avance $J=V/(nD)=0{,}55$: la hélice gira a \vRpmCruise\,rpm y su Mach en punta es de \vTipMachCruise. El rendimiento propulsivo, estimado con la teoría de cantidad de movimiento y un factor de pérdidas de perfil de 0,85, es de \vEtaProp\ en pasada. Cada cubo lleva un actuador eléctrico de paso alimentado a \SI{28}{V}; el conjunto suma \vHubMass\,kg a la masa del avión (valor de escenario, tabla~\ref{tab:b1-masas}). El paso variable permite además poner en bandera la hélice de un motor parado.
 
 \subsubsection{Superficies de control y actuadores}
 \begin{itemize}
@@ -275,23 +286,25 @@ Cada motor mueve una hélice tractora tripala de paso fijo y \SI{1.3}{m} de diá
 \end{itemize}
 
 \subsubsection{Sistema de pulverización}
-Para vaciar los \SI{300}{\litre} durante las pasadas de la misión (\vSprayTime\,min), la bomba eléctrica debe dar \vFlow\,L/min. A \vSprayMs\,m/s y con \SI{18}{m} de anchura, eso equivale a \vAppRate\,L/ha sobre \vAreaHa\,ha, una dosis muy baja, del orden de las aplicaciones de volumen ultrabajo. Con dosis mayores el depósito se vacía antes y la misión es más corta que la de dimensionado. Las boquillas se abren y cierran de forma automática según la posición GNSS sobre el plano de la parcela.
+Para vaciar los \SI{300}{\litre} durante las pasadas de la misión (\vSprayTime\,min), la bomba eléctrica debe dar \vFlow\,L/min. A \vSprayMs\,m/s y con \SI{18}{m} de anchura, eso equivale a \vAppRate\,L/ha sobre \vAreaHa\,ha. Con UAN-32 son unos \vNitrogenKgHa\,kg de nitrógeno por hectárea, sin sentido agronómico: un abonado nitrogenado de cereal se mide en decenas o cientos de kilogramos de nitrógeno por hectárea; por ejemplo, 120 libras por acre (unos \SI{135}{kg/ha}) piden unos 34 galones por acre de UAN-32, más de \SI{300}{L/ha} \cite{msuan}. Treinta minutos de pasada con \SI{300}{\litre} solo corresponden, por tanto, a productos foliares de volumen ultrabajo o a dosis de unos pocos litros por hectárea. Con las dosis de trabajo que publica Pyka para la Pelican 2, de \vRateLow\ a \vRateHigh\,L/ha \cite{pyka}, una carga trata de \vAreaRateLow\ a \vAreaRateHigh\,ha en \vSprayMinRateLow\ a \vSprayMinRateHigh\,min de pasada, y una parcela es una misión de varias cargas. El dimensionado con el depósito lleno durante toda la misión cubre cualquier dosis: con dosis mayores el depósito se vacía antes y la carga dura menos que la de dimensionado. Las boquillas se abren y cierran de forma automática según la posición del sistema global de navegación por satélite (GNSS) sobre el plano de la parcela.
 
 \subsection{Resumen del diseño}
 
-\begin{table}[h]
+La tabla~\ref{tab:b1-resumen} resume las características principales de la aeronave.
+
+\begin{table}[!htb]
   \centering
-  \caption{Características principales de la aeronave.}
+  \caption{Características principales de la aeronave.}\label{tab:b1-resumen}
   \begin{tabularx}{\textwidth}{l X}
     \toprule
-    Tipo & Ala fija, UAS civil, SA-UAS, categoría específica (SORA) \\
+    Tipo & Ala fija, clase TUAS por masa y alcance, de uso civil, SA-UAS, operación BVLOS en categoría específica (SORA) \\
     Masas & MTOW \vMTOW\,kg; carga \vPayload\,kg; batería \vBatteryMass\,kg \\
     Ala & $S=\vWingArea$\,m$^2$, $b=\vSpan$\,m, $A=9$, $W/S=\vWingLoadingKg$\,kg/m$^2$, $V_S=\vStallKmh$\,km/h con flaps \\
     Aerodinámica & $C_{D0}=\vCDzero$, $e=\vOswald$, $(L/D)_{max}=\vLDmax$ \\
     Energía & Li-ion NMC 21700, 96S\vNP P en 4 packs, \vVnom\,V, \vEnergyKwh\,kWh, \vBatMaxPower\,kW \\
-    Propulsión & 4 EMRAX 188 de flujo axial (\SI{60}{kW} de pico cada uno) con inversores SiC y hélices tripala de \SI{1.3}{m} \\
+    Propulsión & 4 EMRAX 188 MV CC de flujo axial (\SI{60}{kW} de pico y \SI{33}{kW} continuos cada uno) con inversores SiC y hélices tripala de paso variable de \SI{1.3}{m} \\
     Actuaciones & Pasada a \SI{120}{km/h} con \vPElecCruise\,kW; despegue en \vGroundRoll\,m; ascenso a \vClimbRate\,m/s (\vClimbRateOEI\,m/s con un motor parado) \\
-    Autonomía & \SI{30}{min} de operación + \SI{10}{min} de reserva con el depósito lleno \\
+    Autonomía & \SI{30}{min} de operación + \SI{10}{min} de reserva con el depósito lleno; virajes a \vTurnHeight\,m \\
     \bottomrule
   \end{tabularx}
 \end{table}

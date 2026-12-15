@@ -4,9 +4,9 @@
   "sources": {
    "enunciado": "Trabajo_Sistemas_UAVs.pdf, mission D",
    "pyka_p2": "Pyka, Pelican 2 Spray System, https://flypyka.com/pelican-2",
-   "avweek_p2": "Aviation Week, Pyka Unveils Upgraded Pelican Autonomous Ag Aircraft, 2025",
+   "dyno_uan": "Dyno Nobel, Urea-Ammonium Nitrate Solution SDS 1138 (UAN 23 %, 26 %, 32 %), 2025",
    "nutrien_uan": "Nutrien, UAN-32 product data, density at 20 C",
-   "molicel_p45b": "Molicel INR-21700-P45B datasheet (copy at imrbatteries.com)",
+   "molicel_p45b": "Molicel, Cell Specifications of INR-21700-P45B, Doc. INR21700P45B-01 (copy at kronium.cz; no Molicel-hosted copy found)",
    "emrax_188": "EMRAX 188 datasheet v1.7, 2025",
    "raymer": "Raymer, Aircraft Design: A Conceptual Approach, 6th ed., AIAA",
    "mccormick": "McCormick, Aerodynamics, Aeronautics and Flight Mechanics, 2nd ed., Wiley",
@@ -42,7 +42,42 @@
   "swath_width": {
    "value": 18,
    "unit": "m",
-   "source": "pyka_p2"
+   "source": "scenario: a little narrower than the 20 m of Pelican 2 (ref_swath), conservative"
+  },
+  "ref_swath": {
+   "value": 20,
+   "unit": "m",
+   "source": "pyka_p2 (Swath Width 20 m / 65 ft)"
+  },
+  "ref_rate_low": {
+   "value": 10,
+   "unit": "L/ha",
+   "source": "pyka_p2 (work rate quoted at 10 L/ha)"
+  },
+  "ref_rate_high": {
+   "value": 20,
+   "unit": "L/ha",
+   "source": "pyka_p2 (work rate quoted at 20 L/ha)"
+  },
+  "uan_nitrogen_fraction": {
+   "value": 0.32,
+   "unit": "kg N/kg",
+   "source": "dyno_uan (UAN 32 %, 32-0-0)"
+  },
+  "turn_height": {
+   "value": 20,
+   "unit": "m",
+   "source": "scenario: headland turn height above the crop; leaves the wing tip well above hedges at 45 deg of bank"
+  },
+  "turn_min_speed_ratio": {
+   "value": 1.2,
+   "unit": "-",
+   "source": "scenario: least speed in the turn over the stall speed at the turn bank"
+  },
+  "pass_tip_clearance": {
+   "value": 1,
+   "unit": "m",
+   "source": "scenario: least wing-tip clearance over the crop while banking in a pass"
   },
   "spray_height": {
    "value": 3,
@@ -132,7 +167,12 @@
   "ref_endurance": {
    "value": 35,
    "unit": "min",
-   "source": "avweek_p2"
+   "source": "pyka_p2 (Endurance 35 mins (+10 min reserve))"
+  },
+  "ref_reserve": {
+   "value": 10,
+   "unit": "min",
+   "source": "pyka_p2 (Endurance 35 mins (+10 min reserve))"
   },
   "ref_stall_speed": {
    "value": 35,
@@ -145,9 +185,14 @@
    "source": "pyka_p2"
   },
   "ref_power": {
-   "value": 100,
+   "value": 60,
    "unit": "kW",
-   "source": "pyka_p2 (4 motors combined)"
+   "source": "pyka_p2 (Power 60 kW combined, 4 motors)"
+  },
+  "ref_takeoff_distance": {
+   "value": 180,
+   "unit": "m",
+   "source": "pyka_p2 (Takeoff 180 m / 600 ft with max payload)"
   },
   "stall_speed_flaps": {
    "value": 20,
@@ -205,9 +250,9 @@
    "source": "scenario: BMS cut-off above datasheet minimum"
   },
   "cell_mass": {
-   "value": 69,
+   "value": 70,
    "unit": "g",
-   "source": "molicel_p45b (max)"
+   "source": "molicel_p45b (70.0 g max)"
   },
   "cell_max_current": {
    "value": 45,
@@ -264,30 +309,55 @@
    "unit": "-",
    "source": "molicel_p45b (cycle criterion C500 >= 80 %)"
   },
+  "cell_cycles_rated": {
+   "value": 500,
+   "unit": "cycles",
+   "source": "molicel_p45b (4.5 A cycling at 23 C: C500 >= 80 %; 10 A: >= 75 %; 20 A: >= 70 %)"
+  },
   "motor_count": {
    "value": 4,
    "unit": "-",
    "source": "scenario: as Pelican 2 (pyka_p2), one motor inoperative"
   },
   "motor_mass": {
-   "value": 7.9,
+   "value": 7.6,
    "unit": "kg",
-   "source": "emrax_188 (heaviest variant)"
+   "source": "emrax_188 (CC, combined air and liquid cooling)"
   },
   "motor_peak_torque": {
    "value": 100,
    "unit": "N m",
-   "source": "emrax_188"
+   "source": "emrax_188 (peak, short duration; peak power rated S2 30 s)"
   },
   "motor_continuous_torque": {
    "value": 48,
    "unit": "N m",
-   "source": "emrax_188 (liquid cooled variant)"
+   "source": "emrax_188 (CC variant; LC is 43 N m, AC 34 N m)"
+  },
+  "motor_continuous_power": {
+   "value": 33,
+   "unit": "kW",
+   "source": "emrax_188 (CC variant, S1)"
   },
   "motor_peak_power": {
    "value": 60,
    "unit": "kW",
-   "source": "emrax_188"
+   "source": "emrax_188 (S2 30 s)"
+  },
+  "motor_peak_duration": {
+   "value": 30,
+   "unit": "s",
+   "source": "emrax_188 (peak power S2 30 s)"
+  },
+  "motor_kv_peak_load": {
+   "value": 16.61,
+   "unit": "rpm/V",
+   "source": "emrax_188 (MV winding, KV at peak load)"
+  },
+  "motor_peak_power_voltage": {
+   "value": 390,
+   "unit": "V",
+   "source": "emrax_188 (MV winding, voltage required for peak power; family 50-830 V)"
   },
   "motor_pole_pairs": {
    "value": 10,
@@ -332,7 +402,12 @@
   "design_advance_ratio": {
    "value": 0.55,
    "unit": "-",
-   "source": "scenario: fixed pitch, climb-cruise compromise"
+   "source": "scenario: constant-speed propeller, rpm chosen for the pass; pitch set by the governor"
+  },
+  "variable_pitch_hub_mass": {
+   "value": 3,
+   "unit": "kg",
+   "source": "scenario: in-flight variable-pitch hub and electric pitch actuator, added over a fixed-pitch propeller, per propeller"
   },
   "propeller_profile_factor": {
    "value": 0.85,
@@ -368,6 +443,11 @@
    "value": 1.0,
    "unit": "kW/kg",
    "source": "scenario: light aviation piston engine"
+  },
+  "twin_installation_mass": {
+   "value": 10,
+   "unit": "kg",
+   "source": "scenario: second engine mounts, cowling, controls and fuel line of a twin"
   },
   "fuel_system_mass": {
    "value": 10,

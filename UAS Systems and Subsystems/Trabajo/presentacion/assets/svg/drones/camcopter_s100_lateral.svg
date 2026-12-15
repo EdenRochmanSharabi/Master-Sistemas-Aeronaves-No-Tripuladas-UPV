@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2000.7 -708.2 4001.4 1416.4" width="640" height="226.5" color="#5B6770">
+<title>Schiebel Camcopter S-100 en vista lateral desde babor, 1 unidad = 1 mm, proa a la izquierda</title>
+<desc>Dibujo propio a partir de las medidas publicadas. Luces visibles desde babor: roja delante, blanca atrás.</desc>
+<defs>
+<symbol id="rotor" viewBox="-300 -300 600 600" overflow="visible">
+   <circle r="266" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+   <circle r="258" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+   <path d="M0,-9 C70,-26 190,-19 262,-5 L262,5 C190,15 70,22 0,9 Z" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+   <path d="M0,-9 C70,-26 190,-19 262,-5 L262,5 C190,15 70,22 0,9 Z" transform="rotate(180)" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+   <circle r="46" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+   <circle r="18" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+   <path d="M 292,-60 A 298 298 0 0 1 260,146" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+   <path d="M 246,132 L 260,146 L 272,126" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  </symbol>
+</defs>
+<g id="dibujo" transform="translate(297.5 -0)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-1555,120 C-1555,-150 -1200,-400 -700,-420 L200,-400 Q400,-380 450,-200 L1250,-120 L1250,-60 L450,40 Q300,250 -100,260 L-1100,260 C-1400,260 -1555,230 -1555,120 Z" vector-effect="non-scaling-stroke"/><line x1="-1300" y1="-200" x2="300" y2="-220" vector-effect="non-scaling-stroke"/><rect x="-700" y="-480" width="600" height="70" rx="20" vector-effect="non-scaling-stroke"/><line x1="-450" y1="-410" x2="-450" y2="-455" vector-effect="non-scaling-stroke"/><rect x="-560" y="-478" width="220" height="22" rx="8" vector-effect="non-scaling-stroke"/><line x1="-2150" y1="-462" x2="1250" y2="-462" vector-effect="non-scaling-stroke" stroke-width="1" stroke-dasharray="3 9"/><path d="M-2099,-462 Q-450,-523.2 1199,-462 Q-450,-400.8 -2099,-462 Z" vector-effect="non-scaling-stroke" stroke-width="1.3"/><ellipse cx="-450" cy="-462" rx="204" ry="97.9" vector-effect="non-scaling-stroke" stroke-width="1.3"/><path d="M1150,-110 L1300,-560 L1555,-560 L1400,-90 Z" vector-effect="non-scaling-stroke"/><path d="M1180,-60 L1320,150 L1450,150 L1400,-70" vector-effect="non-scaling-stroke" stroke-dasharray="8 6"/><use href="#rotor" class="rotor cw" x="-300" y="-300" width="600" height="600" transform="translate(1250 -275) rotate(40) scale(1.0526 1.0526)"/><line x1="-900" y1="560" x2="300" y2="560" vector-effect="non-scaling-stroke" stroke-width="1.6"/><path d="M-1000,500 Q-990,560 -900,560" vector-effect="non-scaling-stroke"/><line x1="-700" y1="250" x2="-780" y2="560" vector-effect="non-scaling-stroke"/><line x1="100" y1="250" x2="150" y2="560" vector-effect="non-scaling-stroke"/><circle cx="-1150" cy="330" r="110" vector-effect="non-scaling-stroke"/><circle cx="-1150" cy="330" r="45" vector-effect="non-scaling-stroke"/><line x1="-1150" y1="220" x2="-1150" y2="260" vector-effect="non-scaling-stroke"/><circle class="luz" cx="-900" cy="-300" r="30" fill="#E5554F" stroke="none"/><circle class="luz" cx="1480" cy="-500" r="26" fill="#ffffff" opacity=".8" stroke="currentColor" stroke-width=".8" vector-effect="non-scaling-stroke"/></g>
+</svg>

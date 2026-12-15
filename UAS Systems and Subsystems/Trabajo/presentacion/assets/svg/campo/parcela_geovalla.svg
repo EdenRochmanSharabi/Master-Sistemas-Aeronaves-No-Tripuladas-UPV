@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -120 400 240" width="400" height="240" color="#6E7D52">
+<title>Parcela en planta con surcos y geovalla</title>
+<desc>Parcela rectangular con los ejes de las pasadas (cada 18 unidades, la franja de B2) y la geovalla discontinua a su alrededor. El tema campo la dibuja con data-parcela.</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+ <rect x="-150" y="-80" width="300" height="160" fill="#F3F4EE"/>
+ <path d="M-132,-80 V80 M-114,-80 V80 M-96,-80 V80 M-78,-80 V80 M-60,-80 V80 M-42,-80 V80 M-24,-80 V80 M-6,-80 V80 M12,-80 V80 M30,-80 V80 M48,-80 V80 M66,-80 V80 M84,-80 V80 M102,-80 V80 M120,-80 V80 M138,-80 V80" stroke-opacity=".22" stroke-width="1.1"/>
+ <rect x="-184" y="-114" width="368" height="228" stroke-dasharray="14 9"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+\appendix
+\section{Anexo de código}\label{sec:anexo}
+
+Código y datos que generan las cifras de B1 y B3. Se ejecutan con el Python del proyecto (\texttt{.venv/bin/python}) y solo usan la biblioteca estándar:
+\texttt{B1/calculos\_B1.py}, \texttt{B3/calcular\_b3.py} y \texttt{B3/macros\_B3.py}, en ese orden. Cada script escribe sus macros en \texttt{latex/generado/}.
+
+\subsection{B1: datos}
+\lstinputlisting[language={}]{../B1/datos_B1.json}
+\subsection{B1: cálculo}
+\lstinputlisting[language=Python]{../B1/calculos_B1.py}
+\subsection{B1: virajes de cabecera, referencia Pelican 2, dosis y combustión}
+\lstinputlisting[language=Python]{../B1/virajes_B1.py}
+\lstinputlisting[language=Python]{../B1/referencia_B1.py}
+\lstinputlisting[language=Python]{../B1/dosis_B1.py}
+\lstinputlisting[language=Python]{../B1/combustion_B1.py}
+\subsection{B3: datos}
+Se omite el bloque de entradas que esta memoria no utiliza.
+\lstinputlisting[language={}, linerange={1-59,72-83}]{../B3/datos.json}
+\subsection{B3: cálculo}
+\lstinputlisting[language=Python]{../B3/calcular_b3.py}

@@ -9,6 +9,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{siunitx}
 \usepackage{amsmath}
 \usepackage{xcolor}
@@ -18,16 +19,23 @@
 \usepackage{titlesec}
 \usepackage{tikz}
 \usepackage{pgfplots}
+\usepackage{listings}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{positioning,arrows.meta,fit}
-\sisetup{output-decimal-marker={,}, group-digits=false, per-mode=symbol, detect-all}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric}
+\sisetup{output-decimal-marker={,}, group-digits=false, per-mode=symbol, detect-all, range-phrase={ a }}
 \setlist{itemsep=3pt, topsep=4pt, leftmargin=*}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
 \definecolor{acento}{HTML}{1F4E79}
 \definecolor{suave}{HTML}{DCE6F1}
+\definecolor{pendfondo}{HTML}{FFF1C2}
+\definecolor{pendtexto}{HTML}{92540C}
+\newcommand{\pendiente}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{pendfondo}{\color{pendtexto}\small #1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.6em}{}
@@ -39,26 +47,48 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{gray}Trabajo UAS. Caso D: pulverizador agrícola}
-\fancyhead[R]{\small\color{gray}Eden Rochman}
+\fancyhead[R]{\small\color{gray}Memoria del grupo}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=false, columns=fullflexible,
+  keepspaces=true, frame=single, rulecolor=\color{gray!50}, numbers=left, numberstyle=\tiny\color{gray},
+  stringstyle=\color{acento}, showstringspaces=false, upquote=true, inputencoding=utf8, extendedchars=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {–}{{-}}1 {·}{{$\cdot$}}1 {→}{{$\to$}}1
+    {‑}{{-}}1 {−}{{-}}1 {×}{{$\times$}}1 {±}{{$\pm$}}1 {°}{{\textdegree}}1 {-}{{$-$}}1}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}\setcounter{totalnumber}{4}
 \input{generado/valores_B1.tex}
+\input{generado/valores_B2.tex}
+\input{generado/valores_B3.tex}
 
 \begin{document}
-\thispagestyle{plain}
-\begin{center}
-  {\small\color{gray}Sistemas y Subsistemas de Aeronaves no Tripuladas (UAS)\\
-  Universitat Politècnica de València}\\[10pt]
-  {\LARGE\bfseries Caso D: pulverizador agrícola no tripulado}\\[6pt]
-  {\large Bloque B1. Sistema propulsivo, aerodinámico y energético}\\[10pt]
-  {\large Eden Rochman}
-\end{center}
-\vspace{4pt}
-{\color{acento}\hrule height 0.8pt}
-\vspace{6pt}
+\pagenumbering{roman}
+\input{portada.tex}
+\input{encuesta.tex}
+\input{resumen.tex}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
 
 \input{B1.tex}
+\clearpage
+\input{B2.tex}
+\clearpage
+\input{B3.tex}
+\clearpage
+\input{conclusiones.tex}
 
-\input{referencias.tex}
+\bibliographystyle{unsrt}
+\renewcommand{\refname}{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small\raggedright\bibliography{referencias}}
+
+\clearpage
+\input{anexo.tex}
 \end{document}

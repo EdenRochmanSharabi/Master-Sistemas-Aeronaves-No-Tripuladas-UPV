@@ -1,0 +1,22 @@
+.DS_Store
+.venv
+__pycache__/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+presentacion/capturas/
+archivos_compañeros/B3_Codigo/
+*.bbl
+*.blg
+presentacion/3d/fotogramas/
+presentacion/GUIA_ESTILO.md
+presentacion/LEEME.md
+presentacion/assets/svg/china/INDICE.md
+presentacion/valores.js
+# salidas de exportar_pdf.py y generar_autonomo.py: se versionan solo en final/
+presentacion/Grupo1_CasoD_presentacion*.pdf
+presentacion/Grupo1_CasoD_presentacion_autonoma.html

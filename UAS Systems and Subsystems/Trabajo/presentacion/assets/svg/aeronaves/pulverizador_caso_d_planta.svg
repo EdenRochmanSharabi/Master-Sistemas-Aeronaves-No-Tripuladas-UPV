@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7000 -3800 14000 7600" width="640" height="347.4" color="#424A50">
+<title>Pulverizador agrícola eléctrico de ala fija (caso D del trabajo UAS) en planta</title>
+<desc>Dibujo propio a escala 1:1 (1 unidad = 1 mm), proa arriba y babor a la izquierda. Envergadura 13,57 m y cuerda media 1,51 m (memoria del trabajo UAS, B1, valores_B1.tex); cuatro hélices tripala de 1,30 m (datos_B1.json). Estimado (≈): longitud ≈7,08 m, cola horizontal ≈3,85 m de envergadura y ≈0,96 m de cuerda, brazo de cola ≈3,7 m (Respuesta_B1_a_B2.tex, Raymer); fuselaje ≈1,0 m de ancho, hélices a 1,6 y 3,3 m del eje, barra de boquillas del 80 % de la envergadura y depósito de 300 L de ≈0,8 m de diámetro (escenario de dibujo, presentacion/3d/datos_3d.json).</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+ <path d="M-500,-3500 V500 C-480,1500 -200,2600 -120,3580 H120 C200,2600 480,1500 500,500 V-3500 C300,-3700 -300,-3700 -500,-3500 Z" fill="currentColor" fill-opacity=".05" vector-effect="non-scaling-stroke"/>
+ <path d="M-1925,1837 H1925 V2797 H-1925 Z" vector-effect="non-scaling-stroke"/>
+ <path d="M-60,1700 H60 V3580 H-60 Z" vector-effect="non-scaling-stroke"/>
+ <path d="M-6785,-2000 H6785 V-490 H-6785 Z" fill="currentColor" fill-opacity=".04" vector-effect="non-scaling-stroke"/>
+ <path d="M-6400,-868 H-4500 V-490 M-4500,-868 H-700 V-490 M700,-490 V-868 H4500 V-490 M4500,-868 H6400 V-490" stroke-width="1" vector-effect="non-scaling-stroke"/>
+ <rect x="-400" y="-1550" width="800" height="597" rx="60" stroke-width="1" stroke-opacity=".7" vector-effect="non-scaling-stroke"/>
+ <path d="M-5428,-400 H5428 V-360 H-5428 Z" vector-effect="non-scaling-stroke"/>
+ <path d="M-3480,-2700 H-3120 V-2000 M-3480,-2700 V-2000 M-1780,-2700 H-1420 V-2000 M-1780,-2700 V-2000 M1420,-2700 H1780 V-2000 M1420,-2700 V-2000 M3120,-2700 H3480 V-2000 M3120,-2700 V-2000" vector-effect="non-scaling-stroke"/>
+ <g vector-effect="non-scaling-stroke">
+  <ellipse cx="-3300" cy="-2760" rx="650" ry="70" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <ellipse cx="-1600" cy="-2760" rx="650" ry="70" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <ellipse cx="1600" cy="-2760" rx="650" ry="70" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <ellipse cx="3300" cy="-2760" rx="650" ry="70" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <circle cx="-3300" cy="-2760" r="110" fill="currentColor" fill-opacity=".2" vector-effect="non-scaling-stroke"/>
+  <circle cx="-1600" cy="-2760" r="110" fill="currentColor" fill-opacity=".2" vector-effect="non-scaling-stroke"/>
+  <circle cx="1600" cy="-2760" r="110" fill="currentColor" fill-opacity=".2" vector-effect="non-scaling-stroke"/>
+  <circle cx="3300" cy="-2760" r="110" fill="currentColor" fill-opacity=".2" vector-effect="non-scaling-stroke"/>
+ </g>
+</g>
+<circle class="luz" cx="-6785" cy="-1250" r="110" fill="#E5554F"/>
+<circle class="luz" cx="6785" cy="-1250" r="110" fill="#39B77A"/>
+<circle class="luz" cx="0" cy="3580" r="95" fill="#ffffff" stroke="#8A949B" stroke-width="20"/>
+</svg>

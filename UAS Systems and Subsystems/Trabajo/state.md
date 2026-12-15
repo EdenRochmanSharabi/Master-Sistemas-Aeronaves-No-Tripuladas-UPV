@@ -1,10 +1,17 @@
-# Estado (2026-12-02)
+# Estado (2026-12-15, noche)
 
-- Trabajo UAS, caso D (pulverizador agrícola, 300 L, >100 km/h, 30 min). Entrega y oral: 16-12-2026.
-- Hecho: bloque B1 en `latex/B1.tex`, compila en `latex/memoria.pdf`.
-- Decisión del B1: ala fija eléctrica, 4 motores EMRAX 188, batería 96S20P (4 packs). La combustión sale ~295 kg más ligera; se eligió eléctrica por redundancia y operación (revisable).
-- Pendiente: B2 (control de vuelo), B3 (comunicaciones), conclusiones/ODS, portada, encuesta, resumen e índice según plantilla, anexo de código.
-- Siguiente paso: B2.
+- Trabajo UAS, caso D (pulverizador agrícola, 300 L, >100 km/h, 30 min). Entrega y oral: 16-12-2026. Grupo 1.
+- Repositorio privado: EdenRochmanSharabi/uas-pulverizador-agricola. `design.json`: capas calculo (B1, B2, B3) y presentacion.
+- Autores: Eden Rochman Sharabi (B1), Lucas E. Carrizo Ruggeri (B2), Alejandro Martínez Herrero (B3); 33,3 % y 25 h cada uno.
+- Assets del tema campo y piezas 3D en Lenguaje Visual (rutas relativas).
 
-Regenerar cifras y PDF:
-`.venv/bin/python B1/calculos_B1.py && .venv/bin/python B1/test_calculos_B1.py && (cd latex && latexmk -pdf memoria.tex)`
+## Hecho hoy
+- B2 nuevo de Lucas (11 diapositivas) con su texto en negrita y apoyo de la memoria; negrita/apoyo en B1 y B3 (7eaa38f).
+- Memoria: clase TUAS por masa y alcance, de uso civil (518a1aa).
+- `final/guion_B1_B3.pdf` (portada + B1 + B3) y `guion_corto.html` → `final/guion_corto.pdf` (6:24 de lectura).
+
+## Estado (15-12, noche)
+- Música alegre, volumen en dB y «bufff» sincronizado: hecho (9b1100e), pendiente de que el autor la escuche. Hecho: preguntas para el público (fd25977).
+- TERMINADO (+ banda sonora procedural, 5577d5e; ajustes de mezcla en `presentacion/config/sonido_datos.js`): presentación con todas las figuras animadas (06-16 y 18), memoria con anexo de código (60 p.), guion corto, guion B1+B3. Entregables en `final/` y `final/draft/` (idénticos, d0cb3e7).
+- Regenerar: `valores_desde_latex.py`, `capturas.py`, `exportar_pdf.py nombre=Grupo1_CasoD_presentacion`, `generar_autonomo.py`; guion B1+B3 y guion corto con los scripts del scratchpad (portada+b1+b3; PDF de `guion_corto.html`).
+- Falta solo rellenar a mano las encuestas.

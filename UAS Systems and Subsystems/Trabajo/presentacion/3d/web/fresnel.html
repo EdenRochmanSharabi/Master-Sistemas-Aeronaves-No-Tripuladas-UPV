@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Zona de Fresnel</title>
+<style>
+html, body { margin: 0; overflow: hidden; background: #F4F4F3; }
+canvas { display: block; }
+</style>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<script type="module">
+// B3 link at 2.5 km: first Fresnel zone (cyan cage), its 0.6 core (red) and rings travelling from mast to aircraft.
+// Same scene, scales and camera as blender/fresnel.py; the recorder calls start(data) once and renderAt(t) per frame.
+import * as THREE from "three";
+import { GLTFLoader } from "../vendor/three/examples/jsm/loaders/GLTFLoader.js";
+
+const log = (point, kv) => console.error(`${new Date().toTimeString().slice(0, 8)} [devlog] fresnel3d.${point} ${kv}`);
+const B = (x, y, z) => new THREE.Vector3(x, z, -y);
+const SENSOR_HALF_MM = 18;
+const MAST_ROUGHNESS = 0.5, SHADOW_MAP = 4096, SHADOW_REACH = 0.6, SUN_DISTANCE = 1.5, WAVE_SEGMENTS = 64;
+const TUBE_SIDES = 6, CAGE_SMOOTH = 4, MARK_PX = 128, MARK_BORDER = 0.16, MARK_REST = 0.35;
+let S = null;
+
+function interp(xs, ys, x) {
+  let i = 1;
+  while (i < xs.length - 1 && xs[i] < x) i++;
+  const u = (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  return ys[i - 1] + u * (ys[i] - ys[i - 1]);
+}
+
+function loft(rings) {
+  const pos = rings.flat().flatMap((p) => p.toArray()), idx = [], n = rings[0].length;
+  for (let i = 0; i + 1 < rings.length; i++)
+    for (let j = 0; j < n; j++) {
+      const a = i * n + j, b = i * n + (j + 1) % n, c = a + n, e = b + n;
+      idx.push(a, c, e, a, e, b);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  return g;
+}
+
+function circle(cx, cz, r, points) {
+  return Array.from({ length: points }, (_, j) => {
+    const a = 2 * Math.PI * j / points;
+    return B(cx, r * Math.cos(a), cz + r * Math.sin(a));
+  });
+}
+
+function rod(a, b, radius, mat) {
+  const dir = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, dir.length(), 16), mat);
+  m.position.copy(a).addScaledVector(dir, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  return m;
+}
+
+function terrain(d) {
+  const c = d.case, k = d.fresnel.exaggeration, hw = d.scene.ridge_width_frac * c.d;
+  const rings = c.x.map((x, i) => [B(x, -hw, 0), B(x, hw, 0), B(x, hw, c.obstacle[i] * k), B(x, -hw, c.obstacle[i] * k)]);
+  const mat = new THREE.MeshStandardMaterial({ color: d.colours.cultivo, roughness: d.web.terrain_roughness,
+                                               flatShading: true, side: THREE.DoubleSide });
+  const caps = [rings[0], rings[rings.length - 1]].map((r) => {
+    const g = new THREE.BufferGeometry().setFromPoints(r);
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    return new THREE.Mesh(g, mat);
+  });
+  const mesh = new THREE.Mesh(loft(rings), mat);
+  mesh.receiveShadow = true;
+  log("terrain", `samples=${rings.length} half_width=${hw} top=${(Math.max(...c.obstacle) * k).toFixed(1)}`);
+  return [mesh, ...caps];
+}
+
+function zoneMaterial(hex, alpha) {
+  return new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: alpha, depthWrite: false, side: THREE.DoubleSide });
+}
+
+function core(d) {
+  const c = d.case, k = d.fresnel.exaggeration, f = d.fresnel.fraction;
+  const rings = c.x.map((x, i) => circle(x, c.ray[i] * k, f * c.r1[i] * k, d.web.zone_points));
+  const mesh = new THREE.Mesh(loft(rings), zoneMaterial(d.colours.rojo, d.scene.core_alpha));
+  mesh.castShadow = true;
+  log("core", `rings=${rings.length} fraction=${f}`);
+  return mesh;
+}
+
+function cage(d) {
+  const c = d.case, k = d.fresnel.exaggeration, w = d.web, group = new THREE.Group();
+  const mat = zoneMaterial(d.colours.cian, d.scene.zone_alpha);
+  const rows = c.x.map((x, i) => i).filter((i) => i % w.cage_step === 0 || i === c.x.length - 1);
+  for (const i of rows) {
+    if (c.r1[i] <= 0) continue;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(c.r1[i] * k, w.cage_tube_m, TUBE_SIDES, WAVE_SEGMENTS), mat);
+    ring.position.copy(B(c.x[i], 0, c.ray[i] * k));
+    ring.rotation.y = Math.PI / 2;
+    group.add(ring);
+  }
+  for (let j = 0; j < w.cage_points; j++) {
+    const a = 2 * Math.PI * j / w.cage_points;
+    const pts = rows.map((i) => B(c.x[i], c.r1[i] * k * Math.cos(a), c.ray[i] * k + c.r1[i] * k * Math.sin(a)));
+    const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, rows.length * CAGE_SMOOTH, w.cage_tube_m, TUBE_SIDES), mat));
+  }
+  group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  log("cage", `rings=${rows.length} meridians=${w.cage_points}`);
+  return { group, mat };
+}
+
+function aircraft(d, gltf) {
+  const f = d.fresnel, k = f.exaggeration, m = d.scene.marker_scale, model = gltf.scene;
+  const boomZ = model.getObjectByName("boom").position.y, props = [];
+  model.traverse((o) => { if (o.isMesh) o.castShadow = true; if (/^prop/.test(o.name)) props.push(o); });
+  model.scale.setScalar(m);
+  model.rotation.y = Math.PI;
+  model.position.copy(B(d.case.d, 0, f.aircraft * k - boomZ * m));
+  const turns = Math.round(d.aircraft.rpm_cruise / 60 * d.web.period_s * d.aircraft.propeller_blades) / d.aircraft.propeller_blades;
+  log("aircraft", `props=${props.length} boom_z=${boomZ.toFixed(2)} scale=${m} prop_rpm_drawn=${(turns / d.web.period_s * 60).toFixed(0)}`);
+  return { model, props, rate: 2 * Math.PI * turns / d.web.period_s };
+}
+
+function markTexture(hex) {
+  const cv = document.createElement("canvas"), h = MARK_PX / 2;
+  cv.width = cv.height = MARK_PX;
+  const g = cv.getContext("2d");
+  g.beginPath(); g.arc(h, h, h - 1, 0, 2 * Math.PI); g.fillStyle = "#FFFFFF"; g.fill();
+  g.beginPath(); g.arc(h, h, h * (1 - MARK_BORDER), 0, 2 * Math.PI); g.fillStyle = hex; g.fill();
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function mark(d) {
+  const c = d.case, k = d.fresnel.exaggeration, x = c.clearance_x, top = interp(c.x, c.obstacle, x) * k;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: markTexture(d.colours.rojo), depthTest: false, transparent: true }));
+  s.position.copy(B(x, 0, top));
+  s.renderOrder = 10;
+  log("mark", `x=${x.toFixed(0)} top=${top.toFixed(1)} clearance_06=${c.clearance_min.toFixed(3)}`);
+  return { sprite: s, x };
+}
+
+function lights(d, scene) {
+  const w = d.web, c = d.case, t = THREE.MathUtils.degToRad(w.sun_tilt_deg), p = THREE.MathUtils.degToRad(w.sun_turn_deg);
+  const toSun = B(Math.sin(t) * Math.sin(p), -Math.sin(t) * Math.cos(p), Math.cos(t)).normalize();
+  const sun = new THREE.DirectionalLight(0xffffff, w.sun_light), centre = B(c.d / 2, 0, 0), reach = SHADOW_REACH * c.d;
+  sun.position.copy(centre).addScaledVector(toSun, SUN_DISTANCE * c.d);
+  sun.target.position.copy(centre);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
+  sun.shadow.intensity = w.shadow_intensity;
+  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 3 * c.d });
+  sun.shadow.camera.updateProjectionMatrix();
+  scene.add(new THREE.AmbientLight(0xffffff, w.ambient_light), sun, sun.target);
+}
+
+window.start = async (data) => {
+  const w = data.web, c = data.case, f = data.fresnel, k = f.exaggeration, cam = data.scene.camera_frac.general;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(w.width, w.height);
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(data.colours.fondo_claro);
+  lights(data, scene);
+  scene.add(...terrain(data));
+  const red = core(data), cyan = cage(data);
+  scene.add(red, cyan.group);
+  const ray = new THREE.MeshBasicMaterial({ color: data.colours.grisosc });
+  scene.add(rod(B(0, 0, f.mast * k), B(c.d, 0, f.aircraft * k), w.ray_radius_m, ray));
+  const mast = rod(B(0, 0, 0), B(0, 0, f.mast * k), data.scene.mast_radius * k,
+                   new THREE.MeshStandardMaterial({ color: data.colours.gris, roughness: MAST_ROUGHNESS }));
+  mast.castShadow = true;
+  scene.add(mast);
+  const bin = Uint8Array.from(atob(data.glb), (ch) => ch.charCodeAt(0)).buffer;
+  const plane = aircraft(data, await new GLTFLoader().parseAsync(bin, ""));
+  scene.add(plane.model);
+  const waveMat = new THREE.MeshBasicMaterial({ color: data.colours.gris });
+  const waves = Array.from({ length: w.waves }, () => { const m = new THREE.Mesh(undefined, waveMat); m.rotation.y = Math.PI / 2; scene.add(m); return m; });
+  const marker = mark(data);
+  scene.add(marker.sprite);
+  const hfov = 2 * Math.atan(SENSOR_HALF_MM / data.scene.lens_mm), aspect = w.width / w.height;
+  const vfov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hfov / 2) / aspect));
+  const camera = new THREE.PerspectiveCamera(vfov, aspect, 1, 10 * c.d);
+  camera.position.copy(B(cam.x * c.d, cam.y * c.d, cam.z * c.d));
+  camera.lookAt(B(cam.target_x * c.d, cam.target_y * c.d, cam.target_z * c.d));
+  S = { d: data, renderer, scene, camera, red, cyan, waves, marker, plane,
+        base: { red: new THREE.Color(data.colours.rojo), cyan: new THREE.Color(data.colours.cian) } };
+  const phases = Array.from({ length: w.waves }, (_, i) => (((marker.x / c.d - i / w.waves) % 1) + 1) % 1);
+  const still = phases.reduce((best, u) => (Math.abs(Math.sin(2 * Math.PI * u)) < Math.abs(Math.sin(2 * Math.PI * best)) ? u : best));
+  log("start", `W=${w.width} H=${w.height} vfov=${vfov.toFixed(1)} waves=${w.waves} still_s=${(still * w.period_s).toFixed(2)}`);
+  return still * w.period_s;
+};
+
+window.renderAt = (t) => {
+  const d = S.d, w = d.web, c = d.case, k = d.fresnel.exaggeration, P = w.period_s, u = (((t / P) % 1) + 1) % 1;
+  const beat = w.zone_strength * (1 + w.pulse * Math.sin(2 * Math.PI * u));
+  S.red.material.color.copy(S.base.red).multiplyScalar(beat);
+  S.cyan.mat.color.copy(S.base.cyan).multiplyScalar(beat);
+  let lit = 0;
+  S.waves.forEach((ring, i) => {
+    const x = ((u + i / w.waves) % 1) * c.d, r = Math.max(interp(c.x, c.r1, x) * k, w.wave_min_radius_m);
+    ring.geometry.dispose();
+    ring.geometry = new THREE.TorusGeometry(r, w.wave_tube_m, TUBE_SIDES, WAVE_SEGMENTS);
+    ring.position.copy(B(x, 0, interp(c.x, c.ray, x) * k));
+    lit = Math.max(lit, Math.exp(-(((x - S.marker.x) / w.mark_reach_m) ** 2)));
+  });
+  S.marker.sprite.material.opacity = lit;
+  S.marker.sprite.scale.setScalar(2 * w.mark_radius_m * (MARK_REST + (1 - MARK_REST) * lit));
+  for (const hub of S.plane.props) hub.rotation.x = S.plane.rate * u * P;
+  S.renderer.render(S.scene, S.camera);
+  log("renderAt", `t=${(u * P).toFixed(2)} beat=${beat.toFixed(2)} lit=${lit.toFixed(2)}`);
+  return { beat, lit };
+};
+</script>
+</body>
+</html>
