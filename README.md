@@ -6,8 +6,8 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-16 · [Apuntes_Zonas_Uspace_CNS_Esencial.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_CNS_Esencial.pdf>) · UAS Airspace Management
-- 2026-12-16 · [Apuntes_Zonas_Uspace_CNS.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_CNS.pdf>) · UAS Airspace Management
+- 2026-12-16 · [Apuntes_Zonas_Uspace_Esencial.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_Esencial.pdf>) · UAS Airspace Management
+- 2026-12-16 · [Apuntes_Zonas_Uspace.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Calculo_Aviones.pdf](<Aircraft Design/Apuntes_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS_Esencial.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS_Esencial.pdf>) · UAS Airspace Management
