@@ -6,6 +6,7 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-16 · [Apuntes_Espacio_Aereo_UAS_Esencial.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS_Esencial.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Resumen_Calculo_Aviones.pdf](<Aircraft Design/Resumen_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-16 · [Apuntes_Calculo_Aviones.pdf](<Aircraft Design/Apuntes_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS.pdf>) · UAS Airspace Management
@@ -20,7 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-15 · [datos.json](<UAS Systems and Subsystems/Trabajo/codigo/B3/datos.json>) · UAS Systems and Subsystems/Trabajo/codigo/B3
 - 2026-12-15 · [calcular_b3.py](<UAS Systems and Subsystems/Trabajo/codigo/B3/calcular_b3.py>) · UAS Systems and Subsystems/Trabajo/codigo/B3
 - 2026-12-15 · [test_calculos_B2.py](<UAS Systems and Subsystems/Trabajo/codigo/B2/test_calculos_B2.py>) · UAS Systems and Subsystems/Trabajo/codigo/B2
-- 2026-12-15 · [datos_B2.json](<UAS Systems and Subsystems/Trabajo/codigo/B2/datos_B2.json>) · UAS Systems and Subsystems/Trabajo/codigo/B2
 
 ## Asignaturas
 
