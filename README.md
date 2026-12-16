@@ -6,6 +6,8 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-16 · [Resumen_Calculo_Aviones.pdf](<Aircraft Design/Resumen_Calculo_Aviones.pdf>) · Aircraft Design
+- 2026-12-16 · [Apuntes_Calculo_Aviones.pdf](<Aircraft Design/Apuntes_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Grupo1_CasoD_presentacion.pdf](<UAS Systems and Subsystems/Trabajo/Grupo1_CasoD_presentacion.pdf>) · UAS Systems and Subsystems/Trabajo
 - 2026-12-16 · [Grupo1_CasoD_presentacion.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/UAS%20Systems%20and%20Subsystems/Trabajo/Grupo1_CasoD_presentacion.html) (se abre en el navegador) · UAS Systems and Subsystems/Trabajo
@@ -19,8 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-15 · [calcular_b3.py](<UAS Systems and Subsystems/Trabajo/codigo/B3/calcular_b3.py>) · UAS Systems and Subsystems/Trabajo/codigo/B3
 - 2026-12-15 · [test_calculos_B2.py](<UAS Systems and Subsystems/Trabajo/codigo/B2/test_calculos_B2.py>) · UAS Systems and Subsystems/Trabajo/codigo/B2
 - 2026-12-15 · [datos_B2.json](<UAS Systems and Subsystems/Trabajo/codigo/B2/datos_B2.json>) · UAS Systems and Subsystems/Trabajo/codigo/B2
-- 2026-12-15 · [calculos_B2.py](<UAS Systems and Subsystems/Trabajo/codigo/B2/calculos_B2.py>) · UAS Systems and Subsystems/Trabajo/codigo/B2
-- 2026-12-15 · [virajes_B1.py](<UAS Systems and Subsystems/Trabajo/codigo/B1/virajes_B1.py>) · UAS Systems and Subsystems/Trabajo/codigo/B1
 
 ## Asignaturas
 
