@@ -6,6 +6,7 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-16 · [Apuntes_Zonas_Uspace_CNS_Esencial.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_CNS_Esencial.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Zonas_Uspace_CNS.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_CNS.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Calculo_Aviones.pdf](<Aircraft Design/Apuntes_Calculo_Aviones.pdf>) · Aircraft Design
@@ -20,7 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-15 · [b3_fresnel.pdf](<UAS Systems and Subsystems/Trabajo/figuras/b3_fresnel.pdf>) · UAS Systems and Subsystems/Trabajo/figuras
 - 2026-12-15 · [b3_arquitectura.pdf](<UAS Systems and Subsystems/Trabajo/figuras/b3_arquitectura.pdf>) · UAS Systems and Subsystems/Trabajo/figuras
 - 2026-12-15 · [datos.json](<UAS Systems and Subsystems/Trabajo/codigo/B3/datos.json>) · UAS Systems and Subsystems/Trabajo/codigo/B3
-- 2026-12-15 · [calcular_b3.py](<UAS Systems and Subsystems/Trabajo/codigo/B3/calcular_b3.py>) · UAS Systems and Subsystems/Trabajo/codigo/B3
 
 ## Asignaturas
 
