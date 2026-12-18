@@ -6,6 +6,7 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
+- 2026-12-18 · [Dibujos_3D_Calculo_Aviones.pdf](<Aircraft Design/Dibujos_3D_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-18 · [Diagramas_Calculo_Aviones.pdf](<Aircraft Design/Diagramas_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-18 · [Resumen_Calculo_Aviones.pdf](<Aircraft Design/Resumen_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-17 · [Test_Zonas_Uspace.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/UAS%20Airspace%20Management/Test_Zonas_Uspace.html) (se abre en el navegador) · UAS Airspace Management
@@ -20,7 +21,6 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 - 2026-12-15 · [memoria.tex](<UAS Systems and Subsystems/Trabajo/memoria.tex>) · UAS Systems and Subsystems/Trabajo
 - 2026-12-15 · [memoria.pdf](<UAS Systems and Subsystems/Trabajo/memoria.pdf>) · UAS Systems and Subsystems/Trabajo
 - 2026-12-15 · [portada_avion.png](<UAS Systems and Subsystems/Trabajo/figuras/portada_avion.png>) · UAS Systems and Subsystems/Trabajo/figuras
-- 2026-12-15 · [curva_potencia.csv](<UAS Systems and Subsystems/Trabajo/figuras/curva_potencia.csv>) · UAS Systems and Subsystems/Trabajo/figuras
 
 ## Asignaturas
 
