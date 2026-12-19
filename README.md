@@ -6,21 +6,21 @@ Apuntes de Eden R.S. para el máster de la Universitat Politècnica de València
 
 Últimos archivos subidos (se actualiza solo en cada subida):
 
-- 2026-12-18 · [Dibujos_3D_Calculo_Aviones.pdf](<Aircraft Design/Dibujos_3D_Calculo_Aviones.pdf>) · Aircraft Design
-- 2026-12-18 · [Diagramas_Calculo_Aviones.pdf](<Aircraft Design/Diagramas_Calculo_Aviones.pdf>) · Aircraft Design
-- 2026-12-18 · [Resumen_Calculo_Aviones.pdf](<Aircraft Design/Resumen_Calculo_Aviones.pdf>) · Aircraft Design
+- 2026-12-19 · [8. Apuntes completos.pdf](<Aircraft Design/8. Apuntes completos.pdf>) · Aircraft Design
+- 2026-12-19 · [7. Guía de intuición para los problemas.pdf](<Aircraft Design/7. Guía de intuición para los problemas.pdf>) · Aircraft Design
+- 2026-12-19 · [6. Exámenes resueltos.pdf](<Aircraft Design/6. Exámenes resueltos.pdf>) · Aircraft Design
+- 2026-12-19 · [5. Exámenes sin soluciones.pdf](<Aircraft Design/5. Exámenes sin soluciones.pdf>) · Aircraft Design
+- 2026-12-19 · [4. Guía para resolver el problema.pdf](<Aircraft Design/4. Guía para resolver el problema.pdf>) · Aircraft Design
+- 2026-12-19 · [3. Dibujos 3D.pdf](<Aircraft Design/3. Dibujos 3D.pdf>) · Aircraft Design
+- 2026-12-19 · [2. La asignatura en diagramas.pdf](<Aircraft Design/2. La asignatura en diagramas.pdf>) · Aircraft Design
+- 2026-12-19 · [1. Resumen para el examen.pdf](<Aircraft Design/1. Resumen para el examen.pdf>) · Aircraft Design
 - 2026-12-17 · [Test_Zonas_Uspace.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/UAS%20Airspace%20Management/Test_Zonas_Uspace.html) (se abre en el navegador) · UAS Airspace Management
 - 2026-12-16 · [Test_Zonas_Uspace.pdf](<UAS Airspace Management/Test_Zonas_Uspace.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Zonas_Uspace_Esencial.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace_Esencial.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Zonas_Uspace.pdf](<UAS Airspace Management/Apuntes_Zonas_Uspace.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS_Esencial.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS_Esencial.pdf>) · UAS Airspace Management
 - 2026-12-16 · [Apuntes_Espacio_Aereo_UAS.pdf](<UAS Airspace Management/Apuntes_Espacio_Aereo_UAS.pdf>) · UAS Airspace Management
-- 2026-12-16 · [Apuntes_Calculo_Aviones.pdf](<Aircraft Design/Apuntes_Calculo_Aviones.pdf>) · Aircraft Design
 - 2026-12-16 · [Grupo1_CasoD_presentacion.pdf](<UAS Systems and Subsystems/Trabajo/Grupo1_CasoD_presentacion.pdf>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-16 · [Grupo1_CasoD_presentacion.html](https://edenrochmansharabi.github.io/Master-Sistemas-Aeronaves-No-Tripuladas-UPV/UAS%20Systems%20and%20Subsystems/Trabajo/Grupo1_CasoD_presentacion.html) (se abre en el navegador) · UAS Systems and Subsystems/Trabajo
-- 2026-12-15 · [memoria.tex](<UAS Systems and Subsystems/Trabajo/memoria.tex>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-15 · [memoria.pdf](<UAS Systems and Subsystems/Trabajo/memoria.pdf>) · UAS Systems and Subsystems/Trabajo
-- 2026-12-15 · [portada_avion.png](<UAS Systems and Subsystems/Trabajo/figuras/portada_avion.png>) · UAS Systems and Subsystems/Trabajo/figuras
 
 ## Asignaturas
 
